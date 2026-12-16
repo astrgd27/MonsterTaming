@@ -26,7 +26,8 @@ export interface MonsterInstance {
   temperament: Temperament;
   care: CareStats;
   skills: string[];
-  traits: string[];
+  /** The 3x3 trait grid, row by row (9 slots, null = empty). See traitgrid.ts. */
+  traits: (string | null)[];
   gear: string | null;
   locked: boolean;
   bornAt: number;
@@ -42,6 +43,8 @@ export interface Buildings {
   barn: number;
   incubator: number;
   kitchen: number;
+  /** Expansion permit: 1 adds a third party slot. */
+  permit: number;
 }
 
 /** An egg warming in the incubator. */
@@ -110,7 +113,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
     temperament: rng.pick(TEMPERAMENTS),
     care: { food: 50, mood: 50, discipline: 50, fitness: 50 },
     skills,
-    traits: [...sp.innateTraits],
+    traits: Array.from({ length: 9 }, (_, i) => sp.innateTraits[i] ?? null),
     gear: null,
     locked: false,
     bornAt: now,
@@ -123,7 +126,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
 export function createNewGame(content: ContentIndex, seed: string | number, now: number): GameState {
   const rng = Rng.fromSeed(seed);
   const state: GameState = {
-    version: 3,
+    version: 4,
     createdAt: now,
     lastSeenAt: now,
     rng: rng.state(),
@@ -138,7 +141,7 @@ export function createNewGame(content: ContentIndex, seed: string | number, now:
     feed: [],
     settings: { battleSpeed: 1, autoFeed: true },
     careTickAt: now + 60 * 60 * 1000,
-    buildings: { barn: 0, incubator: 0, kitchen: 0 },
+    buildings: { barn: 0, incubator: 0, kitchen: 0, permit: 0 },
     incubator: [],
   };
   const starter = createMonster(state, content, STARTER_SPECIES, STARTER_LEVEL, rng, now);
@@ -188,12 +191,13 @@ export function careMultiplier(c: CareStats): number {
 
 /**
  * The battle line-up entry for an owned monster. Pass careOn once raising is unlocked so
- * care affects battle stats.
+ * care affects battle stats, and statBonus for trait grid bingos (see member.ts).
  */
-export function toMember(m: MonsterInstance, careOn = false) {
+export function toMember(m: MonsterInstance, careOn = false, statBonus?: Partial<Record<StatKey, number>>) {
   const mult = careOn ? careMultiplier(m.care) : 1;
   return {
     statMult: mult === 1 ? undefined : mult,
+    statBonus: statBonus && Object.keys(statBonus).length ? statBonus : undefined,
     species: m.species,
     level: m.level,
     uid: m.uid,
@@ -202,7 +206,7 @@ export function toMember(m: MonsterInstance, careOn = false) {
     potentials: m.potentials,
     temperament: m.temperament,
     skills: m.skills.slice(-6),
-    traits: m.traits,
+    traits: m.traits.filter((t): t is string => !!t),
     gear: m.gear,
   };
 }

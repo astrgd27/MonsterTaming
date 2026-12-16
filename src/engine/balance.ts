@@ -30,6 +30,8 @@ export interface BalanceOptions {
   seedsPerPair?: number;
   outlierThreshold?: number;
   tactic?: Tactic;
+  /** Only score these ranks (all ranks when omitted). */
+  ranks?: Rank[];
 }
 
 /**
@@ -45,7 +47,10 @@ export function runBalance(content: ContentIndex, opts: BalanceOptions = {}): Ba
   let totalRounds = 0;
 
   const groups = new Map<string, string[]>();
-  for (const s of content.bundle.species) groups.set(s.rank, [...(groups.get(s.rank) ?? []), s.id]);
+  for (const s of content.bundle.species) {
+    if (opts.ranks && !opts.ranks.includes(s.rank)) continue;
+    groups.set(s.rank, [...(groups.get(s.rank) ?? []), s.id]);
+  }
 
   const byRank: Record<string, SpeciesRecord[]> = {};
   const rng = Rng.fromSeed(`balance-${level}`);

@@ -16,6 +16,14 @@ export interface ContentIndex {
   tourneys: Map<string, Bundle["tourneys"][number]>;
   recipes: Map<string, Bundle["recipes"][number]>;
   unlocks: Map<string, Bundle["unlocks"][number]>;
+  /** Cross-family fusion chart keyed by chartKey(a, b). */
+  fusionChart: Map<string, string>;
+  bingo: Map<string, Bundle["bingo"][number]>;
+}
+
+/** Key for an unordered family pair in the fusion chart. */
+export function chartKey(a: string, b: string): string {
+  return a < b ? `${a}|${b}` : `${b}|${a}`;
 }
 
 export class ContentError extends Error {
@@ -57,6 +65,8 @@ export function loadContent(raw: unknown): ContentIndex {
     tourneys: indexById("tourney", b.tourneys, problems),
     recipes: indexById("recipe", b.recipes, problems),
     unlocks: indexById("unlock", b.unlocks, problems),
+    fusionChart: new Map(),
+    bingo: new Map(),
   };
 
   const ref = (map: Map<string, unknown>, kind: string, value: string | undefined, where: string) => {
@@ -102,6 +112,7 @@ export function loadContent(raw: unknown): ContentIndex {
     for (const enc of a.encounters) {
       ref(idx.species, "species", enc.species, w);
       if (enc.levels[0] > enc.levels[1]) problems.push(`${w}: ${enc.species} level range is backwards`);
+      if (enc.event && !enc.schedule) problems.push(`${w}: event spawn "${enc.event}" needs a schedule`);
     }
     a.drops.forEach((d) => ref(idx.items, "item", d.item, w));
     a.den.forEach((d) => ref(idx.items, "item", d.item, w));
@@ -121,6 +132,7 @@ export function loadContent(raw: unknown): ContentIndex {
     t.fights.forEach((f) => f.team.forEach((m) => ref(idx.species, "species", m.species, `${w} / ${f.name}`)));
     t.items.forEach((i) => ref(idx.items, "item", i.item, w));
     t.restrict?.families?.forEach((f) => ref(idx.families, "family", f, w));
+    t.restrict?.elements?.forEach((e) => ref(idx.elements, "element", e, w));
   }
   for (const r of b.recipes) {
     const w = `recipe ${r.id}`;
@@ -130,6 +142,36 @@ export function loadContent(raw: unknown): ContentIndex {
       else ref(idx.species, "species", p, w);
     }
   }
+
+  // Fusion chart: every pair of families that have monsters needs exactly one entry.
+  const withSpecies = new Set(b.species.map((sp) => sp.family));
+  for (const e of b.fusionChart) {
+    const [fa, fb] = e.families;
+    const w = `fusion chart ${fa} + ${fb}`;
+    ref(idx.families, "family", fa, w);
+    ref(idx.families, "family", fb, w);
+    ref(idx.families, "family", e.result, w);
+    if (fa === fb) problems.push(`${w}: same-family fusion doesn't use the chart`);
+    if (!withSpecies.has(e.result)) problems.push(`${w}: result family "${e.result}" has no monsters`);
+    const key = chartKey(fa, fb);
+    if (idx.fusionChart.has(key)) problems.push(`${w}: duplicate pair`);
+    idx.fusionChart.set(key, e.result);
+  }
+  const fams = [...withSpecies].sort();
+  for (let i = 0; i < fams.length; i++) {
+    for (let j = i + 1; j < fams.length; j++) {
+      if (!idx.fusionChart.has(chartKey(fams[i]!, fams[j]!))) problems.push(`fusion chart: missing pair ${fams[i]} + ${fams[j]}`);
+    }
+  }
+
+  // Bingo: every trait tag maps to a bonus, and every bonus tag is on at least 3 traits so a line is possible.
+  for (const bb of b.bingo) {
+    if (idx.bingo.has(bb.tag)) problems.push(`bingo: duplicate tag "${bb.tag}"`);
+    idx.bingo.set(bb.tag, bb);
+    const holders = b.traits.filter((t) => t.tags.includes(bb.tag)).length;
+    if (holders < 3) problems.push(`bingo: tag "${bb.tag}" is on ${holders} trait(s); a line needs 3 different traits`);
+  }
+  for (const t of b.traits) for (const tag of t.tags) if (!idx.bingo.has(tag)) problems.push(`trait ${t.id}: tag "${tag}" has no bingo bonus`);
 
   if (problems.length) throw new ContentError(problems);
   return idx;

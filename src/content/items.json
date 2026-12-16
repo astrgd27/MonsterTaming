@@ -1,17 +1,337 @@
 [
-  {"id": "bottle-cap", "name": "Bottle Cap", "kind": "material", "description": "Common fusion and crafting material."},
-  {"id": "crumbs", "name": "Crumbs", "kind": "material", "description": "Found at the bottom of every bag."},
-  {"id": "rubber-band", "name": "Rubber Band", "kind": "material", "description": "Holds everything together, eventually snaps."},
-  {"id": "half-a-sandwich", "name": "Half a Sandwich", "kind": "bait", "description": "Wild monsters find it hard to resist.", "price": 60},
-  {"id": "kibble", "name": "Ranch Kibble", "kind": "food", "description": "Basic, balanced monster food. Hungry monsters eat it on their own.", "price": 8, "food": {"food": 30, "mood": 2, "discipline": 2, "fitness": 2}},
-  {"id": "bendy-straw", "name": "Bendy Straw", "kind": "gear", "description": "A starter accessory.", "gear": {"stats": {"agi": 3}}},
-  {"id": "foil-cape", "name": "Foil Cape", "kind": "gear", "description": "Made from a juice pouch.", "gear": {"stats": {"def": 4}}},
-  {"id": "corn-dog", "name": "Corn Dog", "kind": "food", "description": "Fair food on a stick. Pure joy, not much else.", "price": 20, "food": {"food": 35, "mood": 12, "discipline": -3, "fitness": -4}},
-  {"id": "garden-salad", "name": "Garden Salad", "kind": "food", "description": "Fresh from the backyard plot. Healthy, and nobody's favorite.", "price": 20, "food": {"food": 20, "mood": -4, "discipline": 3, "fitness": 10}},
-  {"id": "root-beer-float", "name": "Root Beer Float", "kind": "food", "description": "A scoop of vanilla in a frosty mug. Spoils them rotten.", "price": 25, "food": {"food": 15, "mood": 20, "discipline": -6, "fitness": -2}},
-  {"id": "trail-mix", "name": "Trail Mix", "kind": "food", "description": "Peanuts, raisins and the good candy pieces. Fuel for a long hike.", "price": 25, "food": {"food": 20, "mood": 2, "discipline": 8, "fitness": 6}},
-  {"id": "blue-ribbon-egg", "name": "Blue Ribbon Egg", "kind": "egg", "description": "Won at the county fair. Something sweet is wiggling inside.", "egg": {"hatchMinutes": 20, "pool": [{"species": "ribbonette", "weight": 3}, {"species": "corndoggle", "weight": 3}, {"species": "squealbert", "weight": 2}, {"species": "funnelfluff", "weight": 2}]}},
-  {"id": "fairground-egg", "name": "Fairground Egg", "kind": "egg", "description": "Found behind the livestock barn, smelling faintly of funnel cake.", "egg": {"hatchMinutes": 90, "pool": [{"species": "ribbonette", "weight": 4}, {"species": "corndoggle", "weight": 4}, {"species": "funnelfluff", "weight": 3}, {"species": "squealbert", "weight": 3}, {"species": "plunkton", "weight": 1}, {"species": "gourdgantua", "weight": 1}]}},
-  {"id": "cooler-egg", "name": "Cooler Egg", "kind": "egg", "description": "Rattling around at the bottom of the ice chest. It hisses when shaken.", "egg": {"hatchMinutes": 45, "pool": [{"species": "fizzlet", "weight": 4}, {"species": "capsule", "weight": 4}, {"species": "cream-sodapup", "weight": 2}, {"species": "flat-fizzlet", "weight": 1}]}},
-  {"id": "picnic-basket-egg", "name": "Picnic Basket Egg", "kind": "egg", "description": "Tucked under the checkered blanket next to the potato salad.", "egg": {"hatchMinutes": 30, "pool": [{"species": "gnomelet", "weight": 3}, {"species": "wishpuff", "weight": 3}, {"species": "puffball", "weight": 3}, {"species": "crumbsy", "weight": 3}, {"species": "firefly-jar", "weight": 1}, {"species": "sprinkler-squid", "weight": 1}]}}
+  {
+    "id": "bottle-cap",
+    "name": "Bottle Cap",
+    "kind": "material",
+    "description": "Common fusion and crafting material."
+  },
+  {
+    "id": "crumbs",
+    "name": "Crumbs",
+    "kind": "material",
+    "description": "Found at the bottom of every bag."
+  },
+  {
+    "id": "rubber-band",
+    "name": "Rubber Band",
+    "kind": "material",
+    "description": "Holds everything together, eventually snaps."
+  },
+  {
+    "id": "half-a-sandwich",
+    "name": "Half a Sandwich",
+    "kind": "bait",
+    "description": "Wild monsters find it hard to resist.",
+    "price": 60
+  },
+  {
+    "id": "kibble",
+    "name": "Ranch Kibble",
+    "kind": "food",
+    "description": "Basic, balanced monster food. Hungry monsters eat it on their own.",
+    "price": 8,
+    "food": {
+      "food": 30,
+      "mood": 2,
+      "discipline": 2,
+      "fitness": 2
+    }
+  },
+  {
+    "id": "bendy-straw",
+    "name": "Bendy Straw",
+    "kind": "gear",
+    "description": "A starter accessory.",
+    "gear": {
+      "stats": {
+        "agi": 3
+      }
+    }
+  },
+  {
+    "id": "foil-cape",
+    "name": "Foil Cape",
+    "kind": "gear",
+    "description": "Made from a juice pouch.",
+    "gear": {
+      "stats": {
+        "def": 4
+      }
+    }
+  },
+  {
+    "id": "corn-dog",
+    "name": "Corn Dog",
+    "kind": "food",
+    "description": "Fair food on a stick. Pure joy, not much else.",
+    "price": 20,
+    "food": {
+      "food": 35,
+      "mood": 12,
+      "discipline": -3,
+      "fitness": -4
+    }
+  },
+  {
+    "id": "garden-salad",
+    "name": "Garden Salad",
+    "kind": "food",
+    "description": "Fresh from the backyard plot. Healthy, and nobody's favorite.",
+    "price": 20,
+    "food": {
+      "food": 20,
+      "mood": -4,
+      "discipline": 3,
+      "fitness": 10
+    }
+  },
+  {
+    "id": "root-beer-float",
+    "name": "Root Beer Float",
+    "kind": "food",
+    "description": "A scoop of vanilla in a frosty mug. Spoils them rotten.",
+    "price": 25,
+    "food": {
+      "food": 15,
+      "mood": 20,
+      "discipline": -6,
+      "fitness": -2
+    }
+  },
+  {
+    "id": "trail-mix",
+    "name": "Trail Mix",
+    "kind": "food",
+    "description": "Peanuts, raisins and the good candy pieces. Fuel for a long hike.",
+    "price": 25,
+    "food": {
+      "food": 20,
+      "mood": 2,
+      "discipline": 8,
+      "fitness": 6
+    }
+  },
+  {
+    "id": "blue-ribbon-egg",
+    "name": "Blue Ribbon Egg",
+    "kind": "egg",
+    "description": "Won at the county fair. Something sweet is wiggling inside.",
+    "egg": {
+      "hatchMinutes": 20,
+      "pool": [
+        {
+          "species": "ribbonette",
+          "weight": 3
+        },
+        {
+          "species": "corndoggle",
+          "weight": 3
+        },
+        {
+          "species": "squealbert",
+          "weight": 2
+        },
+        {
+          "species": "funnelfluff",
+          "weight": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "fairground-egg",
+    "name": "Fairground Egg",
+    "kind": "egg",
+    "description": "Found behind the livestock barn, smelling faintly of funnel cake.",
+    "egg": {
+      "hatchMinutes": 90,
+      "pool": [
+        {
+          "species": "ribbonette",
+          "weight": 4
+        },
+        {
+          "species": "corndoggle",
+          "weight": 4
+        },
+        {
+          "species": "funnelfluff",
+          "weight": 3
+        },
+        {
+          "species": "squealbert",
+          "weight": 3
+        },
+        {
+          "species": "plunkton",
+          "weight": 1
+        },
+        {
+          "species": "gourdgantua",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "cooler-egg",
+    "name": "Cooler Egg",
+    "kind": "egg",
+    "description": "Rattling around at the bottom of the ice chest. It hisses when shaken.",
+    "egg": {
+      "hatchMinutes": 45,
+      "pool": [
+        {
+          "species": "fizzlet",
+          "weight": 4
+        },
+        {
+          "species": "capsule",
+          "weight": 4
+        },
+        {
+          "species": "cream-sodapup",
+          "weight": 2
+        },
+        {
+          "species": "flat-fizzlet",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "picnic-basket-egg",
+    "name": "Picnic Basket Egg",
+    "kind": "egg",
+    "description": "Tucked under the checkered blanket next to the potato salad.",
+    "egg": {
+      "hatchMinutes": 30,
+      "pool": [
+        {
+          "species": "gnomelet",
+          "weight": 3
+        },
+        {
+          "species": "wishpuff",
+          "weight": 3
+        },
+        {
+          "species": "puffball",
+          "weight": 3
+        },
+        {
+          "species": "crumbsy",
+          "weight": 3
+        },
+        {
+          "species": "firefly-jar",
+          "weight": 1
+        },
+        {
+          "species": "sprinkler-squid",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pressed-penny",
+    "name": "Pressed Penny",
+    "kind": "material",
+    "description": "A penny squashed flat with a picture of a giant dinosaur on it."
+  },
+  {
+    "id": "fuzzy-dice",
+    "name": "Fuzzy Dice",
+    "kind": "gear",
+    "description": "A pair of fuzzy dice from a rearview mirror. Lucky and quick.",
+    "gear": {
+      "stats": {
+        "agi": 6
+      }
+    }
+  },
+  {
+    "id": "beaded-seat-cover",
+    "name": "Beaded Seat Cover",
+    "kind": "gear",
+    "description": "The wooden-bead seat cover from a taxi. Surprisingly good armor.",
+    "gear": {
+      "stats": {
+        "def": 8
+      }
+    }
+  },
+  {
+    "id": "gas-station-burrito",
+    "name": "Gas Station Burrito",
+    "kind": "food",
+    "price": 30,
+    "description": "Microwaved until the middle is lava. Very filling, not very disciplined.",
+    "food": {
+      "food": 40,
+      "mood": 10,
+      "discipline": -5,
+      "fitness": -5
+    }
+  },
+  {
+    "id": "glovebox-egg",
+    "name": "Glovebox Egg",
+    "kind": "egg",
+    "description": "Found under the owner's manual, between a tire gauge and some napkins.",
+    "egg": {
+      "hatchMinutes": 120,
+      "pool": [
+        {
+          "species": "plateling",
+          "weight": 4
+        },
+        {
+          "species": "freshling",
+          "weight": 4
+        },
+        {
+          "species": "ice-pip",
+          "weight": 3
+        },
+        {
+          "species": "spoonie",
+          "weight": 2
+        },
+        {
+          "species": "postcardinal",
+          "weight": 2
+        },
+        {
+          "species": "vacancat",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "canteen-egg",
+    "name": "Canteen Egg",
+    "kind": "egg",
+    "description": "Rattles like sand when you shake it. Warm even at night.",
+    "egg": {
+      "hatchMinutes": 150,
+      "pool": [
+        {
+          "species": "tumblewisp",
+          "weight": 5
+        },
+        {
+          "species": "dust-devilkin",
+          "weight": 3
+        },
+        {
+          "species": "shimmerage",
+          "weight": 1
+        }
+      ]
+    }
+  }
 ]

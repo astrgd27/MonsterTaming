@@ -3,17 +3,18 @@ import { runBattle } from "./battle/sim";
 import { grantXp, xpGapMultiplier, xpValue, type LevelUp } from "./leveling";
 import { Rng } from "./rng";
 import { activeEncounters } from "./schedule";
-import { rosterLimit } from "./buildings";
+import { permitSlots, rosterLimit } from "./buildings";
 import { CARE_TICK_MS, careTick, careUnlocked } from "./care";
 import { eggsUnlocked, hatchSlot } from "./eggs";
 import { tryEvolve, type Evolution } from "./evolution";
+import { ownedMember } from "./member";
+import { FEATURED_DROP_MULT, FEATURED_RARE_MULT, FEATURED_XP_MULT, RARE_WEIGHT_MAX, featuredArea, rotationUnlocked } from "./rotation";
 import {
   addFeed,
   addItem,
   createMonster,
   displayName,
   findMonster,
-  toMember,
   type GameState,
 } from "./state";
 
@@ -28,7 +29,7 @@ const BAIT_BONUS = 2;
 const RELEASE_GOLD = 5;
 
 export function partySlots(state: GameState): number {
-  return 1 + (state.unlocks.includes("scout-party-2") ? 1 : 0);
+  return 1 + (state.unlocks.includes("scout-party-2") ? 1 : 0) + permitSlots(state);
 }
 
 export function isAreaOpen(state: GameState, content: ContentIndex, areaId: string): boolean {
@@ -171,15 +172,20 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   const members = party.members.map((uid) => s.roster.find((m) => m.uid === uid)).filter((m) => !!m);
   if (!area || members.length === 0) return;
   // Species from families that aren't unlocked yet stay hidden.
+  // Event spawns need the rotation board.
+  const rotationOn = rotationUnlocked(s);
   const pool = activeEncounters(area, new Date(at)).filter((e) => {
+    if (e.event && !rotationOn) return false;
     const fam = content.families.get(content.species.get(e.species)?.family ?? "");
     return !fam?.unlock || s.unlocks.includes(fam.unlock);
   });
   if (pool.length === 0) return;
+  const featured = rotationOn && featuredArea(s, content, new Date(at)) === area.id;
+  const weightOf = (e: (typeof pool)[number]) => (featured && e.weight <= RARE_WEIGHT_MAX ? e.weight * FEATURED_RARE_MULT : e.weight);
 
   const groupSize = Math.min(PARTY_SIZE, 1 + rng.int(0, members.length - 1));
   const wild = Array.from({ length: groupSize }, () => {
-    const enc = rng.weighted(pool.map((e) => ({ value: e, weight: e.weight })));
+    const enc = rng.weighted(pool.map((e) => ({ value: e, weight: weightOf(e) })));
     return { species: enc.species, level: rng.int(enc.levels[0], enc.levels[1]) };
   });
 
@@ -188,7 +194,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
     seed: rng.nextUint32(),
     log: false,
     teams: [
-      { name: "Party", members: members.map((m) => toMember(m, careUnlocked(s))) },
+      { name: "Party", members: members.map((m) => ownedMember(s, content, m)) },
       { name: "Wild", members: wild },
     ],
   });
@@ -203,7 +209,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   const standing = result.teams[0].filter((r) => !r.fainted).map((r) => r.uid!);
   for (const uid of standing) {
     const m = findMonster(s, uid);
-    const xp = wild.reduce((sum, w) => sum + xpValue(content, w.species, w.level) * xpGapMultiplier(m.level, w.level), 0);
+    const xp = wild.reduce((sum, w) => sum + xpValue(content, w.species, w.level) * xpGapMultiplier(m.level, w.level), 0) * (featured ? FEATURED_XP_MULT : 1);
     const up = grantXp(content, m, xp / standing.length);
     if (up) {
       summary.levelUps.push(up);
@@ -218,7 +224,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   summary.gold += gold;
 
   for (const drop of area.drops) {
-    if (rng.chance(drop.chance)) {
+    if (rng.chance(Math.min(1, drop.chance * (featured ? FEATURED_DROP_MULT : 1)))) {
       addItem(s, drop.item);
       summary.items[drop.item] = (summary.items[drop.item] ?? 0) + 1;
     }

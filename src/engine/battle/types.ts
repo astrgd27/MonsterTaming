@@ -21,6 +21,8 @@ export interface MemberInput {
   gear?: string | null;
   /** Multiplies every stat (care bonus or hunger penalty). Defaults to 1. */
   statMult?: number;
+  /** Per-stat multipliers applied after traits (trait grid bingos). */
+  statBonus?: Partial<Record<StatKey, number>>;
   tactic?: Tactic;
   /** Starting HP/MP for gauntlets (carry-over). Defaults to full. */
   hp?: number;

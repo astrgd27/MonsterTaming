@@ -4,5 +4,18 @@
   {"id": "stretchy", "name": "Stretchy", "tags": ["junk"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.1}], "description": "Bends instead of breaking."},
   {"id": "nocturnal", "name": "Nocturnal", "tags": ["night"], "effects": [{"type": "element-resist", "element": "spook", "mult": 0.5}], "description": "At home in the dark."},
   {"id": "unflappable", "name": "Unflappable", "tags": ["mind"], "effects": [{"type": "status-immune", "status": "dazed"}], "description": "Has seen worse."},
-  {"id": "blue-ribbon", "name": "Blue Ribbon", "tags": ["fair"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.1}], "description": "Groomed for the judges. Extra hearty."}
+  {"id": "blue-ribbon", "name": "Blue Ribbon", "tags": ["fair"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.1}], "description": "Groomed for the judges. Extra hearty."},
+  {"id": "cruise-control", "name": "Cruise Control", "tags": ["road", "mind"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.06}], "description": "Holds a steady speed for hours. A little quicker."},
+  {"id": "full-tank", "name": "Full Tank", "tags": ["road", "snack"], "effects": [{"type": "regen", "resource": "mp", "percentPerTurn": 3}], "description": "Filled up at the last exit. Slowly regains MP."},
+  {"id": "pine-fresh", "name": "Pine Fresh", "tags": ["road", "junk"], "effects": [{"type": "status-immune", "status": "stinky"}], "description": "Smells like a forest that never existed. Can't be made Stinky."},
+  {"id": "neon-glow", "name": "Neon Glow", "tags": ["road", "night"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.06}], "description": "Buzzes softly after dark. Sharper wits."},
+  {"id": "souvenir-hoarder", "name": "Souvenir Hoarder", "tags": ["road", "fair"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.06}], "description": "Pockets full of spoons, magnets and pressed pennies. Sturdier."},
+  {"id": "sun-baked", "name": "Sun Baked", "tags": ["road", "sky"], "effects": [{"type": "element-resist", "element": "heat", "mult": 0.6}], "description": "Spent all afternoon on a dashboard. Shrugs off Heat."},
+  {"id": "dust-coat", "name": "Dust Coat", "tags": ["sky", "junk"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.05}], "description": "A fine layer of desert on everything. Slightly tougher."},
+  {"id": "static-charged", "name": "Static Charged", "tags": ["sky", "fizz"], "effects": [{"type": "element-resist", "element": "spark", "mult": 0.6}], "description": "Crackles when you pet it. Takes less from Spark."},
+  {"id": "rust-proof", "name": "Rust Proof", "tags": ["sky", "junk"], "effects": [{"type": "element-resist", "element": "splash", "mult": 0.75}], "description": "Weathered a hundred storms. Takes less from Splash."},
+  {"id": "night-owl", "name": "Night Owl", "tags": ["night", "mind"], "effects": [{"type": "status-immune", "status": "snoozing"}], "description": "Up all night humming. Never dozes off."},
+  {"id": "sweet-tooth", "name": "Sweet Tooth", "tags": ["snack", "fizz"], "effects": [{"type": "regen", "resource": "hp", "percentPerTurn": 2}], "description": "Always has a taffy stashed somewhere. Slowly regains HP."},
+  {"id": "hometown-hero", "name": "Hometown Hero", "tags": ["fair", "mind"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.05}], "description": "Every water tower it passes feels like home. A bit stronger."},
+  {"id": "prize-winner", "name": "Prize Winner", "tags": ["fair", "snack"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.05}], "description": "Won a goldfish once and never let anyone forget. Extra hearty."}
 ]

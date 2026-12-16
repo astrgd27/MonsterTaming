@@ -1,0 +1,375 @@
+[
+  {
+    "id": "tumblewisp",
+    "name": "Tumblewisp",
+    "family": "weather",
+    "elements": [
+      "dirt",
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 3
+      },
+      {
+        "skill": "wind-chime",
+        "level": 7
+      },
+      {
+        "skill": "sandblast",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "dust-coat"
+    ],
+    "evolutions": [
+      {
+        "to": "dust-devilkin",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "shimmerage",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 12,
+            "toHour": 18
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌾",
+      "color": "#c8a165"
+    },
+    "flavor": "Rolls in on the afternoon breeze. Has a sock, a gum wrapper and a lottery ticket tangled in it somewhere."
+  },
+  {
+    "id": "dust-devilkin",
+    "name": "Dust Devilkin",
+    "family": "weather",
+    "elements": [
+      "gust",
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 17,
+      "atk": 8,
+      "def": 14,
+      "wis": 19,
+      "agi": 11
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "powdered-sugar",
+        "level": 1
+      },
+      {
+        "skill": "sandblast",
+        "level": 18
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 24
+      }
+    ],
+    "innateTraits": [
+      "dust-coat",
+      "static-charged"
+    ],
+    "art": {
+      "emoji": "🌪️",
+      "color": "#d7b98e"
+    },
+    "flavor": "A little whirlwind that spins across the parking lot and steals napkins off the picnic tables."
+  },
+  {
+    "id": "shimmerage",
+    "name": "Shimmerage",
+    "family": "weather",
+    "elements": [
+      "heat",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "heat-mirage",
+        "level": 1
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 20
+      },
+      {
+        "skill": "midway-lights",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "sun-baked"
+    ],
+    "art": {
+      "emoji": "〰️",
+      "color": "#ffb74d"
+    },
+    "flavor": "The puddle on the highway that's never there when you get close. Laughs about it every time."
+  },
+  {
+    "id": "gullywasher",
+    "name": "Gullywasher",
+    "family": "weather",
+    "elements": [
+      "splash",
+      "gust"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "spill",
+        "level": 1
+      },
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "flash-flood",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "rust-proof"
+    ],
+    "art": {
+      "emoji": "🌧️",
+      "color": "#5c6bc0"
+    },
+    "flavor": "Ten minutes of rain all at once. Fills the dry wash, floods the frontage road and is gone by supper."
+  },
+  {
+    "id": "thunderhead",
+    "name": "Thunderhead",
+    "family": "weather",
+    "elements": [
+      "spark",
+      "splash"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 70,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 33
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "spill",
+        "level": 1
+      },
+      {
+        "skill": "power-surge",
+        "level": 1
+      },
+      {
+        "skill": "neon-buzz",
+        "level": 1
+      },
+      {
+        "skill": "kiddie-wave",
+        "level": 1
+      },
+      {
+        "skill": "flash-flood",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "static-charged",
+      "rust-proof"
+    ],
+    "art": {
+      "emoji": "⛈️",
+      "color": "#5e35b1"
+    },
+    "flavor": "A summer monsoon cloud that piles up over the mesa every afternoon at four and rumbles until the dogs hide."
+  },
+  {
+    "id": "haboomer",
+    "name": "Haboomer",
+    "family": "weather",
+    "elements": [
+      "dirt",
+      "gust"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "sandblast",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "dust-coat",
+      "static-charged"
+    ],
+    "art": {
+      "emoji": "🟫",
+      "color": "#8d6e63"
+    },
+    "flavor": "A mile-high wall of dust that rolls across the desert. Turns noon into dusk and every windshield brown."
+  }
+]

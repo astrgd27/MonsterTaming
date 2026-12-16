@@ -7,16 +7,19 @@
   {"id": "family-school-days", "name": "School Days family", "system": "side", "layer": 1, "description": "School Days monsters start appearing."},
   {"id": "family-garage", "name": "Garage family", "system": "side", "layer": 1, "description": "Garage and Workbench monsters start appearing."},
   {"id": "family-kitchen-drawer", "name": "Kitchen Drawer family", "system": "side", "layer": 1, "description": "Kitchen Drawer monsters start appearing."},
-  {"id": "family-road-trip", "name": "Road Trip family", "system": "side", "layer": 1, "description": "Road Trip monsters start appearing."},
   {"id": "family-mall-arcade", "name": "Mall and Arcade family", "system": "side", "layer": 1, "description": "Mall and Arcade monsters start appearing."},
   {"id": "family-yard-sale", "name": "Yard Sale family", "system": "side", "layer": 1, "description": "Yard Sale and Thrift monsters start appearing."},
   {"id": "family-main-street", "name": "Main Street family", "system": "side", "layer": 1, "description": "Main Street monsters start appearing."},
   {"id": "family-folklore", "name": "Folklore family", "system": "side", "layer": 1, "description": "Folklore and Cryptid monsters start appearing."},
-  {"id": "family-weather", "name": "Weather family", "system": "side", "layer": 1, "description": "Weather and Land monsters start appearing."},
   {"id": "family-hometown", "name": "Hometown family", "system": "side", "layer": 1, "description": "Holiday and Hometown monsters start appearing."},
   {"id": "area-fairgrounds", "name": "County Fairgrounds", "system": "world", "layer": 2, "description": "The county fair is in town. A new place to scout."},
   {"id": "raising-care", "name": "Raising", "system": "raising", "layer": 2, "description": "Feed, play with and train your monsters. Care shapes how they evolve."},
   {"id": "eggs", "name": "Eggs and Incubator", "system": "raising", "layer": 2, "description": "Hatch eggs found in dens and won at tourneys."},
   {"id": "ranch-buildings", "name": "Ranch Upgrades", "system": "upgrades", "layer": 2, "description": "Build a bigger barn, a second incubator and a kitchen."},
-  {"id": "league-3", "name": "League 3", "system": "tourney", "layer": 3, "description": "The State Fair circuit. Coming soon."}
+  {"id": "league-3", "name": "League 3", "system": "tourney", "layer": 3, "description": "The Route 66 Rally circuit opens, with the Route 66 Roadside to scout and Road Trip and Weather monsters to meet."},
+  {"id": "fusion-cross-family", "name": "Cross-Family Fusion", "system": "fusion", "layer": 3, "description": "Fuse monsters from two different families. The family chart decides the child's family."},
+  {"id": "area-rest-stop", "name": "Desert Rest Stop", "system": "world", "layer": 3, "description": "A shady rest stop out in the desert. A new place to scout."},
+  {"id": "trait-grid", "name": "Trait Grid", "system": "traits", "layer": 3, "description": "Arrange each monster's traits on a 3x3 grid. Three matching tags in a line score a bingo bonus."},
+  {"id": "area-rotation", "name": "Area Rotation Board", "system": "world", "layer": 3, "description": "Each day one area is featured with rarer spawns, more XP and more drops. Event spawns appear on a weekly schedule."},
+  {"id": "league-4", "name": "League 4", "system": "tourney", "layer": 4, "description": "The next circuit. Coming soon."}
 ]

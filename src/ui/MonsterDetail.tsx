@@ -48,7 +48,7 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
         </div>
         <div className="bar xp" title={`${m.xp}/${xpToNext(m.level)} XP`}><div style={{ width: `${(m.xp / xpToNext(m.level)) * 100}%` }} /></div>
         <p className="stats">HP {stats.hp} · MP {stats.mp} · ATK {stats.atk} · DEF {stats.def} · WIS {stats.wis} · AGI {stats.agi}</p>
-        <p className="meta">Traits: {m.traits.map((t) => content.traits.get(t)?.name ?? t).join(", ") || "none"}</p>
+        <p className="meta">Traits: {m.traits.filter((t): t is string => !!t).map((t) => content.traits.get(t)?.name ?? t).join(", ") || "none"}</p>
         <p className="flavor">{sp.flavor}</p>
 
         {careOn ? (

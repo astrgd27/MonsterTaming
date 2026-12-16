@@ -1,5 +1,6 @@
 import type { ContentIndex } from "./data/load";
 import type { Condition } from "./data/schema";
+import { placeTrait } from "./traitgrid";
 import { addFeed, displayName, findMonster, type GameState, type MonsterInstance } from "./state";
 
 /** Evolution is part of raising and unlocks with it. */
@@ -96,7 +97,8 @@ export function tryEvolve(s: GameState, content: ContentIndex, m: MonsterInstanc
   const before = displayName(content, m);
   const from = m.species;
   m.species = to.id;
-  for (const t of to.innateTraits) if (!m.traits.includes(t)) m.traits.push(t);
+  // New innate traits take the first empty grid slots; a full grid keeps what it has.
+  for (const t of to.innateTraits) placeTrait(m.traits, t);
   for (const l of to.learnset) if (l.level <= m.level && !m.skills.includes(l.skill)) m.skills.push(l.skill);
   const isNew = !s.discovered.includes(to.id);
   if (isNew) s.discovered.push(to.id);

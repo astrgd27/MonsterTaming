@@ -346,9 +346,11 @@ describe("shop and buildings", () => {
 
   it("costs escalate per level and stop at the max", () => {
     let s = game(["raising-care"]);
-    s.gold = 100_000;
+    s.gold = 200_000;
     expect(() => upgradeBuilding(s, "barn", T0)).toThrow(/unlock/);
     s.unlocks.push("ranch-buildings");
+    expect(() => upgradeBuilding(s, "permit", T0)).toThrow(/for sale/);
+    s.unlocks.push("league-3");
     for (const b of BUILDINGS) {
       const costs: number[] = [];
       let cost = buildingCost(s, b.id);
@@ -361,8 +363,8 @@ describe("shop and buildings", () => {
       expect(costs).toHaveLength(b.costs.length);
       expect(() => upgradeBuilding(s, b.id, T0)).toThrow(/fully/);
     }
-    expect(s.buildings).toEqual({ barn: 3, incubator: 2, kitchen: 2 });
-    expect(s.gold).toBe(100_000 - BUILDINGS.flatMap((b) => b.costs).reduce((a, c) => a + c, 0));
+    expect(s.buildings).toEqual({ barn: 5, incubator: 3, kitchen: 3, permit: 1 });
+    expect(s.gold).toBe(200_000 - BUILDINGS.flatMap((b) => b.costs).reduce((a, c) => a + c, 0));
     expect(() => upgradeBuilding({ ...game(["ranch-buildings"]), gold: 0 }, "barn", T0)).toThrow(/need/);
   });
 
@@ -370,7 +372,7 @@ describe("shop and buildings", () => {
     const s = game(["raising-care", "ranch-buildings"]);
     expect(rosterLimit(s)).toBe(30);
     expect(incubatorSlots(s)).toBe(1);
-    const built = { ...s, buildings: { barn: 3, incubator: 2, kitchen: 2 } };
+    const built = { ...s, buildings: { barn: 3, incubator: 2, kitchen: 2, permit: 0 } };
     expect(rosterLimit(built)).toBe(60);
     expect(incubatorSlots(built)).toBe(3);
     const kibble = content.items.get("kibble")!;
@@ -405,7 +407,7 @@ describe("save version 3", () => {
     expect(v2.version).toBe(2);
     const out = deserialize(JSON.stringify(v2));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(out.buildings).toEqual({ barn: 0, incubator: 0, kitchen: 0 });
+    expect(out.buildings).toEqual({ barn: 0, incubator: 0, kitchen: 0, permit: 0 });
     expect(out.incubator).toEqual([]);
     expect(out.settings.autoFeed).toBe(true);
     expect(out.careTickAt).toBe((v2.lastSeenAt as number) + HOUR);
@@ -424,7 +426,7 @@ describe("save version 3", () => {
   });
 
   it("chains from version 1", () => {
-    expect(migrate({ version: 1, roster: [{ species: "fizzlet" }], gold: 1 })).toMatchObject({ version: 3, incubator: [], roster: [{ battlesWon: 0 }] });
+    expect(migrate({ version: 1, roster: [{ species: "fizzlet" }], gold: 1 })).toMatchObject({ version: CURRENT_SAVE_VERSION, incubator: [], roster: [{ battlesWon: 0 }] });
   });
 });
 

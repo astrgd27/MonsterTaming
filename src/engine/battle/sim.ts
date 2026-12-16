@@ -65,6 +65,10 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
     }
   }
 
+  if (m.statBonus) {
+    for (const [k, mult] of Object.entries(m.statBonus)) stats[k as StatKey] = Math.round(stats[k as StatKey] * (mult ?? 1));
+  }
+
   const skillIds = m.skills ?? species.learnset.filter((l) => l.level <= m.level).map((l) => l.skill).slice(-MAX_EQUIPPED_SKILLS);
   const skills = skillIds.map((id) => {
     const s = content.skills.get(id);

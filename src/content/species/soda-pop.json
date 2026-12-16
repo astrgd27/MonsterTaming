@@ -654,16 +654,16 @@
       "hp": 43,
       "mp": 21,
       "atk": 10,
-      "def": 14,
-      "wis": 31,
+      "def": 16,
+      "wis": 29,
       "agi": 21
     },
     "growth": {
-      "hp": 5,
+      "hp": 6,
       "mp": 2,
       "atk": 1,
       "def": 2,
-      "wis": 3,
+      "wis": 2,
       "agi": 2
     },
     "learnset": [
@@ -681,7 +681,7 @@
       },
       {
         "skill": "soda-geyser",
-        "level": 24
+        "level": 30
       }
     ],
     "innateTraits": [

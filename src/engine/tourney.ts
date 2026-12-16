@@ -4,9 +4,10 @@ import { runBattle } from "./battle/sim";
 import type { BattleResult, Tactic } from "./battle/types";
 import { grantXp, xpGapMultiplier, xpValue, type LevelUp } from "./leveling";
 import { Rng } from "./rng";
-import { CARE_TICK_MS, CARE_UNLOCK, careUnlocked } from "./care";
+import { CARE_TICK_MS, CARE_UNLOCK } from "./care";
 import { tryEvolve, type Evolution } from "./evolution";
-import { addFeed, addItem, findMonster, toMember, type GameState } from "./state";
+import { ownedMember } from "./member";
+import { addFeed, addItem, findMonster, type GameState } from "./state";
 
 export type TourneyStatus = "locked" | "open" | "cleared";
 
@@ -42,6 +43,9 @@ export function entryProblem(content: ContentIndex, t: Tourney, speciesId: strin
   if (r?.sizes && !r.sizes.includes(sp.size)) return `Only ${r.sizes.join(" or ")} monsters may enter.`;
   if (r?.families && !r.families.includes(sp.family)) {
     return `Only ${r.families.map((f) => content.families.get(f)?.name ?? f).join(" or ")} monsters may enter.`;
+  }
+  if (r?.elements && !sp.elements.some((e) => r.elements!.includes(e))) {
+    return `Only ${r.elements.map((e) => content.elements.get(e)?.name ?? e).join(", ").replace(/, ([^,]*)$/, " or $1")} monsters may enter.`;
   }
   return null;
 }
@@ -93,7 +97,7 @@ export function runTourney(
     const result = runBattle(content, {
       seed: rng.nextUint32(),
       teams: [
-        { name: "You", tactic, members: entering.map((m) => ({ ...toMember(m, careUnlocked(s)), hp: health.get(m.uid)!.hp, mp: health.get(m.uid)!.mp })) },
+        { name: "You", tactic, members: entering.map((m) => ({ ...ownedMember(s, content, m), hp: health.get(m.uid)!.hp, mp: health.get(m.uid)!.mp })) },
         { name: fight.name, members: fight.team.map((f) => ({ species: f.species, level: f.level })) },
       ],
     });
