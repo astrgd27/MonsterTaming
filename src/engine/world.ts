@@ -166,26 +166,52 @@ export function advance(state: GameState, content: ContentIndex, now: number): {
   return { state: s, summary };
 }
 
+export interface AreaBonuses {
+  featured: boolean;
+  xp: number;
+  drops: number;
+  rare: number;
+}
+
+/** Bonuses for battling in an area at a time: the featured area on the rotation board gets them all. */
+export function areaBonuses(state: GameState, content: ContentIndex, areaId: string, at: number): AreaBonuses {
+  const featured = featuredArea(state, content, new Date(at)) === areaId;
+  return featured
+    ? { featured, xp: FEATURED_XP_MULT, drops: FEATURED_DROP_MULT, rare: FEATURED_RARE_MULT }
+    : { featured, xp: 1, drops: 1, rare: 1 };
+}
+
+/**
+ * The wild monsters that can show up in an area at a time, with their effective weights:
+ * scheduled spawns only in their window, species from locked families hidden, event spawns
+ * only once the rotation board is unlocked, and rare spawns boosted in the featured area.
+ */
+export function encounterPool(state: GameState, content: ContentIndex, areaId: string, at: number) {
+  const area = content.areas.get(areaId);
+  if (!area) return [];
+  const rotationOn = rotationUnlocked(state);
+  const { rare } = areaBonuses(state, content, areaId, at);
+  return activeEncounters(area, new Date(at))
+    .filter((e) => {
+      if (e.event && !rotationOn) return false;
+      const fam = content.families.get(content.species.get(e.species)?.family ?? "");
+      return !fam?.unlock || state.unlocks.includes(fam.unlock);
+    })
+    .map((e) => ({ ...e, weight: e.weight <= RARE_WEIGHT_MAX ? e.weight * rare : e.weight }));
+}
+
 function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: number, rng: Rng, summary: ProgressSummary) {
   const party = s.parties.find((p) => p.id === partyId)!;
   const area = content.areas.get(party.area);
   const members = party.members.map((uid) => s.roster.find((m) => m.uid === uid)).filter((m) => !!m);
   if (!area || members.length === 0) return;
   // Species from families that aren't unlocked yet stay hidden.
-  // Event spawns need the rotation board.
-  const rotationOn = rotationUnlocked(s);
-  const pool = activeEncounters(area, new Date(at)).filter((e) => {
-    if (e.event && !rotationOn) return false;
-    const fam = content.families.get(content.species.get(e.species)?.family ?? "");
-    return !fam?.unlock || s.unlocks.includes(fam.unlock);
-  });
+  const pool = encounterPool(s, content, area.id, at);
   if (pool.length === 0) return;
-  const featured = rotationOn && featuredArea(s, content, new Date(at)) === area.id;
-  const weightOf = (e: (typeof pool)[number]) => (featured && e.weight <= RARE_WEIGHT_MAX ? e.weight * FEATURED_RARE_MULT : e.weight);
-
+  const bonus = areaBonuses(s, content, area.id, at);
   const groupSize = Math.min(PARTY_SIZE, 1 + rng.int(0, members.length - 1));
   const wild = Array.from({ length: groupSize }, () => {
-    const enc = rng.weighted(pool.map((e) => ({ value: e, weight: weightOf(e) })));
+    const enc = rng.weighted(pool.map((e) => ({ value: e, weight: e.weight })));
     return { species: enc.species, level: rng.int(enc.levels[0], enc.levels[1]) };
   });
 
@@ -209,7 +235,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   const standing = result.teams[0].filter((r) => !r.fainted).map((r) => r.uid!);
   for (const uid of standing) {
     const m = findMonster(s, uid);
-    const xp = wild.reduce((sum, w) => sum + xpValue(content, w.species, w.level) * xpGapMultiplier(m.level, w.level), 0) * (featured ? FEATURED_XP_MULT : 1);
+    const xp = wild.reduce((sum, w) => sum + xpValue(content, w.species, w.level) * xpGapMultiplier(m.level, w.level), 0) * bonus.xp;
     const up = grantXp(content, m, xp / standing.length);
     if (up) {
       summary.levelUps.push(up);
@@ -224,7 +250,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   summary.gold += gold;
 
   for (const drop of area.drops) {
-    if (rng.chance(Math.min(1, drop.chance * (featured ? FEATURED_DROP_MULT : 1)))) {
+    if (rng.chance(Math.min(1, drop.chance * bonus.drops))) {
       addItem(s, drop.item);
       summary.items[drop.item] = (summary.items[drop.item] ?? 0) + 1;
     }
