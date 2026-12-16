@@ -461,5 +461,139 @@
       "chance": 0.2
     },
     "description": "Hot oil spits from the deep fryer."
+  },
+  {
+    "id": "exact-change",
+    "name": "Exact Change",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 4,
+    "description": "Pelts the foe with a fistful of quarters. No change given."
+  },
+  {
+    "id": "high-beams",
+    "name": "High Beams",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 32,
+    "mpCost": 6,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Flicks on the brights at everyone."
+  },
+  {
+    "id": "pine-mist",
+    "name": "Pine Mist",
+    "element": "leaf",
+    "kind": "heal",
+    "target": "all-allies",
+    "power": 18,
+    "mpCost": 6,
+    "description": "A refreshing spritz of fake forest for the whole team."
+  },
+  {
+    "id": "tailwind",
+    "name": "Tailwind",
+    "element": "gust",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "sugar-high",
+      "chance": 1
+    },
+    "description": "A highway breeze at everyone's back."
+  },
+  {
+    "id": "ice-dump",
+    "name": "Ice Dump",
+    "element": "frost",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "description": "Drops a whole bucket of motel ice."
+  },
+  {
+    "id": "neon-buzz",
+    "name": "Neon Buzz",
+    "element": "spark",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 6,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "A hissing jolt from a flickering sign."
+  },
+  {
+    "id": "rumble-strip",
+    "name": "Rumble Strip",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 40,
+    "mpCost": 7,
+    "description": "Shakes the ground like tires on the shoulder."
+  },
+  {
+    "id": "sandblast",
+    "name": "Sandblast",
+    "element": "gust",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 34,
+    "mpCost": 7,
+    "status": {
+      "id": "stinky",
+      "chance": 0.3
+    },
+    "description": "A gritty gust that gets in everyone's eyes."
+  },
+  {
+    "id": "heat-mirage",
+    "name": "Heat Mirage",
+    "element": "heat",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "dazed",
+      "chance": 0.4
+    },
+    "description": "Shimmering air makes foes swing at nothing."
+  },
+  {
+    "id": "flash-flood",
+    "name": "Flash Flood",
+    "element": "splash",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 45,
+    "mpCost": 9,
+    "status": {
+      "id": "soggy",
+      "chance": 0.3
+    },
+    "description": "A wall of muddy water out of a clear sky."
+  },
+  {
+    "id": "big-stomp",
+    "name": "Big Stomp",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "description": "A forty-foot step. Rattles the gift shop windows."
   }
 ]

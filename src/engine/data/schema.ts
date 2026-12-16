@@ -163,6 +163,8 @@ export const Area = z.object({
         weight: z.number().positive(),
         levels: z.tuple([z.number().int().positive(), z.number().int().positive()]),
         schedule: Schedule.optional(),
+        /** Named event spawn: shown on the rotation board and only rolled once area rotation unlocks. */
+        event: z.string().optional(),
       }),
     )
     .min(1),
@@ -187,6 +189,8 @@ export const Tourney = z.object({
     .object({
       sizes: z.array(z.enum(["tiny", "small", "medium", "large", "huge"])).optional(),
       families: z.array(id).optional(),
+      /** The monster must have at least one of these elements. */
+      elements: z.array(id).optional(),
     })
     .optional(),
   fights: z
@@ -211,6 +215,21 @@ export const Recipe = z.object({
   hint: z.string().optional(),
 });
 
+/** Cross-family fusion chart: an unordered pair of families and the family their child comes from. */
+export const FusionChartEntry = z.object({
+  families: z.tuple([id, id]),
+  result: id,
+});
+
+/** Trait grid bingo: three traits sharing this tag in a line give this stat bonus. */
+export const BingoBonus = z.object({
+  tag: z.string(),
+  name: z.string(),
+  stat: z.enum(STAT_KEYS),
+  /** Added to the stat multiplier per completed line (0.08 = +8%). */
+  bonus: z.number().positive().max(0.5),
+});
+
 export const Unlock = z.object({
   id,
   name: z.string(),
@@ -231,6 +250,8 @@ export const ContentBundle = z.object({
   tourneys: z.array(Tourney),
   recipes: z.array(Recipe),
   unlocks: z.array(Unlock),
+  fusionChart: z.array(FusionChartEntry),
+  bingo: z.array(BingoBonus),
 });
 
 export type Element = z.infer<typeof Element>;
@@ -246,6 +267,8 @@ export type Area = z.infer<typeof Area>;
 export type Tourney = z.infer<typeof Tourney>;
 export type Recipe = z.infer<typeof Recipe>;
 export type Unlock = z.infer<typeof Unlock>;
+export type FusionChartEntry = z.infer<typeof FusionChartEntry>;
+export type BingoBonus = z.infer<typeof BingoBonus>;
 export type Stats = z.infer<typeof Stats>;
 export type Rank = z.infer<typeof Rank>;
 export type ContentBundle = z.infer<typeof ContentBundle>;

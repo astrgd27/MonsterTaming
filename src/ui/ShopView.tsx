@@ -1,5 +1,5 @@
 import { content } from "../content";
-import { BUILDINGS, buildingCost, buildingsUnlocked, upgradeBuilding } from "../engine/buildings";
+import { BUILDINGS, buildingAvailable, buildingCost, buildingsUnlocked, upgradeBuilding } from "../engine/buildings";
 import { buyItem, shopItems, shopOpen } from "../engine/shop";
 import type { Game } from "./useGame";
 
@@ -46,7 +46,9 @@ export function ShopView({ game }: { game: Game }) {
                 <div className="card-body">
                   <h3>{b.name} <span className="hint">· level {level}/{b.costs.length}</span></h3>
                   <p className="meta">Now: {b.describe(level)}</p>
-                  {cost !== null ? (
+                  {!buildingAvailable(state, b.id) ? (
+                    <p className="hint">🔒 For sale once {content.unlocks.get(b.requires!)?.name ?? "more progress"} opens.</p>
+                  ) : cost !== null ? (
                     <>
                       <p className="meta">Next: {b.describe(level + 1)}</p>
                       <button disabled={state.gold < cost} onClick={() => game.act((s, t) => upgradeBuilding(s, b.id, t))}>Upgrade for {cost} gold</button>

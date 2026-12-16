@@ -120,6 +120,24 @@
             19
           ]
         }
+      },
+      {
+        "species": "grillmaster",
+        "weight": 8,
+        "levels": [
+          12,
+          16
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            16,
+            22
+          ]
+        },
+        "event": "Block Party Cookout"
       }
     ],
     "drops": [
@@ -252,6 +270,24 @@
             0
           ]
         }
+      },
+      {
+        "species": "cream-sodapup",
+        "weight": 10,
+        "levels": [
+          10,
+          14
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            7,
+            11
+          ]
+        },
+        "event": "Restock Morning"
       }
     ],
     "drops": [
@@ -438,6 +474,24 @@
             24
           ]
         }
+      },
+      {
+        "species": "ferrisaurus",
+        "weight": 6,
+        "levels": [
+          20,
+          24
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            20,
+            24
+          ]
+        },
+        "event": "Friday Fireworks"
       }
     ],
     "drops": [
@@ -470,6 +524,402 @@
       {
         "item": "cooler-egg",
         "chance": 0.003
+      }
+    ]
+  },
+  {
+    "id": "route-66",
+    "name": "Route 66 Roadside",
+    "region": "Southwest",
+    "description": "Two lanes of sun-bleached blacktop, a motor court with a flickering sign, and a gift shop that sells nothing but spoons and postcards.",
+    "unlock": "league-3",
+    "encounters": [
+      {
+        "species": "plateling",
+        "weight": 25,
+        "levels": [
+          18,
+          22
+        ]
+      },
+      {
+        "species": "freshling",
+        "weight": 22,
+        "levels": [
+          18,
+          22
+        ]
+      },
+      {
+        "species": "tumblewisp",
+        "weight": 20,
+        "levels": [
+          18,
+          23
+        ],
+        "schedule": {
+          "hours": [
+            9,
+            20
+          ]
+        }
+      },
+      {
+        "species": "ice-pip",
+        "weight": 16,
+        "levels": [
+          18,
+          22
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            6
+          ]
+        }
+      },
+      {
+        "species": "you-are-hare",
+        "weight": 15,
+        "levels": [
+          20,
+          24
+        ]
+      },
+      {
+        "species": "postcardinal",
+        "weight": 12,
+        "levels": [
+          20,
+          24
+        ],
+        "schedule": {
+          "hours": [
+            7,
+            19
+          ]
+        }
+      },
+      {
+        "species": "spoonie",
+        "weight": 12,
+        "levels": [
+          20,
+          24
+        ]
+      },
+      {
+        "species": "vanity-plate",
+        "weight": 6,
+        "levels": [
+          22,
+          26
+        ]
+      },
+      {
+        "species": "toll-troll",
+        "weight": 4,
+        "levels": [
+          24,
+          28
+        ]
+      },
+      {
+        "species": "vacancat",
+        "weight": 4,
+        "levels": [
+          24,
+          28
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            4
+          ]
+        }
+      },
+      {
+        "species": "vacancat",
+        "weight": 15,
+        "levels": [
+          26,
+          30
+        ],
+        "schedule": {
+          "days": [
+            5,
+            6
+          ],
+          "hours": [
+            20,
+            24
+          ]
+        },
+        "event": "Neon Nights"
+      },
+      {
+        "species": "fiberglass-fella",
+        "weight": 3,
+        "levels": [
+          28,
+          32
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            11,
+            15
+          ]
+        },
+        "event": "Roadside Attraction Day"
+      }
+    ],
+    "drops": [
+      {
+        "item": "bottle-cap",
+        "chance": 0.2
+      },
+      {
+        "item": "pressed-penny",
+        "chance": 0.2
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      },
+      {
+        "item": "gas-station-burrito",
+        "chance": 0.03
+      },
+      {
+        "item": "fuzzy-dice",
+        "chance": 0.008
+      }
+    ],
+    "den": [
+      {
+        "item": "glovebox-egg",
+        "chance": 0.005
+      }
+    ]
+  },
+  {
+    "id": "rest-stop",
+    "name": "Desert Rest Stop",
+    "region": "Southwest",
+    "description": "A concrete picnic shelter, a vending machine that only takes exact change, and a map case with a red You Are Here dot worn white.",
+    "unlock": "area-rest-stop",
+    "encounters": [
+      {
+        "species": "tumblewisp",
+        "weight": 20,
+        "levels": [
+          24,
+          28
+        ]
+      },
+      {
+        "species": "dust-devilkin",
+        "weight": 18,
+        "levels": [
+          25,
+          29
+        ],
+        "schedule": {
+          "hours": [
+            10,
+            20
+          ]
+        }
+      },
+      {
+        "species": "you-are-hare",
+        "weight": 15,
+        "levels": [
+          25,
+          29
+        ]
+      },
+      {
+        "species": "ice-pip",
+        "weight": 10,
+        "levels": [
+          24,
+          28
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            6
+          ]
+        }
+      },
+      {
+        "species": "new-car-smell",
+        "weight": 12,
+        "levels": [
+          25,
+          29
+        ]
+      },
+      {
+        "species": "spoonie",
+        "weight": 12,
+        "levels": [
+          25,
+          29
+        ]
+      },
+      {
+        "species": "toll-troll",
+        "weight": 8,
+        "levels": [
+          27,
+          31
+        ]
+      },
+      {
+        "species": "rumblechill",
+        "weight": 6,
+        "levels": [
+          27,
+          31
+        ],
+        "schedule": {
+          "hours": [
+            22,
+            6
+          ]
+        }
+      },
+      {
+        "species": "shimmerage",
+        "weight": 8,
+        "levels": [
+          27,
+          31
+        ],
+        "schedule": {
+          "hours": [
+            11,
+            18
+          ]
+        }
+      },
+      {
+        "species": "vacancat",
+        "weight": 6,
+        "levels": [
+          27,
+          31
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            5
+          ]
+        }
+      },
+      {
+        "species": "gullywasher",
+        "weight": 3,
+        "levels": [
+          29,
+          33
+        ],
+        "schedule": {
+          "days": [
+            1,
+            4
+          ],
+          "hours": [
+            14,
+            19
+          ]
+        }
+      },
+      {
+        "species": "foldzilla",
+        "weight": 2,
+        "levels": [
+          30,
+          33
+        ]
+      },
+      {
+        "species": "roadside-rex",
+        "weight": 1,
+        "levels": [
+          32,
+          35
+        ]
+      },
+      {
+        "species": "haboomer",
+        "weight": 4,
+        "levels": [
+          30,
+          34
+        ],
+        "schedule": {
+          "days": [
+            2
+          ],
+          "hours": [
+            12,
+            18
+          ]
+        },
+        "event": "Dust Storm Warning"
+      },
+      {
+        "species": "roadside-rex",
+        "weight": 4,
+        "levels": [
+          30,
+          34
+        ],
+        "schedule": {
+          "days": [
+            0,
+            6
+          ],
+          "hours": [
+            9,
+            17
+          ]
+        },
+        "event": "Tourist Season"
+      }
+    ],
+    "drops": [
+      {
+        "item": "pressed-penny",
+        "chance": 0.25
+      },
+      {
+        "item": "kibble",
+        "chance": 0.06
+      },
+      {
+        "item": "gas-station-burrito",
+        "chance": 0.04
+      },
+      {
+        "item": "beaded-seat-cover",
+        "chance": 0.008
+      }
+    ],
+    "den": [
+      {
+        "item": "glovebox-egg",
+        "chance": 0.004
+      },
+      {
+        "item": "canteen-egg",
+        "chance": 0.005
       }
     ]
   }

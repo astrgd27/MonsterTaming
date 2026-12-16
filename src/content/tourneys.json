@@ -482,5 +482,374 @@
         "count": 3
       }
     ]
+  },
+  {
+    "id": "route-66-1",
+    "name": "Route 66 Rally: Motor Court",
+    "track": "main",
+    "league": 3,
+    "tier": 1,
+    "teamSize": 4,
+    "requires": "league-3",
+    "rules": [
+      "No healing between fights"
+    ],
+    "fights": [
+      {
+        "name": "Motel Night Clerk",
+        "team": [
+          {
+            "species": "ice-pip",
+            "level": 24
+          },
+          {
+            "species": "vanity-plate",
+            "level": 24
+          },
+          {
+            "species": "firefly-jar",
+            "level": 25
+          }
+        ]
+      },
+      {
+        "name": "Gas Station Attendant",
+        "team": [
+          {
+            "species": "toll-troll",
+            "level": 25
+          },
+          {
+            "species": "cheddar-charger",
+            "level": 25
+          },
+          {
+            "species": "spoonie",
+            "level": 26
+          }
+        ]
+      },
+      {
+        "name": "Tour Bus Guide",
+        "team": [
+          {
+            "species": "postcardinal",
+            "level": 26
+          },
+          {
+            "species": "you-are-hare",
+            "level": 26
+          },
+          {
+            "species": "new-car-smell",
+            "level": 26
+          },
+          {
+            "species": "plunkton",
+            "level": 27
+          }
+        ]
+      },
+      {
+        "name": "Motor Court Owner",
+        "team": [
+          {
+            "species": "vacancat",
+            "level": 28
+          },
+          {
+            "species": "rumblechill",
+            "level": 27
+          },
+          {
+            "species": "gourdgantua",
+            "level": 27
+          },
+          {
+            "species": "ferrisaurus",
+            "level": 28
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "fusion-cross-family",
+      "area-rest-stop"
+    ],
+    "items": [
+      {
+        "item": "glovebox-egg",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "route-66-2",
+    "name": "Route 66 Rally: Desert Crossing",
+    "track": "main",
+    "league": 3,
+    "tier": 2,
+    "teamSize": 4,
+    "requires": "area-rest-stop",
+    "rules": [
+      "No healing between fights"
+    ],
+    "fights": [
+      {
+        "name": "Long-Haul Trucker",
+        "team": [
+          {
+            "species": "toll-troll",
+            "level": 28
+          },
+          {
+            "species": "jumper-cable",
+            "level": 28
+          },
+          {
+            "species": "rumblechill",
+            "level": 29
+          }
+        ]
+      },
+      {
+        "name": "Souvenir Shop Owner",
+        "team": [
+          {
+            "species": "spoonie",
+            "level": 29
+          },
+          {
+            "species": "vanity-plate",
+            "level": 29
+          },
+          {
+            "species": "prize-inside",
+            "level": 29
+          },
+          {
+            "species": "postcardinal",
+            "level": 30
+          }
+        ]
+      },
+      {
+        "name": "Storm Chaser",
+        "team": [
+          {
+            "species": "dust-devilkin",
+            "level": 30
+          },
+          {
+            "species": "shimmerage",
+            "level": 30
+          },
+          {
+            "species": "gullywasher",
+            "level": 31
+          }
+        ]
+      },
+      {
+        "name": "Drive-In Projectionist",
+        "team": [
+          {
+            "species": "vacancat",
+            "level": 31
+          },
+          {
+            "species": "foldzilla",
+            "level": 31
+          },
+          {
+            "species": "porch-light-moth",
+            "level": 31
+          },
+          {
+            "species": "drawerlord",
+            "level": 32
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "trait-grid"
+    ],
+    "items": [
+      {
+        "item": "canteen-egg",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "route-66-3",
+    "name": "Route 66 Rally: Neon Grand Final",
+    "track": "main",
+    "league": 3,
+    "tier": 3,
+    "teamSize": 4,
+    "requires": "trait-grid",
+    "rules": [
+      "No healing between fights"
+    ],
+    "fights": [
+      {
+        "name": "Highway Patrol",
+        "team": [
+          {
+            "species": "vanity-plate",
+            "level": 32
+          },
+          {
+            "species": "toll-troll",
+            "level": 32
+          },
+          {
+            "species": "vacancat",
+            "level": 33
+          }
+        ]
+      },
+      {
+        "name": "Roadside Attraction Owner",
+        "team": [
+          {
+            "species": "fiberglass-fella",
+            "level": 33
+          },
+          {
+            "species": "foldzilla",
+            "level": 33
+          },
+          {
+            "species": "shimmerage",
+            "level": 33
+          }
+        ]
+      },
+      {
+        "name": "Dust Storm Crew",
+        "team": [
+          {
+            "species": "haboomer",
+            "level": 34
+          },
+          {
+            "species": "gullywasher",
+            "level": 34
+          },
+          {
+            "species": "dust-devilkin",
+            "level": 34
+          }
+        ]
+      },
+      {
+        "name": "Rally King of the Mother Road",
+        "team": [
+          {
+            "species": "roadside-rex",
+            "level": 34
+          },
+          {
+            "species": "foldzilla",
+            "level": 36
+          },
+          {
+            "species": "vacancat",
+            "level": 37
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "area-rotation",
+      "league-4"
+    ],
+    "items": [
+      {
+        "item": "glovebox-egg",
+        "count": 1
+      },
+      {
+        "item": "canteen-egg",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "night-drive-derby",
+    "name": "Night Drive Derby",
+    "track": "side",
+    "league": 3,
+    "tier": 1,
+    "teamSize": 3,
+    "requires": "league-3",
+    "rules": [
+      "Glow, Spook or Spark monsters only"
+    ],
+    "restrict": {
+      "elements": [
+        "glow",
+        "spook",
+        "spark"
+      ]
+    },
+    "fights": [
+      {
+        "name": "Drive-In Usher",
+        "team": [
+          {
+            "species": "firefly-jar",
+            "level": 24
+          },
+          {
+            "species": "cereal-sprite",
+            "level": 24
+          }
+        ]
+      },
+      {
+        "name": "Night Owl Trucker",
+        "team": [
+          {
+            "species": "vacancat",
+            "level": 26
+          },
+          {
+            "species": "porch-light-moth",
+            "level": 25
+          }
+        ]
+      },
+      {
+        "name": "Ghost Light Gang",
+        "team": [
+          {
+            "species": "toadstool-tenant",
+            "level": 27
+          },
+          {
+            "species": "mason-jar-lantern",
+            "level": 27
+          },
+          {
+            "species": "vacancat",
+            "level": 27
+          }
+        ]
+      }
+    ],
+    "items": [
+      {
+        "item": "glovebox-egg",
+        "count": 2
+      },
+      {
+        "item": "fuzzy-dice",
+        "count": 1
+      }
+    ]
   }
 ]

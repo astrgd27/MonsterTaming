@@ -1,0 +1,451 @@
+{
+ "version": 3,
+ "createdAt": 1799074800000,
+ "lastSeenAt": 1799089800000,
+ "rng": [
+  1598374989,
+  -686498180,
+  299236614,
+  -1787548847
+ ],
+ "nextUid": 31,
+ "gold": 4403,
+ "unlocks": [
+  "area-corner-store",
+  "scout-party-2",
+  "fusion-same-family",
+  "gear-slot-1",
+  "area-fairgrounds",
+  "family-hometown",
+  "raising-care",
+  "eggs",
+  "ranch-buildings",
+  "league-3"
+ ],
+ "clearedTourneys": [
+  "backyard-brawl-1",
+  "backyard-brawl-2",
+  "county-fair-1",
+  "county-fair-2",
+  "county-fair-3"
+ ],
+ "roster": [
+  {
+   "uid": "m1",
+   "species": "root-bear",
+   "level": 31,
+   "xp": 347,
+   "plus": 0,
+   "potentials": {
+    "hp": 8,
+    "mp": 28,
+    "atk": 5,
+    "def": 2,
+    "wis": 1,
+    "agi": 25
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 53,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "tackle",
+    "bottle-rocket",
+    "sugar-rush",
+    "fizz-burst",
+    "crunch",
+    "cheddar-charge"
+   ],
+   "traits": [
+    "carbonated"
+   ],
+   "gear": null,
+   "locked": true,
+   "bornAt": 1799074800000,
+   "battlesWon": 297,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799090400000,
+    "train": 1799090400000
+   }
+  },
+  {
+   "uid": "m2",
+   "species": "seedstorm",
+   "level": 25,
+   "xp": 931,
+   "plus": 0,
+   "potentials": {
+    "hp": 27,
+    "mp": 16,
+    "atk": 24,
+    "def": 6,
+    "wis": 27,
+    "agi": 2
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 53,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "tackle",
+    "wind-chime",
+    "wish-breeze",
+    "grass-clipping",
+    "leaf-blower"
+   ],
+   "traits": [
+    "carbonated",
+    "unflappable",
+    "carbonated"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799075160000,
+   "battlesWon": 288,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799090400000,
+    "train": 1799090400000
+   }
+  },
+  {
+   "uid": "m4",
+   "species": "bread-clipper",
+   "level": 23,
+   "xp": 300,
+   "plus": 0,
+   "potentials": {
+    "hp": 0,
+    "mp": 8,
+    "atk": 26,
+    "def": 9,
+    "wis": 9,
+    "agi": 27
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 53,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "snap-back",
+    "tackle",
+    "ring-toss",
+    "key-jangle",
+    "duct-tape-wrap"
+   ],
+   "traits": [
+    "stretchy"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799076840000,
+   "battlesWon": 232,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799090400000,
+    "train": 1799090400000
+   }
+  },
+  {
+   "uid": "m5",
+   "species": "crumbsy",
+   "level": 6,
+   "xp": 48,
+   "plus": 0,
+   "potentials": {
+    "hp": 31,
+    "mp": 9,
+    "atk": 0,
+    "def": 15,
+    "wis": 31,
+    "agi": 30
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 42,
+    "mood": 46,
+    "discipline": 50,
+    "fitness": 48
+   },
+   "skills": [
+    "tackle",
+    "sprinkle"
+   ],
+   "traits": [
+    "shelf-stable"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799077740000,
+   "battlesWon": 29,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m9",
+   "species": "pretzel-knot",
+   "level": 12,
+   "xp": 229,
+   "plus": 0,
+   "potentials": {
+    "hp": 11,
+    "mp": 8,
+    "atk": 19,
+    "def": 19,
+    "wis": 27,
+    "agi": 11
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 40,
+    "mood": 46,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle",
+    "crunch",
+    "think-cap"
+   ],
+   "traits": [
+    "shelf-stable"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799079180000,
+   "battlesWon": 90,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m12",
+   "species": "float-hound",
+   "level": 31,
+   "xp": 36,
+   "plus": 0,
+   "potentials": {
+    "hp": 19,
+    "mp": 11,
+    "atk": 0,
+    "def": 0,
+    "wis": 0,
+    "agi": 1
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 53,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "tackle",
+    "fizz-burst",
+    "think-cap",
+    "soda-geyser",
+    "slushie-blast"
+   ],
+   "traits": [
+    "carbonated"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799079960000,
+   "battlesWon": 198,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799090400000,
+    "train": 1799090400000
+   }
+  },
+  {
+   "uid": "m18",
+   "species": "pretzel-knot",
+   "level": 14,
+   "xp": 75,
+   "plus": 0,
+   "potentials": {
+    "hp": 16,
+    "mp": 23,
+    "atk": 19,
+    "def": 29,
+    "wis": 27,
+    "agi": 20
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 38,
+    "mood": 46,
+    "discipline": 50,
+    "fitness": 52
+   },
+   "skills": [
+    "tackle",
+    "crunch",
+    "think-cap"
+   ],
+   "traits": [
+    "shelf-stable"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799081520000,
+   "battlesWon": 130,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m29",
+   "species": "pretzel-knot",
+   "level": 14,
+   "xp": 254,
+   "plus": 0,
+   "potentials": {
+    "hp": 30,
+    "mp": 27,
+    "atk": 3,
+    "def": 24,
+    "wis": 30,
+    "agi": 30
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 44,
+    "mood": 48,
+    "discipline": 50,
+    "fitness": 51
+   },
+   "skills": [
+    "tackle",
+    "crunch",
+    "think-cap"
+   ],
+   "traits": [
+    "shelf-stable"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799085000000,
+   "battlesWon": 80,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  }
+ ],
+ "inventory": {
+  "kibble": 18,
+  "rubber-band": 15,
+  "crumbs": 62,
+  "bendy-straw": 6,
+  "bottle-cap": 83,
+  "half-a-sandwich": 5,
+  "foil-cape": 1,
+  "corn-dog": 2,
+  "cooler-egg": 1,
+  "fairground-egg": 1
+ },
+ "parties": [
+  {
+   "id": "p-fairgrounds",
+   "area": "fairgrounds",
+   "members": [
+    "m1",
+    "m12",
+    "m4"
+   ],
+   "nextAt": 1799089860000,
+   "battles": 10,
+   "wins": 10
+  },
+  {
+   "id": "p-corner-store",
+   "area": "corner-store",
+   "members": [
+    "m2",
+    "m29",
+    "m18"
+   ],
+   "nextAt": 1799089860000,
+   "battles": 10,
+   "wins": 10
+  }
+ ],
+ "discovered": [
+  "fizzlet",
+  "wishpuff",
+  "twisttie",
+  "crumbsy",
+  "gnomelet",
+  "batt-ree",
+  "pretzel-knot",
+  "puffball",
+  "cream-sodapup",
+  "ribbonette",
+  "capsule",
+  "corndoggle",
+  "root-bear",
+  "seedstorm",
+  "bread-clipper",
+  "float-hound"
+ ],
+ "feed": [
+  {
+   "at": 1799089800000,
+   "text": "Kitchen upgraded to level 1. Shop food 15% off; food is 25% more nourishing."
+  },
+  {
+   "at": 1799089800000,
+   "text": "Incubator upgraded to level 1. 2 egg slots."
+  },
+  {
+   "at": 1799089800000,
+   "text": "Barn upgraded to level 1. Room for 40 monsters."
+  },
+  {
+   "at": 1799089500000,
+   "text": "Float Hound reached level 31."
+  },
+  {
+   "at": 1799089320000,
+   "text": "Pretzel Knot reached level 14."
+  }
+ ],
+ "settings": {
+  "battleSpeed": 1,
+  "autoFeed": true
+ },
+ "careTickAt": 1799091600000,
+ "buildings": {
+  "barn": 1,
+  "incubator": 1,
+  "kitchen": 1
+ },
+ "incubator": [
+  {
+   "egg": "blue-ribbon-egg",
+   "placedAt": 1799084400000,
+   "hatchAt": 1799085600000
+  }
+ ]
+}

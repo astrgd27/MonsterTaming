@@ -1,0 +1,10 @@
+[
+  {"tag": "fizz", "name": "Pop Top", "stat": "agi", "bonus": 0.08},
+  {"tag": "snack", "name": "Well Stocked", "stat": "hp", "bonus": 0.08},
+  {"tag": "junk", "name": "Junk Pile", "stat": "def", "bonus": 0.08},
+  {"tag": "night", "name": "Night Shift", "stat": "wis", "bonus": 0.08},
+  {"tag": "mind", "name": "Level Head", "stat": "wis", "bonus": 0.08},
+  {"tag": "fair", "name": "Grand Champion", "stat": "atk", "bonus": 0.08},
+  {"tag": "road", "name": "Open Road", "stat": "agi", "bonus": 0.08},
+  {"tag": "sky", "name": "Big Sky", "stat": "def", "bonus": 0.08}
+]

@@ -28,4 +28,10 @@ describe("roster balance", () => {
       expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
     });
   }
+  // League 3 is fought around level 35, where B rank first shows up; C rank still matters there.
+  it("keeps every B and C rank species' same-rank team win rate under 70% at level 35", () => {
+    const r = runBalance(content, { level: 35, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["B", "C"] });
+    expect(r.byRank.B!.length).toBeGreaterThanOrEqual(5);
+    expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
+  });
 });

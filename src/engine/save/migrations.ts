@@ -3,7 +3,7 @@
  * a migration from the previous version. Migrations must be pure and never throw
  * on valid old saves. Every version gets a fixture test in tests/save.test.ts.
  */
-export const CURRENT_SAVE_VERSION = 3;
+export const CURRENT_SAVE_VERSION = 4;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySave = Record<string, any>;
@@ -34,6 +34,17 @@ export const MIGRATIONS: Record<number, Migration> = {
     careTickAt: (s.lastSeenAt ?? 0) + 60 * 60 * 1000,
     buildings: { barn: 0, incubator: 0, kitchen: 0, ...(s.buildings ?? {}) },
     incubator: s.incubator ?? [],
+  }),
+  // Phase 4a: trait lists become 3x3 trait grids (existing traits fill the first slots), and
+  // the Expansion Permit joins the buildings.
+  3: (s) => ({
+    ...s,
+    version: 4,
+    roster: (s.roster ?? []).map((m: AnySave) => {
+      const traits = [...new Set(((m.traits ?? []) as unknown[]).filter((t): t is string => typeof t === "string" && t.length > 0))].slice(0, 9);
+      return { ...m, traits: Array.from({ length: 9 }, (_, i) => traits[i] ?? null) };
+    }),
+    buildings: { barn: 0, incubator: 0, kitchen: 0, ...(s.buildings ?? {}), permit: s.buildings?.permit ?? 0 },
   }),
 };
 

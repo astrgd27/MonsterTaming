@@ -1,14 +1,25 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { content } from "../content";
-import { FUSION_MIN_LEVEL, fuse, fusionCandidates, fusionProblem, fusionUnlocked } from "../engine/fusion";
-import { displayName } from "../engine/state";
+import { RANKS } from "../engine/data/schema";
+import { FUSION_MIN_LEVEL, childFamily, crossFusionUnlocked, fuse, fusionCandidates, fusionFinder, fusionProblem, fusionUnlocked, INHERITED_TRAITS } from "../engine/fusion";
+import { displayName, type MonsterInstance } from "../engine/state";
 import type { Game } from "./useGame";
+
+const familyName = (id: string | undefined) => (id ? (content.families.get(id)?.name ?? id) : "?");
+
+function label(m: MonsterInstance) {
+  const sp = content.species.get(m.species)!;
+  return `${sp.art.emoji} ${displayName(content, m)} ${sp.rank} Lv ${m.level}${m.plus ? ` +${m.plus}` : ""}`;
+}
 
 export function FusionView({ game }: { game: Game }) {
   const state = game.state!;
   const [a, setA] = useState("");
   const [b, setB] = useState("");
+  const [target, setTarget] = useState("");
   const [last, setLast] = useState<string | null>(null);
+  const cross = crossFusionUnlocked(state);
+  const pairs = useMemo(() => (target ? fusionFinder(state, content, target) : []), [state, target]);
 
   if (!fusionUnlocked(state)) {
     return (
@@ -18,18 +29,22 @@ export function FusionView({ game }: { game: Game }) {
       </section>
     );
   }
-  const options = state.roster.filter((m) => m.level >= FUSION_MIN_LEVEL);
+  const options = [...state.roster].sort((x, y) => RANKS.indexOf(content.species.get(y.species)!.rank) - RANKS.indexOf(content.species.get(x.species)!.rank) || y.level - x.level);
   const ma = state.roster.find((m) => m.uid === a);
   const mb = state.roster.find((m) => m.uid === b);
+  const sa = ma && content.species.get(ma.species);
+  const sb = mb && content.species.get(mb.species);
   const problem = ma && mb ? fusionProblem(state, content, ma, mb) : null;
-  const candidates = ma && mb && !problem ? fusionCandidates(content, ma, mb) : [];
+  const candidates = ma && mb && ma.uid !== mb.uid ? fusionCandidates(content, ma, mb) : [];
+  const resultFamily = sa && sb ? childFamily(content, sa.family, sb.family) : undefined;
+  const discovered = content.bundle.species.filter((s) => state.discovered.includes(s.id)).sort((x, y) => x.name.localeCompare(y.name));
 
-  const select = (value: string, set: (v: string) => void) => (
-    <select value={value} onChange={(e) => set(e.target.value)}>
+  const select = (value: string, set: (v: string) => void, aria: string) => (
+    <select value={value} onChange={(e) => set(e.target.value)} aria-label={aria}>
       <option value="">Pick a parent</option>
       {options.map((m) => (
         <option key={m.uid} value={m.uid}>
-          {displayName(content, m)} Lv {m.level}{m.plus ? ` +${m.plus}` : ""} ({content.families.get(content.species.get(m.species)!.family)?.name}){m.locked ? " 🔒" : ""}
+          {label(m)} ({familyName(content.species.get(m.species)!.family)}){m.locked ? " 🔒" : ""}{m.level < FUSION_MIN_LEVEL ? " (too young)" : ""}
         </option>
       ))}
     </select>
@@ -39,41 +54,80 @@ export function FusionView({ game }: { game: Game }) {
     <section>
       <h2>Fusion</h2>
       <p className="hint">
-        Fuse two monsters of the same family (both level {FUSION_MIN_LEVEL}+) into a higher-rank child. Parents are used up; the child starts at
-        level 1 with a plus level, better potentials and up to two inherited skills.
+        Fuse two monsters (both level {FUSION_MIN_LEVEL}+) into a higher-rank child. Parents are used up; the child starts at level 1 with a plus
+        level, better potentials, up to two inherited skills and up to {INHERITED_TRAITS} of its parents' traits.{" "}
+        {cross
+          ? "Monsters from different families follow the family chart: the child is one rank above the higher parent, as far as that family goes."
+          : "Cross-family fusion unlocks with the Route 66 Rally; until then both parents must share a family."}
       </p>
-      <div className="row">{select(a, setA)} <span>+</span> {select(b, setB)}</div>
+      <div className="row fusion-pick">{select(a, setA, "First parent")} <span>+</span> {select(b, setB, "Second parent")}</div>
+      {sa && sb && (
+        <p className="meta">
+          {familyName(sa.family)} + {familyName(sb.family)} → {resultFamily ? `${familyName(resultFamily)} family` : "no chart entry"} · {candidates.length} possible
+          {candidates.length === 1 ? " child" : " children"}
+        </p>
+      )}
       {problem && <p className="error">{problem}</p>}
       {candidates.length > 0 && (
         <div className="grid">
-          {candidates.map((c) => (
-            <article key={c.id} className="card" style={{ borderColor: c.art.color }}>
-              <div className="portrait" style={{ background: c.art.color + "33" }}>{state.discovered.includes(c.id) ? c.art.emoji : "❔"}</div>
-              <div className="card-body">
-                <h3>{state.discovered.includes(c.id) ? c.name : "???"} <span className="rank">{c.rank}</span></h3>
-                <p className="flavor">{state.discovered.includes(c.id) ? c.flavor : "A monster you haven't met yet."}</p>
-                <button
-                  className="active"
-                  onClick={() => {
-                    const child = game.act((s, now) => {
-                      const out = fuse(s, content, a, b, c.id, now);
-                      return { state: out.state, result: out.child };
-                    });
-                    if (child) {
-                      setLast(`${displayName(content, child)} +${child.plus} was born!`);
-                      setA("");
-                      setB("");
-                    }
-                  }}
-                >
-                  Fuse
-                </button>
-              </div>
-            </article>
-          ))}
+          {candidates.map((c) => {
+            const seen = state.discovered.includes(c.id);
+            return (
+              <article key={c.id} className="card" style={{ borderColor: c.art.color }}>
+                <div className="portrait" style={{ background: c.art.color + "33" }}>{seen ? c.art.emoji : "❔"}</div>
+                <div className="card-body">
+                  <h3>{seen ? c.name : "???"} <span className="rank">{c.rank}</span></h3>
+                  <p className="meta">{familyName(c.family)}</p>
+                  <p className="flavor">{seen ? c.flavor : "A monster you haven't met yet."}</p>
+                  <button
+                    className="active"
+                    disabled={!!problem}
+                    onClick={() => {
+                      const child = game.act((s, now) => {
+                        const out = fuse(s, content, a, b, c.id, now);
+                        return { state: out.state, result: out.child };
+                      });
+                      if (child) {
+                        setLast(`${displayName(content, child)} +${child.plus} was born!`);
+                        setA("");
+                        setB("");
+                      }
+                    }}
+                  >
+                    Fuse
+                  </button>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
       {last && <p className="message">{last}</p>}
+
+      <h3>Fusion finder</h3>
+      <p className="hint">Pick a monster from your Field Guide to see which pairs on your ranch can make it.</p>
+      <select value={target} onChange={(e) => setTarget(e.target.value)} aria-label="Fusion target">
+        <option value="">Choose a target</option>
+        {discovered.map((s) => (
+          <option key={s.id} value={s.id}>{s.art.emoji} {s.name} ({s.rank}, {familyName(s.family)})</option>
+        ))}
+      </select>
+      {target && pairs.length === 0 && <p className="hint">No pair on your ranch can make that yet.</p>}
+      {pairs.length > 0 && (
+        <ul className="finder">
+          {pairs.map((p) => {
+            const x = state.roster.find((m) => m.uid === p.a)!;
+            const y = state.roster.find((m) => m.uid === p.b)!;
+            return (
+              <li key={`${p.a}-${p.b}`}>
+                <span>{label(x)} + {label(y)}</span>
+                {p.problem ? <span className="hint"> · {p.problem}</span> : null}
+                <button onClick={() => { setA(p.a); setB(p.b); setLast(null); }}>Use pair</button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }

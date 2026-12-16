@@ -1,0 +1,917 @@
+[
+  {
+    "id": "plateling",
+    "name": "Plateling",
+    "family": "road-trip",
+    "elements": [
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 3
+      },
+      {
+        "skill": "bottle-rocket",
+        "level": 7
+      },
+      {
+        "skill": "exact-change",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "cruise-control"
+    ],
+    "evolutions": [
+      {
+        "to": "vanity-plate",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "toll-troll",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🚘",
+      "color": "#1565c0"
+    },
+    "flavor": "A license plate that fell off somewhere in Ohio. Collects stickers from every state it rolls through."
+  },
+  {
+    "id": "freshling",
+    "name": "Freshling",
+    "family": "road-trip",
+    "elements": [
+      "leaf",
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 3
+      },
+      {
+        "skill": "wind-chime",
+        "level": 6
+      },
+      {
+        "skill": "pine-mist",
+        "level": 10
+      }
+    ],
+    "innateTraits": [
+      "pine-fresh"
+    ],
+    "evolutions": [
+      {
+        "to": "new-car-smell",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌲",
+      "color": "#2e7d32"
+    },
+    "flavor": "A cardboard pine tree that dangles from the rearview mirror. Its scent wore off years ago; its confidence didn't."
+  },
+  {
+    "id": "ice-pip",
+    "name": "Ice Pip",
+    "family": "road-trip",
+    "elements": [
+      "frost"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 3
+      },
+      {
+        "skill": "think-cap",
+        "level": 6
+      },
+      {
+        "skill": "ice-dump",
+        "level": 10
+      }
+    ],
+    "innateTraits": [],
+    "evolutions": [
+      {
+        "to": "rumblechill",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 22,
+            "toHour": 6
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧊",
+      "color": "#81d4fa"
+    },
+    "flavor": "One cube that hopped out of the motel ice bucket and kept going down the hallway."
+  },
+  {
+    "id": "vanity-plate",
+    "name": "Vanity Plate",
+    "family": "road-trip",
+    "elements": [
+      "metal",
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 9,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "high-beams",
+        "level": 10
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "cruise-control"
+    ],
+    "art": {
+      "emoji": "🔤",
+      "color": "#0d47a1"
+    },
+    "flavor": "Spells out a pun only it understands. Honks at anyone who reads it out loud."
+  },
+  {
+    "id": "new-car-smell",
+    "name": "New Car Smell",
+    "family": "road-trip",
+    "elements": [
+      "gust",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 17,
+      "atk": 8,
+      "def": 14,
+      "wis": 19,
+      "agi": 11
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 12
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "pine-fresh"
+    ],
+    "art": {
+      "emoji": "🍃",
+      "color": "#66bb6a"
+    },
+    "flavor": "Smells like fresh upholstery and optimism. Fades a little every time someone eats fries in the back seat."
+  },
+  {
+    "id": "you-are-hare",
+    "name": "You Are Hare",
+    "family": "road-trip",
+    "elements": [
+      "gust",
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 6
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 15
+      }
+    ],
+    "innateTraits": [
+      "souvenir-hoarder"
+    ],
+    "evolutions": [
+      {
+        "to": "foldzilla",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "wins",
+            "min": 300
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐇",
+      "color": "#8d6e63"
+    },
+    "flavor": "Hops out of the rest stop map case. Points at a red dot and insists that's where you are."
+  },
+  {
+    "id": "postcardinal",
+    "name": "Postcardinal",
+    "family": "road-trip",
+    "elements": [
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "high-beams",
+        "level": 12
+      },
+      {
+        "skill": "wish-breeze",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "hometown-hero"
+    ],
+    "art": {
+      "emoji": "🐦",
+      "color": "#e53935"
+    },
+    "flavor": "Wish you were here! Delivers itself to grandma's fridge three weeks after you get home."
+  },
+  {
+    "id": "spoonie",
+    "name": "Spoonie",
+    "family": "road-trip",
+    "elements": [
+      "metal"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 9,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 8
+      },
+      {
+        "skill": "exact-change",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "sweet-tooth"
+    ],
+    "art": {
+      "emoji": "🥄",
+      "color": "#b0bec5"
+    },
+    "flavor": "A souvenir spoon with a tiny state painted on the handle. Lives in a velvet rack with forty cousins."
+  },
+  {
+    "id": "toll-troll",
+    "name": "Toll Troll",
+    "family": "road-trip",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 20
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "full-tank"
+    ],
+    "art": {
+      "emoji": "🚧",
+      "color": "#ffb300"
+    },
+    "flavor": "Lives in the booth at the end of the turnpike. Exact change only, and it will count every penny."
+  },
+  {
+    "id": "vacancat",
+    "name": "Vacancat",
+    "family": "road-trip",
+    "elements": [
+      "spark",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "neon-buzz",
+        "level": 1
+      },
+      {
+        "skill": "high-beams",
+        "level": 20
+      },
+      {
+        "skill": "power-surge",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "neon-glow"
+    ],
+    "art": {
+      "emoji": "🐈",
+      "color": "#ff4081"
+    },
+    "flavor": "The pink neon cat over a motel sign. The 'NO' in front of VACANCY flickers whenever it blinks."
+  },
+  {
+    "id": "rumblechill",
+    "name": "Rumblechill",
+    "family": "road-trip",
+    "elements": [
+      "frost",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "ice-dump",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 20
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "night-owl"
+    ],
+    "art": {
+      "emoji": "🥶",
+      "color": "#4fc3f7"
+    },
+    "flavor": "The ice machine at the end of the motel hall. Clunks, groans and drops a load of ice at exactly 3 a.m."
+  },
+  {
+    "id": "foldzilla",
+    "name": "Foldzilla",
+    "family": "road-trip",
+    "elements": [
+      "gust",
+      "leaf"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 56,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 26
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "sandblast",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "souvenir-hoarder",
+      "cruise-control"
+    ],
+    "art": {
+      "emoji": "🗺️",
+      "color": "#a1887f"
+    },
+    "flavor": "A road map that has never once been folded back the right way. Grows a new crease every argument."
+  },
+  {
+    "id": "roadside-rex",
+    "name": "Roadside Rex",
+    "family": "road-trip",
+    "elements": [
+      "dirt",
+      "heat"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 81,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 1
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 36
+      }
+    ],
+    "innateTraits": [
+      "sun-baked"
+    ],
+    "art": {
+      "emoji": "🦖",
+      "color": "#43a047"
+    },
+    "flavor": "A forty-foot concrete dinosaur behind the gift shop. Free to look at, a dollar to climb."
+  },
+  {
+    "id": "fiberglass-fella",
+    "name": "Fiberglass Fella",
+    "family": "road-trip",
+    "elements": [
+      "metal",
+      "heat"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "high-beams",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 36
+      }
+    ],
+    "innateTraits": [
+      "souvenir-hoarder",
+      "prize-winner"
+    ],
+    "art": {
+      "emoji": "🗿",
+      "color": "#ffca28"
+    },
+    "flavor": "A giant fiberglass statue holding a hot dog the size of a canoe. Waves at every car, even at night."
+  },
+  {
+    "id": "twine-titan",
+    "name": "Twine Titan",
+    "family": "road-trip",
+    "elements": [
+      "leaf"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 70,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 33
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 1
+      },
+      {
+        "skill": "powdered-sugar",
+        "level": 1
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 1
+      },
+      {
+        "skill": "sandblast",
+        "level": 36
+      }
+    ],
+    "innateTraits": [
+      "souvenir-hoarder",
+      "hometown-hero"
+    ],
+    "art": {
+      "emoji": "🧶",
+      "color": "#bcaaa4"
+    },
+    "flavor": "The second-largest ball of twine in the state, and very sore about it. Unrolls a little when it's upset."
+  }
+]

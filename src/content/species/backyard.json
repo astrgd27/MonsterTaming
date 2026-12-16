@@ -387,11 +387,11 @@
     "tone": "funny",
     "size": "huge",
     "baseStats": {
-      "hp": 56,
+      "hp": 60,
       "mp": 27,
       "atk": 13,
       "def": 18,
-      "wis": 40,
+      "wis": 36,
       "agi": 27
     },
     "growth": {
@@ -400,7 +400,7 @@
       "atk": 1,
       "def": 2,
       "wis": 4,
-      "agi": 3
+      "agi": 2
     },
     "learnset": [
       {
@@ -417,7 +417,7 @@
       },
       {
         "skill": "kiddie-wave",
-        "level": 18
+        "level": 28
       },
       {
         "skill": "leaf-blower",

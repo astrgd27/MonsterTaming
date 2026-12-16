@@ -85,3 +85,24 @@ textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-siz
   .modal-backdrop { padding: 6px; }
   .modal { padding: 12px; }
 }
+.badge { font-size: 0.75rem; background: #fdcb6e; color: #222; padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+.spawn.event { outline: 2px dashed #e17055; border-radius: 6px; }
+.rotation table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.rotation th, .rotation td { text-align: left; padding: 4px 6px; border-bottom: 1px dashed #e2d6b5; vertical-align: top; }
+.rotation tr.today { background: #fff7d6; }
+.fusion-pick select { max-width: 100%; min-width: 0; flex: 1 1 220px; }
+.finder { list-style: none; padding: 0; margin: 8px 0; font-size: 0.85rem; }
+.finder li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px dashed #e2d6b5; }
+.finder li button { padding: 3px 8px; font-size: 0.8rem; margin-left: auto; }
+.trait-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0 8px; }
+.trait-grid .slot { min-height: 58px; padding: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 0.75rem; border-radius: 8px; }
+.trait-grid .slot strong { font-size: 0.78rem; }
+.trait-grid .slot .tags { color: #777; font-size: 0.68rem; }
+.trait-grid .slot.empty { background: #f7f1df; border-style: dashed; }
+.trait-grid .slot.bingo { background: #e3f9e5; border-color: #00b894; }
+.trait-grid .slot.picked { box-shadow: 0 0 0 3px #e056fd; }
+@media (max-width: 420px) {
+  .rotation th, .rotation td { padding: 3px; font-size: 0.78rem; }
+  .trait-grid .slot { min-height: 52px; }
+}
+select { max-width: 100%; }
