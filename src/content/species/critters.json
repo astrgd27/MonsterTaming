@@ -1,0 +1,104 @@
+[
+  {
+    "id": "trashbandit",
+    "name": "Trashbandit",
+    "family": "critters",
+    "elements": [
+      "grime"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 38,
+      "mp": 8,
+      "atk": 21,
+      "def": 15,
+      "wis": 8,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 5
+      },
+      {
+        "skill": "garbage-day",
+        "level": 9
+      }
+    ],
+    "innateTraits": [
+      "nocturnal"
+    ],
+    "art": {
+      "emoji": "🦝",
+      "color": "#636e72"
+    },
+    "flavor": "Carries a bin lid like a shield and a grudge like a sword."
+  },
+  {
+    "id": "porch-possum",
+    "name": "Porch Possum",
+    "family": "critters",
+    "elements": [
+      "spook"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 3
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 6
+      },
+      {
+        "skill": "cheese-dust",
+        "level": 9
+      }
+    ],
+    "innateTraits": [
+      "unflappable"
+    ],
+    "art": {
+      "emoji": "🐀",
+      "color": "#b2bec3"
+    },
+    "flavor": "Plays dead under the porch swing until the snacks come out."
+  }
+]

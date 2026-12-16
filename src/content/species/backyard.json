@@ -1,0 +1,356 @@
+[
+  {
+    "id": "gnomelet",
+    "name": "Gnomelet",
+    "family": "backyard",
+    "elements": [
+      "dirt",
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 3
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🧙",
+      "color": "#27ae60"
+    },
+    "flavor": "A garden gnome that only moves when nobody is looking. Someone is always looking."
+  },
+  {
+    "id": "wishpuff",
+    "name": "Wishpuff",
+    "family": "backyard",
+    "elements": [
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 3
+      },
+      {
+        "skill": "wish-breeze",
+        "level": 6
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🌼",
+      "color": "#fdcb6e"
+    },
+    "flavor": "A dandelion gone to seed. Every wish blown on it comes true a little bit."
+  },
+  {
+    "id": "sprinkler-squid",
+    "name": "Sprinkler Squid",
+    "family": "backyard",
+    "elements": [
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 17,
+      "atk": 8,
+      "def": 14,
+      "wis": 19,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 3
+      },
+      {
+        "skill": "sprinkle",
+        "level": 5
+      },
+      {
+        "skill": "spill",
+        "level": 12
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🦑",
+      "color": "#74b9ff"
+    },
+    "flavor": "Comes out at 6 a.m. sharp and soaks the newspaper."
+  },
+  {
+    "id": "firefly-jar",
+    "name": "Firefly Jar",
+    "family": "backyard",
+    "elements": [
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 3
+      },
+      {
+        "skill": "flash-glow",
+        "level": 6
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      }
+    ],
+    "innateTraits": [
+      "nocturnal"
+    ],
+    "art": {
+      "emoji": "✨",
+      "color": "#fff3b0"
+    },
+    "flavor": "Holes poked in the lid, always. It insists."
+  },
+  {
+    "id": "flamingo-knight",
+    "name": "Flamingo Knight",
+    "family": "backyard",
+    "elements": [
+      "leaf",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 12
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 22
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🦩",
+      "color": "#fd79a8"
+    },
+    "flavor": "A plastic lawn flamingo sworn to protect the yard. Stands on one leg out of discipline."
+  },
+  {
+    "id": "grillmaster",
+    "name": "Grillmaster",
+    "family": "backyard",
+    "elements": [
+      "heat"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 14
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🍖",
+      "color": "#d35400"
+    },
+    "flavor": "A charcoal grill that only knows one setting: well done."
+  },
+  {
+    "id": "kiddie-pool-kraken",
+    "name": "Kiddie Pool Kraken",
+    "family": "backyard",
+    "elements": [
+      "splash",
+      "leaf"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 56,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "spill",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 1
+      },
+      {
+        "skill": "kiddie-wave",
+        "level": 18
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 24
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🐙",
+      "color": "#0984e3"
+    },
+    "flavor": "Lives in two feet of water and acts like it's the ocean."
+  }
+]

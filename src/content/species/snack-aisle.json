@@ -1,0 +1,367 @@
+[
+  {
+    "id": "puffball",
+    "name": "Puffball",
+    "family": "snack-aisle",
+    "elements": [
+      "grime"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "cheese-dust",
+        "level": 5
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 8
+      },
+      {
+        "skill": "garbage-day",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🧀",
+      "color": "#f0932b"
+    },
+    "flavor": "Leaves orange fingerprints on everything it touches, including you."
+  },
+  {
+    "id": "crumbsy",
+    "name": "Crumbsy",
+    "family": "snack-aisle",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 4
+      },
+      {
+        "skill": "crunch",
+        "level": 9
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🍪",
+      "color": "#d4a373"
+    },
+    "flavor": "Lives at the bottom of every bag. Shows up when you least expect it."
+  },
+  {
+    "id": "pretzel-knot",
+    "name": "Pretzel Knot",
+    "family": "snack-aisle",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 6
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 15
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🥨",
+      "color": "#c47f3a"
+    },
+    "flavor": "Tied itself up as a joke years ago and decided it liked it."
+  },
+  {
+    "id": "cereal-sprite",
+    "name": "Cereal Sprite",
+    "family": "snack-aisle",
+    "elements": [
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 3
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 7
+      },
+      {
+        "skill": "flash-glow",
+        "level": 12
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🥣",
+      "color": "#ff9ff3"
+    },
+    "flavor": "Hides in the box as the prize. Is, technically, the prize."
+  },
+  {
+    "id": "cheddar-charger",
+    "name": "Cheddar Charger",
+    "family": "snack-aisle",
+    "elements": [
+      "dirt",
+      "heat"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🧀",
+      "color": "#f39c12"
+    },
+    "flavor": "A wheel of aged cheddar with horns. Charges at anything that crinkles."
+  },
+  {
+    "id": "jerky-drake",
+    "name": "Jerky Drake",
+    "family": "snack-aisle",
+    "elements": [
+      "heat"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 12
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 22
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🐉",
+      "color": "#a04000"
+    },
+    "flavor": "Dried, smoked, and very chewy. Found near gas station registers."
+  },
+  {
+    "id": "roller-grill-wyrm",
+    "name": "Roller Grill Wyrm",
+    "family": "snack-aisle",
+    "elements": [
+      "heat",
+      "grime"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 23,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "garbage-day",
+        "level": 18
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🌭",
+      "color": "#e17055"
+    },
+    "flavor": "Has been rotating under the heat lamp since 1987. Still hungry."
+  }
+]

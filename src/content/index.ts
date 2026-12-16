@@ -5,11 +5,18 @@ import statuses from "./statuses.json";
 import skills from "./skills.json";
 import traits from "./traits.json";
 import items from "./items.json";
-import species from "./species.json";
+import sodaPop from "./species/soda-pop.json";
+import snackAisle from "./species/snack-aisle.json";
+import junkDrawer from "./species/junk-drawer.json";
+import backyard from "./species/backyard.json";
+import critters from "./species/critters.json";
 import areas from "./areas.json";
 import tourneys from "./tourneys.json";
 import recipes from "./recipes.json";
 import unlocks from "./unlocks.json";
+
+/** Species live in one file per family; add new family files here (scripts run under tsx, so no glob imports). */
+const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters];
 
 export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, unlocks };
 

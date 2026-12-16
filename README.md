@@ -20,7 +20,8 @@ npm run pacing     # bot playthroughs: minutes to clear each main tourney
 
 | Path | What it holds |
 | --- | --- |
-| `src/content/*.json` | All game content: elements, families, species, skills, traits, items, areas, tourneys, recipes, unlocks |
+| `src/content/*.json` | All game content: elements, families, skills, traits, items, areas, tourneys, recipes, unlocks |
+| `src/content/species/*.json` | Species, one file per family |
 | `src/engine/data/schema.ts` | Zod schemas for every content type |
 | `src/engine/data/load.ts` | Validates content and checks every cross-reference |
 | `src/engine/rng.ts` | Seeded, serializable RNG used for every random roll |
@@ -52,7 +53,7 @@ The engine never imports UI code, so the same logic can run in tests and in a he
 
 ## Adding a monster
 
-1. Add an entry to `src/content/species.json` (family, elements, rank, stats, learnset, art).
+1. Add an entry to the family file in `src/content/species/<family-id>.json` (family, elements, rank, stats, learnset, art). A new family file must also be imported in `src/content/index.ts`.
 2. Reference it from an area's `encounters`, a tourney team, an evolution or a recipe.
 3. Run `npm test`. The content test lists every broken reference at once.
 

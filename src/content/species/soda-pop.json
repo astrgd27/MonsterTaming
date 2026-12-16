@@ -1,0 +1,407 @@
+[
+  {
+    "id": "fizzlet",
+    "name": "Fizzlet",
+    "family": "soda-pop",
+    "elements": [
+      "fizz"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "bottle-rocket",
+        "level": 4
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 9
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "carbonated"
+    ],
+    "evolutions": [
+      {
+        "to": "root-bear",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "flat-fizzlet",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 0,
+            "max": 30
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🫧",
+      "color": "#e056fd"
+    },
+    "flavor": "A little bottle that was shaken once and never calmed down."
+  },
+  {
+    "id": "capsule",
+    "name": "Capsule",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 3
+      },
+      {
+        "skill": "bottle-rocket",
+        "level": 8
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 13
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🧢",
+      "color": "#c0392b"
+    },
+    "flavor": "A bottle cap that rolls into battle edge-first and never lands heads up."
+  },
+  {
+    "id": "flat-fizzlet",
+    "name": "Flat Fizzlet",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 17,
+      "atk": 8,
+      "def": 14,
+      "wis": 19,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "spill",
+        "level": 3
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 8
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "unflappable"
+    ],
+    "art": {
+      "emoji": "🥤",
+      "color": "#b2bec3"
+    },
+    "flavor": "Left out overnight. Does not care anymore, which is its strength."
+  },
+  {
+    "id": "cream-sodapup",
+    "name": "Cream Sodapup",
+    "family": "soda-pop",
+    "elements": [
+      "fizz"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 3
+      },
+      {
+        "skill": "think-cap",
+        "level": 8
+      },
+      {
+        "skill": "soda-geyser",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "carbonated"
+    ],
+    "art": {
+      "emoji": "🐶",
+      "color": "#f6e58d"
+    },
+    "flavor": "A float-colored puppy that wags so hard it foams over."
+  },
+  {
+    "id": "root-bear",
+    "name": "Root Bear",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "dirt"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 52,
+      "mp": 11,
+      "atk": 25,
+      "def": 20,
+      "wis": 11,
+      "agi": 18
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "bottle-rocket",
+        "level": 8
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 14
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 22
+      }
+    ],
+    "innateTraits": [
+      "carbonated"
+    ],
+    "art": {
+      "emoji": "🐻",
+      "color": "#7b3f00"
+    },
+    "flavor": "Foam on top, all bark underneath. Smells faintly of vanilla."
+  },
+  {
+    "id": "grape-ape",
+    "name": "Grape Ape",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "leaf"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 48,
+      "mp": 15,
+      "atk": 20,
+      "def": 20,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 10
+      },
+      {
+        "skill": "soda-geyser",
+        "level": 30
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🦍",
+      "color": "#8e44ad"
+    },
+    "flavor": "Stains everything purple. Insists it is not artificial."
+  },
+  {
+    "id": "vendroid",
+    "name": "Vendroid",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 72,
+      "mp": 14,
+      "atk": 23,
+      "def": 40,
+      "wis": 14,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 20
+      },
+      {
+        "skill": "soda-geyser",
+        "level": 26
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🏧",
+      "color": "#d63031"
+    },
+    "flavor": "Keeps your dollar. Gives you a can. Usually."
+  }
+]
