@@ -3,7 +3,7 @@ import { RANKS, STAT_KEYS, type Species, type StatKey } from "./data/schema";
 import { Rng } from "./rng";
 import { addFeed, addItem, createMonster, displayName, findMonster, type GameState, type MonsterInstance } from "./state";
 import { busyUids } from "./world";
-import { gridTraits, placeTrait } from "./traitgrid";
+import { gridTraits, placeTrait, traitGridUnlocked } from "./traitgrid";
 
 export const FUSION_UNLOCK = "fusion-same-family";
 export const FUSION_MIN_LEVEL = 10;
@@ -147,11 +147,13 @@ export function fuse(state: GameState, content: ContentIndex, uidA: string, uidB
   for (let i = 0; i < INHERITED_SKILLS && inheritable.length; i++) {
     child.skills.push(inheritable.splice(rng.int(0, inheritable.length - 1), 1)[0]!);
   }
-  // Traits: the child keeps its innate traits, then picks up to INHERITED_TRAITS of its parents'
-  // traits at random to fill empty grid slots.
-  const traitPool = [...new Set(gridTraits([...a.traits, ...b.traits]))].filter((t) => !child.traits.includes(t));
-  for (let i = 0; i < INHERITED_TRAITS && traitPool.length && child.traits.includes(null); i++) {
-    placeTrait(child.traits, traitPool.splice(rng.int(0, traitPool.length - 1), 1)[0]!);
+  // Traits: once the trait grid is unlocked, the child keeps its innate traits and picks up to
+  // INHERITED_TRAITS of its parents' traits at random to fill empty grid slots.
+  if (traitGridUnlocked(s)) {
+    const traitPool = [...new Set(gridTraits([...a.traits, ...b.traits]))].filter((t) => !child.traits.includes(t));
+    for (let i = 0; i < INHERITED_TRAITS && traitPool.length && child.traits.includes(null); i++) {
+      placeTrait(child.traits, traitPool.splice(rng.int(0, traitPool.length - 1), 1)[0]!);
+    }
   }
   for (const p of [a, b]) if (p.gear) addItem(s, p.gear);
   s.roster = s.roster.filter((m) => m.uid !== a.uid && m.uid !== b.uid);

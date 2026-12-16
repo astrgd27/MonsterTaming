@@ -147,7 +147,7 @@ describe("cross-family fusion", () => {
   });
 
   it("passes traits down: innate first, then up to four parent traits, no repeats", () => {
-    const s = game([...L3, "fusion-cross-family"], [["plateling", 15], ["freshling", 15]]);
+    const s = game([...L3, "fusion-cross-family", "trait-grid"], [["plateling", 15], ["freshling", 15]]);
     const a = s.roster[1]!;
     const b = s.roster[2]!;
     a.traits = gridFromTraits(["cruise-control", "neon-glow", "dust-coat"]);
@@ -388,5 +388,17 @@ describe("League 3 pacing", () => {
     expect(at["route-66-3"]).toBeLessThanOrEqual(1080);
     expect(r.fusions.length).toBeGreaterThan(0);
     expect(r.finalState.unlocks).toContain("league-4");
+  });
+});
+
+describe("review fixes", () => {
+  it("only inherits parent traits once the trait grid is unlocked", () => {
+    // Fizzlet (Carbonated) + Capsule fuse into a Soda Pop child; parents' traits must not carry before the grid.
+    const before = game(["fusion-same-family"], [["fizzlet", 12], ["capsule", 12]]);
+    const [, a, b] = before.roster;
+    const child = fusionCandidates(content, a!, b!)[0]!;
+    const innate = new Set(child.innateTraits);
+    const locked = fuse(before, content, a!.uid, b!.uid, child.id, T0).child;
+    expect(locked.traits.filter((t) => t !== null && !innate.has(t))).toEqual([]);
   });
 });
