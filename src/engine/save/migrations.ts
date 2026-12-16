@@ -3,7 +3,7 @@
  * a migration from the previous version. Migrations must be pure and never throw
  * on valid old saves. Every version gets a fixture test in tests/save.test.ts.
  */
-export const CURRENT_SAVE_VERSION = 1;
+export const CURRENT_SAVE_VERSION = 2;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySave = Record<string, any>;
@@ -11,7 +11,14 @@ export type Migration = (save: AnySave) => AnySave;
 
 /** migrations[n] upgrades a version-n save to version n+1. */
 export const MIGRATIONS: Record<number, Migration> = {
-  // 1: (s) => ({ ...s, version: 2, newField: defaultValue }),
+  // Phase 2: idle parties, Field Guide discoveries and the ranch feed.
+  1: (s) => ({
+    ...s,
+    version: 2,
+    parties: [],
+    discovered: [...new Set((s.roster ?? []).map((m: { species: string }) => m.species))],
+    feed: [],
+  }),
 };
 
 export function migrate(save: AnySave, target = CURRENT_SAVE_VERSION, migrations = MIGRATIONS): AnySave {

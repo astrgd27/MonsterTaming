@@ -1,0 +1,123 @@
+import type { ContentIndex } from "./data/load";
+import type { Tourney } from "./data/schema";
+import { runBattle } from "./battle/sim";
+import type { BattleResult, Tactic } from "./battle/types";
+import { grantXp, xpValue, type LevelUp } from "./leveling";
+import { Rng } from "./rng";
+import { addFeed, findMonster, toMember, type GameState } from "./state";
+import { busyUids } from "./world";
+
+export type TourneyStatus = "locked" | "open" | "cleared";
+
+export function tourneyStatus(state: GameState, t: Tourney): TourneyStatus {
+  if (state.clearedTourneys.includes(t.id)) return "cleared";
+  if (t.requires && !state.unlocks.includes(t.requires)) return "locked";
+  return "open";
+}
+
+export interface TourneyFightResult {
+  name: string;
+  result: BattleResult;
+}
+
+export interface TourneyRun {
+  tourney: string;
+  won: boolean;
+  firstClear: boolean;
+  fights: TourneyFightResult[];
+  gold: number;
+  granted: string[];
+  levelUps: LevelUp[];
+}
+
+/** Checks a tourney's special rules against a team. Returns a problem or null. */
+export function teamProblem(state: GameState, content: ContentIndex, t: Tourney, uids: string[]): string | null {
+  if (uids.length === 0) return "Pick at least one monster.";
+  if (uids.length > t.teamSize) return `This tourney allows ${t.teamSize} monsters.`;
+  if (new Set(uids).size !== uids.length) return "Each monster can only enter once.";
+  const busy = busyUids(state);
+  for (const uid of uids) {
+    const m = state.roster.find((r) => r.uid === uid);
+    if (!m) return "Unknown monster.";
+    if (busy.has(uid)) return "Recall monsters from their party before entering.";
+    const size = content.species.get(m.species)?.size;
+    if (t.rules.includes("Tiny monsters only") && size !== "tiny") return "Only tiny monsters may enter.";
+  }
+  return null;
+}
+
+/**
+ * Runs a tourney gauntlet: every fight in order, no healing between fights. Monsters that
+ * faint stay down. Always started by the player; nothing in the idle loop calls this.
+ */
+export function runTourney(
+  state: GameState,
+  content: ContentIndex,
+  tourneyId: string,
+  uids: string[],
+  now: number,
+  tactic: Tactic = "balanced",
+): { state: GameState; run: TourneyRun } {
+  const t = content.tourneys.get(tourneyId);
+  if (!t) throw new Error("Unknown tourney.");
+  const status = tourneyStatus(state, t);
+  if (status === "locked") throw new Error("This tourney is still locked.");
+  const problem = teamProblem(state, content, t, uids);
+  if (problem) throw new Error(problem);
+
+  const s = structuredClone(state);
+  const rng = new Rng(s.rng);
+  const team = uids.map((uid) => findMonster(s, uid));
+  const health = new Map(team.map((m) => [m.uid, { hp: undefined as number | undefined, mp: undefined as number | undefined }]));
+  const fights: TourneyFightResult[] = [];
+  const levelUps: LevelUp[] = [];
+  let won = true;
+
+  for (const fight of t.fights) {
+    const entering = team.filter((m) => health.get(m.uid)!.hp !== 0);
+    const result = runBattle(content, {
+      seed: rng.nextUint32(),
+      teams: [
+        { name: "You", tactic, members: entering.map((m) => ({ ...toMember(m), hp: health.get(m.uid)!.hp, mp: health.get(m.uid)!.mp })) },
+        { name: fight.name, members: fight.team.map((f) => ({ species: f.species, level: f.level })) },
+      ],
+    });
+    fights.push({ name: fight.name, result });
+    for (const r of result.teams[0]) health.set(r.uid!, { hp: r.hp, mp: r.mp });
+    if (result.winner !== 0) {
+      won = false;
+      break;
+    }
+    const standing = result.teams[0].filter((r) => !r.fainted);
+    const xp = fight.team.reduce((sum, f) => sum + xpValue(content, f.species, f.level), 0) * 1.5;
+    for (const r of standing) {
+      const up = grantXp(content, findMonster(s, r.uid!), xp / standing.length);
+      if (up) levelUps.push(up);
+    }
+  }
+
+  const fightsWon = fights.filter((f) => f.result.winner === 0).length;
+  const firstClear = won && status !== "cleared";
+  const prize = 40 * t.league * t.tier;
+  const gold = fightsWon * 10 * t.league + (won ? (firstClear ? prize * 2 : prize) : 0);
+  s.gold += gold;
+  const granted: string[] = [];
+  if (firstClear) {
+    s.clearedTourneys.push(t.id);
+    for (const g of t.grants) {
+      if (!s.unlocks.includes(g)) {
+        s.unlocks.push(g);
+        granted.push(g);
+      }
+    }
+  }
+  s.rng = rng.state();
+  addFeed(
+    s,
+    now,
+    won
+      ? `Your team won ${t.name}!${granted.length ? ` Unlocked: ${granted.map((g) => content.unlocks.get(g)?.name ?? g).join(", ")}.` : ""}`
+      : `Your team fell in ${t.name} after ${fightsWon} win${fightsWon === 1 ? "" : "s"}.`,
+  );
+  return { state: s, run: { tourney: t.id, won, firstClear, fights, gold, granted, levelUps } };
+}
