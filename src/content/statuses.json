@@ -1,0 +1,6 @@
+[
+  { "id": "sticky",  "name": "Sticky",  "description": "Agility halved.", "durationTurns": 3 },
+  { "id": "fizzed",  "name": "Fizzed",  "description": "Loses a little HP each turn.", "durationTurns": 3 },
+  { "id": "dazed",   "name": "Dazed",   "description": "May skip a turn.", "durationTurns": 2 },
+  { "id": "pumped",  "name": "Pumped",  "description": "Attack raised.", "durationTurns": 3 }
+]

@@ -1,0 +1,18 @@
+[
+  { "id": "soda-pop",       "name": "Soda Pop",               "description": "Fizzy, bubbly monsters born from bottles, cans, floats and vending machines." },
+  { "id": "snack-aisle",    "name": "Snack Aisle",            "description": "Crunchy, salty, sugary monsters from chip bags, cereal boxes and the gas station rack." },
+  { "id": "junk-drawer",    "name": "Junk Drawer",            "description": "Rubber bands, dead batteries, mystery keys and twist ties that came alive." },
+  { "id": "backyard",       "name": "Backyard",               "description": "Sprinklers, lawn flamingos, kiddie pools, grills and fireflies." },
+  { "id": "laundromat",     "name": "Laundromat and Chores",  "description": "Lost socks, dryer lint, clothespins and vacuums.", "unlock": "family-laundromat" },
+  { "id": "school-days",    "name": "School Days",            "description": "Lunchboxes, No. 2 pencils, school buses and gold stars.", "unlock": "family-school-days" },
+  { "id": "garage",         "name": "Garage and Workbench",   "description": "Duct tape, wrenches, oil cans and lawnmowers.", "unlock": "family-garage" },
+  { "id": "kitchen-drawer", "name": "Kitchen Drawer",         "description": "Fridge magnets, spatulas, casserole dishes and microwave popcorn.", "unlock": "family-kitchen-drawer" },
+  { "id": "road-trip",      "name": "Road Trip",              "description": "Rest stops, license plates, motel ice machines and air fresheners.", "unlock": "family-road-trip" },
+  { "id": "mall-arcade",    "name": "Mall and Arcade",        "description": "Claw machines, prize tickets, escalators and food courts.", "unlock": "family-mall-arcade" },
+  { "id": "yard-sale",      "name": "Yard Sale and Thrift",   "description": "Old lamps, board games, VHS tapes and porcelain figurines.", "unlock": "family-yard-sale" },
+  { "id": "main-street",    "name": "Main Street",            "description": "Mailboxes, fire hydrants, barber poles and parking meters.", "unlock": "family-main-street" },
+  { "id": "critters",       "name": "Critters",               "description": "Raccoons, possums, squirrels, armadillos and pigeons." },
+  { "id": "folklore",       "name": "Folklore and Cryptids",  "description": "Jackalopes, campfire stories and tall tales.", "unlock": "family-folklore" },
+  { "id": "weather",        "name": "Weather and Land",       "description": "Tornado sirens, snow days, heat waves and puddles.", "unlock": "family-weather" },
+  { "id": "hometown",       "name": "Holiday and Hometown",   "description": "Block parties, county fairs, sparklers and porch lights.", "unlock": "family-hometown" }
+]

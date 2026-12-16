@@ -1,0 +1,9 @@
+[
+  { "id": "bottle-cap",     "name": "Bottle Cap",      "kind": "material", "description": "Common fusion and crafting material." },
+  { "id": "crumbs",         "name": "Crumbs",          "kind": "material", "description": "Found at the bottom of every bag." },
+  { "id": "rubber-band",    "name": "Rubber Band",     "kind": "material", "description": "Holds everything together, eventually snaps." },
+  { "id": "half-a-sandwich","name": "Half a Sandwich", "kind": "bait",     "description": "Wild monsters find it hard to resist." },
+  { "id": "kibble",         "name": "Ranch Kibble",    "kind": "food",     "description": "Basic, balanced monster food." },
+  { "id": "bendy-straw",    "name": "Bendy Straw",     "kind": "gear",     "description": "A starter accessory.", "gear": { "stats": { "agi": 3 } } },
+  { "id": "foil-cape",      "name": "Foil Cape",       "kind": "gear",     "description": "Made from a juice pouch.", "gear": { "stats": { "def": 4 } } }
+]

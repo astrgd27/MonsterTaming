@@ -1,0 +1,17 @@
+[
+  { "id": "area-corner-store",    "name": "Corner Store",          "system": "world",      "layer": 1, "description": "A new place to scout." },
+  { "id": "scout-party-2",        "name": "Second Scouting Party", "system": "world",      "layer": 1, "description": "Send two parties out at once." },
+  { "id": "fusion-same-family",   "name": "Fusion",                "system": "fusion",     "layer": 1, "description": "Fuse two monsters of the same family into a higher rank." },
+  { "id": "gear-slot-1",          "name": "Gear Slot",             "system": "gear",       "layer": 1, "description": "Each monster can hold one piece of gear." },
+  { "id": "family-laundromat",    "name": "Laundromat family",     "system": "side",       "layer": 1, "description": "Laundromat and Chores monsters start appearing." },
+  { "id": "family-school-days",   "name": "School Days family",    "system": "side",       "layer": 1, "description": "School Days monsters start appearing." },
+  { "id": "family-garage",        "name": "Garage family",         "system": "side",       "layer": 1, "description": "Garage and Workbench monsters start appearing." },
+  { "id": "family-kitchen-drawer","name": "Kitchen Drawer family", "system": "side",       "layer": 1, "description": "Kitchen Drawer monsters start appearing." },
+  { "id": "family-road-trip",     "name": "Road Trip family",      "system": "side",       "layer": 1, "description": "Road Trip monsters start appearing." },
+  { "id": "family-mall-arcade",   "name": "Mall and Arcade family","system": "side",       "layer": 1, "description": "Mall and Arcade monsters start appearing." },
+  { "id": "family-yard-sale",     "name": "Yard Sale family",      "system": "side",       "layer": 1, "description": "Yard Sale and Thrift monsters start appearing." },
+  { "id": "family-main-street",   "name": "Main Street family",    "system": "side",       "layer": 1, "description": "Main Street monsters start appearing." },
+  { "id": "family-folklore",      "name": "Folklore family",       "system": "side",       "layer": 1, "description": "Folklore and Cryptid monsters start appearing." },
+  { "id": "family-weather",       "name": "Weather family",        "system": "side",       "layer": 1, "description": "Weather and Land monsters start appearing." },
+  { "id": "family-hometown",      "name": "Hometown family",       "system": "side",       "layer": 1, "description": "Holiday and Hometown monsters start appearing." }
+]

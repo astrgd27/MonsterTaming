@@ -1,0 +1,208 @@
+import { z } from "zod";
+
+/**
+ * Content schemas. All game content (monsters, skills, areas, tourneys...) lives in
+ * JSON under src/content and is validated against these at build/test time.
+ * Adding a monster is a data change, never a code change.
+ */
+
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids are kebab-case");
+
+export const RANKS = ["F", "E", "D", "C", "B", "A", "S", "X"] as const;
+export const Rank = z.enum(RANKS);
+export const Tone = z.enum(["cute", "cool", "funny"]);
+
+export const Stats = z.object({
+  hp: z.number().int().positive(),
+  mp: z.number().int().nonnegative(),
+  atk: z.number().int().nonnegative(),
+  def: z.number().int().nonnegative(),
+  wis: z.number().int().nonnegative(),
+  agi: z.number().int().nonnegative(),
+});
+export const STAT_KEYS = ["hp", "mp", "atk", "def", "wis", "agi"] as const;
+export type StatKey = (typeof STAT_KEYS)[number];
+
+export const Element = z.object({
+  id,
+  name: z.string(),
+  color: z.string().regex(/^#[0-9a-f]{6}$/i),
+  /** Elements this one deals 1.5x damage to. */
+  strongAgainst: z.array(id),
+  /** Elements this one deals 0 damage to. */
+  noEffectOn: z.array(id).default([]),
+});
+
+export const Family = z.object({
+  id,
+  name: z.string(),
+  description: z.string(),
+  /** Unlock key needed before this family shows up anywhere; omit for always available. */
+  unlock: id.optional(),
+});
+
+export const StatusEffect = z.object({
+  id,
+  name: z.string(),
+  description: z.string(),
+  durationTurns: z.number().int().positive(),
+});
+
+export const Skill = z.object({
+  id,
+  name: z.string(),
+  element: id,
+  kind: z.enum(["attack", "magic", "heal", "buff", "debuff"]),
+  target: z.enum(["enemy", "all-enemies", "self", "ally", "all-allies"]),
+  power: z.number().nonnegative(),
+  mpCost: z.number().int().nonnegative(),
+  accuracy: z.number().min(0).max(1).default(1),
+  status: z.object({ id, chance: z.number().min(0).max(1) }).optional(),
+  description: z.string(),
+});
+
+export const TraitEffect = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("stat-mult"), stat: z.enum(STAT_KEYS), mult: z.number().positive() }),
+  z.object({ type: z.literal("regen"), resource: z.enum(["hp", "mp"]), percentPerTurn: z.number().positive() }),
+  z.object({ type: z.literal("element-resist"), element: id, mult: z.number().nonnegative() }),
+  z.object({ type: z.literal("status-immune"), status: id }),
+]);
+
+export const Trait = z.object({
+  id,
+  name: z.string(),
+  /** Tags line up on the trait grid for bingo bonuses. */
+  tags: z.array(z.string()).min(1),
+  effects: z.array(TraitEffect),
+  description: z.string(),
+});
+
+export const Item = z.object({
+  id,
+  name: z.string(),
+  kind: z.enum(["bait", "food", "material", "gear", "key", "catalyst"]),
+  description: z.string(),
+  gear: z.object({ stats: Stats.partial() }).optional(),
+});
+
+/** Conditions are shared by evolutions, unlocks and area gates. */
+export const Condition = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("level"), min: z.number().int().positive() }),
+  z.object({ type: z.literal("care"), stat: z.enum(["food", "mood", "discipline", "fitness"]), min: z.number(), max: z.number().optional() }),
+  z.object({ type: z.literal("wins"), min: z.number().int().positive() }),
+  z.object({ type: z.literal("holding"), item: id }),
+  z.object({ type: z.literal("time-of-day"), fromHour: z.number().int().min(0).max(23), toHour: z.number().int().min(0).max(23) }),
+  z.object({ type: z.literal("unlocked"), key: id }),
+]);
+
+export const Species = z.object({
+  id,
+  name: z.string(),
+  family: id,
+  elements: z.array(id).min(1).max(2),
+  rank: Rank,
+  tone: Tone,
+  size: z.enum(["tiny", "small", "medium", "large", "huge"]),
+  baseStats: Stats,
+  /** Stat gained per level, before potentials and temperament. */
+  growth: Stats,
+  learnset: z.array(z.object({ skill: id, level: z.number().int().positive() })).min(1),
+  innateTraits: z.array(id).default([]),
+  evolutions: z.array(z.object({ to: id, conditions: z.array(Condition).min(1) })).default([]),
+  art: z.object({ emoji: z.string(), color: z.string().regex(/^#[0-9a-f]{6}$/i) }),
+  flavor: z.string(),
+});
+
+export const Schedule = z.object({
+  /** 0 = Sunday ... 6 = Saturday, player's local time. Omit for every day. */
+  days: z.array(z.number().int().min(0).max(6)).optional(),
+  /** Local hours, inclusive start, exclusive end; may wrap past midnight. */
+  hours: z.tuple([z.number().int().min(0).max(23), z.number().int().min(0).max(24)]).optional(),
+});
+
+export const Area = z.object({
+  id,
+  name: z.string(),
+  region: z.string(),
+  description: z.string(),
+  unlock: id.optional(),
+  encounters: z
+    .array(
+      z.object({
+        species: id,
+        weight: z.number().positive(),
+        levels: z.tuple([z.number().int().positive(), z.number().int().positive()]),
+        schedule: Schedule.optional(),
+      }),
+    )
+    .min(1),
+  drops: z.array(z.object({ item: id, chance: z.number().min(0).max(1) })).default([]),
+});
+
+export const Tourney = z.object({
+  id,
+  name: z.string(),
+  /** "main" tourneys gate progress; "side" tourneys are optional. */
+  track: z.enum(["main", "side"]),
+  league: z.number().int().positive(),
+  tier: z.number().int().positive(),
+  requires: id.optional(),
+  teamSize: z.number().int().min(1).max(6),
+  rules: z.array(z.string()).default([]),
+  fights: z
+    .array(
+      z.object({
+        name: z.string(),
+        team: z.array(z.object({ species: id, level: z.number().int().positive() })).min(1),
+      }),
+    )
+    .min(1),
+  /** Unlock keys granted on first clear. */
+  grants: z.array(id).default([]),
+});
+
+export const Recipe = z.object({
+  id,
+  /** Each parent is a species id or "family:<id>". */
+  parents: z.array(z.string()).min(2).max(3),
+  child: id,
+  hint: z.string().optional(),
+});
+
+export const Unlock = z.object({
+  id,
+  name: z.string(),
+  system: z.enum(["taming", "raising", "fusion", "traits", "gear", "upgrades", "world", "tourney", "automation", "side"]),
+  layer: z.number().int().positive(),
+  description: z.string(),
+});
+
+export const ContentBundle = z.object({
+  elements: z.array(Element),
+  families: z.array(Family),
+  statuses: z.array(StatusEffect),
+  skills: z.array(Skill),
+  traits: z.array(Trait),
+  items: z.array(Item),
+  species: z.array(Species),
+  areas: z.array(Area),
+  tourneys: z.array(Tourney),
+  recipes: z.array(Recipe),
+  unlocks: z.array(Unlock),
+});
+
+export type Element = z.infer<typeof Element>;
+export type Family = z.infer<typeof Family>;
+export type StatusEffect = z.infer<typeof StatusEffect>;
+export type Skill = z.infer<typeof Skill>;
+export type Trait = z.infer<typeof Trait>;
+export type Item = z.infer<typeof Item>;
+export type Condition = z.infer<typeof Condition>;
+export type Species = z.infer<typeof Species>;
+export type Area = z.infer<typeof Area>;
+export type Tourney = z.infer<typeof Tourney>;
+export type Recipe = z.infer<typeof Recipe>;
+export type Unlock = z.infer<typeof Unlock>;
+export type Stats = z.infer<typeof Stats>;
+export type Rank = z.infer<typeof Rank>;
+export type ContentBundle = z.infer<typeof ContentBundle>;

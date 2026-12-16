@@ -1,0 +1,7 @@
+[
+  { "id": "carbonated",  "name": "Carbonated",  "tags": ["fizz"],   "effects": [{ "type": "stat-mult", "stat": "agi", "mult": 1.1 }], "description": "Bubbles make it quick." },
+  { "id": "shelf-stable","name": "Shelf Stable","tags": ["snack"],  "effects": [{ "type": "regen", "resource": "hp", "percentPerTurn": 2 }], "description": "Lasts practically forever. Slowly regains HP in long gauntlets." },
+  { "id": "stretchy",    "name": "Stretchy",    "tags": ["junk"],   "effects": [{ "type": "stat-mult", "stat": "def", "mult": 1.1 }], "description": "Bends instead of breaking." },
+  { "id": "nocturnal",   "name": "Nocturnal",   "tags": ["night"],  "effects": [{ "type": "element-resist", "element": "spook", "mult": 0.5 }], "description": "At home in the dark." },
+  { "id": "unflappable", "name": "Unflappable", "tags": ["mind"],   "effects": [{ "type": "status-immune", "status": "dazed" }], "description": "Has seen worse." }
+]
