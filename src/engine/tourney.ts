@@ -4,7 +4,7 @@ import { runBattle } from "./battle/sim";
 import type { BattleResult, Tactic } from "./battle/types";
 import { grantXp, xpGapMultiplier, xpValue, type LevelUp } from "./leveling";
 import { Rng } from "./rng";
-import { careUnlocked } from "./care";
+import { CARE_TICK_MS, CARE_UNLOCK, careUnlocked } from "./care";
 import { tryEvolve, type Evolution } from "./evolution";
 import { addFeed, addItem, findMonster, toMember, type GameState } from "./state";
 
@@ -129,6 +129,8 @@ export function runTourney(
       if (!s.unlocks.includes(g)) {
         s.unlocks.push(g);
         granted.push(g);
+        // Care was frozen until now: start its clock fresh instead of back-charging decay.
+        if (g === CARE_UNLOCK) s.careTickAt = now + CARE_TICK_MS;
       }
     }
     for (const i of t.items) {

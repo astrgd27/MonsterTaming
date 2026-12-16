@@ -439,3 +439,17 @@ describe("League 2 pacing", () => {
     expect(r.finalState.roster.some((m) => content.species.get(m.species)!.family === "hometown")).toBe(true);
   });
 });
+
+describe("review fixes", () => {
+  it("starts the care clock fresh when a tourney unlocks raising, without back-charging decay", () => {
+    // Care locked, no parties: careTickAt stays at load time + 1h while hours pass.
+    const s = game(["area-fairgrounds", "fusion-same-family", "gear-slot-1", "area-corner-store"], [["root-bear", 40], ["grape-ape", 40], ["cheddar-charger", 40]]);
+    const later = T0 + 5 * HOUR;
+    const team = s.roster.slice(1, 4).map((m) => m.uid);
+    const { state } = runTourney(s, content, "county-fair-1", team, later);
+    expect(state.unlocks).toContain("raising-care");
+    expect(state.careTickAt).toBe(later + CARE_TICK_MS);
+    const after = advance(state, content, later + 1000).state;
+    expect(after.roster[0]!.care.food).toBe(50);
+  });
+});
