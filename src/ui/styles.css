@@ -60,3 +60,28 @@ textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-siz
 .notice { cursor: pointer; background: #fdecea; padding: 6px 10px; border-radius: 6px; }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: grid; place-items: center; padding: 16px; }
 .modal { background: #fdf6e3; border-radius: 12px; padding: 18px; max-width: 460px; width: 100%; }
+.status-chip.warn { background: #d63031; }
+.care-chips span { white-space: nowrap; }
+.modal.detail { max-width: 520px; max-height: 90vh; overflow: auto; box-sizing: border-box; }
+.detail-head { display: flex; gap: 10px; align-items: center; }
+.detail-head h2 { margin: 0; font-size: 1.2rem; }
+.detail-head .close { margin-left: auto; padding: 4px 10px; }
+.modal h3 { margin: 12px 0 6px; font-size: 1rem; }
+.care-row { display: grid; grid-template-columns: 110px 1fr 32px; gap: 8px; align-items: center; margin: 4px 0; font-size: 0.85rem; }
+.care-num { text-align: right; }
+.bar.care { height: 10px; }
+.branch { background: #fff; border: 1px solid #e2d6b5; border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: 0.9rem; }
+.branch ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.85rem; }
+.branch li.met { color: #00897b; }
+.branch li.unmet { color: #777; }
+.incubator { background: #fff; border: 1px solid #c9b98f; border-radius: 10px; padding: 8px 10px; margin-bottom: 12px; }
+.incubator h3 { margin: 0 0 6px; }
+.auto-feed { display: block; margin-bottom: 8px; }
+@media (max-width: 420px) {
+  .app { padding: 8px; }
+  .grid, .grid.wide { grid-template-columns: 1fr; }
+  .tabs button { padding: 6px 9px; font-size: 0.85rem; }
+  .care-row { grid-template-columns: 92px 1fr 28px; }
+  .modal-backdrop { padding: 6px; }
+  .modal { padding: 12px; }
+}

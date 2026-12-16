@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { content } from "../content";
 import { createNewGame, type GameState } from "../engine/state";
 import { deserialize, serialize } from "../engine/save/codec";
-import { advance, type ProgressSummary } from "../engine/world";
+import { advance, nextEventAt, type ProgressSummary } from "../engine/world";
 import { createDefaultStore } from "../platform/storage";
 
 const SLOT = "main";
@@ -43,7 +43,7 @@ export function useGame() {
         const { state: caughtUp, summary } = advance(loaded, content, now);
         if (cancelled) return;
         commit(caughtUp);
-        if (away >= CHECK_IN_MIN_MS && summary.battles > 0) setCheckIn(summary);
+        if (away >= CHECK_IN_MIN_MS && (summary.battles > 0 || summary.hatched.length > 0 || summary.evolutions.length > 0)) setCheckIn(summary);
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : String(e));
       }
@@ -62,8 +62,8 @@ export function useGame() {
   useEffect(() => {
     const tick = setInterval(() => {
       const s = stateRef.current;
-      if (!s || s.parties.length === 0) return;
-      if (s.parties.some((p) => p.nextAt <= Date.now())) commit(advance(s, content, Date.now()).state);
+      if (!s) return;
+      if (nextEventAt(s) <= Date.now()) commit(advance(s, content, Date.now()).state);
     }, TICK_MS);
     const save = setInterval(persist, AUTOSAVE_MS);
     const onHide = () => {

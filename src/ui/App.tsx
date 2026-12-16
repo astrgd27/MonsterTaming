@@ -8,9 +8,11 @@ import { FieldGuideView } from "./FieldGuideView";
 import { BattleLabView } from "./BattleLabView";
 import { SaveView } from "./SaveView";
 import { CheckInModal } from "./CheckInModal";
+import { ShopView } from "./ShopView";
 import { fusionUnlocked } from "../engine/fusion";
+import { shopOpen } from "../engine/shop";
 
-type Tab = "ranch" | "areas" | "fusion" | "tourneys" | "guide" | "lab" | "save";
+type Tab = "ranch" | "areas" | "fusion" | "shop" | "tourneys" | "guide" | "lab" | "save";
 
 export function App() {
   const game = useGame();
@@ -23,6 +25,7 @@ export function App() {
     ["ranch", "Ranch"],
     ["areas", "Areas"],
     ["fusion", fusionUnlocked(game.state) ? "Fusion" : "Fusion 🔒"],
+    ["shop", shopOpen(game.state) ? "Shop & Upgrades" : "Shop 🔒"],
     ["tourneys", "Tourneys"],
     ["guide", "Field Guide"],
     ["lab", "Battle Lab (dev)"],
@@ -44,6 +47,7 @@ export function App() {
       {tab === "ranch" && <RanchView game={game} />}
       {tab === "areas" && <AreasView game={game} />}
       {tab === "fusion" && <FusionView game={game} />}
+      {tab === "shop" && <ShopView game={game} />}
       {tab === "tourneys" && <TourneyView game={game} />}
       {tab === "guide" && <FieldGuideView discovered={game.state.discovered} />}
       {tab === "lab" && <BattleLabView />}

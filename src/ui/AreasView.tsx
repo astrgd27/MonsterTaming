@@ -1,18 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { content } from "../content";
 import { activeEncounters } from "../engine/schedule";
 import { PARTY_SIZE, assignParty, busyUids, isAreaOpen, partySlots, recallParty } from "../engine/world";
 import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
-
-function useNow(ms = 1000) {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), ms);
-    return () => clearInterval(t);
-  }, [ms]);
-  return now;
-}
+import { useNow } from "./useNow";
 
 export function AreasView({ game }: { game: Game }) {
   const state = game.state!;
