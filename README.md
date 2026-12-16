@@ -2,7 +2,7 @@
 
 A browser idle monster-taming game. You scout, tame, raise, fuse and gear monsters drawn from small everyday American life (soda pop, junk drawers, backyards, corner stores), then enter tourney gauntlets by hand where your team fights on its own with no healing between battles.
 
-Status: **Phase 0 (foundations)**. The engine scaffolding, content pipeline and save system exist; scouting, battles and tourneys come next.
+Status: **Phase 1 (battle core)**. The content pipeline, saves and the automatic battle simulator exist; scouting, taming and the first tourney come next.
 
 ## Running it
 
@@ -12,6 +12,7 @@ npm run dev        # local dev server
 npm test           # unit tests, including full content validation
 npm run typecheck
 npm run build      # static build in dist/, runs from any path
+npm run balance    # headless balance report (npm run balance -- <level> <seeds>)
 ```
 
 ## Layout
@@ -24,12 +25,23 @@ npm run build      # static build in dist/, runs from any path
 | `src/engine/rng.ts` | Seeded, serializable RNG used for every random roll |
 | `src/engine/state.ts` | Game state shape, monster creation, new game |
 | `src/engine/stats.ts` | Stat formula (base + growth, potentials, temperament, plus level) |
+| `src/engine/battle/` | Auto-battle simulator (`sim.ts`), monster AI and tactics (`ai.ts`), event types |
+| `src/engine/balance.ts` | Headless balance runner used by `npm run balance` and tests |
 | `src/engine/save/` | Save versioning, migrations, export/import strings |
 | `src/platform/storage.ts` | IndexedDB save store with localStorage fallback |
-| `src/ui/` | React screens: Ranch, Field Guide (dev content viewer), Save |
+| `src/ui/` | React screens: Ranch, Field Guide (dev content viewer), Battle Lab (dev replay), Save |
 | `tests/` | Vitest suites |
 
 The engine never imports UI code, so the same logic can run in tests and in a headless balance simulator later.
+
+## How battles work
+
+- Up to 6 monsters a side; 3 fight at once and the rest wait on the bench, entering in order as others faint.
+- Turn order is by Agility with a little randomness. Each monster picks its own skill; the player's only control is the tactic (balanced, attack, support, conserve).
+- Damage uses Attack vs Defense (physical) or Wisdom vs Wisdom (magic), level, element matchups (1.5x strong, 0.75x resisted, 0x no effect), crits and variance.
+- Statuses are data-driven (`src/content/statuses.json`): stat changes, damage over time, lost turns, accuracy drops.
+- HP and MP go in and come out of `runBattle`, so tourney gauntlets can carry damage between fights.
+- Battles are deterministic for a seed; pass `log: false` for fast bulk or offline simulation.
 
 ## Adding a monster
 

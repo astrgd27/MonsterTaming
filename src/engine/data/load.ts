@@ -1,5 +1,8 @@
 import { ContentBundle, type ContentBundle as Bundle, type Condition } from "./schema";
 
+/** Skills with this element ignore matchups. */
+export const NEUTRAL_ELEMENT = "none";
+
 export interface ContentIndex {
   bundle: Bundle;
   elements: Map<string, Bundle["elements"][number]>;
@@ -71,7 +74,8 @@ export function loadContent(raw: unknown): ContentIndex {
   }
   for (const f of b.families) ref(idx.unlocks, "unlock", f.unlock, `family ${f.id}`);
   for (const s of b.skills) {
-    ref(idx.elements, "element", s.element, `skill ${s.id}`);
+    // "none" is the neutral element: no strengths, no weaknesses.
+    if (s.element !== NEUTRAL_ELEMENT) ref(idx.elements, "element", s.element, `skill ${s.id}`);
     ref(idx.statuses, "status", s.status?.id, `skill ${s.id}`);
   }
   for (const t of b.traits) {

@@ -1,0 +1,112 @@
+import type { Skill, StatKey, Stats } from "../data/schema";
+import type { Temperament } from "../state";
+
+/** The one battle control the player sets: how each monster prioritizes its skills. */
+export const TACTICS = ["balanced", "attack", "support", "conserve"] as const;
+export type Tactic = (typeof TACTICS)[number];
+
+/** One monster entering a battle. Everything but species and level has defaults. */
+export interface MemberInput {
+  species: string;
+  level: number;
+  name?: string;
+  /** Owned monster id, so results can be written back to the roster. */
+  uid?: string;
+  plus?: number;
+  potentials?: Partial<Record<StatKey, number>>;
+  temperament?: Temperament;
+  /** Skills to use; defaults to everything learned by this level (last 6). */
+  skills?: string[];
+  traits?: string[];
+  gear?: string | null;
+  tactic?: Tactic;
+  /** Starting HP/MP for gauntlets (carry-over). Defaults to full. */
+  hp?: number;
+  mp?: number;
+}
+
+export interface TeamInput {
+  name: string;
+  members: MemberInput[];
+  tactic?: Tactic;
+}
+
+export interface BattleInput {
+  teams: [TeamInput, TeamInput];
+  seed: string | number;
+  /** Monsters fighting at once per side; the rest wait on the bench. */
+  activeSlots?: number;
+  maxRounds?: number;
+  /** Skip building the event log (faster for bulk/offline simulation). */
+  log?: boolean;
+}
+
+export type Side = 0 | 1;
+
+export interface ActiveStatus {
+  id: string;
+  /** Counts down at the end of each of the holder's own turns. */
+  turnsLeft: number;
+  /** Set when the holder put it on itself this turn, so that turn doesn't count. */
+  fresh?: boolean;
+}
+
+export interface Combatant {
+  key: string;
+  side: Side;
+  slot: number;
+  uid?: string;
+  species: string;
+  name: string;
+  level: number;
+  base: Stats;
+  maxHp: number;
+  maxMp: number;
+  hp: number;
+  mp: number;
+  skills: Skill[];
+  tactic: Tactic;
+  statuses: ActiveStatus[];
+  regen: { hp: number; mp: number };
+  resist: Record<string, number>;
+  immune: Set<string>;
+  active: boolean;
+  /** Has been on the field this battle (bench monsters enter once). */
+  entered: boolean;
+}
+
+export type BattleEvent =
+  | { t: "start"; combatants: { key: string; side: Side; name: string; species: string; level: number; hp: number; maxHp: number; mp: number; maxMp: number; active: boolean }[] }
+  | { t: "round"; round: number }
+  | { t: "action"; actor: string; skill: string; skillName: string; targets: string[] }
+  | { t: "damage"; target: string; amount: number; hp: number; crit: boolean; effect: "normal" | "strong" | "weak" | "none" }
+  | { t: "heal"; target: string; amount: number; hp: number }
+  | { t: "mp"; target: string; mp: number }
+  | { t: "miss"; actor: string; target: string }
+  | { t: "status"; target: string; status: string; name: string }
+  | { t: "status-blocked"; target: string; status: string }
+  | { t: "status-end"; target: string; status: string }
+  | { t: "skip"; actor: string; status: string }
+  | { t: "dot"; target: string; status: string; amount: number; hp: number }
+  | { t: "regen"; target: string; amount: number; hp: number }
+  | { t: "faint"; target: string }
+  | { t: "switch-in"; target: string }
+  | { t: "end"; winner: Side | "draw"; rounds: number };
+
+export interface MemberResult {
+  key: string;
+  uid?: string;
+  species: string;
+  hp: number;
+  mp: number;
+  maxHp: number;
+  maxMp: number;
+  fainted: boolean;
+}
+
+export interface BattleResult {
+  winner: Side | "draw";
+  rounds: number;
+  teams: [MemberResult[], MemberResult[]];
+  log: BattleEvent[];
+}
