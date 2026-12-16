@@ -5,22 +5,24 @@ import { MonsterCard } from "./MonsterCard";
 
 const AVERAGE = { level: 1, plus: 0, temperament: "steady" as const, potentials: { hp: 15, mp: 15, atk: 15, def: 15, wis: 15, agi: 15 } };
 
-/** Dev-only content browser: every species in the data, filterable by family. */
-export function FieldGuideView() {
+/** Field Guide of discovered monsters, with a dev toggle to browse all content. */
+export function FieldGuideView({ discovered }: { discovered: string[] }) {
   const [family, setFamily] = useState("all");
+  const [showAll, setShowAll] = useState(false);
   const [query, setQuery] = useState("");
   const list = useMemo(
     () =>
       content.bundle.species.filter(
-        (s) => (family === "all" || s.family === family) && s.name.toLowerCase().includes(query.toLowerCase()),
+        (s) => (showAll || discovered.includes(s.id)) && (family === "all" || s.family === family) && s.name.toLowerCase().includes(query.toLowerCase()),
       ),
-    [family, query],
+    [family, query, showAll, discovered],
   );
   const b = content.bundle;
 
   return (
     <section>
-      <h2>Field Guide (dev content viewer)</h2>
+      <h2>Field Guide</h2>
+      <p className="message">Discovered {discovered.length} of {b.species.length} monsters.</p>
       <p className="hint">
         {b.species.length} species · {b.families.length} families · {b.skills.length} skills · {b.areas.length} areas ·{" "}
         {b.tourneys.length} tourneys · {b.recipes.length} recipes
@@ -33,6 +35,7 @@ export function FieldGuideView() {
           ))}
         </select>
         <input placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <label className="hint"><input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Show undiscovered (dev)</label>
       </div>
       <div className="grid">
         {list.map((sp) => (

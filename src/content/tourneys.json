@@ -1,31 +1,159 @@
 [
   {
-    "id": "backyard-brawl-1", "name": "Backyard Brawl: Opening Round", "track": "main", "league": 1, "tier": 1, "teamSize": 3,
+    "id": "backyard-brawl-1",
+    "name": "Backyard Brawl: Opening Round",
+    "track": "main",
+    "league": 1,
+    "tier": 1,
+    "teamSize": 3,
     "fights": [
-      { "name": "Kid with a Juice Box", "team": [{ "species": "twisttie", "level": 3 }, { "species": "puffball", "level": 3 }] },
-      { "name": "Grill Dad",            "team": [{ "species": "pretzel-knot", "level": 4 }, { "species": "puffball", "level": 4 }] },
-      { "name": "Neighborhood Champ",   "team": [{ "species": "trashbandit", "level": 5 }, { "species": "sprinkler-squid", "level": 4 }, { "species": "twisttie", "level": 4 }] }
+      {
+        "name": "Kid with a Juice Box",
+        "team": [
+          {
+            "species": "twisttie",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "name": "Grill Dad",
+        "team": [
+          {
+            "species": "crumbsy",
+            "level": 3
+          },
+          {
+            "species": "gnomelet",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "name": "Neighborhood Champ",
+        "team": [
+          {
+            "species": "snapper",
+            "level": 4
+          },
+          {
+            "species": "wishpuff",
+            "level": 3
+          },
+          {
+            "species": "puffball",
+            "level": 3
+          }
+        ]
+      }
     ],
-    "grants": ["area-corner-store", "scout-party-2"]
+    "grants": [
+      "area-corner-store",
+      "scout-party-2"
+    ]
   },
   {
-    "id": "backyard-brawl-2", "name": "Backyard Brawl: Block Party Final", "track": "main", "league": 1, "tier": 2, "teamSize": 3,
+    "id": "backyard-brawl-2",
+    "name": "Backyard Brawl: Block Party Final",
+    "track": "main",
+    "league": 1,
+    "tier": 2,
+    "teamSize": 3,
     "requires": "area-corner-store",
-    "rules": ["No healing between fights"],
-    "fights": [
-      { "name": "Lemonade Stand Twins", "team": [{ "species": "fizzlet", "level": 6 }, { "species": "fizzlet", "level": 6 }] },
-      { "name": "Mail Carrier",         "team": [{ "species": "batt-ree", "level": 7 }, { "species": "porch-possum", "level": 7 }] },
-      { "name": "HOA President",        "team": [{ "species": "vendroid", "level": 8 }, { "species": "sprinkler-squid", "level": 7 }, { "species": "trashbandit", "level": 7 }] }
+    "rules": [
+      "No healing between fights"
     ],
-    "grants": ["fusion-same-family", "gear-slot-1"]
+    "fights": [
+      {
+        "name": "Lemonade Stand Twins",
+        "team": [
+          {
+            "species": "fizzlet",
+            "level": 6
+          },
+          {
+            "species": "capsule",
+            "level": 6
+          }
+        ]
+      },
+      {
+        "name": "Mail Carrier",
+        "team": [
+          {
+            "species": "menumoth",
+            "level": 7
+          },
+          {
+            "species": "porch-possum",
+            "level": 7
+          }
+        ]
+      },
+      {
+        "name": "HOA President",
+        "team": [
+          {
+            "species": "pretzel-knot",
+            "level": 8
+          },
+          {
+            "species": "sprinkler-squid",
+            "level": 8
+          },
+          {
+            "species": "trashbandit",
+            "level": 8
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "fusion-same-family",
+      "gear-slot-1"
+    ]
   },
   {
-    "id": "picnic-cup", "name": "Picnic Cup", "track": "side", "league": 1, "tier": 1, "teamSize": 2,
+    "id": "picnic-cup",
+    "name": "Picnic Cup",
+    "track": "side",
+    "league": 1,
+    "tier": 1,
+    "teamSize": 2,
     "requires": "area-corner-store",
-    "rules": ["Tiny monsters only"],
-    "fights": [
-      { "name": "Ant Hill Gang", "team": [{ "species": "firefly-jar", "level": 5 }, { "species": "twisttie", "level": 5 }] }
+    "rules": [
+      "Tiny monsters only"
     ],
-    "grants": ["family-laundromat"]
+    "fights": [
+      {
+        "name": "Ant Hill Gang",
+        "team": [
+          {
+            "species": "firefly-jar",
+            "level": 6
+          },
+          {
+            "species": "twisttie",
+            "level": 6
+          }
+        ]
+      },
+      {
+        "name": "Picnic Basket Bandits",
+        "team": [
+          {
+            "species": "cereal-sprite",
+            "level": 7
+          },
+          {
+            "species": "batt-ree",
+            "level": 7
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "family-laundromat"
+    ]
   }
 ]

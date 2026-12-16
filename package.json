@@ -10,7 +10,8 @@
     "typecheck": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
-    "balance": "tsx scripts/balance.ts"
+    "balance": "tsx scripts/balance.ts",
+    "pacing": "tsx scripts/pacing.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

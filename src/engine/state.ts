@@ -32,6 +32,22 @@ export interface MonsterInstance {
   bornAt: number;
 }
 
+/** A team stationed in an area. It battles wild monsters on a timer, online or offline. */
+export interface Party {
+  id: string;
+  area: string;
+  members: string[];
+  /** Time of the next encounter (ms since epoch). */
+  nextAt: number;
+  battles: number;
+  wins: number;
+}
+
+export interface FeedEntry {
+  at: number;
+  text: string;
+}
+
 export interface GameState {
   version: number;
   createdAt: number;
@@ -44,10 +60,16 @@ export interface GameState {
   clearedTourneys: string[];
   roster: MonsterInstance[];
   inventory: Record<string, number>;
+  parties: Party[];
+  /** Species ever owned (Field Guide). */
+  discovered: string[];
+  /** Recent happenings shown on the ranch. Newest first, capped. */
+  feed: FeedEntry[];
   settings: { battleSpeed: number };
 }
 
 export const STARTER_SPECIES = "fizzlet";
+export const STARTER_LEVEL = 3;
 
 export function createMonster(state: GameState, content: ContentIndex, speciesId: string, level: number, rng: Rng, now: number): MonsterInstance {
   const sp = content.species.get(speciesId);
@@ -75,7 +97,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
 export function createNewGame(content: ContentIndex, seed: string | number, now: number): GameState {
   const rng = Rng.fromSeed(seed);
   const state: GameState = {
-    version: 1,
+    version: 2,
     createdAt: now,
     lastSeenAt: now,
     rng: rng.state(),
@@ -85,11 +107,54 @@ export function createNewGame(content: ContentIndex, seed: string | number, now:
     clearedTourneys: [],
     roster: [],
     inventory: { kibble: 5, "half-a-sandwich": 2 },
+    parties: [],
+    discovered: [],
+    feed: [],
     settings: { battleSpeed: 1 },
   };
-  const starter = createMonster(state, content, STARTER_SPECIES, 1, rng, now);
+  const starter = createMonster(state, content, STARTER_SPECIES, STARTER_LEVEL, rng, now);
   starter.locked = true;
   state.roster.push(starter);
+  state.discovered.push(starter.species);
   state.rng = rng.state();
   return state;
+}
+
+export const FEED_LIMIT = 60;
+export const ROSTER_LIMIT = 30;
+
+export function addFeed(state: GameState, at: number, text: string) {
+  state.feed.unshift({ at, text });
+  if (state.feed.length > FEED_LIMIT) state.feed.length = FEED_LIMIT;
+}
+
+export function addItem(state: GameState, item: string, n = 1) {
+  state.inventory[item] = (state.inventory[item] ?? 0) + n;
+  if (state.inventory[item]! <= 0) delete state.inventory[item];
+}
+
+export function findMonster(state: GameState, uid: string): MonsterInstance {
+  const m = state.roster.find((r) => r.uid === uid);
+  if (!m) throw new Error(`No monster ${uid}`);
+  return m;
+}
+
+export function displayName(content: ContentIndex, m: MonsterInstance): string {
+  return m.nickname ?? content.species.get(m.species)?.name ?? m.species;
+}
+
+/** The battle line-up entry for an owned monster. */
+export function toMember(m: MonsterInstance) {
+  return {
+    species: m.species,
+    level: m.level,
+    uid: m.uid,
+    name: m.nickname,
+    plus: m.plus,
+    potentials: m.potentials,
+    temperament: m.temperament,
+    skills: m.skills.slice(-6),
+    traits: m.traits,
+    gear: m.gear,
+  };
 }

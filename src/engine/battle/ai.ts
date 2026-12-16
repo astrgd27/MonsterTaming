@@ -51,13 +51,13 @@ export function chooseAction(ctx: BattleContext, actor: Combatant): Choice {
         const pool = skill.target === "self" ? [actor] : skill.target === "ally" ? allies : allies;
         const missing = pool.map((a) => ({ a, missing: (a.maxHp - a.hp) / a.maxHp }));
         if (skill.target === "all-allies") {
-          const total = missing.reduce((s, m) => s + Math.min(m.missing, healAmount(ctx, actor, skill) / m.a.maxHp), 0);
+          const total = missing.reduce((s, m) => s + Math.min(m.missing, healAmount(ctx, actor, skill, m.a) / m.a.maxHp), 0);
           // Healing only matters once someone is actually hurt.
           if (missing.some((m) => m.missing > 0.3)) candidates.push({ score: total * w.heal });
         } else {
           for (const m of missing) {
             if (m.missing < 0.3) continue;
-            candidates.push({ target: m.a, score: Math.min(m.missing, healAmount(ctx, actor, skill) / m.a.maxHp) * 1.2 * w.heal });
+            candidates.push({ target: m.a, score: Math.min(m.missing, healAmount(ctx, actor, skill, m.a) / m.a.maxHp) * 1.2 * w.heal });
           }
         }
         break;

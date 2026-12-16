@@ -20,3 +20,12 @@ describe("balance runner", () => {
     expect(formatBalanceReport(report)).toContain("Balance report");
   });
 });
+
+describe("roster balance", () => {
+  for (const level of [10, 15, 25]) {
+    it(`keeps every species' same-rank team win rate under 70% at level ${level}`, () => {
+      const r = runBalance(content, { level, seedsPerPair: 40, outlierThreshold: 0.7 });
+      expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
+    });
+  }
+});
