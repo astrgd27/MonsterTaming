@@ -129,6 +129,36 @@
       }
     ],
     "innateTraits": [],
+    "evolutions": [
+      {
+        "to": "capstack",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "twist-off",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
     "art": {
       "emoji": "🧢",
       "color": "#c0392b"
@@ -183,6 +213,21 @@
     "innateTraits": [
       "unflappable"
     ],
+    "evolutions": [
+      {
+        "to": "soda-fountain",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "holding",
+            "item": "bendy-straw"
+          }
+        ]
+      }
+    ],
     "art": {
       "emoji": "🥤",
       "color": "#b2bec3"
@@ -235,6 +280,22 @@
     ],
     "innateTraits": [
       "carbonated"
+    ],
+    "evolutions": [
+      {
+        "to": "float-hound",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      }
     ],
     "art": {
       "emoji": "🐶",
@@ -403,5 +464,233 @@
       "color": "#d63031"
     },
     "flavor": "Keeps your dollar. Gives you a can. Usually."
+  },
+  {
+    "id": "capstack",
+    "name": "Capstack",
+    "family": "soda-pop",
+    "elements": [
+      "metal",
+      "fizz"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 10
+      },
+      {
+        "skill": "bottle-rocket",
+        "level": 14
+      },
+      {
+        "skill": "ring-toss",
+        "level": 20
+      }
+    ],
+    "innateTraits": [
+      "stretchy"
+    ],
+    "art": {
+      "emoji": "🪙",
+      "color": "#b0bec5"
+    },
+    "flavor": "Every cap from every bottle at the family reunion, stacked into one stubborn tower."
+  },
+  {
+    "id": "twist-off",
+    "name": "Twist-Off",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 9,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "bottle-rocket",
+        "level": 1
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 10
+      },
+      {
+        "skill": "wind-chime",
+        "level": 14
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "carbonated"
+    ],
+    "art": {
+      "emoji": "🌀",
+      "color": "#4fc3f7"
+    },
+    "flavor": "Spins its own lid off for a running start. Hisses when it brakes."
+  },
+  {
+    "id": "soda-fountain",
+    "name": "Soda Fountain",
+    "family": "soda-pop",
+    "elements": [
+      "splash",
+      "fizz"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 48,
+      "mp": 22,
+      "atk": 11,
+      "def": 18,
+      "wis": 25,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "spill",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "soda-geyser",
+        "level": 24
+      },
+      {
+        "skill": "kiddie-wave",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "unflappable"
+    ],
+    "art": {
+      "emoji": "⛲",
+      "color": "#81d4fa"
+    },
+    "flavor": "Remembers when every drugstore had a counter. Pours a fresh glass for anyone who sits down."
+  },
+  {
+    "id": "float-hound",
+    "name": "Float Hound",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "frost"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "soda-geyser",
+        "level": 24
+      }
+    ],
+    "innateTraits": [
+      "carbonated"
+    ],
+    "art": {
+      "emoji": "🐕",
+      "color": "#ffe0b2"
+    },
+    "flavor": "A scoop of vanilla on its head and fizz in its step. Gives you brain freeze on purpose."
   }
 ]

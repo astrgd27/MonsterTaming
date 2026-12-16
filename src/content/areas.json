@@ -135,6 +135,12 @@
         "item": "bendy-straw",
         "chance": 0.01
       }
+    ],
+    "den": [
+      {
+        "item": "picnic-basket-egg",
+        "chance": 0.004
+      }
     ]
   },
   {
@@ -260,6 +266,210 @@
       {
         "item": "foil-cape",
         "chance": 0.01
+      }
+    ],
+    "den": [
+      {
+        "item": "cooler-egg",
+        "chance": 0.004
+      }
+    ]
+  },
+  {
+    "id": "fairgrounds",
+    "name": "County Fairgrounds",
+    "region": "Midwest",
+    "description": "Sawdust paths, a livestock barn that smells like hay, and a midway that lights up after supper.",
+    "unlock": "area-fairgrounds",
+    "encounters": [
+      {
+        "species": "ribbonette",
+        "weight": 25,
+        "levels": [
+          8,
+          12
+        ]
+      },
+      {
+        "species": "corndoggle",
+        "weight": 20,
+        "levels": [
+          8,
+          12
+        ],
+        "schedule": {
+          "hours": [
+            10,
+            23
+          ]
+        }
+      },
+      {
+        "species": "puffball",
+        "weight": 15,
+        "levels": [
+          9,
+          12
+        ]
+      },
+      {
+        "species": "capsule",
+        "weight": 15,
+        "levels": [
+          9,
+          12
+        ]
+      },
+      {
+        "species": "fizzlet",
+        "weight": 12,
+        "levels": [
+          9,
+          12
+        ]
+      },
+      {
+        "species": "pretzel-knot",
+        "weight": 12,
+        "levels": [
+          10,
+          13
+        ]
+      },
+      {
+        "species": "squealbert",
+        "weight": 15,
+        "levels": [
+          10,
+          14
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            14
+          ]
+        }
+      },
+      {
+        "species": "cream-sodapup",
+        "weight": 10,
+        "levels": [
+          10,
+          13
+        ],
+        "schedule": {
+          "hours": [
+            12,
+            20
+          ]
+        }
+      },
+      {
+        "species": "funnelfluff",
+        "weight": 15,
+        "levels": [
+          10,
+          14
+        ],
+        "schedule": {
+          "hours": [
+            17,
+            24
+          ]
+        }
+      },
+      {
+        "species": "cereal-sprite",
+        "weight": 8,
+        "levels": [
+          10,
+          13
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            11
+          ]
+        }
+      },
+      {
+        "species": "plunkton",
+        "weight": 4,
+        "levels": [
+          13,
+          16
+        ],
+        "schedule": {
+          "days": [
+            0,
+            6
+          ],
+          "hours": [
+            12,
+            19
+          ]
+        }
+      },
+      {
+        "species": "gourdgantua",
+        "weight": 3,
+        "levels": [
+          14,
+          17
+        ],
+        "schedule": {
+          "days": [
+            5,
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "species": "ferrisaurus",
+        "weight": 2,
+        "levels": [
+          16,
+          18
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            24
+          ]
+        }
+      }
+    ],
+    "drops": [
+      {
+        "item": "bottle-cap",
+        "chance": 0.2
+      },
+      {
+        "item": "crumbs",
+        "chance": 0.2
+      },
+      {
+        "item": "kibble",
+        "chance": 0.06
+      },
+      {
+        "item": "corn-dog",
+        "chance": 0.03
+      },
+      {
+        "item": "bendy-straw",
+        "chance": 0.01
+      }
+    ],
+    "den": [
+      {
+        "item": "fairground-egg",
+        "chance": 0.006
+      },
+      {
+        "item": "cooler-egg",
+        "chance": 0.003
       }
     ]
   }

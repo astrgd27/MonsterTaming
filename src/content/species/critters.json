@@ -42,6 +42,21 @@
     "innateTraits": [
       "nocturnal"
     ],
+    "evolutions": [
+      {
+        "to": "dumpster-duke",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "wins",
+            "min": 400
+          }
+        ]
+      }
+    ],
     "art": {
       "emoji": "🦝",
       "color": "#636e72"
@@ -95,10 +110,207 @@
     "innateTraits": [
       "unflappable"
     ],
+    "evolutions": [
+      {
+        "to": "hammock-possum",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "bin-diver",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 0,
+            "max": 30
+          }
+        ]
+      }
+    ],
     "art": {
       "emoji": "🐀",
       "color": "#b2bec3"
     },
     "flavor": "Plays dead under the porch swing until the snacks come out."
+  },
+  {
+    "id": "hammock-possum",
+    "name": "Hammock Possum",
+    "family": "critters",
+    "elements": [
+      "spook",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 17,
+      "atk": 8,
+      "def": 14,
+      "wis": 19,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 1
+      },
+      {
+        "skill": "wish-breeze",
+        "level": 10
+      },
+      {
+        "skill": "porch-scare",
+        "level": 14
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "unflappable"
+    ],
+    "art": {
+      "emoji": "😴",
+      "color": "#a1887f"
+    },
+    "flavor": "Found the porch hammock and decided this is it. This is the life."
+  },
+  {
+    "id": "bin-diver",
+    "name": "Bin Diver",
+    "family": "critters",
+    "elements": [
+      "grime",
+      "spook"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 38,
+      "mp": 8,
+      "atk": 21,
+      "def": 15,
+      "wis": 8,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 10
+      },
+      {
+        "skill": "garbage-day",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "nocturnal"
+    ],
+    "art": {
+      "emoji": "🗑️",
+      "color": "#546e7a"
+    },
+    "flavor": "Skipped dinner, so it went looking. Knows every trash night on the block."
+  },
+  {
+    "id": "dumpster-duke",
+    "name": "Dumpster Duke",
+    "family": "critters",
+    "elements": [
+      "grime",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "garbage-day",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "nocturnal"
+    ],
+    "art": {
+      "emoji": "👑",
+      "color": "#607d8b"
+    },
+    "flavor": "Rules the alley behind the diner. Accepts tribute in fries."
   }
 ]

@@ -1,0 +1,515 @@
+{
+ "version": 2,
+ "createdAt": 1799074800000,
+ "lastSeenAt": 1799089200000,
+ "rng": [
+  1624211849,
+  -1600845118,
+  -523074975,
+  925449378
+ ],
+ "nextUid": 13,
+ "gold": 1073,
+ "unlocks": [
+  "area-corner-store",
+  "scout-party-2",
+  "fusion-same-family",
+  "gear-slot-1"
+ ],
+ "clearedTourneys": [
+  "backyard-brawl-1",
+  "backyard-brawl-2"
+ ],
+ "roster": [
+  {
+   "uid": "m1",
+   "species": "fizzlet",
+   "level": 15,
+   "xp": 94,
+   "plus": 0,
+   "potentials": {
+    "hp": 31,
+    "mp": 23,
+    "atk": 19,
+    "def": 3,
+    "wis": 14,
+    "agi": 29
+   },
+   "temperament": "hardy",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle",
+    "bottle-rocket",
+    "sugar-rush",
+    "fizz-burst"
+   ],
+   "traits": [
+    "carbonated"
+   ],
+   "gear": null,
+   "locked": true,
+   "bornAt": 1799074800000
+  },
+  {
+   "uid": "m2",
+   "species": "gnomelet",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 3,
+    "mp": 2,
+    "atk": 31,
+    "def": 10,
+    "wis": 20,
+    "agi": 12
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799075280000
+  },
+  {
+   "uid": "m3",
+   "species": "snapper",
+   "level": 3,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 10,
+    "mp": 10,
+    "atk": 31,
+    "def": 8,
+    "wis": 1,
+    "agi": 22
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle",
+    "snap-back"
+   ],
+   "traits": [
+    "stretchy"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799076000000
+  },
+  {
+   "uid": "m4",
+   "species": "wishpuff",
+   "level": 3,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 30,
+    "mp": 20,
+    "atk": 22,
+    "def": 30,
+    "wis": 11,
+    "agi": 25
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle",
+    "wind-chime"
+   ],
+   "traits": [],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799080020000
+  },
+  {
+   "uid": "m5",
+   "species": "twisttie",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 24,
+    "mp": 24,
+    "atk": 15,
+    "def": 1,
+    "wis": 1,
+    "agi": 0
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "snap-back"
+   ],
+   "traits": [
+    "stretchy"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799080800000
+  },
+  {
+   "uid": "m6",
+   "species": "snapper",
+   "level": 3,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 31,
+    "mp": 7,
+    "atk": 25,
+    "def": 26,
+    "wis": 23,
+    "agi": 14
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle",
+    "snap-back"
+   ],
+   "traits": [
+    "stretchy"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799080920000
+  },
+  {
+   "uid": "m7",
+   "species": "snapper",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 12,
+    "mp": 23,
+    "atk": 2,
+    "def": 3,
+    "wis": 4,
+    "agi": 21
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "stretchy"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799082540000
+  },
+  {
+   "uid": "m8",
+   "species": "wishpuff",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 25,
+    "mp": 18,
+    "atk": 12,
+    "def": 13,
+    "wis": 31,
+    "agi": 8
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799082960000
+  },
+  {
+   "uid": "m9",
+   "species": "wishpuff",
+   "level": 2,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 13,
+    "mp": 15,
+    "atk": 18,
+    "def": 6,
+    "wis": 24,
+    "agi": 26
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799083080000
+  },
+  {
+   "uid": "m10",
+   "species": "gnomelet",
+   "level": 3,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 24,
+    "mp": 6,
+    "atk": 6,
+    "def": 29,
+    "wis": 17,
+    "agi": 11
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle",
+    "grass-clipping"
+   ],
+   "traits": [],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799083560000
+  },
+  {
+   "uid": "m11",
+   "species": "snapper",
+   "level": 3,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 5,
+    "mp": 16,
+    "atk": 16,
+    "def": 30,
+    "wis": 24,
+    "agi": 9
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle",
+    "snap-back"
+   ],
+   "traits": [
+    "stretchy"
+   ],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799086380000
+  },
+  {
+   "uid": "m12",
+   "species": "wishpuff",
+   "level": 2,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 2,
+    "mp": 26,
+    "atk": 14,
+    "def": 29,
+    "wis": 10,
+    "agi": 14
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 50,
+    "mood": 50,
+    "discipline": 50,
+    "fitness": 50
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [],
+   "gear": null,
+   "locked": false,
+   "bornAt": 1799087340000
+  }
+ ],
+ "inventory": {
+  "kibble": 5,
+  "crumbs": 42,
+  "rubber-band": 54,
+  "bendy-straw": 1
+ },
+ "parties": [
+  {
+   "id": "p-cul-de-sac",
+   "area": "cul-de-sac",
+   "members": [
+    "m1"
+   ],
+   "nextAt": 1799089260000,
+   "battles": 240,
+   "wins": 237
+  }
+ ],
+ "discovered": [
+  "fizzlet",
+  "gnomelet",
+  "snapper",
+  "wishpuff",
+  "twisttie"
+ ],
+ "feed": [
+  {
+   "at": 1799088840000,
+   "text": "Fizzlet reached level 15."
+  },
+  {
+   "at": 1799087340000,
+   "text": "A wild Wishpuff (Lv 2) joined your ranch."
+  },
+  {
+   "at": 1799086380000,
+   "text": "A wild Snapper (Lv 3) joined your ranch."
+  },
+  {
+   "at": 1799086320000,
+   "text": "Fizzlet reached level 14."
+  },
+  {
+   "at": 1799084520000,
+   "text": "Fizzlet reached level 13."
+  },
+  {
+   "at": 1799083560000,
+   "text": "A wild Gnomelet (Lv 3) joined your ranch."
+  },
+  {
+   "at": 1799083080000,
+   "text": "A wild Wishpuff (Lv 2) joined your ranch."
+  },
+  {
+   "at": 1799082960000,
+   "text": "A wild Wishpuff (Lv 1) joined your ranch."
+  },
+  {
+   "at": 1799082660000,
+   "text": "Fizzlet reached level 12."
+  },
+  {
+   "at": 1799082540000,
+   "text": "A wild Snapper (Lv 1) joined your ranch."
+  },
+  {
+   "at": 1799080920000,
+   "text": "A wild Snapper (Lv 3) joined your ranch."
+  },
+  {
+   "at": 1799080860000,
+   "text": "Fizzlet reached level 11."
+  },
+  {
+   "at": 1799080800000,
+   "text": "A wild Twisttie (Lv 1) joined your ranch — new to your Field Guide!"
+  },
+  {
+   "at": 1799080020000,
+   "text": "A wild Wishpuff (Lv 3) joined your ranch — new to your Field Guide!"
+  },
+  {
+   "at": 1799079540000,
+   "text": "Fizzlet reached level 10."
+  },
+  {
+   "at": 1799078460000,
+   "text": "Fizzlet reached level 9."
+  },
+  {
+   "at": 1799077500000,
+   "text": "Fizzlet reached level 8."
+  },
+  {
+   "at": 1799076660000,
+   "text": "Fizzlet reached level 7."
+  },
+  {
+   "at": 1799076120000,
+   "text": "Fizzlet reached level 6."
+  },
+  {
+   "at": 1799076000000,
+   "text": "A wild Snapper (Lv 3) joined your ranch — new to your Field Guide!"
+  },
+  {
+   "at": 1799075700000,
+   "text": "Fizzlet reached level 5."
+  },
+  {
+   "at": 1799075340000,
+   "text": "Fizzlet reached level 4."
+  },
+  {
+   "at": 1799075280000,
+   "text": "A wild Gnomelet (Lv 1) joined your ranch — new to your Field Guide!"
+  }
+ ],
+ "settings": {
+  "battleSpeed": 1
+ }
+}

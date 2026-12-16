@@ -385,5 +385,81 @@
     "power": 40,
     "mpCost": 5,
     "description": "Blow on a dandelion and make a wish."
+  },
+  {
+    "id": "ring-toss",
+    "name": "Ring Toss",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "Lands a ring right around the neck. Three for a dollar."
+  },
+  {
+    "id": "midway-lights",
+    "name": "Midway Lights",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 30,
+    "mpCost": 6,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "Every bulb on the midway blinks on at once."
+  },
+  {
+    "id": "powdered-sugar",
+    "name": "Powdered Sugar",
+    "element": "gust",
+    "kind": "debuff",
+    "target": "enemy",
+    "power": 0,
+    "mpCost": 3,
+    "status": {
+      "id": "sticky",
+      "chance": 1
+    },
+    "description": "A sweet white cloud that gums up the works."
+  },
+  {
+    "id": "mud-wallow",
+    "name": "Mud Wallow",
+    "element": "dirt",
+    "kind": "heal",
+    "target": "self",
+    "power": 35,
+    "mpCost": 4,
+    "description": "A good roll in the mud fixes most things."
+  },
+  {
+    "id": "dunk",
+    "name": "Dunk",
+    "element": "splash",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "status": {
+      "id": "soggy",
+      "chance": 0.2
+    },
+    "description": "Bullseye. Down they go."
+  },
+  {
+    "id": "fryer-pop",
+    "name": "Fryer Pop",
+    "element": "heat",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 5,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "Hot oil spits from the deep fryer."
   }
 ]

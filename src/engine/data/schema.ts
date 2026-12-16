@@ -93,12 +93,26 @@ export const Trait = z.object({
   description: z.string(),
 });
 
+export const CARE_KEYS = ["food", "mood", "discipline", "fitness"] as const;
+export type CareKey = (typeof CARE_KEYS)[number];
+
 export const Item = z.object({
   id,
   name: z.string(),
-  kind: z.enum(["bait", "food", "material", "gear", "key", "catalyst"]),
+  kind: z.enum(["bait", "food", "material", "gear", "key", "catalyst", "egg"]),
   description: z.string(),
   gear: z.object({ stats: Stats.partial() }).optional(),
+  /** Gold price in the Shop; omit for items the Shop doesn't sell. */
+  price: z.number().int().positive().optional(),
+  /** Care change when fed to a monster (food items). */
+  food: z.object({ food: z.number(), mood: z.number(), discipline: z.number(), fitness: z.number() }).partial().optional(),
+  /** What can hatch from this egg (egg items). */
+  egg: z
+    .object({
+      hatchMinutes: z.number().positive(),
+      pool: z.array(z.object({ species: id, weight: z.number().positive() })).min(1),
+    })
+    .optional(),
 });
 
 /** Conditions are shared by evolutions, unlocks and area gates. */
@@ -153,6 +167,8 @@ export const Area = z.object({
     )
     .min(1),
   drops: z.array(z.object({ item: id, chance: z.number().min(0).max(1) })).default([]),
+  /** Rolled after each win once eggs are unlocked; for eggs and other den finds. */
+  den: z.array(z.object({ item: id, chance: z.number().min(0).max(1) })).default([]),
 });
 
 export const Tourney = z.object({
@@ -164,7 +180,15 @@ export const Tourney = z.object({
   tier: z.number().int().positive(),
   requires: id.optional(),
   teamSize: z.number().int().min(1).max(6),
+  /** Rule text shown to the player. */
   rules: z.array(z.string()).default([]),
+  /** Machine-checked entry limits behind the rule text. Every listed limit must pass. */
+  restrict: z
+    .object({
+      sizes: z.array(z.enum(["tiny", "small", "medium", "large", "huge"])).optional(),
+      families: z.array(id).optional(),
+    })
+    .optional(),
   fights: z
     .array(
       z.object({
@@ -175,6 +199,8 @@ export const Tourney = z.object({
     .min(1),
   /** Unlock keys granted on first clear. */
   grants: z.array(id).default([]),
+  /** Items granted on first clear. */
+  items: z.array(z.object({ item: id, count: z.number().int().positive() })).default([]),
 });
 
 export const Recipe = z.object({

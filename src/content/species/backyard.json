@@ -41,6 +41,36 @@
       }
     ],
     "innateTraits": [],
+    "evolutions": [
+      {
+        "to": "gnome-guard",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "toadstool-tenant",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 6
+          }
+        ]
+      }
+    ],
     "art": {
       "emoji": "🧙",
       "color": "#27ae60"
@@ -88,6 +118,22 @@
       }
     ],
     "innateTraits": [],
+    "evolutions": [
+      {
+        "to": "seedstorm",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 70
+          }
+        ]
+      }
+    ],
     "art": {
       "emoji": "🌼",
       "color": "#fdcb6e"
@@ -139,6 +185,22 @@
       }
     ],
     "innateTraits": [],
+    "evolutions": [
+      {
+        "to": "lawn-luge",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 70
+          }
+        ]
+      }
+    ],
     "art": {
       "emoji": "🦑",
       "color": "#74b9ff"
@@ -191,6 +253,22 @@
     ],
     "innateTraits": [
       "nocturnal"
+    ],
+    "evolutions": [
+      {
+        "to": "mason-jar-lantern",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
     ],
     "art": {
       "emoji": "✨",
@@ -352,5 +430,284 @@
       "color": "#0984e3"
     },
     "flavor": "Lives in two feet of water and acts like it's the ocean."
+  },
+  {
+    "id": "gnome-guard",
+    "name": "Gnome Guard",
+    "family": "backyard",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 10
+      },
+      {
+        "skill": "crunch",
+        "level": 14
+      },
+      {
+        "skill": "snap-back",
+        "level": 18
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "💂",
+      "color": "#43a047"
+    },
+    "flavor": "Stands watch over the flower bed with a tiny shovel. Has never once blinked."
+  },
+  {
+    "id": "toadstool-tenant",
+    "name": "Toadstool Tenant",
+    "family": "backyard",
+    "elements": [
+      "leaf",
+      "spook"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 17,
+      "atk": 8,
+      "def": 11,
+      "wis": 25,
+      "agi": 17
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 10
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 14
+      },
+      {
+        "skill": "think-cap",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "nocturnal"
+    ],
+    "art": {
+      "emoji": "🍄",
+      "color": "#e53935"
+    },
+    "flavor": "Moved into a mushroom ring by the fence. Hums to the crickets until dawn."
+  },
+  {
+    "id": "seedstorm",
+    "name": "Seedstorm",
+    "family": "backyard",
+    "elements": [
+      "gust",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "wish-breeze",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 10
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 14
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🌬️",
+      "color": "#c5e1a5"
+    },
+    "flavor": "Every wish ever blown into it came true at once. It is still a little dizzy."
+  },
+  {
+    "id": "lawn-luge",
+    "name": "Lawn Luge",
+    "family": "backyard",
+    "elements": [
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 1
+      },
+      {
+        "skill": "spill",
+        "level": 1
+      },
+      {
+        "skill": "dunk",
+        "level": 22
+      },
+      {
+        "skill": "kiddie-wave",
+        "level": 28
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🛷",
+      "color": "#29b6f6"
+    },
+    "flavor": "A long wet tarp on a hot July lawn. Whoosh, then the hose, then whoosh again."
+  },
+  {
+    "id": "mason-jar-lantern",
+    "name": "Mason Jar Lantern",
+    "family": "backyard",
+    "elements": [
+      "glow",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 60,
+      "mp": 12,
+      "atk": 19,
+      "def": 33,
+      "wis": 12,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 22
+      },
+      {
+        "skill": "midway-lights",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "nocturnal"
+    ],
+    "art": {
+      "emoji": "🏮",
+      "color": "#ffca28"
+    },
+    "flavor": "A jar full of fireflies who agreed to take shifts. Lights the way home from the creek."
   }
 ]
