@@ -1,0 +1,13 @@
+[
+  { "id": "tackle",        "name": "Bonk",          "element": "dirt",   "kind": "attack", "target": "enemy",       "power": 40, "mpCost": 0, "description": "A plain, honest bonk." },
+  { "id": "fizz-burst",    "name": "Fizz Burst",    "element": "fizz",   "kind": "magic",  "target": "enemy",       "power": 55, "mpCost": 4, "status": { "id": "fizzed", "chance": 0.3 }, "description": "Shakes itself up and sprays." },
+  { "id": "sugar-rush",    "name": "Sugar Rush",    "element": "fizz",   "kind": "buff",   "target": "self",        "power": 0,  "mpCost": 3, "status": { "id": "pumped", "chance": 1 }, "description": "Pure corn syrup confidence." },
+  { "id": "spill",         "name": "Spill",         "element": "splash", "kind": "magic",  "target": "all-enemies", "power": 30, "mpCost": 6, "status": { "id": "sticky", "chance": 0.25 }, "description": "Oops. Everyone is sticky now." },
+  { "id": "crunch",        "name": "Crunch",        "element": "dirt",   "kind": "attack", "target": "enemy",       "power": 60, "mpCost": 2, "description": "Loud enough to hear across the room." },
+  { "id": "cheese-dust",   "name": "Cheese Dust",   "element": "grime",  "kind": "debuff", "target": "enemy",       "power": 0,  "mpCost": 3, "status": { "id": "dazed", "chance": 0.5 }, "description": "Orange fingers, confused foe." },
+  { "id": "snap-back",     "name": "Snap Back",     "element": "metal",  "kind": "attack", "target": "enemy",       "power": 50, "mpCost": 1, "description": "A rubber band let go at just the right time." },
+  { "id": "recharge",      "name": "Recharge",      "element": "spark",  "kind": "heal",   "target": "self",        "power": 35, "mpCost": 4, "description": "Finds a little juice left in the tank." },
+  { "id": "sprinkle",      "name": "Sprinkle",      "element": "splash", "kind": "heal",   "target": "all-allies",  "power": 20, "mpCost": 6, "description": "A cool tick-tick-tick across the team." },
+  { "id": "trash-swipe",   "name": "Trash Swipe",   "element": "grime",  "kind": "attack", "target": "enemy",       "power": 55, "mpCost": 1, "description": "Swiped with a bin lid. Smells like Tuesday." },
+  { "id": "flash-glow",    "name": "Flash Glow",    "element": "glow",   "kind": "magic",  "target": "all-enemies", "power": 25, "mpCost": 5, "status": { "id": "dazed", "chance": 0.2 }, "description": "A sudden blink on a summer night." }
+]

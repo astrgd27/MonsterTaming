@@ -1,0 +1,4 @@
+[
+  { "id": "vendroid-from-caps", "parents": ["fizzlet", "batt-ree"], "child": "vendroid", "hint": "Something fizzy, something with a charge." },
+  { "id": "family-soda-snack",  "parents": ["family:soda-pop", "family:snack-aisle"], "child": "flat-fizzlet" }
+]

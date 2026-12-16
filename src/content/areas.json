@@ -1,0 +1,28 @@
+[
+  {
+    "id": "cul-de-sac", "name": "The Cul-de-Sac", "region": "Suburbs",
+    "description": "Trimmed lawns, recycling bins at the curb, and a sprinkler that never turns off.",
+    "encounters": [
+      { "species": "sprinkler-squid", "weight": 30, "levels": [1, 4], "schedule": { "hours": [5, 11] } },
+      { "species": "twisttie",        "weight": 30, "levels": [1, 3] },
+      { "species": "puffball",        "weight": 25, "levels": [1, 4] },
+      { "species": "trashbandit",     "weight": 15, "levels": [2, 5], "schedule": { "hours": [20, 6] } },
+      { "species": "porch-possum",    "weight": 20, "levels": [1, 4], "schedule": { "hours": [18, 24] } },
+      { "species": "firefly-jar",     "weight": 10, "levels": [2, 5], "schedule": { "days": [5, 6], "hours": [20, 24] } }
+    ],
+    "drops": [{ "item": "rubber-band", "chance": 0.3 }, { "item": "crumbs", "chance": 0.3 }]
+  },
+  {
+    "id": "corner-store", "name": "Corner Store", "region": "Suburbs",
+    "description": "A humming cooler, a squeaky door, and a cat who sleeps on the newspapers.",
+    "unlock": "area-corner-store",
+    "encounters": [
+      { "species": "fizzlet",      "weight": 35, "levels": [2, 5] },
+      { "species": "pretzel-knot", "weight": 25, "levels": [2, 5] },
+      { "species": "batt-ree",     "weight": 20, "levels": [2, 6] },
+      { "species": "puffball",     "weight": 20, "levels": [2, 5] },
+      { "species": "vendroid",     "weight": 2,  "levels": [8, 10], "schedule": { "days": [0] } }
+    ],
+    "drops": [{ "item": "bottle-cap", "chance": 0.4 }, { "item": "half-a-sandwich", "chance": 0.05 }]
+  }
+]

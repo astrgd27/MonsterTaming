@@ -1,0 +1,14 @@
+[
+  { "id": "heat",   "name": "Heat",   "color": "#e4572e", "strongAgainst": ["leaf", "frost", "metal"] },
+  { "id": "splash", "name": "Splash", "color": "#2e86de", "strongAgainst": ["heat", "dirt", "grime"] },
+  { "id": "frost",  "name": "Frost",  "color": "#7fdbff", "strongAgainst": ["leaf", "gust", "dirt"] },
+  { "id": "gust",   "name": "Gust",   "color": "#b8e994", "strongAgainst": ["leaf", "grime"] },
+  { "id": "dirt",   "name": "Dirt",   "color": "#a0522d", "strongAgainst": ["heat", "spark", "metal"], "noEffectOn": [] },
+  { "id": "spark",  "name": "Spark",  "color": "#f9ca24", "strongAgainst": ["splash", "gust", "metal"], "noEffectOn": ["dirt"] },
+  { "id": "leaf",   "name": "Leaf",   "color": "#44bd32", "strongAgainst": ["splash", "dirt"] },
+  { "id": "metal",  "name": "Metal",  "color": "#95a5a6", "strongAgainst": ["frost", "glow"] },
+  { "id": "glow",   "name": "Glow",   "color": "#fff3b0", "strongAgainst": ["spook", "grime"] },
+  { "id": "spook",  "name": "Spook",  "color": "#6c5ce7", "strongAgainst": ["glow", "spook"] },
+  { "id": "fizz",   "name": "Fizz",   "color": "#e056fd", "strongAgainst": ["heat", "metal", "spook"] },
+  { "id": "grime",  "name": "Grime",  "color": "#6ab04c", "strongAgainst": ["leaf", "fizz"] }
+]
