@@ -25,3 +25,17 @@ textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-siz
 .hint { color: #666; font-size: 0.9rem; }
 .error { color: #d63031; }
 .message { font-weight: 600; }
+.lab { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 12px; }
+.replay { background: #fff; border-radius: 10px; padding: 10px; border: 1px solid #c9b98f; }
+.arena { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .arena { grid-template-columns: 1fr; } }
+.side h3 { margin: 6px 0; font-size: 1rem; }
+.combatant { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+.combatant.bench { opacity: 0.55; }
+.combatant.fainted { opacity: 0.3; filter: grayscale(1); }
+.combatant-info { flex: 1; }
+.mini-portrait { font-size: 1.6rem; width: 36px; text-align: center; }
+.bar { height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+.bar > div { height: 100%; transition: width 0.25s; }
+.status-chip { font-size: 0.7rem; background: #6c5ce7; color: #fff; border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+.feed { font-size: 0.85rem; max-height: 260px; overflow: auto; padding-left: 22px; }

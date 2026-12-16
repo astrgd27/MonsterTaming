@@ -3,8 +3,9 @@ import { useGame } from "./useGame";
 import { RanchView } from "./RanchView";
 import { FieldGuideView } from "./FieldGuideView";
 import { SaveView } from "./SaveView";
+import { BattleLabView } from "./BattleLabView";
 
-type Tab = "ranch" | "guide" | "save";
+type Tab = "ranch" | "guide" | "lab" | "save";
 
 export function App() {
   const game = useGame();
@@ -22,10 +23,12 @@ export function App() {
       <nav className="tabs">
         <button className={tab === "ranch" ? "active" : ""} onClick={() => setTab("ranch")}>Ranch</button>
         <button className={tab === "guide" ? "active" : ""} onClick={() => setTab("guide")}>Field Guide (dev)</button>
+        <button className={tab === "lab" ? "active" : ""} onClick={() => setTab("lab")}>Battle Lab (dev)</button>
         <button className={tab === "save" ? "active" : ""} onClick={() => setTab("save")}>Save</button>
       </nav>
       {tab === "ranch" && <RanchView state={game.state} />}
       {tab === "guide" && <FieldGuideView />}
+      {tab === "lab" && <BattleLabView />}
       {tab === "save" && <SaveView game={game} />}
     </main>
   );

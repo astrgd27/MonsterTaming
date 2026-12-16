@@ -1,13 +1,265 @@
 [
-  { "id": "tackle",        "name": "Bonk",          "element": "dirt",   "kind": "attack", "target": "enemy",       "power": 40, "mpCost": 0, "description": "A plain, honest bonk." },
-  { "id": "fizz-burst",    "name": "Fizz Burst",    "element": "fizz",   "kind": "magic",  "target": "enemy",       "power": 55, "mpCost": 4, "status": { "id": "fizzed", "chance": 0.3 }, "description": "Shakes itself up and sprays." },
-  { "id": "sugar-rush",    "name": "Sugar Rush",    "element": "fizz",   "kind": "buff",   "target": "self",        "power": 0,  "mpCost": 3, "status": { "id": "pumped", "chance": 1 }, "description": "Pure corn syrup confidence." },
-  { "id": "spill",         "name": "Spill",         "element": "splash", "kind": "magic",  "target": "all-enemies", "power": 30, "mpCost": 6, "status": { "id": "sticky", "chance": 0.25 }, "description": "Oops. Everyone is sticky now." },
-  { "id": "crunch",        "name": "Crunch",        "element": "dirt",   "kind": "attack", "target": "enemy",       "power": 60, "mpCost": 2, "description": "Loud enough to hear across the room." },
-  { "id": "cheese-dust",   "name": "Cheese Dust",   "element": "grime",  "kind": "debuff", "target": "enemy",       "power": 0,  "mpCost": 3, "status": { "id": "dazed", "chance": 0.5 }, "description": "Orange fingers, confused foe." },
-  { "id": "snap-back",     "name": "Snap Back",     "element": "metal",  "kind": "attack", "target": "enemy",       "power": 50, "mpCost": 1, "description": "A rubber band let go at just the right time." },
-  { "id": "recharge",      "name": "Recharge",      "element": "spark",  "kind": "heal",   "target": "self",        "power": 35, "mpCost": 4, "description": "Finds a little juice left in the tank." },
-  { "id": "sprinkle",      "name": "Sprinkle",      "element": "splash", "kind": "heal",   "target": "all-allies",  "power": 20, "mpCost": 6, "description": "A cool tick-tick-tick across the team." },
-  { "id": "trash-swipe",   "name": "Trash Swipe",   "element": "grime",  "kind": "attack", "target": "enemy",       "power": 55, "mpCost": 1, "description": "Swiped with a bin lid. Smells like Tuesday." },
-  { "id": "flash-glow",    "name": "Flash Glow",    "element": "glow",   "kind": "magic",  "target": "all-enemies", "power": 25, "mpCost": 5, "status": { "id": "dazed", "chance": 0.2 }, "description": "A sudden blink on a summer night." }
+  {
+    "id": "tackle",
+    "name": "Bonk",
+    "element": "none",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 40,
+    "mpCost": 0,
+    "description": "A plain, honest bonk."
+  },
+  {
+    "id": "fizz-burst",
+    "name": "Fizz Burst",
+    "element": "fizz",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 4,
+    "status": {
+      "id": "fizzed",
+      "chance": 0.3
+    },
+    "description": "Shakes itself up and sprays."
+  },
+  {
+    "id": "sugar-rush",
+    "name": "Sugar Rush",
+    "element": "fizz",
+    "kind": "buff",
+    "target": "self",
+    "power": 0,
+    "mpCost": 3,
+    "status": {
+      "id": "sugar-high",
+      "chance": 1
+    },
+    "description": "Pure corn syrup confidence. Raises its own agility."
+  },
+  {
+    "id": "spill",
+    "name": "Spill",
+    "element": "splash",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 30,
+    "mpCost": 6,
+    "status": {
+      "id": "sticky",
+      "chance": 0.25
+    },
+    "description": "Oops. Everyone is sticky now."
+  },
+  {
+    "id": "crunch",
+    "name": "Crunch",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 2,
+    "description": "Loud enough to hear across the room."
+  },
+  {
+    "id": "cheese-dust",
+    "name": "Cheese Dust",
+    "element": "grime",
+    "kind": "debuff",
+    "target": "enemy",
+    "power": 0,
+    "mpCost": 3,
+    "status": {
+      "id": "dazed",
+      "chance": 0.5
+    },
+    "description": "Orange fingers, confused foe."
+  },
+  {
+    "id": "snap-back",
+    "name": "Snap Back",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 1,
+    "description": "A rubber band let go at just the right time."
+  },
+  {
+    "id": "recharge",
+    "name": "Recharge",
+    "element": "spark",
+    "kind": "heal",
+    "target": "self",
+    "power": 35,
+    "mpCost": 4,
+    "description": "Finds a little juice left in the tank."
+  },
+  {
+    "id": "sprinkle",
+    "name": "Sprinkle",
+    "element": "splash",
+    "kind": "heal",
+    "target": "all-allies",
+    "power": 20,
+    "mpCost": 6,
+    "description": "A cool tick-tick-tick across the team."
+  },
+  {
+    "id": "trash-swipe",
+    "name": "Trash Swipe",
+    "element": "grime",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 1,
+    "description": "Swiped with a bin lid. Smells like Tuesday."
+  },
+  {
+    "id": "flash-glow",
+    "name": "Flash Glow",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 25,
+    "mpCost": 5,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "A sudden blink on a summer night."
+  },
+  {
+    "id": "duct-tape-wrap",
+    "name": "Wrap Up",
+    "element": "metal",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "bundled-up",
+      "chance": 1
+    },
+    "description": "A layer of something sturdy for the whole team."
+  },
+  {
+    "id": "lullaby-hum",
+    "name": "Fridge Hum",
+    "element": "spook",
+    "kind": "debuff",
+    "target": "enemy",
+    "power": 0,
+    "mpCost": 4,
+    "accuracy": 0.8,
+    "status": {
+      "id": "snoozing",
+      "chance": 1
+    },
+    "description": "That low, steady hum. So sleepy."
+  },
+  {
+    "id": "puddle-stomp",
+    "name": "Puddle Stomp",
+    "element": "splash",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 45,
+    "mpCost": 2,
+    "status": {
+      "id": "soggy",
+      "chance": 0.4
+    },
+    "description": "Right in the puddle. Everyone's socks are wet."
+  },
+  {
+    "id": "grill-flare",
+    "name": "Grill Flare",
+    "element": "heat",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 5,
+    "status": {
+      "id": "toasty",
+      "chance": 0.35
+    },
+    "description": "Someone used too much lighter fluid."
+  },
+  {
+    "id": "slushie-blast",
+    "name": "Slushie Blast",
+    "element": "frost",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 4,
+    "status": {
+      "id": "brain-freeze",
+      "chance": 0.4
+    },
+    "description": "Drank it too fast. Owww."
+  },
+  {
+    "id": "garbage-day",
+    "name": "Garbage Day",
+    "element": "grime",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "stinky",
+      "chance": 0.6
+    },
+    "description": "Nobody took the bins out."
+  },
+  {
+    "id": "think-cap",
+    "name": "Thinking Cap",
+    "element": "glow",
+    "kind": "buff",
+    "target": "self",
+    "power": 0,
+    "mpCost": 3,
+    "status": {
+      "id": "focused",
+      "chance": 1
+    },
+    "description": "Puts on its thinking cap. Literally."
+  },
+  {
+    "id": "power-surge",
+    "name": "Power Surge",
+    "element": "spark",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 6,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "All the remaining charge at once."
+  },
+  {
+    "id": "porch-scare",
+    "name": "Porch Scare",
+    "element": "spook",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 3,
+    "description": "Something moved under the porch. You heard it."
+  },
+  {
+    "id": "night-light",
+    "name": "Night Light",
+    "element": "glow",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 3,
+    "description": "A small, steady beam right in the eyes."
+  }
 ]

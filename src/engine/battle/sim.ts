@@ -1,0 +1,363 @@
+import { NEUTRAL_ELEMENT, type ContentIndex } from "../data/load";
+import type { Skill, StatKey, Stats } from "../data/schema";
+import { Rng } from "../rng";
+import { computeStats } from "../stats";
+import { chooseAction } from "./ai";
+import type { BattleEvent, BattleInput, BattleResult, Combatant, MemberInput, MemberResult, Side } from "./types";
+
+export const DEFAULT_ACTIVE_SLOTS = 3;
+export const DEFAULT_MAX_ROUNDS = 40;
+const MAX_EQUIPPED_SKILLS = 6;
+const CRIT_CHANCE = 0.06;
+const CRIT_MULT = 1.5;
+const STRONG_MULT = 1.5;
+const RESISTED_MULT = 0.75;
+/** Tunes how many hits a fight lasts. ~4-6 even hits to knock out a same-level foe. */
+const DAMAGE_SCALE = 0.4;
+const HEAL_SCALE = 0.5;
+
+/** Used when a monster has no MP for any of its skills. */
+export const SCUFFLE: Skill = {
+  id: "scuffle",
+  name: "Scuffle",
+  element: NEUTRAL_ELEMENT,
+  kind: "attack",
+  target: "enemy",
+  power: 25,
+  mpCost: 0,
+  accuracy: 1,
+  description: "Out of tricks, it just flails.",
+};
+
+export interface BattleContext {
+  content: ContentIndex;
+  rng: Rng;
+  combatants: Combatant[];
+  log: BattleEvent[] | null;
+}
+
+function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot: number, teamTactic: BattleInput["teams"][0]["tactic"]): Combatant {
+  const species = content.species.get(m.species);
+  if (!species) throw new Error(`Battle: unknown species ${m.species}`);
+  const potentials = { hp: 15, mp: 15, atk: 15, def: 15, wis: 15, agi: 15, ...m.potentials } as Record<StatKey, number>;
+  const stats = computeStats(species, { level: m.level, plus: m.plus ?? 0, temperament: m.temperament ?? "steady", potentials });
+
+  if (m.gear) {
+    const gear = content.items.get(m.gear)?.gear;
+    if (!gear) throw new Error(`Battle: ${m.gear} is not gear`);
+    for (const [k, v] of Object.entries(gear.stats)) stats[k as StatKey] += v ?? 0;
+  }
+
+  const regen = { hp: 0, mp: 0 };
+  const resist: Record<string, number> = {};
+  const immune = new Set<string>();
+  const traitIds = m.traits ?? species.innateTraits;
+  for (const tid of traitIds) {
+    const trait = content.traits.get(tid);
+    if (!trait) throw new Error(`Battle: unknown trait ${tid}`);
+    for (const eff of trait.effects) {
+      if (eff.type === "stat-mult") stats[eff.stat] = Math.round(stats[eff.stat] * eff.mult);
+      else if (eff.type === "regen") regen[eff.resource] += eff.percentPerTurn / 100;
+      else if (eff.type === "element-resist") resist[eff.element] = (resist[eff.element] ?? 1) * eff.mult;
+      else if (eff.type === "status-immune") immune.add(eff.status);
+    }
+  }
+
+  const skillIds = m.skills ?? species.learnset.filter((l) => l.level <= m.level).map((l) => l.skill).slice(-MAX_EQUIPPED_SKILLS);
+  const skills = skillIds.map((id) => {
+    const s = content.skills.get(id);
+    if (!s) throw new Error(`Battle: unknown skill ${id}`);
+    return s;
+  });
+
+  const maxHp = stats.hp;
+  const maxMp = stats.mp;
+  return {
+    key: `${side}-${slot}`,
+    side,
+    slot,
+    uid: m.uid,
+    species: species.id,
+    name: m.name ?? species.name,
+    level: m.level,
+    base: stats,
+    maxHp,
+    maxMp,
+    hp: clamp(Math.round(m.hp ?? maxHp), 0, maxHp),
+    mp: clamp(Math.round(m.mp ?? maxMp), 0, maxMp),
+    skills,
+    tactic: m.tactic ?? teamTactic ?? "balanced",
+    statuses: [],
+    regen,
+    resist,
+    immune,
+    active: false,
+    entered: false,
+  };
+}
+
+function clamp(n: number, lo: number, hi: number) {
+  return Math.max(lo, Math.min(hi, n));
+}
+
+/** Current value of a stat, including status modifiers. */
+export function statOf(ctx: BattleContext, c: Combatant, stat: Exclude<keyof Stats, "hp" | "mp">): number {
+  let v = c.base[stat];
+  for (const s of c.statuses) {
+    const def = ctx.content.statuses.get(s.id);
+    for (const mod of def?.mods ?? []) if (mod.type === "stat-mult" && mod.stat === stat) v *= mod.mult;
+  }
+  return Math.max(1, v);
+}
+
+export function elementMultiplier(ctx: BattleContext, attackElement: string, defender: Combatant): { mult: number; effect: "normal" | "strong" | "weak" | "none" } {
+  const atk = ctx.content.elements.get(attackElement);
+  const species = ctx.content.species.get(defender.species)!;
+  let mult = 1;
+  if (atk) {
+    for (const de of species.elements) {
+      if (atk.noEffectOn.includes(de)) mult *= 0;
+      else if (atk.strongAgainst.includes(de)) mult *= STRONG_MULT;
+      else if (ctx.content.elements.get(de)?.strongAgainst.includes(attackElement)) mult *= RESISTED_MULT;
+    }
+  }
+  mult *= defender.resist[attackElement] ?? 1;
+  const effect = mult === 0 ? "none" : mult > 1 ? "strong" : mult < 1 ? "weak" : "normal";
+  return { mult, effect };
+}
+
+/** Damage before variance and crits; the AI uses this to estimate. */
+export function expectedDamage(ctx: BattleContext, attacker: Combatant, skill: Skill, defender: Combatant): number {
+  if (skill.kind !== "attack" && skill.kind !== "magic") return 0;
+  const a = skill.kind === "attack" ? statOf(ctx, attacker, "atk") : statOf(ctx, attacker, "wis");
+  const d = skill.kind === "attack" ? statOf(ctx, defender, "def") : statOf(ctx, defender, "wis");
+  const levelFactor = 1 + attacker.level / 10;
+  // Hitting several foes at once costs some power per target.
+  const foes = ctx.combatants.filter((c) => c.side !== attacker.side && c.active && c.hp > 0).length;
+  const spread = skill.target === "all-enemies" && foes > 1 ? 0.75 : 1;
+  return skill.power * (a / (a + d)) * levelFactor * spread * DAMAGE_SCALE * elementMultiplier(ctx, skill.element, defender).mult;
+}
+
+export function healAmount(ctx: BattleContext, healer: Combatant, skill: Skill): number {
+  return skill.power * (1 + statOf(ctx, healer, "wis") / 40) * (1 + healer.level / 20) * HEAL_SCALE;
+}
+
+function emit(ctx: BattleContext, e: BattleEvent) {
+  ctx.log?.push(e);
+}
+
+function applyStatus(ctx: BattleContext, target: Combatant, statusId: string) {
+  if (target.immune.has(statusId)) {
+    emit(ctx, { t: "status-blocked", target: target.key, status: statusId });
+    return;
+  }
+  const def = ctx.content.statuses.get(statusId)!;
+  const existing = target.statuses.find((s) => s.id === statusId);
+  if (existing) existing.turnsLeft = def.durationTurns;
+  else target.statuses.push({ id: statusId, turnsLeft: def.durationTurns });
+  emit(ctx, { t: "status", target: target.key, status: statusId, name: def.name });
+}
+
+function dealDamage(ctx: BattleContext, target: Combatant, amount: number, crit: boolean, effect: "normal" | "strong" | "weak" | "none") {
+  target.hp = Math.max(0, target.hp - amount);
+  emit(ctx, { t: "damage", target: target.key, amount, hp: target.hp, crit, effect });
+  if (target.hp === 0) {
+    target.statuses = [];
+    emit(ctx, { t: "faint", target: target.key });
+    return;
+  }
+  if (amount > 0) {
+    // Statuses like Snoozing end when hit.
+    const kept = target.statuses.filter((s) => !ctx.content.statuses.get(s.id)?.breaksOnHit);
+    if (kept.length !== target.statuses.length) {
+      for (const s of target.statuses) if (!kept.includes(s)) emit(ctx, { t: "status-end", target: target.key, status: s.id });
+      target.statuses = kept;
+    }
+  }
+}
+
+function useSkill(ctx: BattleContext, actor: Combatant, skill: Skill, targets: Combatant[]) {
+  actor.mp -= skill.mpCost;
+  emit(ctx, { t: "action", actor: actor.key, skill: skill.id, skillName: skill.name, targets: targets.map((t) => t.key) });
+  if (skill.mpCost > 0) emit(ctx, { t: "mp", target: actor.key, mp: actor.mp });
+
+  let accuracyMult = 1;
+  for (const s of actor.statuses) {
+    for (const mod of ctx.content.statuses.get(s.id)?.mods ?? []) if (mod.type === "accuracy-mult") accuracyMult *= mod.mult;
+  }
+
+  for (const target of targets) {
+    if (target.hp <= 0) continue;
+    const hostile = skill.kind === "attack" || skill.kind === "magic" || skill.kind === "debuff";
+    if (hostile && !ctx.rng.chance(skill.accuracy * accuracyMult)) {
+      emit(ctx, { t: "miss", actor: actor.key, target: target.key });
+      continue;
+    }
+    if (skill.kind === "attack" || skill.kind === "magic") {
+      const { effect } = elementMultiplier(ctx, skill.element, target);
+      const crit = effect !== "none" && ctx.rng.chance(CRIT_CHANCE);
+      const variance = 0.9 + ctx.rng.next() * 0.2;
+      let amount = expectedDamage(ctx, actor, skill, target) * variance * (crit ? CRIT_MULT : 1);
+      amount = effect === "none" ? 0 : Math.max(1, Math.round(amount));
+      dealDamage(ctx, target, amount, crit, effect);
+    } else if (skill.kind === "heal") {
+      const amount = Math.min(target.maxHp - target.hp, Math.round(healAmount(ctx, actor, skill)));
+      target.hp += amount;
+      emit(ctx, { t: "heal", target: target.key, amount, hp: target.hp });
+    }
+    if (skill.status && target.hp > 0 && ctx.rng.chance(skill.status.chance)) applyStatus(ctx, target, skill.status.id);
+  }
+}
+
+export function resolveTargets(ctx: BattleContext, actor: Combatant, skill: Skill, chosen: Combatant | undefined): Combatant[] {
+  const allies = ctx.combatants.filter((c) => c.side === actor.side && c.active && c.hp > 0);
+  const enemies = ctx.combatants.filter((c) => c.side !== actor.side && c.active && c.hp > 0);
+  switch (skill.target) {
+    case "self":
+      return [actor];
+    case "all-allies":
+      return allies;
+    case "all-enemies":
+      return enemies;
+    case "ally":
+      return chosen && chosen.hp > 0 ? [chosen] : [actor];
+    case "enemy":
+      return chosen && chosen.hp > 0 ? [chosen] : enemies.slice(0, 1);
+  }
+}
+
+function fillActiveSlots(ctx: BattleContext, side: Side, activeSlots: number) {
+  const team = ctx.combatants.filter((c) => c.side === side);
+  for (const c of team) if (c.active && c.hp <= 0) c.active = false;
+  let active = team.filter((c) => c.active).length;
+  for (const c of team) {
+    if (active >= activeSlots) break;
+    // Bench monsters enter in order; fainted ones never return.
+    if (!c.entered && c.hp > 0) {
+      c.active = true;
+      c.entered = true;
+      active++;
+      emit(ctx, { t: "switch-in", target: c.key });
+    }
+  }
+}
+
+function sideAlive(ctx: BattleContext, side: Side) {
+  return ctx.combatants.some((c) => c.side === side && c.hp > 0);
+}
+
+function endOfRound(ctx: BattleContext) {
+  for (const c of ctx.combatants) {
+    if (!c.active || c.hp <= 0) continue;
+    for (const s of [...c.statuses]) {
+      const def = ctx.content.statuses.get(s.id)!;
+      for (const mod of def.mods) {
+        if (mod.type === "dot" && c.hp > 0) {
+          const amount = Math.max(1, Math.round(c.maxHp * mod.percent));
+          c.hp = Math.max(0, c.hp - amount);
+          emit(ctx, { t: "dot", target: c.key, status: s.id, amount, hp: c.hp });
+          if (c.hp === 0) {
+            c.statuses = [];
+            emit(ctx, { t: "faint", target: c.key });
+          }
+        }
+      }
+    }
+    if (c.hp <= 0) continue;
+    if (c.regen.hp > 0 && c.hp < c.maxHp) {
+      const amount = Math.min(c.maxHp - c.hp, Math.max(1, Math.round(c.maxHp * c.regen.hp)));
+      c.hp += amount;
+      emit(ctx, { t: "regen", target: c.key, amount, hp: c.hp });
+    }
+    if (c.regen.mp > 0 && c.mp < c.maxMp) {
+      c.mp = Math.min(c.maxMp, c.mp + Math.max(1, Math.round(c.maxMp * c.regen.mp)));
+      emit(ctx, { t: "mp", target: c.key, mp: c.mp });
+    }
+    for (const s of c.statuses) s.turnsLeft--;
+    for (const s of c.statuses) if (s.turnsLeft <= 0) emit(ctx, { t: "status-end", target: c.key, status: s.id });
+    c.statuses = c.statuses.filter((s) => s.turnsLeft > 0);
+  }
+}
+
+/**
+ * Runs a full automatic battle. Pure and deterministic: the same input and seed
+ * always give the same result. Monsters enter at the HP/MP given (for gauntlet
+ * carry-over) and the result reports what they end with.
+ */
+export function runBattle(content: ContentIndex, input: BattleInput): BattleResult {
+  const activeSlots = input.activeSlots ?? DEFAULT_ACTIVE_SLOTS;
+  const maxRounds = input.maxRounds ?? DEFAULT_MAX_ROUNDS;
+  const ctx: BattleContext = {
+    content,
+    rng: Rng.fromSeed(input.seed),
+    combatants: [],
+    log: input.log === false ? null : [],
+  };
+  input.teams.forEach((team, side) => {
+    team.members.forEach((m, slot) => ctx.combatants.push(buildCombatant(content, m, side as Side, slot, team.tactic)));
+  });
+
+  // Fill opening slots silently so the start event shows the line-up.
+  for (const side of [0, 1] as const) {
+    let n = 0;
+    for (const c of ctx.combatants) {
+      if (c.side === side && c.hp > 0 && n < activeSlots) {
+        c.active = true;
+        c.entered = true;
+        n++;
+      }
+    }
+  }
+  emit(ctx, {
+    t: "start",
+    combatants: ctx.combatants.map((c) => ({ key: c.key, side: c.side, name: c.name, species: c.species, level: c.level, hp: c.hp, maxHp: c.maxHp, mp: c.mp, maxMp: c.maxMp, active: c.active })),
+  });
+
+  let round = 0;
+  let winner: Side | "draw" = "draw";
+  while (round < maxRounds) {
+    if (!sideAlive(ctx, 0) || !sideAlive(ctx, 1)) break;
+    round++;
+    emit(ctx, { t: "round", round });
+
+    const order = ctx.combatants
+      .filter((c) => c.active && c.hp > 0)
+      .map((c) => ({ c, speed: statOf(ctx, c, "agi") * (0.9 + ctx.rng.next() * 0.2) }))
+      .sort((x, y) => y.speed - x.speed || x.c.key.localeCompare(y.c.key))
+      .map((x) => x.c);
+
+    for (const actor of order) {
+      if (actor.hp <= 0 || !actor.active) continue;
+      if (!sideAlive(ctx, actor.side === 0 ? 1 : 0)) break;
+      const skipped = actor.statuses.find((s) =>
+        ctx.content.statuses.get(s.id)!.mods.some((m) => m.type === "skip" && ctx.rng.chance(m.chance)),
+      );
+      if (skipped) {
+        emit(ctx, { t: "skip", actor: actor.key, status: skipped.id });
+        continue;
+      }
+      const { skill, target } = chooseAction(ctx, actor);
+      useSkill(ctx, actor, skill, resolveTargets(ctx, actor, skill, target));
+      // Replace fallen monsters immediately so the next actor has targets.
+      fillActiveSlots(ctx, 0, activeSlots);
+      fillActiveSlots(ctx, 1, activeSlots);
+    }
+
+    endOfRound(ctx);
+    fillActiveSlots(ctx, 0, activeSlots);
+    fillActiveSlots(ctx, 1, activeSlots);
+  }
+
+  const alive0 = sideAlive(ctx, 0);
+  const alive1 = sideAlive(ctx, 1);
+  if (alive0 && !alive1) winner = 0;
+  else if (alive1 && !alive0) winner = 1;
+  emit(ctx, { t: "end", winner, rounds: round });
+
+  const results = (side: Side): MemberResult[] =>
+    ctx.combatants
+      .filter((c) => c.side === side)
+      .map((c) => ({ key: c.key, uid: c.uid, species: c.species, hp: c.hp, mp: c.mp, maxHp: c.maxHp, maxMp: c.maxMp, fainted: c.hp <= 0 }));
+
+  return { winner, rounds: round, teams: [results(0), results(1)], log: ctx.log ?? [] };
+}

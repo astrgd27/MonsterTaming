@@ -1,111 +1,651 @@
 [
   {
-    "id": "fizzlet", "name": "Fizzlet", "family": "soda-pop", "elements": ["fizz"], "rank": "F", "tone": "cute", "size": "tiny",
-    "baseStats": { "hp": 32, "mp": 14, "atk": 9, "def": 7, "wis": 11, "agi": 14 },
-    "growth":    { "hp": 4,  "mp": 2,  "atk": 1, "def": 1, "wis": 2,  "agi": 2 },
-    "learnset": [{ "skill": "tackle", "level": 1 }, { "skill": "fizz-burst", "level": 4 }, { "skill": "sugar-rush", "level": 9 }],
-    "innateTraits": ["carbonated"],
-    "evolutions": [
-      { "to": "root-bear", "conditions": [{ "type": "level", "min": 15 }, { "type": "care", "stat": "mood", "min": 60 }] },
-      { "to": "flat-fizzlet", "conditions": [{ "type": "level", "min": 15 }, { "type": "care", "stat": "mood", "min": 0, "max": 30 }] }
+    "id": "fizzlet",
+    "name": "Fizzlet",
+    "family": "soda-pop",
+    "elements": [
+      "fizz"
     ],
-    "art": { "emoji": "🫧", "color": "#e056fd" },
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 32,
+      "mp": 14,
+      "atk": 9,
+      "def": 7,
+      "wis": 11,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 4
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 9
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "carbonated"
+    ],
+    "evolutions": [
+      {
+        "to": "root-bear",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "flat-fizzlet",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 0,
+            "max": 30
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🫧",
+      "color": "#e056fd"
+    },
     "flavor": "A little bottle that was shaken once and never calmed down."
   },
   {
-    "id": "root-bear", "name": "Root Bear", "family": "soda-pop", "elements": ["fizz", "dirt"], "rank": "D", "tone": "cool", "size": "large",
-    "baseStats": { "hp": 70, "mp": 24, "atk": 22, "def": 18, "wis": 14, "agi": 12 },
-    "growth":    { "hp": 7,  "mp": 2,  "atk": 3,  "def": 2,  "wis": 1,  "agi": 1 },
-    "learnset": [{ "skill": "crunch", "level": 1 }, { "skill": "fizz-burst", "level": 1 }, { "skill": "sugar-rush", "level": 18 }],
-    "innateTraits": ["carbonated"],
-    "art": { "emoji": "🐻", "color": "#7b3f00" },
+    "id": "root-bear",
+    "name": "Root Bear",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "dirt"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 70,
+      "mp": 24,
+      "atk": 22,
+      "def": 18,
+      "wis": 14,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 2,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 18
+      },
+      {
+        "skill": "grill-flare",
+        "level": 20
+      }
+    ],
+    "innateTraits": [
+      "carbonated"
+    ],
+    "art": {
+      "emoji": "🐻",
+      "color": "#7b3f00"
+    },
     "flavor": "Foam on top, all bark underneath. Smells faintly of vanilla."
   },
   {
-    "id": "flat-fizzlet", "name": "Flat Fizzlet", "family": "soda-pop", "elements": ["fizz", "splash"], "rank": "E", "tone": "funny", "size": "small",
-    "baseStats": { "hp": 50, "mp": 20, "atk": 10, "def": 12, "wis": 16, "agi": 6 },
-    "growth":    { "hp": 6,  "mp": 3,  "atk": 1,  "def": 2,  "wis": 2,  "agi": 1 },
-    "learnset": [{ "skill": "spill", "level": 1 }, { "skill": "fizz-burst", "level": 1 }],
-    "innateTraits": ["unflappable"],
-    "art": { "emoji": "🥤", "color": "#b2bec3" },
+    "id": "flat-fizzlet",
+    "name": "Flat Fizzlet",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 50,
+      "mp": 20,
+      "atk": 10,
+      "def": 12,
+      "wis": 16,
+      "agi": 6
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "spill",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 8
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "unflappable"
+    ],
+    "art": {
+      "emoji": "🥤",
+      "color": "#b2bec3"
+    },
     "flavor": "Left out overnight. Does not care anymore, which is its strength."
   },
   {
-    "id": "vendroid", "name": "Vendroid", "family": "soda-pop", "elements": ["fizz", "metal"], "rank": "C", "tone": "cool", "size": "huge",
-    "baseStats": { "hp": 90, "mp": 30, "atk": 20, "def": 30, "wis": 18, "agi": 6 },
-    "growth":    { "hp": 8,  "mp": 2,  "atk": 2,  "def": 3,  "wis": 2,  "agi": 1 },
-    "learnset": [{ "skill": "snap-back", "level": 1 }, { "skill": "fizz-burst", "level": 1 }, { "skill": "spill", "level": 20 }],
-    "art": { "emoji": "🏧", "color": "#d63031" },
+    "id": "vendroid",
+    "name": "Vendroid",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 30,
+      "atk": 20,
+      "def": 30,
+      "wis": 18,
+      "agi": 6
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 2,
+      "atk": 2,
+      "def": 3,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "spill",
+        "level": 20
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 22
+      }
+    ],
+    "art": {
+      "emoji": "🏧",
+      "color": "#d63031"
+    },
     "flavor": "Keeps your dollar. Gives you a can. Usually."
   },
   {
-    "id": "puffball", "name": "Puffball", "family": "snack-aisle", "elements": ["grime"], "rank": "F", "tone": "funny", "size": "tiny",
-    "baseStats": { "hp": 30, "mp": 12, "atk": 10, "def": 8, "wis": 9, "agi": 12 },
-    "growth":    { "hp": 4,  "mp": 2,  "atk": 2,  "def": 1, "wis": 1, "agi": 2 },
-    "learnset": [{ "skill": "tackle", "level": 1 }, { "skill": "cheese-dust", "level": 5 }, { "skill": "crunch", "level": 10 }],
-    "innateTraits": ["shelf-stable"],
-    "art": { "emoji": "🧀", "color": "#f0932b" },
+    "id": "puffball",
+    "name": "Puffball",
+    "family": "snack-aisle",
+    "elements": [
+      "grime"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 30,
+      "mp": 12,
+      "atk": 10,
+      "def": 8,
+      "wis": 9,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "cheese-dust",
+        "level": 5
+      },
+      {
+        "skill": "crunch",
+        "level": 10
+      },
+      {
+        "skill": "garbage-day",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🧀",
+      "color": "#f0932b"
+    },
     "flavor": "Leaves orange fingerprints on everything it touches, including you."
   },
   {
-    "id": "pretzel-knot", "name": "Pretzel Knot", "family": "snack-aisle", "elements": ["dirt"], "rank": "E", "tone": "cute", "size": "small",
-    "baseStats": { "hp": 44, "mp": 10, "atk": 13, "def": 15, "wis": 8, "agi": 9 },
-    "growth":    { "hp": 5,  "mp": 1,  "atk": 2,  "def": 2,  "wis": 1, "agi": 1 },
-    "learnset": [{ "skill": "tackle", "level": 1 }, { "skill": "crunch", "level": 6 }],
-    "innateTraits": ["shelf-stable"],
-    "art": { "emoji": "🥨", "color": "#c47f3a" },
+    "id": "pretzel-knot",
+    "name": "Pretzel Knot",
+    "family": "snack-aisle",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 44,
+      "mp": 10,
+      "atk": 13,
+      "def": 15,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 6
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🥨",
+      "color": "#c47f3a"
+    },
     "flavor": "Tied itself up as a joke years ago and decided it liked it."
   },
   {
-    "id": "twisttie", "name": "Twisttie", "family": "junk-drawer", "elements": ["metal"], "rank": "F", "tone": "cute", "size": "tiny",
-    "baseStats": { "hp": 28, "mp": 10, "atk": 11, "def": 10, "wis": 8, "agi": 13 },
-    "growth":    { "hp": 3,  "mp": 1,  "atk": 2,  "def": 2,  "wis": 1, "agi": 2 },
-    "learnset": [{ "skill": "snap-back", "level": 1 }, { "skill": "tackle", "level": 3 }],
-    "innateTraits": ["stretchy"],
-    "art": { "emoji": "🪢", "color": "#dfe6e9" },
+    "id": "twisttie",
+    "name": "Twisttie",
+    "family": "junk-drawer",
+    "elements": [
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 34,
+      "mp": 10,
+      "atk": 12,
+      "def": 10,
+      "wis": 8,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "tackle",
+        "level": 3
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "stretchy"
+    ],
+    "art": {
+      "emoji": "🪢",
+      "color": "#dfe6e9"
+    },
     "flavor": "Came off a bread bag. Never went back."
   },
   {
-    "id": "batt-ree", "name": "Batt-Ree", "family": "junk-drawer", "elements": ["spark"], "rank": "E", "tone": "funny", "size": "tiny",
-    "baseStats": { "hp": 34, "mp": 22, "atk": 8, "def": 9, "wis": 15, "agi": 10 },
-    "growth":    { "hp": 4,  "mp": 3,  "atk": 1, "def": 1, "wis": 2,  "agi": 1 },
-    "learnset": [{ "skill": "tackle", "level": 1 }, { "skill": "recharge", "level": 4 }],
-    "art": { "emoji": "🔋", "color": "#f9ca24" },
+    "id": "batt-ree",
+    "name": "Batt-Ree",
+    "family": "junk-drawer",
+    "elements": [
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 34,
+      "mp": 22,
+      "atk": 8,
+      "def": 9,
+      "wis": 15,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 3,
+      "atk": 1,
+      "def": 1,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "recharge",
+        "level": 4
+      },
+      {
+        "skill": "power-surge",
+        "level": 9
+      }
+    ],
+    "art": {
+      "emoji": "🔋",
+      "color": "#f9ca24"
+    },
     "flavor": "Everyone swears it is dead. It is not dead."
   },
   {
-    "id": "sprinkler-squid", "name": "Sprinkler Squid", "family": "backyard", "elements": ["splash"], "rank": "E", "tone": "cute", "size": "small",
-    "baseStats": { "hp": 40, "mp": 20, "atk": 8, "def": 10, "wis": 14, "agi": 9 },
-    "growth":    { "hp": 5,  "mp": 3,  "atk": 1, "def": 1,  "wis": 2,  "agi": 1 },
-    "learnset": [{ "skill": "tackle", "level": 1 }, { "skill": "sprinkle", "level": 5 }, { "skill": "spill", "level": 12 }],
-    "art": { "emoji": "🦑", "color": "#74b9ff" },
+    "id": "sprinkler-squid",
+    "name": "Sprinkler Squid",
+    "family": "backyard",
+    "elements": [
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 40,
+      "mp": 20,
+      "atk": 8,
+      "def": 10,
+      "wis": 14,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 3,
+      "atk": 1,
+      "def": 1,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 5
+      },
+      {
+        "skill": "spill",
+        "level": 12
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 8
+      }
+    ],
+    "art": {
+      "emoji": "🦑",
+      "color": "#74b9ff"
+    },
     "flavor": "Comes out at 6 a.m. sharp and soaks the newspaper."
   },
   {
-    "id": "firefly-jar", "name": "Firefly Jar", "family": "backyard", "elements": ["glow"], "rank": "E", "tone": "cute", "size": "tiny",
-    "baseStats": { "hp": 30, "mp": 24, "atk": 7, "def": 8, "wis": 16, "agi": 13 },
-    "growth":    { "hp": 3,  "mp": 3,  "atk": 1, "def": 1, "wis": 2,  "agi": 2 },
-    "learnset": [{ "skill": "tackle", "level": 1 }, { "skill": "flash-glow", "level": 6 }],
-    "innateTraits": ["nocturnal"],
-    "art": { "emoji": "✨", "color": "#fff3b0" },
+    "id": "firefly-jar",
+    "name": "Firefly Jar",
+    "family": "backyard",
+    "elements": [
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 24,
+      "atk": 7,
+      "def": 8,
+      "wis": 18,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 3,
+      "atk": 1,
+      "def": 1,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 3
+      },
+      {
+        "skill": "flash-glow",
+        "level": 6
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      }
+    ],
+    "innateTraits": [
+      "nocturnal"
+    ],
+    "art": {
+      "emoji": "✨",
+      "color": "#fff3b0"
+    },
     "flavor": "Holes poked in the lid, always. It insists."
   },
   {
-    "id": "trashbandit", "name": "Trashbandit", "family": "critters", "elements": ["grime"], "rank": "E", "tone": "cool", "size": "small",
-    "baseStats": { "hp": 42, "mp": 10, "atk": 15, "def": 12, "wis": 9, "agi": 14 },
-    "growth":    { "hp": 5,  "mp": 1,  "atk": 2,  "def": 2,  "wis": 1, "agi": 2 },
-    "learnset": [{ "skill": "tackle", "level": 1 }, { "skill": "trash-swipe", "level": 5 }],
-    "innateTraits": ["nocturnal"],
-    "art": { "emoji": "🦝", "color": "#636e72" },
+    "id": "trashbandit",
+    "name": "Trashbandit",
+    "family": "critters",
+    "elements": [
+      "grime"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 10,
+      "atk": 15,
+      "def": 12,
+      "wis": 9,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 5
+      },
+      {
+        "skill": "garbage-day",
+        "level": 9
+      }
+    ],
+    "innateTraits": [
+      "nocturnal"
+    ],
+    "art": {
+      "emoji": "🦝",
+      "color": "#636e72"
+    },
     "flavor": "Carries a bin lid like a shield and a grudge like a sword."
   },
   {
-    "id": "porch-possum", "name": "Porch Possum", "family": "critters", "elements": ["spook"], "rank": "F", "tone": "funny", "size": "small",
-    "baseStats": { "hp": 36, "mp": 12, "atk": 9, "def": 11, "wis": 10, "agi": 8 },
-    "growth":    { "hp": 5,  "mp": 2,  "atk": 1, "def": 2,  "wis": 1,  "agi": 1 },
-    "learnset": [{ "skill": "tackle", "level": 1 }, { "skill": "cheese-dust", "level": 7 }],
-    "innateTraits": ["unflappable"],
-    "art": { "emoji": "🐀", "color": "#b2bec3" },
+    "id": "porch-possum",
+    "name": "Porch Possum",
+    "family": "critters",
+    "elements": [
+      "spook"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 12,
+      "atk": 9,
+      "def": 11,
+      "wis": 10,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 3
+      },
+      {
+        "skill": "cheese-dust",
+        "level": 7
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 4
+      }
+    ],
+    "innateTraits": [
+      "unflappable"
+    ],
+    "art": {
+      "emoji": "🐀",
+      "color": "#b2bec3"
+    },
     "flavor": "Plays dead under the porch swing until the snacks come out."
   }
 ]

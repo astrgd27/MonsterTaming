@@ -41,11 +41,27 @@ export const Family = z.object({
   unlock: id.optional(),
 });
 
+export const StatusMod = z.discriminatedUnion("type", [
+  /** Multiplies a stat while active. */
+  z.object({ type: z.literal("stat-mult"), stat: z.enum(["atk", "def", "wis", "agi"]), mult: z.number().positive() }),
+  /** Loses this fraction of max HP at the end of each round. */
+  z.object({ type: z.literal("dot"), percent: z.number().positive() }),
+  /** Chance to lose the turn. */
+  z.object({ type: z.literal("skip"), chance: z.number().min(0).max(1) }),
+  /** Multiplies the accuracy of this monster's skills. */
+  z.object({ type: z.literal("accuracy-mult"), mult: z.number().positive() }),
+]);
+
 export const StatusEffect = z.object({
   id,
   name: z.string(),
   description: z.string(),
   durationTurns: z.number().int().positive(),
+  /** Helpful statuses are treated as buffs by the AI. */
+  helpful: z.boolean().default(false),
+  /** Ends early when the monster takes damage (like sleep). */
+  breaksOnHit: z.boolean().default(false),
+  mods: z.array(StatusMod).min(1),
 });
 
 export const Skill = z.object({
@@ -194,6 +210,7 @@ export const ContentBundle = z.object({
 export type Element = z.infer<typeof Element>;
 export type Family = z.infer<typeof Family>;
 export type StatusEffect = z.infer<typeof StatusEffect>;
+export type StatusMod = z.infer<typeof StatusMod>;
 export type Skill = z.infer<typeof Skill>;
 export type Trait = z.infer<typeof Trait>;
 export type Item = z.infer<typeof Item>;
