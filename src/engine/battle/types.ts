@@ -45,7 +45,10 @@ export type Side = 0 | 1;
 
 export interface ActiveStatus {
   id: string;
+  /** Counts down at the end of each of the holder's own turns. */
   turnsLeft: number;
+  /** Set when the holder put it on itself this turn, so that turn doesn't count. */
+  fresh?: boolean;
 }
 
 export interface Combatant {

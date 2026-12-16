@@ -127,13 +127,14 @@ export function elementMultiplier(ctx: BattleContext, attackElement: string, def
 }
 
 /** Damage before variance and crits; the AI uses this to estimate. */
-export function expectedDamage(ctx: BattleContext, attacker: Combatant, skill: Skill, defender: Combatant): number {
+export function expectedDamage(ctx: BattleContext, attacker: Combatant, skill: Skill, defender: Combatant, targetCount?: number): number {
   if (skill.kind !== "attack" && skill.kind !== "magic") return 0;
   const a = skill.kind === "attack" ? statOf(ctx, attacker, "atk") : statOf(ctx, attacker, "wis");
   const d = skill.kind === "attack" ? statOf(ctx, defender, "def") : statOf(ctx, defender, "wis");
   const levelFactor = 1 + attacker.level / 10;
   // Hitting several foes at once costs some power per target.
-  const foes = ctx.combatants.filter((c) => c.side !== attacker.side && c.active && c.hp > 0).length;
+  // Fixed per action (targetCount), so knocking out one target doesn't power up the rest.
+  const foes = targetCount ?? ctx.combatants.filter((c) => c.side !== attacker.side && c.active && c.hp > 0).length;
   const spread = skill.target === "all-enemies" && foes > 1 ? 0.75 : 1;
   return skill.power * (a / (a + d)) * levelFactor * spread * DAMAGE_SCALE * elementMultiplier(ctx, skill.element, defender).mult;
 }
@@ -146,15 +147,17 @@ function emit(ctx: BattleContext, e: BattleEvent) {
   ctx.log?.push(e);
 }
 
-function applyStatus(ctx: BattleContext, target: Combatant, statusId: string) {
+export function applyStatus(ctx: BattleContext, target: Combatant, statusId: string, selfApplied: boolean) {
   if (target.immune.has(statusId)) {
     emit(ctx, { t: "status-blocked", target: target.key, status: statusId });
     return;
   }
   const def = ctx.content.statuses.get(statusId)!;
   const existing = target.statuses.find((s) => s.id === statusId);
-  if (existing) existing.turnsLeft = def.durationTurns;
-  else target.statuses.push({ id: statusId, turnsLeft: def.durationTurns });
+  if (existing) {
+    existing.turnsLeft = def.durationTurns;
+    existing.fresh = selfApplied;
+  } else target.statuses.push({ id: statusId, turnsLeft: def.durationTurns, fresh: selfApplied });
   emit(ctx, { t: "status", target: target.key, status: statusId, name: def.name });
 }
 
@@ -197,7 +200,7 @@ function useSkill(ctx: BattleContext, actor: Combatant, skill: Skill, targets: C
       const { effect } = elementMultiplier(ctx, skill.element, target);
       const crit = effect !== "none" && ctx.rng.chance(CRIT_CHANCE);
       const variance = 0.9 + ctx.rng.next() * 0.2;
-      let amount = expectedDamage(ctx, actor, skill, target) * variance * (crit ? CRIT_MULT : 1);
+      let amount = expectedDamage(ctx, actor, skill, target, targets.length) * variance * (crit ? CRIT_MULT : 1);
       amount = effect === "none" ? 0 : Math.max(1, Math.round(amount));
       dealDamage(ctx, target, amount, crit, effect);
     } else if (skill.kind === "heal") {
@@ -205,7 +208,10 @@ function useSkill(ctx: BattleContext, actor: Combatant, skill: Skill, targets: C
       target.hp += amount;
       emit(ctx, { t: "heal", target: target.key, amount, hp: target.hp });
     }
-    if (skill.status && target.hp > 0 && ctx.rng.chance(skill.status.chance)) applyStatus(ctx, target, skill.status.id);
+    const damaging = skill.kind === "attack" || skill.kind === "magic";
+    // A hit that has no effect can't carry a status either.
+    if (damaging && elementMultiplier(ctx, skill.element, target).mult === 0) continue;
+    if (skill.status && target.hp > 0 && ctx.rng.chance(skill.status.chance)) applyStatus(ctx, target, skill.status.id, target === actor);
   }
 }
 
@@ -246,6 +252,16 @@ function sideAlive(ctx: BattleContext, side: Side) {
   return ctx.combatants.some((c) => c.side === side && c.hp > 0);
 }
 
+/** Statuses count down at the end of the holder's own turn, so a duration means that many of its turns. */
+export function tickStatuses(ctx: BattleContext, c: Combatant) {
+  for (const s of c.statuses) {
+    if (s.fresh) s.fresh = false;
+    else s.turnsLeft--;
+  }
+  for (const s of c.statuses) if (s.turnsLeft <= 0) emit(ctx, { t: "status-end", target: c.key, status: s.id });
+  c.statuses = c.statuses.filter((s) => s.turnsLeft > 0);
+}
+
 function endOfRound(ctx: BattleContext) {
   for (const c of ctx.combatants) {
     if (!c.active || c.hp <= 0) continue;
@@ -273,9 +289,6 @@ function endOfRound(ctx: BattleContext) {
       c.mp = Math.min(c.maxMp, c.mp + Math.max(1, Math.round(c.maxMp * c.regen.mp)));
       emit(ctx, { t: "mp", target: c.key, mp: c.mp });
     }
-    for (const s of c.statuses) s.turnsLeft--;
-    for (const s of c.statuses) if (s.turnsLeft <= 0) emit(ctx, { t: "status-end", target: c.key, status: s.id });
-    c.statuses = c.statuses.filter((s) => s.turnsLeft > 0);
   }
 }
 
@@ -334,10 +347,12 @@ export function runBattle(content: ContentIndex, input: BattleInput): BattleResu
       );
       if (skipped) {
         emit(ctx, { t: "skip", actor: actor.key, status: skipped.id });
+        tickStatuses(ctx, actor);
         continue;
       }
       const { skill, target } = chooseAction(ctx, actor);
       useSkill(ctx, actor, skill, resolveTargets(ctx, actor, skill, target));
+      if (actor.hp > 0) tickStatuses(ctx, actor);
       // Replace fallen monsters immediately so the next actor has targets.
       fillActiveSlots(ctx, 0, activeSlots);
       fillActiveSlots(ctx, 1, activeSlots);
