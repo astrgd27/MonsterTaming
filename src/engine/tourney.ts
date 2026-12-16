@@ -5,7 +5,6 @@ import type { BattleResult, Tactic } from "./battle/types";
 import { grantXp, xpValue, type LevelUp } from "./leveling";
 import { Rng } from "./rng";
 import { addFeed, findMonster, toMember, type GameState } from "./state";
-import { busyUids } from "./world";
 
 export type TourneyStatus = "locked" | "open" | "cleared";
 
@@ -35,11 +34,10 @@ export function teamProblem(state: GameState, content: ContentIndex, t: Tourney,
   if (uids.length === 0) return "Pick at least one monster.";
   if (uids.length > t.teamSize) return `This tourney allows ${t.teamSize} monsters.`;
   if (new Set(uids).size !== uids.length) return "Each monster can only enter once.";
-  const busy = busyUids(state);
+  // Party members may enter: a tourney resolves instantly, then they go back to their area.
   for (const uid of uids) {
     const m = state.roster.find((r) => r.uid === uid);
     if (!m) return "Unknown monster.";
-    if (busy.has(uid)) return "Recall monsters from their party before entering.";
     const size = content.species.get(m.species)?.size;
     if (t.rules.includes("Tiny monsters only") && size !== "tiny") return "Only tiny monsters may enter.";
   }

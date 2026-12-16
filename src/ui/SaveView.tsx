@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { exportSave, importSave } from "../engine/save/codec";
-import type { useGame } from "./useGame";
+import type { Game } from "./useGame";
 
-export function SaveView({ game }: { game: ReturnType<typeof useGame> }) {
+export function SaveView({ game }: { game: Game }) {
   const [text, setText] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   if (!game.state) return null;

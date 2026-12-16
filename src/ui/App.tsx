@@ -1,11 +1,16 @@
 import { useState } from "react";
 import { useGame } from "./useGame";
 import { RanchView } from "./RanchView";
+import { AreasView } from "./AreasView";
+import { FusionView } from "./FusionView";
+import { TourneyView } from "./TourneyView";
 import { FieldGuideView } from "./FieldGuideView";
-import { SaveView } from "./SaveView";
 import { BattleLabView } from "./BattleLabView";
+import { SaveView } from "./SaveView";
+import { CheckInModal } from "./CheckInModal";
+import { fusionUnlocked } from "../engine/fusion";
 
-type Tab = "ranch" | "guide" | "lab" | "save";
+type Tab = "ranch" | "areas" | "fusion" | "tourneys" | "guide" | "lab" | "save";
 
 export function App() {
   const game = useGame();
@@ -14,6 +19,16 @@ export function App() {
   if (game.error) return <main className="app"><p className="error">Could not load your save: {game.error}</p></main>;
   if (!game.state) return <main className="app"><p>Loading…</p></main>;
 
+  const tabs: [Tab, string][] = [
+    ["ranch", "Ranch"],
+    ["areas", "Areas"],
+    ["fusion", fusionUnlocked(game.state) ? "Fusion" : "Fusion 🔒"],
+    ["tourneys", "Tourneys"],
+    ["guide", "Field Guide"],
+    ["lab", "Battle Lab (dev)"],
+    ["save", "Save"],
+  ];
+
   return (
     <main className="app">
       <header className="topbar">
@@ -21,15 +36,19 @@ export function App() {
         <span className="gold">💰 {game.state.gold}</span>
       </header>
       <nav className="tabs">
-        <button className={tab === "ranch" ? "active" : ""} onClick={() => setTab("ranch")}>Ranch</button>
-        <button className={tab === "guide" ? "active" : ""} onClick={() => setTab("guide")}>Field Guide (dev)</button>
-        <button className={tab === "lab" ? "active" : ""} onClick={() => setTab("lab")}>Battle Lab (dev)</button>
-        <button className={tab === "save" ? "active" : ""} onClick={() => setTab("save")}>Save</button>
+        {tabs.map(([id, label]) => (
+          <button key={id} className={tab === id ? "active" : ""} onClick={() => { setTab(id); game.setNotice(null); }}>{label}</button>
+        ))}
       </nav>
-      {tab === "ranch" && <RanchView state={game.state} />}
-      {tab === "guide" && <FieldGuideView />}
+      {game.notice && <p className="error notice" onClick={() => game.setNotice(null)}>{game.notice}</p>}
+      {tab === "ranch" && <RanchView game={game} />}
+      {tab === "areas" && <AreasView game={game} />}
+      {tab === "fusion" && <FusionView game={game} />}
+      {tab === "tourneys" && <TourneyView game={game} />}
+      {tab === "guide" && <FieldGuideView discovered={game.state.discovered} />}
       {tab === "lab" && <BattleLabView />}
       {tab === "save" && <SaveView game={game} />}
+      {game.checkIn && <CheckInModal summary={game.checkIn} onClose={game.dismissCheckIn} />}
     </main>
   );
 }

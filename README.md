@@ -2,7 +2,7 @@
 
 A browser idle monster-taming game. You scout, tame, raise, fuse and gear monsters drawn from small everyday American life (soda pop, junk drawers, backyards, corner stores), then enter tourney gauntlets by hand where your team fights on its own with no healing between battles.
 
-Status: **Phase 1 (battle core)**. The content pipeline, saves and the automatic battle simulator exist; scouting, taming and the first tourney come next.
+Status: **Phase 2 (League 1 playable)**. Station parties in areas to train and recruit (online and offline), level up, fuse same-family monsters, equip gear and clear the Backyard Brawl. Raising and eggs come next.
 
 ## Running it
 
@@ -13,6 +13,7 @@ npm test           # unit tests, including full content validation
 npm run typecheck
 npm run build      # static build in dist/, runs from any path
 npm run balance    # headless balance report (npm run balance -- <level> <seeds>)
+npm run pacing     # bot playthroughs: minutes to clear each main tourney
 ```
 
 ## Layout
@@ -27,9 +28,15 @@ npm run balance    # headless balance report (npm run balance -- <level> <seeds>
 | `src/engine/stats.ts` | Stat formula (base + growth, potentials, temperament, plus level) |
 | `src/engine/battle/` | Auto-battle simulator (`sim.ts`), monster AI and tactics (`ai.ts`), event types |
 | `src/engine/balance.ts` | Headless balance runner used by `npm run balance` and tests |
+| `src/engine/world.ts` | Areas, idle parties, encounters, taming, offline catch-up |
+| `src/engine/leveling.ts` | XP curve, level-ups, learning skills |
+| `src/engine/fusion.ts` | Same-family fusion, recipes, plus levels, inheritance |
+| `src/engine/gear.ts` | Gear slot |
+| `src/engine/tourney.ts` | Manual tourney gauntlets with HP carry-over and unlocks |
+| `src/engine/sim/playthrough.ts` | Pacing bot used by `npm run pacing` and tests |
 | `src/engine/save/` | Save versioning, migrations, export/import strings |
 | `src/platform/storage.ts` | IndexedDB save store with localStorage fallback |
-| `src/ui/` | React screens: Ranch, Field Guide (dev content viewer), Battle Lab (dev replay), Save |
+| `src/ui/` | React screens: Ranch, Areas, Fusion, Tourneys, Field Guide, Battle Lab (dev), Save, check-in summary |
 | `tests/` | Vitest suites |
 
 The engine never imports UI code, so the same logic can run in tests and in a headless balance simulator later.

@@ -1,0 +1,30 @@
+import { content } from "../content";
+import type { ProgressSummary } from "../engine/world";
+
+function duration(ms: number) {
+  const m = Math.round(ms / 60_000);
+  return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`;
+}
+
+/** "While you were away" summary shown after offline progress. */
+export function CheckInModal({ summary, onClose }: { summary: ProgressSummary; onClose: () => void }) {
+  const items = Object.entries(summary.items);
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <h2>While you were away ({duration(summary.to - summary.from)})</h2>
+        <ul>
+          <li>Your parties fought {summary.battles} battles and won {summary.wins}.</li>
+          <li>Earned {summary.gold} gold.</li>
+          {summary.levelUps.length > 0 && <li>{summary.levelUps.length} level-ups.</li>}
+          {items.length > 0 && <li>Found {items.map(([id, n]) => `${content.items.get(id)?.name ?? id} × ${n}`).join(", ")}.</li>}
+          {summary.recruits.length > 0 && (
+            <li>New recruits: {summary.recruits.map((r) => content.species.get(r.species)?.name ?? r.species).join(", ")}.</li>
+          )}
+          {summary.released.length > 0 && <li>{summary.released.length} wild monsters wanted to join but the barn was full.</li>}
+        </ul>
+        <button className="active" onClick={onClose}>Back to the ranch</button>
+      </div>
+    </div>
+  );
+}

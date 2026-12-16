@@ -1,0 +1,99 @@
+import { useState } from "react";
+import { content } from "../content";
+import { TACTICS, type Tactic } from "../engine/battle/types";
+import { runTourney, teamProblem, tourneyStatus, type TourneyRun } from "../engine/tourney";
+import { busyUids } from "../engine/world";
+import { BattleReplay } from "./BattleReplay";
+import { MonsterPicker } from "./MonsterPicker";
+import type { Game } from "./useGame";
+
+export function TourneyView({ game }: { game: Game }) {
+  const state = game.state!;
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [team, setTeam] = useState<string[]>([]);
+  const [tactic, setTactic] = useState<Tactic>("balanced");
+  const [run, setRun] = useState<TourneyRun | null>(null);
+  const [watching, setWatching] = useState(0);
+  const busy = busyUids(state);
+  const t = chosen ? content.tourneys.get(chosen) : undefined;
+  const problem = t ? teamProblem(state, content, t, team) : null;
+
+  return (
+    <section>
+      <h2>Tourneys</h2>
+      <p className="hint">Tourneys are always entered by hand. Your team fights every round back to back with no healing in between.</p>
+      <div className="grid wide">
+        {content.bundle.tourneys.map((tt) => {
+          const status = tourneyStatus(state, tt);
+          return (
+            <article key={tt.id} className={`card ${status === "locked" ? "locked" : ""} ${chosen === tt.id ? "selected" : ""}`}>
+              <div className="card-body">
+                <h3>{tt.name} <span className="hint">· {tt.track === "main" ? `League ${tt.league}, tier ${tt.tier}` : "Side cup"}</span></h3>
+                <p className="meta">
+                  {tt.fights.length} fights · team of {tt.teamSize}
+                  {tt.rules.length ? ` · ${tt.rules.join(", ")}` : ""}
+                </p>
+                <p className="meta">Rewards: {tt.grants.map((g) => content.unlocks.get(g)?.name ?? g).join(", ") || "gold"}</p>
+                {status === "locked" && <p className="hint">🔒 Needs {content.unlocks.get(tt.requires!)?.name}.</p>}
+                {status === "cleared" && <p className="hint">🏆 Cleared. You can re-enter for gold.</p>}
+                {status !== "locked" && (
+                  <button onClick={() => { setChosen(tt.id); setRun(null); setTeam([]); }}>{chosen === tt.id ? "Selected" : "Choose"}</button>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {t && !run && (
+        <div className="panel">
+          <h3>Enter {t.name}</h3>
+          <MonsterPicker monsters={state.roster} selected={team} max={t.teamSize} onChange={setTeam} />
+          {busy.size > 0 && <p className="hint">Monsters out with a party can enter too. They head back to their area afterward.</p>}
+          <div className="row">
+            <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)}>
+              {TACTICS.map((x) => <option key={x} value={x}>Tactic: {x}</option>)}
+            </select>
+            <button
+              className="active"
+              disabled={!!problem}
+              onClick={() => {
+                const r = game.act((s, now) => {
+                  const out = runTourney(s, content, t.id, team, now, tactic);
+                  return { state: out.state, result: out.run };
+                });
+                if (r) {
+                  setRun(r);
+                  setWatching(0);
+                }
+              }}
+            >
+              Enter tourney
+            </button>
+            {problem && team.length > 0 && <span className="error">{problem}</span>}
+          </div>
+        </div>
+      )}
+
+      {t && run && (
+        <div className="panel">
+          <h3>{run.won ? `🏆 You won ${t.name}!` : `Your team fell in ${t.name}.`}</h3>
+          <p className="meta">
+            +{run.gold} gold
+            {run.granted.length > 0 && ` · Unlocked: ${run.granted.map((g) => content.unlocks.get(g)?.name ?? g).join(", ")}`}
+            {run.levelUps.length > 0 && ` · ${run.levelUps.length} level-up${run.levelUps.length > 1 ? "s" : ""}`}
+          </p>
+          <div className="row small">
+            {run.fights.map((f, i) => (
+              <button key={i} className={watching === i ? "active" : ""} onClick={() => setWatching(i)}>
+                {i + 1}. {f.name} {f.result.winner === 0 ? "✅" : "❌"}
+              </button>
+            ))}
+            <button onClick={() => setRun(null)}>Done</button>
+          </div>
+          <BattleReplay key={watching} result={run.fights[watching]!.result} teamNames={["You", run.fights[watching]!.name]} />
+        </div>
+      )}
+    </section>
+  );
+}

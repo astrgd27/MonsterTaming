@@ -53,11 +53,9 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
       .sort((a, b) => power(content, s, b.uid) - power(content, s, a.uid))
       .slice(0, next.teamSize)
       .map((m) => m.uid);
-    const parties = s.parties;
-    s = { ...s, parties: [] };
     attempts[next.id] = (attempts[next.id] ?? 0) + 1;
     const { state, run } = runTourney(s, content, next.id, team, now);
-    s = { ...state, parties };
+    s = state;
     if (run.won) clearedAt[next.id] = (now - start) / 60_000;
     reassign();
   }
