@@ -83,7 +83,8 @@ describe("runBattle", () => {
     expect(elementMultiplier(ctx, "spark", target("pretzel-knot")).effect).toBe("none"); // Spark vs Dirt
     expect(elementMultiplier(ctx, "dirt", target("batt-ree")).mult).toBe(1.5); // Dirt vs Spark
     expect(elementMultiplier(ctx, "heat", target("sprinkler-squid")).mult).toBe(0.75); // Splash resists Heat
-    expect(elementMultiplier(ctx, "fizz", target("vendroid")).mult).toBe(1.5); // Fizz vs Fizz/Metal: strong vs Metal, neutral vs Fizz
+    expect(elementMultiplier(ctx, "spark", target("fizzlet")).mult).toBe(1.5); // Spark vs Fizz
+    expect(elementMultiplier(ctx, "dirt", target("measurepede")).mult).toBe(1.5 * 1.5); // Dirt vs Metal/Spark
     expect(elementMultiplier(ctx, "none", target("fizzlet")).mult).toBe(1);
   });
 
