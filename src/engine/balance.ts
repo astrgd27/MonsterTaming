@@ -2,6 +2,7 @@ import type { ContentIndex } from "./data/load";
 import type { Rank } from "./data/schema";
 import { runBattle } from "./battle/sim";
 import type { Tactic } from "./battle/types";
+import { Rng } from "./rng";
 
 export interface SpeciesRecord {
   species: string;
@@ -18,7 +19,7 @@ export interface BalanceReport {
   avgRounds: number;
   /** Side 0's win rate with identical teams. Should be close to 0.5. */
   sideBias: number;
-  /** 1v1 records against every other species of the same rank. */
+  /** Records of random same-rank 3v3 teams each species was on. */
   byRank: Record<string, SpeciesRecord[]>;
   /** Species whose same-rank win rate is above the threshold. */
   outliers: SpeciesRecord[];
@@ -32,8 +33,8 @@ export interface BalanceOptions {
 }
 
 /**
- * Headless balance check: every species fights every other species of the same
- * rank 1v1, both sides, many seeds. Also measures first-side bias with mirror matches.
+ * Headless balance check: random same-rank 3v3 teams fight; each species is scored by
+ * its teams' win rate. Also measures first-side bias with mirror matches.
  */
 export function runBalance(content: ContentIndex, opts: BalanceOptions = {}): BalanceReport {
   const level = opts.level ?? 10;
@@ -47,31 +48,37 @@ export function runBalance(content: ContentIndex, opts: BalanceOptions = {}): Ba
   for (const s of content.bundle.species) groups.set(s.rank, [...(groups.get(s.rank) ?? []), s.id]);
 
   const byRank: Record<string, SpeciesRecord[]> = {};
+  const rng = Rng.fromSeed(`balance-${level}`);
   for (const [rank, ids] of groups) {
     const rec = new Map(ids.map((id) => [id, { species: id, rank: rank as Rank, wins: 0, losses: 0, draws: 0, winRate: 0 }]));
-    for (let i = 0; i < ids.length; i++) {
-      for (let j = i + 1; j < ids.length; j++) {
-        for (let s = 0; s < seeds; s++) {
-          // Alternate sides so first-side bias cancels out.
-          const flip = s % 2 === 1;
-          const a = ids[flip ? j : i]!;
-          const b = ids[flip ? i : j]!;
-          const r = runBattle(content, {
-            seed: `bal-${a}-${b}-${s}`,
-            log: false,
-            teams: [
-              { name: a, tactic, members: [{ species: a, level }] },
-              { name: b, tactic, members: [{ species: b, level }] },
-            ],
-          });
-          battles++;
-          totalRounds += r.rounds;
-          const ra = rec.get(a)!;
-          const rb = rec.get(b)!;
-          if (r.winner === 0) (ra.wins++, rb.losses++);
-          else if (r.winner === 1) (rb.wins++, ra.losses++);
-          else (ra.draws++, rb.draws++);
-        }
+    const size = Math.min(3, ids.length);
+    // Random same-rank teams fight each other; a species' record is its teams' record.
+    // Teams of 3 smooth out single element matchups, which is how the game is played.
+    const games = ids.length * seeds * 2;
+    for (let g = 0; g < games; g++) {
+      const a = sample(rng, ids, size);
+      const b = sample(rng, ids, size);
+      const r = runBattle(content, {
+        seed: `bal-${rank}-${g}`,
+        log: false,
+        teams: [
+          { name: "A", tactic, members: a.map((species) => ({ species, level })) },
+          { name: "B", tactic, members: b.map((species) => ({ species, level })) },
+        ],
+      });
+      battles++;
+      totalRounds += r.rounds;
+      for (const id of a) {
+        const x = rec.get(id)!;
+        if (r.winner === 0) x.wins++;
+        else if (r.winner === 1) x.losses++;
+        else x.draws++;
+      }
+      for (const id of b) {
+        const x = rec.get(id)!;
+        if (r.winner === 1) x.wins++;
+        else if (r.winner === 0) x.losses++;
+        else x.draws++;
       }
     }
     const list = [...rec.values()];
@@ -102,6 +109,13 @@ export function runBalance(content: ContentIndex, opts: BalanceOptions = {}): Ba
     .flat()
     .filter((r) => r.winRate > threshold && (groups.get(r.rank)?.length ?? 0) > 2);
   return { level, battles, avgRounds: totalRounds / battles, sideBias: decided ? side0 / decided : 0.5, byRank, outliers };
+}
+
+function sample(rng: Rng, ids: string[], n: number): string[] {
+  const pool = [...ids];
+  const out: string[] = [];
+  while (out.length < n && pool.length) out.push(pool.splice(rng.int(0, pool.length - 1), 1)[0]!);
+  return out;
 }
 
 export function formatBalanceReport(r: BalanceReport): string {

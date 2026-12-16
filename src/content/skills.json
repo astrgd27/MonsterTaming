@@ -261,5 +261,129 @@
     "power": 50,
     "mpCost": 3,
     "description": "A small, steady beam right in the eyes."
+  },
+  {
+    "id": "grass-clipping",
+    "name": "Grass Clipping",
+    "element": "leaf",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 1,
+    "description": "Freshly mowed and flung."
+  },
+  {
+    "id": "leaf-blower",
+    "name": "Leaf Blower",
+    "element": "gust",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 32,
+    "mpCost": 6,
+    "description": "Loud, early, and blows everything around."
+  },
+  {
+    "id": "wind-chime",
+    "name": "Wind Chime",
+    "element": "gust",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 3,
+    "description": "A pretty sound with a sharp edge."
+  },
+  {
+    "id": "sizzle-slam",
+    "name": "Sizzle Slam",
+    "element": "heat",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "Straight off the grill."
+  },
+  {
+    "id": "bottle-rocket",
+    "name": "Bottle Rocket",
+    "element": "fizz",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "Shaken, uncapped, launched."
+  },
+  {
+    "id": "static-slap",
+    "name": "Static Slap",
+    "element": "spark",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 1,
+    "description": "Shuffled across the carpet first."
+  },
+  {
+    "id": "soda-geyser",
+    "name": "Soda Geyser",
+    "element": "fizz",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 75,
+    "mpCost": 8,
+    "description": "The mint-in-the-bottle trick, weaponized."
+  },
+  {
+    "id": "kiddie-wave",
+    "name": "Kiddie Wave",
+    "element": "splash",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 45,
+    "mpCost": 9,
+    "description": "Someone did a cannonball."
+  },
+  {
+    "id": "junk-avalanche",
+    "name": "Junk Avalanche",
+    "element": "metal",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 40,
+    "mpCost": 8,
+    "description": "The drawer finally gives way."
+  },
+  {
+    "id": "cheddar-charge",
+    "name": "Cheddar Charge",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 75,
+    "mpCost": 6,
+    "description": "A full wheel of cheese at top speed."
+  },
+  {
+    "id": "key-jangle",
+    "name": "Key Jangle",
+    "element": "metal",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "dazed",
+      "chance": 0.4
+    },
+    "description": "Which one opens what? Nobody knows."
+  },
+  {
+    "id": "wish-breeze",
+    "name": "Wish Breeze",
+    "element": "gust",
+    "kind": "heal",
+    "target": "ally",
+    "power": 40,
+    "mpCost": 5,
+    "description": "Blow on a dandelion and make a wish."
   }
 ]

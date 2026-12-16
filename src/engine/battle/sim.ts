@@ -14,7 +14,6 @@ const STRONG_MULT = 1.5;
 const RESISTED_MULT = 0.75;
 /** Tunes how many hits a fight lasts. ~4-6 even hits to knock out a same-level foe. */
 const DAMAGE_SCALE = 0.4;
-const HEAL_SCALE = 0.5;
 
 /** Used when a monster has no MP for any of its skills. */
 export const SCUFFLE: Skill = {
@@ -138,8 +137,13 @@ export function expectedDamage(ctx: BattleContext, attacker: Combatant, skill: S
   return skill.power * (a / (a + d)) * levelFactor * spread * DAMAGE_SCALE * elementMultiplier(ctx, skill.element, defender).mult;
 }
 
-export function healAmount(ctx: BattleContext, healer: Combatant, skill: Skill): number {
-  return skill.power * (1 + statOf(ctx, healer, "wis") / 40) * (1 + healer.level / 20) * HEAL_SCALE;
+/**
+ * Healing restores a share of the target's max HP: `power`% scaled 0.8x-1.2x by the
+ * healer's Wisdom relative to its level, so heals stay useful but never trivialize fights.
+ */
+export function healAmount(ctx: BattleContext, healer: Combatant, skill: Skill, target: Combatant): number {
+  const wisFactor = 0.8 + 0.4 * Math.min(1, statOf(ctx, healer, "wis") / (10 + healer.level * 2.5));
+  return target.maxHp * (skill.power / 100) * wisFactor;
 }
 
 function emit(ctx: BattleContext, e: BattleEvent) {
@@ -201,7 +205,7 @@ function useSkill(ctx: BattleContext, actor: Combatant, skill: Skill, targets: C
       amount = effect === "none" ? 0 : Math.max(1, Math.round(amount));
       dealDamage(ctx, target, amount, crit, effect);
     } else if (skill.kind === "heal") {
-      const amount = Math.min(target.maxHp - target.hp, Math.round(healAmount(ctx, actor, skill)));
+      const amount = Math.min(target.maxHp - target.hp, Math.round(healAmount(ctx, actor, skill, target)));
       target.hp += amount;
       emit(ctx, { t: "heal", target: target.key, amount, hp: target.hp });
     }
