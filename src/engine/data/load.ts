@@ -104,12 +104,23 @@ export function loadContent(raw: unknown): ContentIndex {
       if (enc.levels[0] > enc.levels[1]) problems.push(`${w}: ${enc.species} level range is backwards`);
     }
     a.drops.forEach((d) => ref(idx.items, "item", d.item, w));
+    a.den.forEach((d) => ref(idx.items, "item", d.item, w));
+  }
+  for (const it of b.items) {
+    const w = `item ${it.id}`;
+    if (it.kind === "egg" && !it.egg) problems.push(`${w}: egg items need an egg pool`);
+    if (it.kind !== "egg" && it.egg) problems.push(`${w}: only egg items can have an egg pool`);
+    if (it.kind === "food" && !it.food) problems.push(`${w}: food items need care effects`);
+    if (it.kind === "gear" && !it.gear) problems.push(`${w}: gear items need stats`);
+    it.egg?.pool.forEach((p) => ref(idx.species, "species", p.species, w));
   }
   for (const t of b.tourneys) {
     const w = `tourney ${t.id}`;
     ref(idx.unlocks, "unlock", t.requires, w);
     t.grants.forEach((g) => ref(idx.unlocks, "unlock", g, w));
     t.fights.forEach((f) => f.team.forEach((m) => ref(idx.species, "species", m.species, `${w} / ${f.name}`)));
+    t.items.forEach((i) => ref(idx.items, "item", i.item, w));
+    t.restrict?.families?.forEach((f) => ref(idx.families, "family", f, w));
   }
   for (const r of b.recipes) {
     const w = `recipe ${r.id}`;

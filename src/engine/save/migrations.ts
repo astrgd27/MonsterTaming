@@ -3,7 +3,7 @@
  * a migration from the previous version. Migrations must be pure and never throw
  * on valid old saves. Every version gets a fixture test in tests/save.test.ts.
  */
-export const CURRENT_SAVE_VERSION = 2;
+export const CURRENT_SAVE_VERSION = 3;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySave = Record<string, any>;
@@ -18,6 +18,22 @@ export const MIGRATIONS: Record<number, Migration> = {
     parties: [],
     discovered: [...new Set((s.roster ?? []).map((m: { species: string }) => m.species))],
     feed: [],
+  }),
+  // Phase 3: care, evolution, eggs and ranch buildings.
+  2: (s) => ({
+    ...s,
+    version: 3,
+    roster: (s.roster ?? []).map((m: AnySave) => ({
+      ...m,
+      care: { food: 50, mood: 50, discipline: 50, fitness: 50, ...(m.care ?? {}) },
+      battlesWon: m.battlesWon ?? 0,
+      holdEvolution: m.holdEvolution ?? false,
+      cooldowns: { play: 0, train: 0, ...(m.cooldowns ?? {}) },
+    })),
+    settings: { battleSpeed: 1, ...(s.settings ?? {}), autoFeed: s.settings?.autoFeed ?? true },
+    careTickAt: (s.lastSeenAt ?? 0) + 60 * 60 * 1000,
+    buildings: { barn: 0, incubator: 0, kitchen: 0, ...(s.buildings ?? {}) },
+    incubator: s.incubator ?? [],
   }),
 };
 

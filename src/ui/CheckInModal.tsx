@@ -14,13 +14,23 @@ export function CheckInModal({ summary, onClose }: { summary: ProgressSummary; o
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <h2>While you were away ({duration(summary.to - summary.from)})</h2>
         <ul>
-          <li>Your parties fought {summary.battles} battles and won {summary.wins}.</li>
-          <li>Earned {summary.gold} gold.</li>
+          {summary.battles > 0 && <li>Your parties fought {summary.battles} battles and won {summary.wins}.</li>}
+          {summary.gold > 0 && <li>Earned {summary.gold} gold.</li>}
           {summary.levelUps.length > 0 && <li>{summary.levelUps.length} level-ups.</li>}
           {items.length > 0 && <li>Found {items.map(([id, n]) => `${content.items.get(id)?.name ?? id} × ${n}`).join(", ")}.</li>}
           {summary.recruits.length > 0 && (
             <li>New recruits: {summary.recruits.map((r) => content.species.get(r.species)?.name ?? r.species).join(", ")}.</li>
           )}
+          {summary.hatched.length > 0 && (
+            <li>Hatched: {summary.hatched.map((h) => content.species.get(h.species)?.name ?? h.species).join(", ")}.</li>
+          )}
+          {summary.evolutions.length > 0 && (
+            <li>
+              Evolved:{" "}
+              {summary.evolutions.map((e) => `${content.species.get(e.from)?.name ?? e.from} → ${content.species.get(e.to)?.name ?? e.to}`).join(", ")}.
+            </li>
+          )}
+          {summary.autoFed > 0 && <li>Hungry monsters ate {summary.autoFed} Ranch Kibble from the bag.</li>}
           {summary.released.length > 0 && <li>{summary.released.length} wild monsters wanted to join but the barn was full.</li>}
         </ul>
         <button className="active" onClick={onClose}>Back to the ranch</button>

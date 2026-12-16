@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { content } from "../content";
 import { computeStats } from "../engine/stats";
+import { describeCondition } from "../engine/evolution";
 import { MonsterCard } from "./MonsterCard";
 
 const AVERAGE = { level: 1, plus: 0, temperament: "steady" as const, potentials: { hp: 15, mp: 15, atk: 15, def: 15, wis: 15, agi: 15 } };
@@ -42,7 +43,12 @@ export function FieldGuideView({ discovered }: { discovered: string[] }) {
           <MonsterCard key={sp.id} species={sp} subtitle={sp.tone} stats={computeStats(sp, AVERAGE)}>
             <p className="flavor">{sp.flavor}</p>
             {sp.evolutions.length > 0 && (
-              <p className="meta">Evolves into: {sp.evolutions.map((e) => content.species.get(e.to)?.name).join(" or ")}</p>
+              <p className="meta">
+                Evolves into:{" "}
+                {sp.evolutions
+                  .map((e) => `${discovered.includes(e.to) || showAll ? content.species.get(e.to)?.name : "???"} (${e.conditions.map((c) => describeCondition(content, c)).join(", ")})`)
+                  .join(" or ")}
+              </p>
             )}
           </MonsterCard>
         ))}

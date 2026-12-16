@@ -30,6 +30,25 @@ export interface MonsterInstance {
   gear: string | null;
   locked: boolean;
   bornAt: number;
+  /** Battles won (idle and tourney), for "wins" evolution conditions. */
+  battlesWon: number;
+  /** Like an everstone: when set, this monster never evolves. */
+  holdEvolution: boolean;
+  /** When Play and Train are next available (ms since epoch). */
+  cooldowns: { play: number; train: number };
+}
+
+export interface Buildings {
+  barn: number;
+  incubator: number;
+  kitchen: number;
+}
+
+/** An egg warming in the incubator. */
+export interface IncubatorSlot {
+  egg: string;
+  placedAt: number;
+  hatchAt: number;
 }
 
 /** A team stationed in an area. It battles wild monsters on a timer, online or offline. */
@@ -65,7 +84,11 @@ export interface GameState {
   discovered: string[];
   /** Recent happenings shown on the ranch. Newest first, capped. */
   feed: FeedEntry[];
-  settings: { battleSpeed: number };
+  settings: { battleSpeed: number; autoFeed: boolean };
+  /** Next hourly care tick (decay, auto-feed, evolution checks). */
+  careTickAt: number;
+  buildings: Buildings;
+  incubator: IncubatorSlot[];
 }
 
 export const STARTER_SPECIES = "fizzlet";
@@ -91,13 +114,16 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
     gear: null,
     locked: false,
     bornAt: now,
+    battlesWon: 0,
+    holdEvolution: false,
+    cooldowns: { play: 0, train: 0 },
   };
 }
 
 export function createNewGame(content: ContentIndex, seed: string | number, now: number): GameState {
   const rng = Rng.fromSeed(seed);
   const state: GameState = {
-    version: 2,
+    version: 3,
     createdAt: now,
     lastSeenAt: now,
     rng: rng.state(),
@@ -110,7 +136,10 @@ export function createNewGame(content: ContentIndex, seed: string | number, now:
     parties: [],
     discovered: [],
     feed: [],
-    settings: { battleSpeed: 1 },
+    settings: { battleSpeed: 1, autoFeed: true },
+    careTickAt: now + 60 * 60 * 1000,
+    buildings: { barn: 0, incubator: 0, kitchen: 0 },
+    incubator: [],
   };
   const starter = createMonster(state, content, STARTER_SPECIES, STARTER_LEVEL, rng, now);
   starter.locked = true;
@@ -121,7 +150,6 @@ export function createNewGame(content: ContentIndex, seed: string | number, now:
 }
 
 export const FEED_LIMIT = 60;
-export const ROSTER_LIMIT = 30;
 
 export function addFeed(state: GameState, at: number, text: string) {
   state.feed.unshift({ at, text });
@@ -143,9 +171,29 @@ export function displayName(content: ContentIndex, m: MonsterInstance): string {
   return m.nickname ?? content.species.get(m.species)?.name ?? m.species;
 }
 
-/** The battle line-up entry for an owned monster. */
-export function toMember(m: MonsterInstance) {
+/** Average of the four care stats. */
+export function careAverage(c: CareStats): number {
+  return (c.food + c.mood + c.discipline + c.fitness) / 4;
+}
+
+export const WELL_CARED_AVG = 70;
+export const HUNGRY_FOOD = 20;
+
+/** Battle stat multiplier from care: +5% when well cared for, -10% when hungry (hunger wins). */
+export function careMultiplier(c: CareStats): number {
+  if (c.food < HUNGRY_FOOD) return 0.9;
+  if (careAverage(c) >= WELL_CARED_AVG) return 1.05;
+  return 1;
+}
+
+/**
+ * The battle line-up entry for an owned monster. Pass careOn once raising is unlocked so
+ * care affects battle stats.
+ */
+export function toMember(m: MonsterInstance, careOn = false) {
+  const mult = careOn ? careMultiplier(m.care) : 1;
   return {
+    statMult: mult === 1 ? undefined : mult,
     species: m.species,
     level: m.level,
     uid: m.uid,

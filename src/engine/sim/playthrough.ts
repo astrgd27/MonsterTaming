@@ -1,4 +1,9 @@
 import type { ContentIndex } from "../data/load";
+import { BUILDINGS, buildingCost, buildingsUnlocked, upgradeBuilding } from "../buildings";
+import { careUnlocked, feedMonster, playWith, trainMonster } from "../care";
+import { eggsUnlocked, placeEgg } from "../eggs";
+import { incubatorSlots } from "../buildings";
+import { buyItem, shopOpen } from "../shop";
 import { createNewGame, type GameState } from "../state";
 import { computeStats } from "../stats";
 import { runTourney, tourneyStatus } from "../tourney";
@@ -18,8 +23,8 @@ function power(content: ContentIndex, s: GameState, uid: string) {
 }
 
 /**
- * A simple bot that plays the idle loop: keeps its strongest monsters in parties,
- * tries the next main tourney every 10 minutes, and reports how long each takes.
+ * A simple bot that plays the idle loop: keeps its strongest monsters in parties, tends
+ * them a little (food, play, training, eggs, upgrades), tries the next main tourney every 10 minutes, and reports how long each takes.
  * Used to check pacing targets headlessly.
  */
 export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinutes: number): PlaythroughReport {
@@ -43,10 +48,38 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     }
   };
 
+  /** Light raising: a few care actions for the strongest monsters, food from the Shop, eggs, upgrades. */
+  const tend = () => {
+    if (careUnlocked(s)) {
+      if (shopOpen(s) && (s.inventory.kibble ?? 0) < 10 && s.gold >= 200) s = buyItem(s, content, "kibble", 10);
+      const top = [...s.roster].sort((a, b) => power(content, s, b.uid) - power(content, s, a.uid)).slice(0, 4);
+      for (const m of top) {
+        if (m.care.food < 50 && (s.inventory.kibble ?? 0) > 0) s = feedMonster(s, content, m.uid, "kibble", now);
+        const cur = s.roster.find((r) => r.uid === m.uid)!;
+        if (cur.cooldowns.train <= now && cur.care.food >= 30) s = trainMonster(s, content, m.uid, now);
+        if (cur.cooldowns.play <= now) s = playWith(s, content, m.uid, now);
+      }
+    }
+    if (eggsUnlocked(s)) {
+      for (const [id, n] of Object.entries(s.inventory)) {
+        for (let k = 0; k < n && s.incubator.length < incubatorSlots(s); k++) {
+          if (content.items.get(id)?.egg) s = placeEgg(s, content, id, now);
+        }
+      }
+    }
+    if (buildingsUnlocked(s)) {
+      for (const b of BUILDINGS) {
+        const cost = buildingCost(s, b.id);
+        if (cost !== null && s.gold >= cost * 2) s = upgradeBuilding(s, b.id, now);
+      }
+    }
+  };
+
   reassign();
   for (let minute = 0; minute < maxMinutes; minute += 10) {
     now += 10 * ENCOUNTER_MS;
     s = advance(s, content, now).state;
+    tend();
     const next = main.find((t) => tourneyStatus(s, t) === "open");
     if (!next) break;
     const team = [...s.roster]

@@ -1,7 +1,13 @@
+import { useState } from "react";
 import { content } from "../content";
+import { careUnlocked, toggleAutoFeed } from "../engine/care";
+import { evolutionBranches, evolutionUnlocked } from "../engine/evolution";
+import { careAverage, careMultiplier } from "../engine/state";
+import { IncubatorPanel } from "./IncubatorPanel";
+import { MonsterDetail } from "./MonsterDetail";
 import { gearUnlocked, equipGear } from "../engine/gear";
 import { xpToNext } from "../engine/leveling";
-import { ROSTER_LIMIT } from "../engine/state";
+import { rosterLimit } from "../engine/buildings";
 import { computeStats } from "../engine/stats";
 import { busyUids, releaseMonster, toggleLock } from "../engine/world";
 import { MonsterCard } from "./MonsterCard";
@@ -13,12 +19,16 @@ export function RanchView({ game }: { game: Game }) {
   const gearOn = gearUnlocked(state);
   const gearItems = Object.entries(state.inventory).filter(([id]) => content.items.get(id)?.gear);
   const partyOf = (uid: string) => state.parties.find((p) => p.members.includes(uid));
+  const [detail, setDetail] = useState<string | null>(null);
+  const careOn = careUnlocked(state);
+  const evoOn = evolutionUnlocked(state);
+  const now = Date.now();
 
   return (
     <section>
       <div className="split">
         <div>
-          <h2>Your ranch ({state.roster.length}/{ROSTER_LIMIT})</h2>
+          <h2>Your ranch ({state.roster.length}/{rosterLimit(state)})</h2>
           <div className="grid">
             {state.roster.map((m) => {
               const sp = content.species.get(m.species);
@@ -29,7 +39,19 @@ export function RanchView({ game }: { game: Game }) {
                   <div className="bar xp" title={`${m.xp}/${xpToNext(m.level)} XP`}><div style={{ width: `${(m.xp / xpToNext(m.level)) * 100}%` }} /></div>
                   <p className="meta">Skills: {m.skills.map((s) => content.skills.get(s)?.name ?? s).join(", ")}</p>
                   {party && <p className="meta">📍 Out at {content.areas.get(party.area)?.name}</p>}
+                  {careOn && (
+                    <p className="meta care-chips">
+                      <span title="Food">🍽️ {m.care.food}</span> <span title="Mood">😊 {m.care.mood}</span>{" "}
+                      <span title="Discipline">📏 {m.care.discipline}</span> <span title="Fitness">💪 {m.care.fitness}</span>
+                      {careMultiplier(m.care) < 1 && <span className="status-chip warn">Hungry</span>}
+                      {careMultiplier(m.care) > 1 && <span className="status-chip">Happy</span>}
+                      {evoOn && !m.holdEvolution && evolutionBranches(state, content, m, now).some((b) => b.conditions.filter((c) => !c.met).length === 1) && (
+                        <span className="status-chip" title="One condition away from evolving">✨ Close to evolving</span>
+                      )}
+                    </p>
+                  )}
                   <div className="row small">
+                    <button onClick={() => setDetail(m.uid)}>{careOn ? "Care" : "Details"}</button>
                     <button onClick={() => game.act((s) => toggleLock(s, m.uid))}>{m.locked ? "🔒 Locked" : "🔓 Lock"}</button>
                     {gearOn && (
                       <select value={m.gear ?? ""} onChange={(e) => game.act((s) => equipGear(s, content, m.uid, e.target.value || null))}>
@@ -48,6 +70,15 @@ export function RanchView({ game }: { game: Game }) {
           </div>
         </div>
         <aside>
+          <IncubatorPanel game={game} />
+          {careOn && (
+            <label className="hint auto-feed">
+              <input type="checkbox" checked={state.settings.autoFeed} onChange={() => game.act((s) => toggleAutoFeed(s))} /> Auto-feed: hungry monsters eat Ranch Kibble from the bag ({state.inventory.kibble ?? 0} left)
+            </label>
+          )}
+          {careOn && state.roster.length > 0 && (
+            <p className="hint">Ranch care average: {Math.round(state.roster.reduce((sum, m) => sum + careAverage(m.care), 0) / state.roster.length)}</p>
+          )}
           <h3>Bag</h3>
           {Object.keys(state.inventory).length === 0 && <p className="hint">Empty.</p>}
           <ul className="bag">
@@ -64,6 +95,7 @@ export function RanchView({ game }: { game: Game }) {
           </ul>
         </aside>
       </div>
+      {detail && <MonsterDetail game={game} uid={detail} onClose={() => setDetail(null)} />}
     </section>
   );
 }

@@ -1,0 +1,115 @@
+import { useState } from "react";
+import { content } from "../content";
+import { CARE_KEYS } from "../engine/data/schema";
+import { careUnlocked, feedMonster, playWith, trainMonster } from "../engine/care";
+import { evolutionBranches, evolutionUnlocked, toggleHoldEvolution } from "../engine/evolution";
+import { xpToNext } from "../engine/leveling";
+import { careAverage, careMultiplier, displayName } from "../engine/state";
+import { computeStats } from "../engine/stats";
+import type { Game } from "./useGame";
+import { useNow } from "./useNow";
+
+const CARE_COLORS: Record<string, string> = { food: "#e17055", mood: "#fdcb6e", discipline: "#0984e3", fitness: "#00b894" };
+const CARE_LABELS: Record<string, string> = { food: "🍽️ Food", mood: "😊 Mood", discipline: "📏 Discipline", fitness: "💪 Fitness" };
+
+function countdown(ms: number) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+/** Care, raising actions and evolution hints for one monster. */
+export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string; onClose: () => void }) {
+  const state = game.state!;
+  const now = useNow();
+  const m = state.roster.find((r) => r.uid === uid);
+  const foods = Object.entries(state.inventory).filter(([id]) => content.items.get(id)?.food);
+  const [food, setFood] = useState<string>("");
+  if (!m) return null;
+  const sp = content.species.get(m.species)!;
+  const stats = computeStats(sp, m);
+  const careOn = careUnlocked(state);
+  const evoOn = evolutionUnlocked(state);
+  const branches = evolutionBranches(state, content, m, now);
+  const mult = careMultiplier(m.care);
+  const chosenFood = food && state.inventory[food] ? food : (foods[0]?.[0] ?? "");
+  const playIn = m.cooldowns.play - now;
+  const trainIn = m.cooldowns.train - now;
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal detail" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`${displayName(content, m)} details`}>
+        <div className="detail-head">
+          <div className="portrait" style={{ background: sp.art.color + "33" }}>{sp.art.emoji}</div>
+          <div>
+            <h2>{displayName(content, m)} <span className="rank">{sp.rank}</span></h2>
+            <p className="meta">{sp.name} · Lv {m.level}{m.plus ? ` +${m.plus}` : ""} · {m.temperament} · {m.battlesWon} wins</p>
+          </div>
+          <button className="close" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+        <div className="bar xp" title={`${m.xp}/${xpToNext(m.level)} XP`}><div style={{ width: `${(m.xp / xpToNext(m.level)) * 100}%` }} /></div>
+        <p className="stats">HP {stats.hp} · MP {stats.mp} · ATK {stats.atk} · DEF {stats.def} · WIS {stats.wis} · AGI {stats.agi}</p>
+        <p className="meta">Traits: {m.traits.map((t) => content.traits.get(t)?.name ?? t).join(", ") || "none"}</p>
+        <p className="flavor">{sp.flavor}</p>
+
+        {careOn ? (
+          <>
+            <h3>Care</h3>
+            {CARE_KEYS.map((k) => (
+              <div key={k} className="care-row">
+                <span className="care-label">{CARE_LABELS[k]}</span>
+                <div className="bar care"><div style={{ width: `${m.care[k]}%`, background: CARE_COLORS[k] }} /></div>
+                <span className="care-num">{m.care[k]}</span>
+              </div>
+            ))}
+            <p className="hint">
+              Average {Math.round(careAverage(m.care))}.{" "}
+              {mult > 1 ? "Well cared for: +5% stats in battle." : mult < 1 ? "Hungry: -10% stats in battle." : "Average 70+ gives +5% in battle; food under 20 gives -10%."}
+            </p>
+            <div className="row small">
+              <select value={chosenFood} onChange={(e) => setFood(e.target.value)} disabled={!foods.length} aria-label="Food">
+                {!foods.length && <option value="">No food</option>}
+                {foods.map(([id, n]) => <option key={id} value={id}>{content.items.get(id)?.name} ({n})</option>)}
+              </select>
+              <button disabled={!chosenFood} onClick={() => game.act((s, t) => feedMonster(s, content, m.uid, chosenFood, t))}>Feed</button>
+              <button disabled={playIn > 0} onClick={() => game.act((s, t) => playWith(s, content, m.uid, t))}>
+                {playIn > 0 ? `Play (${countdown(playIn)})` : "Play"}
+              </button>
+              <button disabled={trainIn > 0} onClick={() => game.act((s, t) => trainMonster(s, content, m.uid, t))}>
+                {trainIn > 0 ? `Train (${countdown(trainIn)})` : "Train"}
+              </button>
+            </div>
+            {chosenFood && <p className="hint">{content.items.get(chosenFood)?.description}</p>}
+          </>
+        ) : (
+          <p className="hint">🔒 Raising (care, feeding and evolution) unlocks with the County Fair Cup.</p>
+        )}
+
+        {evoOn && (
+          <>
+            <h3>Evolution</h3>
+            {branches.length === 0 && <p className="hint">This is a final form.</p>}
+            {branches.map((b) => {
+              const to = content.species.get(b.to)!;
+              const seen = state.discovered.includes(to.id);
+              return (
+                <div key={b.to} className="branch">
+                  <strong>{seen ? `${to.art.emoji} ${to.name}` : "❔ ???"}</strong> <span className="rank">{to.rank}</span>
+                  <ul>
+                    {b.conditions.map((c, i) => (
+                      <li key={i} className={c.met ? "met" : "unmet"}>{c.met ? "✔" : "○"} {c.text}</li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+            {branches.length > 0 && (
+              <label className="hint">
+                <input type="checkbox" checked={m.holdEvolution} onChange={() => game.act((s) => toggleHoldEvolution(s, m.uid))} /> Hold evolution (stays in this form)
+              </label>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

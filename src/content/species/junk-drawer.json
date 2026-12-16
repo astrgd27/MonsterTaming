@@ -1,0 +1,652 @@
+[
+  {
+    "id": "twisttie",
+    "name": "Twisttie",
+    "family": "junk-drawer",
+    "elements": [
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "tackle",
+        "level": 3
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "stretchy"
+    ],
+    "evolutions": [
+      {
+        "to": "bread-clipper",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪢",
+      "color": "#dfe6e9"
+    },
+    "flavor": "Came off a bread bag. Never went back."
+  },
+  {
+    "id": "snapper",
+    "name": "Snapper",
+    "family": "junk-drawer",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 32,
+      "mp": 7,
+      "atk": 18,
+      "def": 13,
+      "wis": 7,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 3
+      },
+      {
+        "skill": "wind-chime",
+        "level": 9
+      }
+    ],
+    "innateTraits": [
+      "stretchy"
+    ],
+    "evolutions": [
+      {
+        "to": "slingshot",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "wins",
+            "min": 120
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎯",
+      "color": "#e67e22"
+    },
+    "flavor": "A rubber band that has been stretched once too often and is angry about it."
+  },
+  {
+    "id": "batt-ree",
+    "name": "Batt-Ree",
+    "family": "junk-drawer",
+    "elements": [
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 3
+      },
+      {
+        "skill": "recharge",
+        "level": 4
+      },
+      {
+        "skill": "power-surge",
+        "level": 9
+      }
+    ],
+    "innateTraits": [],
+    "evolutions": [
+      {
+        "to": "jumper-cable",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔋",
+      "color": "#f9ca24"
+    },
+    "flavor": "Everyone swears it is dead. It is not dead."
+  },
+  {
+    "id": "menumoth",
+    "name": "Menumoth",
+    "family": "junk-drawer",
+    "elements": [
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 17,
+      "atk": 8,
+      "def": 14,
+      "wis": 19,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 3
+      },
+      {
+        "skill": "wish-breeze",
+        "level": 7
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 13
+      }
+    ],
+    "innateTraits": [],
+    "evolutions": [
+      {
+        "to": "porch-light-moth",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 21,
+            "toHour": 4
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦋",
+      "color": "#fab1a0"
+    },
+    "flavor": "A folded takeout menu that flutters to the door whenever anyone gets hungry."
+  },
+  {
+    "id": "keyring-hydra",
+    "name": "Keyring Hydra",
+    "family": "junk-drawer",
+    "elements": [
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "key-jangle",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 12
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 22
+      }
+    ],
+    "innateTraits": [
+      "stretchy"
+    ],
+    "art": {
+      "emoji": "🗝️",
+      "color": "#b7950b"
+    },
+    "flavor": "Twelve keys, twelve heads. None of them open anything in this house."
+  },
+  {
+    "id": "measurepede",
+    "name": "Measurepede",
+    "family": "junk-drawer",
+    "elements": [
+      "metal",
+      "spark"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "power-surge",
+        "level": 8
+      }
+    ],
+    "innateTraits": [
+      "stretchy"
+    ],
+    "art": {
+      "emoji": "📏",
+      "color": "#f1c40f"
+    },
+    "flavor": "A tape measure that snaps back so fast it whistles."
+  },
+  {
+    "id": "drawerlord",
+    "name": "Drawerlord",
+    "family": "junk-drawer",
+    "elements": [
+      "metal",
+      "spook"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 65,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "key-jangle",
+        "level": 1
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 18
+      },
+      {
+        "skill": "power-surge",
+        "level": 24
+      }
+    ],
+    "innateTraits": [
+      "unflappable"
+    ],
+    "art": {
+      "emoji": "🗄️",
+      "color": "#576574"
+    },
+    "flavor": "The whole junk drawer, risen at last. Its rattle can be heard from every room."
+  },
+  {
+    "id": "bread-clipper",
+    "name": "Bread Clipper",
+    "family": "junk-drawer",
+    "elements": [
+      "metal"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 38,
+      "mp": 8,
+      "atk": 21,
+      "def": 15,
+      "wis": 8,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 10
+      },
+      {
+        "skill": "key-jangle",
+        "level": 15
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "stretchy"
+    ],
+    "art": {
+      "emoji": "📎",
+      "color": "#90a4ae"
+    },
+    "flavor": "Clamps every bag shut, labels it and dates it. The pantry has never been safer."
+  },
+  {
+    "id": "slingshot",
+    "name": "Slingshot",
+    "family": "junk-drawer",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 38,
+      "mp": 8,
+      "atk": 21,
+      "def": 15,
+      "wis": 8,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 12
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "stretchy"
+    ],
+    "art": {
+      "emoji": "🪃",
+      "color": "#a1887f"
+    },
+    "flavor": "A rubber band that won enough backyard duels to earn a handle."
+  },
+  {
+    "id": "jumper-cable",
+    "name": "Jumper Cable",
+    "family": "junk-drawer",
+    "elements": [
+      "spark",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "recharge",
+        "level": 1
+      },
+      {
+        "skill": "power-surge",
+        "level": 22
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 28
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🔌",
+      "color": "#fdd835"
+    },
+    "flavor": "Lives in the trunk, waiting for a dead battery and a stranger who needs a hand."
+  },
+  {
+    "id": "porch-light-moth",
+    "name": "Porch Light Moth",
+    "family": "junk-drawer",
+    "elements": [
+      "gust",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 46,
+      "mp": 23,
+      "atk": 11,
+      "def": 15,
+      "wis": 33,
+      "agi": 23
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 1
+      },
+      {
+        "skill": "wish-breeze",
+        "level": 22
+      },
+      {
+        "skill": "midway-lights",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "nocturnal"
+    ],
+    "art": {
+      "emoji": "🦋",
+      "color": "#fff59d"
+    },
+    "flavor": "Circles the porch light all summer night. Swears it is about to figure the light out."
+  }
+]

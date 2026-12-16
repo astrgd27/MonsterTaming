@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { content } from "../content";
 import { TACTICS, type Tactic } from "../engine/battle/types";
-import { runTourney, teamProblem, tourneyStatus, type TourneyRun } from "../engine/tourney";
+import { entryProblem, runTourney, teamProblem, tourneyStatus, type TourneyRun } from "../engine/tourney";
 import { busyUids } from "../engine/world";
 import { BattleReplay } from "./BattleReplay";
 import { MonsterPicker } from "./MonsterPicker";
@@ -33,7 +33,13 @@ export function TourneyView({ game }: { game: Game }) {
                   {tt.fights.length} fights · team of {tt.teamSize}
                   {tt.rules.length ? ` · ${tt.rules.join(", ")}` : ""}
                 </p>
-                <p className="meta">Rewards: {tt.grants.map((g) => content.unlocks.get(g)?.name ?? g).join(", ") || "gold"}</p>
+                <p className="meta">
+                  Rewards:{" "}
+                  {[
+                    ...tt.grants.map((g) => content.unlocks.get(g)?.name ?? g),
+                    ...tt.items.map((i) => `${content.items.get(i.item)?.name ?? i.item}${i.count > 1 ? ` × ${i.count}` : ""}`),
+                  ].join(", ") || "gold"}
+                </p>
                 {status === "locked" && <p className="hint">🔒 Needs {content.unlocks.get(tt.requires!)?.name}.</p>}
                 {status === "cleared" && <p className="hint">🏆 Cleared. Re-entering is for practice (a small gold tip, no XP).</p>}
                 {status !== "locked" && (
@@ -48,7 +54,7 @@ export function TourneyView({ game }: { game: Game }) {
       {t && !run && (
         <div className="panel">
           <h3>Enter {t.name}</h3>
-          <MonsterPicker monsters={state.roster} selected={team} max={t.teamSize} onChange={setTeam} />
+          <MonsterPicker monsters={state.roster.filter((m) => entryProblem(content, t, m.species) === null)} selected={team} max={t.teamSize} onChange={setTeam} />
           {busy.size > 0 && <p className="hint">Monsters out with a party can enter too. They head back to their area afterward.</p>}
           <div className="row">
             <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)}>
@@ -81,6 +87,8 @@ export function TourneyView({ game }: { game: Game }) {
           <p className="meta">
             +{run.gold} gold
             {run.granted.length > 0 && ` · Unlocked: ${run.granted.map((g) => content.unlocks.get(g)?.name ?? g).join(", ")}`}
+            {run.items.length > 0 && ` · Prizes: ${run.items.map((i) => `${content.items.get(i.item)?.name ?? i.item}${i.count > 1 ? ` × ${i.count}` : ""}`).join(", ")}`}
+            {run.evolutions.length > 0 && ` · Evolved: ${run.evolutions.map((e) => content.species.get(e.to)?.name ?? e.to).join(", ")}`}
             {run.levelUps.length > 0 && ` · ${run.levelUps.length} level-up${run.levelUps.length > 1 ? "s" : ""}`}
           </p>
           <div className="row small">

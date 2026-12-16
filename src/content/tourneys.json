@@ -110,7 +110,9 @@
     ],
     "grants": [
       "fusion-same-family",
-      "gear-slot-1"
+      "gear-slot-1",
+      "area-fairgrounds",
+      "family-hometown"
     ]
   },
   {
@@ -154,6 +156,331 @@
     ],
     "grants": [
       "family-laundromat"
+    ],
+    "restrict": {
+      "sizes": [
+        "tiny"
+      ]
+    }
+  },
+  {
+    "id": "county-fair-1",
+    "name": "County Fair Cup: Livestock Barn",
+    "track": "main",
+    "league": 2,
+    "tier": 1,
+    "teamSize": 3,
+    "requires": "area-fairgrounds",
+    "fights": [
+      {
+        "name": "4-H Kid with a Clipboard",
+        "team": [
+          {
+            "species": "ribbonette",
+            "level": 10
+          },
+          {
+            "species": "squealbert",
+            "level": 10
+          }
+        ]
+      },
+      {
+        "name": "Pie Contest Judge",
+        "team": [
+          {
+            "species": "crumbsy",
+            "level": 11
+          },
+          {
+            "species": "cereal-sprite",
+            "level": 11
+          },
+          {
+            "species": "ribbonette",
+            "level": 11
+          }
+        ]
+      },
+      {
+        "name": "Livestock Auctioneer",
+        "team": [
+          {
+            "species": "squealbert",
+            "level": 12
+          },
+          {
+            "species": "pretzel-knot",
+            "level": 12
+          },
+          {
+            "species": "corndoggle",
+            "level": 12
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "raising-care"
+    ]
+  },
+  {
+    "id": "county-fair-2",
+    "name": "County Fair Cup: Midway Nights",
+    "track": "main",
+    "league": 2,
+    "tier": 2,
+    "teamSize": 3,
+    "requires": "raising-care",
+    "rules": [
+      "No healing between fights"
+    ],
+    "fights": [
+      {
+        "name": "Ring Toss Hustler",
+        "team": [
+          {
+            "species": "corndoggle",
+            "level": 14
+          },
+          {
+            "species": "funnelfluff",
+            "level": 14
+          },
+          {
+            "species": "snapper",
+            "level": 14
+          }
+        ]
+      },
+      {
+        "name": "Funnel Cake Stand",
+        "team": [
+          {
+            "species": "funnelfluff",
+            "level": 15
+          },
+          {
+            "species": "cream-sodapup",
+            "level": 15
+          },
+          {
+            "species": "puffball",
+            "level": 15
+          }
+        ]
+      },
+      {
+        "name": "Tilt-a-Whirl Operator",
+        "team": [
+          {
+            "species": "batt-ree",
+            "level": 15
+          },
+          {
+            "species": "firefly-jar",
+            "level": 16
+          },
+          {
+            "species": "trashbandit",
+            "level": 16
+          }
+        ]
+      },
+      {
+        "name": "Midway Barker",
+        "team": [
+          {
+            "species": "plunkton",
+            "level": 17
+          },
+          {
+            "species": "funnelfluff",
+            "level": 16
+          },
+          {
+            "species": "cereal-sprite",
+            "level": 16
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "eggs"
+    ],
+    "items": [
+      {
+        "item": "blue-ribbon-egg",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "county-fair-3",
+    "name": "County Fair Cup: Grandstand Final",
+    "track": "main",
+    "league": 2,
+    "tier": 3,
+    "teamSize": 4,
+    "requires": "eggs",
+    "rules": [
+      "No healing between fights"
+    ],
+    "fights": [
+      {
+        "name": "Demolition Derby Driver",
+        "team": [
+          {
+            "species": "keyring-hydra",
+            "level": 22
+          },
+          {
+            "species": "measurepede",
+            "level": 22
+          },
+          {
+            "species": "batt-ree",
+            "level": 22
+          }
+        ]
+      },
+      {
+        "name": "Tractor Pull Champ",
+        "team": [
+          {
+            "species": "gourdgantua",
+            "level": 23
+          },
+          {
+            "species": "squealbert",
+            "level": 23
+          },
+          {
+            "species": "grillmaster",
+            "level": 23
+          }
+        ]
+      },
+      {
+        "name": "Dunk Tank Clown",
+        "team": [
+          {
+            "species": "plunkton",
+            "level": 23
+          },
+          {
+            "species": "sprinkler-squid",
+            "level": 24
+          },
+          {
+            "species": "flat-fizzlet",
+            "level": 24
+          }
+        ]
+      },
+      {
+        "name": "Fair Queen and Court",
+        "team": [
+          {
+            "species": "ferrisaurus",
+            "level": 25
+          },
+          {
+            "species": "ribbonette",
+            "level": 24
+          },
+          {
+            "species": "funnelfluff",
+            "level": 24
+          },
+          {
+            "species": "cereal-sprite",
+            "level": 24
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "ranch-buildings",
+      "league-3"
+    ],
+    "items": [
+      {
+        "item": "fairground-egg",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "concession-classic",
+    "name": "Concession Stand Classic",
+    "track": "side",
+    "league": 2,
+    "tier": 1,
+    "teamSize": 3,
+    "requires": "eggs",
+    "rules": [
+      "Snack Aisle family only"
+    ],
+    "restrict": {
+      "families": [
+        "snack-aisle"
+      ]
+    },
+    "fights": [
+      {
+        "name": "Popcorn Machine",
+        "team": [
+          {
+            "species": "puffball",
+            "level": 13
+          },
+          {
+            "species": "crumbsy",
+            "level": 13
+          }
+        ]
+      },
+      {
+        "name": "Nacho Cart",
+        "team": [
+          {
+            "species": "pretzel-knot",
+            "level": 14
+          },
+          {
+            "species": "cereal-sprite",
+            "level": 14
+          },
+          {
+            "species": "puffball",
+            "level": 14
+          }
+        ]
+      },
+      {
+        "name": "Deep-Fried Everything Stand",
+        "team": [
+          {
+            "species": "cheddar-charger",
+            "level": 15
+          },
+          {
+            "species": "jerky-drake",
+            "level": 14
+          }
+        ]
+      }
+    ],
+    "items": [
+      {
+        "item": "picnic-basket-egg",
+        "count": 2
+      },
+      {
+        "item": "trail-mix",
+        "count": 3
+      }
     ]
   }
 ]

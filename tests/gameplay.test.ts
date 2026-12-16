@@ -174,7 +174,7 @@ describe("tourneys", () => {
 describe("save migration", () => {
   it("upgrades a version 1 save", () => {
     const v1 = { version: 1, roster: [{ species: "fizzlet" }, { species: "fizzlet" }], gold: 5 };
-    expect(migrate(v1)).toMatchObject({ version: 2, parties: [], feed: [], discovered: ["fizzlet"], gold: 5 });
+    expect(migrate(v1, 2)).toMatchObject({ version: 2, parties: [], feed: [], discovered: ["fizzlet"], gold: 5 });
   });
 });
 

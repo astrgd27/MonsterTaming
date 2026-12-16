@@ -1,0 +1,729 @@
+[
+  {
+    "id": "puffball",
+    "name": "Puffball",
+    "family": "snack-aisle",
+    "elements": [
+      "grime"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "cheese-dust",
+        "level": 5
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 8
+      },
+      {
+        "skill": "garbage-day",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "evolutions": [
+      {
+        "to": "cheese-cloud",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "stale-puff",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 0,
+            "max": 30
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧀",
+      "color": "#f0932b"
+    },
+    "flavor": "Leaves orange fingerprints on everything it touches, including you."
+  },
+  {
+    "id": "crumbsy",
+    "name": "Crumbsy",
+    "family": "snack-aisle",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 4
+      },
+      {
+        "skill": "crunch",
+        "level": 9
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "evolutions": [
+      {
+        "to": "midnight-muncher",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 10
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 21,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🍪",
+      "color": "#d4a373"
+    },
+    "flavor": "Lives at the bottom of every bag. Shows up when you least expect it."
+  },
+  {
+    "id": "pretzel-knot",
+    "name": "Pretzel Knot",
+    "family": "snack-aisle",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 6
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 15
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "evolutions": [
+      {
+        "to": "pretzel-golem",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🥨",
+      "color": "#c47f3a"
+    },
+    "flavor": "Tied itself up as a joke years ago and decided it liked it."
+  },
+  {
+    "id": "cereal-sprite",
+    "name": "Cereal Sprite",
+    "family": "snack-aisle",
+    "elements": [
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 3
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 7
+      },
+      {
+        "skill": "flash-glow",
+        "level": 12
+      }
+    ],
+    "innateTraits": [],
+    "evolutions": [
+      {
+        "to": "prize-inside",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "wins",
+            "min": 300
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🥣",
+      "color": "#ff9ff3"
+    },
+    "flavor": "Hides in the box as the prize. Is, technically, the prize."
+  },
+  {
+    "id": "cheddar-charger",
+    "name": "Cheddar Charger",
+    "family": "snack-aisle",
+    "elements": [
+      "dirt",
+      "heat"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🧀",
+      "color": "#f39c12"
+    },
+    "flavor": "A wheel of aged cheddar with horns. Charges at anything that crinkles."
+  },
+  {
+    "id": "jerky-drake",
+    "name": "Jerky Drake",
+    "family": "snack-aisle",
+    "elements": [
+      "heat"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 12
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 22
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🐉",
+      "color": "#a04000"
+    },
+    "flavor": "Dried, smoked, and very chewy. Found near gas station registers."
+  },
+  {
+    "id": "roller-grill-wyrm",
+    "name": "Roller Grill Wyrm",
+    "family": "snack-aisle",
+    "elements": [
+      "heat",
+      "grime"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 23,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "garbage-day",
+        "level": 18
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🌭",
+      "color": "#e17055"
+    },
+    "flavor": "Has been rotating under the heat lamp since 1987. Still hungry."
+  },
+  {
+    "id": "cheese-cloud",
+    "name": "Cheese Cloud",
+    "family": "snack-aisle",
+    "elements": [
+      "grime",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "cheese-dust",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 10
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 14
+      },
+      {
+        "skill": "garbage-day",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "☁️",
+      "color": "#ffa726"
+    },
+    "flavor": "A puff so happy it floated out of the bag. Rains orange dust on picnics."
+  },
+  {
+    "id": "stale-puff",
+    "name": "Stale Puff",
+    "family": "snack-aisle",
+    "elements": [
+      "grime",
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 12
+      },
+      {
+        "skill": "garbage-day",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🧽",
+      "color": "#bcaaa4"
+    },
+    "flavor": "Somebody left the bag open. It went soft, then went tough, then stopped caring."
+  },
+  {
+    "id": "midnight-muncher",
+    "name": "Midnight Muncher",
+    "family": "snack-aisle",
+    "elements": [
+      "dirt",
+      "spook"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 9,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 10
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 14
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 22
+      }
+    ],
+    "innateTraits": [
+      "nocturnal"
+    ],
+    "art": {
+      "emoji": "🍪",
+      "color": "#8d6e63"
+    },
+    "flavor": "Only comes out after the house goes dark. Leaves a trail of crumbs straight to the fridge."
+  },
+  {
+    "id": "pretzel-golem",
+    "name": "Soft Pretzel Golem",
+    "family": "snack-aisle",
+    "elements": [
+      "dirt",
+      "heat"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 22
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "shelf-stable"
+    ],
+    "art": {
+      "emoji": "🥨",
+      "color": "#d7a86e"
+    },
+    "flavor": "Baked fresh at the mall, salted by hand, sworn to protect the food court."
+  },
+  {
+    "id": "prize-inside",
+    "name": "Prize Inside",
+    "family": "snack-aisle",
+    "elements": [
+      "glow",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 46,
+      "mp": 12,
+      "atk": 27,
+      "def": 15,
+      "wis": 14,
+      "agi": 37
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 4,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 22
+      },
+      {
+        "skill": "midway-lights",
+        "level": 26
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🎁",
+      "color": "#fff176"
+    },
+    "flavor": "The little plastic toy at the bottom of the box. Dug its way out after enough wins."
+  }
+]

@@ -2,7 +2,7 @@
 
 A browser idle monster-taming game. You scout, tame, raise, fuse and gear monsters drawn from small everyday American life (soda pop, junk drawers, backyards, corner stores), then enter tourney gauntlets by hand where your team fights on its own with no healing between battles.
 
-Status: **Phase 2 (League 1 playable)**. Station parties in areas to train and recruit (online and offline), level up, fuse same-family monsters, equip gear and clear the Backyard Brawl. Raising and eggs come next.
+Status: **Phase 3 (League 2 playable)**. Station parties in areas to train and recruit (online and offline), level up, fuse same-family monsters, equip gear and clear the Backyard Brawl. The County Fair Cup then unlocks raising (care, feeding, branched evolution), eggs and the incubator, and ranch upgrades.
 
 ## Running it
 
@@ -20,7 +20,8 @@ npm run pacing     # bot playthroughs: minutes to clear each main tourney
 
 | Path | What it holds |
 | --- | --- |
-| `src/content/*.json` | All game content: elements, families, species, skills, traits, items, areas, tourneys, recipes, unlocks |
+| `src/content/*.json` | All game content: elements, families, skills, traits, items, areas, tourneys, recipes, unlocks |
+| `src/content/species/*.json` | Species, one file per family |
 | `src/engine/data/schema.ts` | Zod schemas for every content type |
 | `src/engine/data/load.ts` | Validates content and checks every cross-reference |
 | `src/engine/rng.ts` | Seeded, serializable RNG used for every random roll |
@@ -32,11 +33,16 @@ npm run pacing     # bot playthroughs: minutes to clear each main tourney
 | `src/engine/leveling.ts` | XP curve, level-ups, learning skills |
 | `src/engine/fusion.ts` | Same-family fusion, recipes, plus levels, inheritance |
 | `src/engine/gear.ts` | Gear slot |
-| `src/engine/tourney.ts` | Manual tourney gauntlets with HP carry-over and unlocks |
+| `src/engine/tourney.ts` | Manual tourney gauntlets with HP carry-over, entry restrictions, unlocks and item prizes |
+| `src/engine/care.ts` | Care stats: hourly decay, auto-feed, Feed/Play/Train |
+| `src/engine/evolution.ts` | Branched evolution conditions, automatic evolution, hold toggle |
+| `src/engine/eggs.ts` | Incubator and hatching |
+| `src/engine/buildings.ts` | Barn, Incubator and Kitchen upgrades; roster limit |
+| `src/engine/shop.ts` | Gold Shop for food and bait |
 | `src/engine/sim/playthrough.ts` | Pacing bot used by `npm run pacing` and tests |
 | `src/engine/save/` | Save versioning, migrations, export/import strings |
 | `src/platform/storage.ts` | IndexedDB save store with localStorage fallback |
-| `src/ui/` | React screens: Ranch, Areas, Fusion, Tourneys, Field Guide, Battle Lab (dev), Save, check-in summary |
+| `src/ui/` | React screens: Ranch (with care panel and incubator), Areas, Fusion, Shop and Upgrades, Tourneys, Field Guide, Battle Lab (dev), Save, check-in summary |
 | `tests/` | Vitest suites |
 
 The engine never imports UI code, so the same logic can run in tests and in a headless balance simulator later.
@@ -50,9 +56,20 @@ The engine never imports UI code, so the same logic can run in tests and in a he
 - HP and MP go in and come out of `runBattle`, so tourney gauntlets can carry damage between fights.
 - Battles are deterministic for a seed; pass `log: false` for fast bulk or offline simulation.
 
+## How raising works
+
+- Unlocks with County Fair Cup tier 1 (`raising-care`). Before that, care is frozen and hidden.
+- Every hour (offline too, capped at 8 hours like idle battles) food drops 4, mood 2 and fitness 1; discipline holds. Monsters out in a party get hungrier (food -6) but fitter (+1).
+- Auto-feed (on by default): a monster at food 30 or lower eats a Ranch Kibble from the bag.
+- Feed uses a food item (each shifts care differently); Play and Train have a 10-minute cooldown per monster.
+- In battle, care average 70+ gives +5% stats; food under 20 gives -10%.
+- Evolution is checked on level-up, on care changes and on each hourly tick. The first branch whose conditions all hold wins. A monster set to "hold evolution" never evolves.
+- Eggs (tier 2) hatch in the incubator after real time, offline too; hatchlings start at level 1 with potentials of 8 or more. An egg waits if the barn is full.
+- Wild monsters far below a monster's level give less XP (full up to a 3-level gap, then -12% per level, minimum 10%), so League 2 is reached by raising and evolving, not only by grinding.
+
 ## Adding a monster
 
-1. Add an entry to `src/content/species.json` (family, elements, rank, stats, learnset, art).
+1. Add an entry to the family file in `src/content/species/<family-id>.json` (family, elements, rank, stats, learnset, art). A new family file must also be imported in `src/content/index.ts`.
 2. Reference it from an area's `encounters`, a tourney team, an evolution or a recipe.
 3. Run `npm test`. The content test lists every broken reference at once.
 

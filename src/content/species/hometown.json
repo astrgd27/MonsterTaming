@@ -1,0 +1,376 @@
+[
+  {
+    "id": "ribbonette",
+    "name": "Ribbonette",
+    "family": "hometown",
+    "elements": [
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 3
+      },
+      {
+        "skill": "wish-breeze",
+        "level": 6
+      },
+      {
+        "skill": "night-light",
+        "level": 9
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🎀",
+      "color": "#1e88e5"
+    },
+    "flavor": "A blue prize ribbon that pinned itself to the best pie at the fair and never left."
+  },
+  {
+    "id": "corndoggle",
+    "name": "Corndoggle",
+    "family": "hometown",
+    "elements": [
+      "heat",
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 7,
+      "atk": 18,
+      "def": 13,
+      "wis": 7,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 3
+      },
+      {
+        "skill": "crunch",
+        "level": 7
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 11
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🌭",
+      "color": "#f9a825"
+    },
+    "flavor": "Battered, fried and handed over on a stick. Wags the stick."
+  },
+  {
+    "id": "funnelfluff",
+    "name": "Funnelfluff",
+    "family": "hometown",
+    "elements": [
+      "heat",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "powdered-sugar",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 6
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 12
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 16
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🍥",
+      "color": "#ffecb3"
+    },
+    "flavor": "A swirl of fried dough under a blizzard of powdered sugar. Leaves white pawprints on everything."
+  },
+  {
+    "id": "squealbert",
+    "name": "Squealbert",
+    "family": "hometown",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 6
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "blue-ribbon"
+    ],
+    "art": {
+      "emoji": "🐖",
+      "color": "#f48fb1"
+    },
+    "flavor": "Raised by the 4-H kids down the road. Washed, brushed and absolutely certain it will win."
+  },
+  {
+    "id": "plunkton",
+    "name": "Plunkton",
+    "family": "hometown",
+    "elements": [
+      "splash",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "kiddie-wave",
+        "level": 26
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🎯",
+      "color": "#0288d1"
+    },
+    "flavor": "Sits on the dunk tank plank and heckles. Hit the target and it laughs louder."
+  },
+  {
+    "id": "gourdgantua",
+    "name": "Gourdgantua",
+    "family": "hometown",
+    "elements": [
+      "leaf",
+      "dirt"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "blue-ribbon"
+    ],
+    "art": {
+      "emoji": "🎃",
+      "color": "#ef6c00"
+    },
+    "flavor": "Fed and watered all summer for the weigh-in. Needed a flatbed to get to the fair."
+  },
+  {
+    "id": "ferrisaurus",
+    "name": "Ferrisaurus",
+    "family": "hometown",
+    "elements": [
+      "metal",
+      "spark"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 23,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "power-surge",
+        "level": 1
+      },
+      {
+        "skill": "midway-lights",
+        "level": 1
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 20
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 26
+      }
+    ],
+    "innateTraits": [],
+    "art": {
+      "emoji": "🎡",
+      "color": "#ab47bc"
+    },
+    "flavor": "Turns slow circles over the midway all night. From the top you can see three counties."
+  }
+]

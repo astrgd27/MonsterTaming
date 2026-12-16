@@ -19,6 +19,8 @@ export interface MemberInput {
   skills?: string[];
   traits?: string[];
   gear?: string | null;
+  /** Multiplies every stat (care bonus or hunger penalty). Defaults to 1. */
+  statMult?: number;
   tactic?: Tactic;
   /** Starting HP/MP for gauntlets (carry-over). Defaults to full. */
   hp?: number;

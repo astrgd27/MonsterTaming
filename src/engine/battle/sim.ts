@@ -40,6 +40,9 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
   if (!species) throw new Error(`Battle: unknown species ${m.species}`);
   const potentials = { hp: 15, mp: 15, atk: 15, def: 15, wis: 15, agi: 15, ...m.potentials } as Record<StatKey, number>;
   const stats = computeStats(species, { level: m.level, plus: m.plus ?? 0, temperament: m.temperament ?? "steady", potentials });
+  if (m.statMult !== undefined && m.statMult !== 1) {
+    for (const k of Object.keys(stats) as StatKey[]) stats[k] = Math.max(k === "hp" ? 1 : 0, Math.round(stats[k] * m.statMult));
+  }
 
   if (m.gear) {
     const gear = content.items.get(m.gear)?.gear;
