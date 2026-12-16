@@ -1,3 +1,4 @@
+import { newSeed } from "../platform/seed";
 import { useState } from "react";
 import { content } from "../content";
 import { runBattle } from "../engine/battle/sim";
@@ -28,7 +29,7 @@ export function BattleLabView() {
     if (!opp) return;
     const members: MemberInput[] = home.filter((s) => s.species).map((s) => ({ species: s.species, level: s.level }));
     const r = runBattle(content, {
-      seed: crypto.randomUUID(),
+      seed: newSeed(),
       teams: [
         { name: "Your team", tactic, members },
         { name: opp.label, members: opp.team.map((m) => ({ species: m.species, level: m.level })) },

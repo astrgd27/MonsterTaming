@@ -1,3 +1,4 @@
+import { newSeed } from "../platform/seed";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { content } from "../content";
 import { createNewGame, type GameState } from "../engine/state";
@@ -37,7 +38,7 @@ export function useGame() {
       try {
         const saved = await store.load(SLOT);
         const now = Date.now();
-        const loaded = saved ? deserialize(saved) : createNewGame(content, crypto.randomUUID(), now);
+        const loaded = saved ? deserialize(saved) : createNewGame(content, newSeed(), now);
         const away = now - loaded.lastSeenAt;
         const { state: caughtUp, summary } = advance(loaded, content, now);
         if (cancelled) return;
@@ -111,7 +112,7 @@ export function useGame() {
   );
 
   const reset = useCallback(async () => {
-    await replace(createNewGame(content, crypto.randomUUID(), Date.now()));
+    await replace(createNewGame(content, newSeed(), Date.now()));
   }, [replace]);
 
   return { state, error, notice, setNotice, checkIn, dismissCheckIn: () => setCheckIn(null), act, save: persist, replace, reset };

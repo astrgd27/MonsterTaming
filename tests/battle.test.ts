@@ -1,5 +1,5 @@
 import { content } from "../src/content";
-import { elementMultiplier, runBattle, type BattleContext } from "../src/engine/battle/sim";
+import { applyStatus, elementMultiplier, runBattle, tickStatuses, type BattleContext } from "../src/engine/battle/sim";
 import type { BattleInput, Combatant, TeamInput } from "../src/engine/battle/types";
 
 const team = (name: string, members: TeamInput["members"]): TeamInput => ({ name, members });
@@ -134,5 +134,58 @@ describe("runBattle", () => {
     const start = performance.now();
     for (let i = 0; i < 10_000; i++) runBattle(content, { ...basic(i), log: false });
     expect(performance.now() - start).toBeLessThan(10_000);
+  });
+});
+
+describe("review fixes", () => {
+  it("keeps the spread penalty for every target of an all-enemies attack", () => {
+    // Spill on two foes: every hit should be ~0.75x of a single-target hit, even after a KO.
+    for (let i = 0; i < 30; i++) {
+      const r = runBattle(content, {
+        seed: `spread-${i}`,
+        teams: [
+          { name: "A", members: [{ species: "sprinkler-squid", level: 30, skills: ["spill"] }] },
+          { name: "B", members: [{ species: "twisttie", level: 1, hp: 1 }, { species: "twisttie", level: 1 }] },
+        ],
+      });
+      const first = r.log.findIndex((e) => e.t === "action");
+      const hits = r.log.slice(first + 1).filter((e) => e.t === "damage").slice(0, 2);
+      if (hits.length === 2 && hits[0]!.t === "damage" && hits[1]!.t === "damage" && !hits[0]!.crit && !hits[1]!.crit) {
+        expect(hits[1]!.amount / Math.max(1, hits[0]!.amount)).toBeLessThan(1.3);
+      }
+    }
+  });
+
+  it("never applies a status through a no-effect hit", () => {
+    for (let i = 0; i < 40; i++) {
+      const r = runBattle(content, {
+        seed: `noeffect-${i}`,
+        teams: [
+          { name: "Spark", members: [{ species: "batt-ree", level: 20, skills: ["power-surge"], mp: 999 }] },
+          { name: "Dirt", members: [{ species: "pretzel-knot", level: 20 }] },
+        ],
+        maxRounds: 3,
+      });
+      expect(r.log.some((e) => e.t === "status" && e.target === "1-0" && e.status === "dazed")).toBe(false);
+    }
+  });
+
+  it("counts status duration in the holder's own turns", () => {
+    const ctx = { content, log: null } as unknown as BattleContext;
+    const holder = { key: "1-0", statuses: [], immune: new Set() } as unknown as Combatant;
+    // Put on by a foe: lasts exactly durationTurns (2) of the holder's turns.
+    applyStatus(ctx, holder, "snoozing", false);
+    tickStatuses(ctx, holder);
+    expect(holder.statuses).toHaveLength(1);
+    tickStatuses(ctx, holder);
+    expect(holder.statuses).toHaveLength(0);
+    // Self-buff applied during its own turn: that turn doesn't count, so 3 later turns benefit.
+    applyStatus(ctx, holder, "pumped", true);
+    for (let i = 0; i < 3; i++) {
+      tickStatuses(ctx, holder);
+      expect(holder.statuses).toHaveLength(1);
+    }
+    tickStatuses(ctx, holder);
+    expect(holder.statuses).toHaveLength(0);
   });
 });
