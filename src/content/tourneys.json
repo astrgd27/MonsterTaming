@@ -500,15 +500,15 @@
         "team": [
           {
             "species": "ice-pip",
-            "level": 22
+            "level": 24
           },
           {
             "species": "vanity-plate",
-            "level": 22
+            "level": 24
           },
           {
             "species": "firefly-jar",
-            "level": 23
+            "level": 25
           }
         ]
       },
@@ -517,15 +517,15 @@
         "team": [
           {
             "species": "toll-troll",
-            "level": 23
+            "level": 25
           },
           {
             "species": "cheddar-charger",
-            "level": 23
+            "level": 25
           },
           {
             "species": "spoonie",
-            "level": 24
+            "level": 26
           }
         ]
       },
@@ -534,19 +534,19 @@
         "team": [
           {
             "species": "postcardinal",
-            "level": 24
+            "level": 26
           },
           {
             "species": "you-are-hare",
-            "level": 24
+            "level": 26
           },
           {
             "species": "new-car-smell",
-            "level": 24
+            "level": 26
           },
           {
             "species": "plunkton",
-            "level": 25
+            "level": 27
           }
         ]
       },
@@ -555,19 +555,19 @@
         "team": [
           {
             "species": "vacancat",
-            "level": 26
+            "level": 28
           },
           {
             "species": "rumblechill",
-            "level": 25
+            "level": 27
           },
           {
             "species": "gourdgantua",
-            "level": 25
+            "level": 27
           },
           {
             "species": "ferrisaurus",
-            "level": 26
+            "level": 28
           }
         ]
       }
@@ -699,19 +699,15 @@
         "team": [
           {
             "species": "vanity-plate",
-            "level": 34
+            "level": 32
           },
           {
             "species": "toll-troll",
-            "level": 34
+            "level": 32
           },
           {
             "species": "vacancat",
-            "level": 35
-          },
-          {
-            "species": "float-hound",
-            "level": 34
+            "level": 33
           }
         ]
       },
@@ -720,15 +716,15 @@
         "team": [
           {
             "species": "fiberglass-fella",
-            "level": 35
+            "level": 33
           },
           {
             "species": "foldzilla",
-            "level": 35
+            "level": 33
           },
           {
             "species": "shimmerage",
-            "level": 35
+            "level": 33
           }
         ]
       },
@@ -737,19 +733,15 @@
         "team": [
           {
             "species": "haboomer",
-            "level": 36
+            "level": 34
           },
           {
             "species": "gullywasher",
-            "level": 36
+            "level": 34
           },
           {
             "species": "dust-devilkin",
-            "level": 36
-          },
-          {
-            "species": "roller-grill-wyrm",
-            "level": 36
+            "level": 34
           }
         ]
       },
@@ -758,18 +750,14 @@
         "team": [
           {
             "species": "roadside-rex",
-            "level": 38
+            "level": 34
           },
           {
             "species": "foldzilla",
-            "level": 37
+            "level": 36
           },
           {
             "species": "vacancat",
-            "level": 37
-          },
-          {
-            "species": "gullywasher",
             "level": 37
           }
         ]

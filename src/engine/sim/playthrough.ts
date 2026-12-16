@@ -1,5 +1,8 @@
 import type { ContentIndex } from "../data/load";
-import { BUILDINGS, buildingCost, buildingsUnlocked, upgradeBuilding } from "../buildings";
+import { BUILDINGS, buildingAvailable, buildingCost, buildingsUnlocked, upgradeBuilding } from "../buildings";
+import { RANKS } from "../data/schema";
+import { candidatesForSpecies, crossFusionUnlocked, fuse, fusionProblem } from "../fusion";
+import { autoArrange, bingoCount, traitGridUnlocked } from "../traitgrid";
 import { careUnlocked, feedMonster, playWith, trainMonster } from "../care";
 import { eggsUnlocked, placeEgg } from "../eggs";
 import { incubatorSlots } from "../buildings";
@@ -13,8 +16,16 @@ export interface PlaythroughReport {
   /** Minutes of play until each main tourney was first cleared. */
   clearedAt: Record<string, number>;
   attempts: Record<string, number>;
+  /** Cross-family fusions the bot made, with the minute and child species. */
+  fusions: { minute: number; child: string }[];
+  /** Gold on hand when each main tourney was first cleared. */
+  goldAt: Record<string, number>;
   finalState: GameState;
 }
+
+const rankOf = (content: ContentIndex, species: string) => RANKS.indexOf(content.species.get(species)!.rank);
+/** Fused children at or above this rank get power-leveled in the second party. */
+const TRAINEE_MIN_RANK = RANKS.indexOf("C");
 
 function power(content: ContentIndex, s: GameState, uid: string) {
   const m = s.roster.find((r) => r.uid === uid)!;
@@ -35,16 +46,75 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
   const attempts: Record<string, number> = {};
   const main = content.bundle.tourneys.filter((t) => t.track === "main").sort((a, b) => a.league - b.league || a.tier - b.tier);
 
+  const fusions: { minute: number; child: string }[] = [];
+  const goldAt: Record<string, number> = {};
+  const byPower = () => [...s.roster].sort((a, b) => power(content, s, b.uid) - power(content, s, a.uid));
+  /** Fused high-rank children still catching up: they ride along in a party to soak up XP. */
+  const trainees = () => {
+    const ranked = byPower();
+    const bar = ranked[3]?.level ?? 0;
+    return ranked.filter((m) => rankOf(content, m.species) >= TRAINEE_MIN_RANK && m.level < bar - 2 && m.plus > 0);
+  };
+
   const reassign = () => {
-    const ranked = [...s.roster].sort((a, b) => power(content, s, b.uid) - power(content, s, a.uid));
+    const learner = trainees()[0];
+    const ranked = byPower().filter((m) => m !== learner);
     const areas = content.bundle.areas.filter((a) => isAreaOpen(s, content, a.id)).reverse();
     s = { ...s, parties: [] };
+    const slots = partySlots(s);
+    // With a trainee, the last party slot power-levels it with two strong escorts in the toughest
+    // area whose wild monsters are at most 15 levels above it (the easiest area if none are).
+    const escortArea = learner && slots > 1
+      ? (areas.find((a) => Math.max(...a.encounters.map((e) => e.levels[1])) <= learner.level + 15) ?? areas[areas.length - 1]!)
+      : undefined;
+    const mainAreas = areas.filter((a) => a !== escortArea).slice(0, escortArea ? slots - 1 : slots);
     let i = 0;
-    for (const area of areas.slice(0, partySlots(s))) {
+    for (const area of mainAreas) {
       const members = ranked.slice(i, i + PARTY_SIZE).map((m) => m.uid);
-      if (!members.length) break;
-      s = assignParty(s, content, area.id, members, now);
       i += PARTY_SIZE;
+      if (members.length) s = assignParty(s, content, area.id, members, now);
+    }
+    if (escortArea && learner) {
+      const escorts = ranked.slice(i, i + PARTY_SIZE - 1).map((m) => m.uid);
+      s = assignParty(s, content, escortArea.id, [...escorts, learner.uid], now);
+    }
+  };
+
+  /**
+   * Cross-family fusion when it helps: with no trainee in progress, fuse the two spare monsters
+   * (outside the top six) whose child would out-rank both parents and reach at least rank C.
+   */
+  const fuseSpares = (minute: number) => {
+    if (!crossFusionUnlocked(s) || trainees().length) return;
+    const ranked = byPower();
+    const spares = ranked.slice(6).filter((m) => !m.locked);
+    let best: { a: string; b: string; child: string; rank: number; total: number } | null = null;
+    for (let x = 0; x < spares.length; x++) {
+      for (let y = x + 1; y < spares.length; y++) {
+        const a = spares[x]!;
+        const b = spares[y]!;
+        if (fusionProblem({ ...s, parties: [] }, content, a, b)) continue;
+        const parent = Math.max(rankOf(content, a.species), rankOf(content, b.species));
+        for (const c of candidatesForSpecies(content, content.species.get(a.species)!, content.species.get(b.species)!)) {
+          const rank = RANKS.indexOf(c.rank);
+          const total = Object.values(c.baseStats).reduce((p, v) => p + v, 0);
+          if (rank <= parent || rank < TRAINEE_MIN_RANK) continue;
+          if (!best || rank > best.rank || (rank === best.rank && total > best.total)) best = { a: a.uid, b: b.uid, child: c.id, rank, total };
+        }
+      }
+    }
+    if (!best) return;
+    s = { ...s, parties: [] };
+    s = fuse(s, content, best.a, best.b, best.child, now).state;
+    fusions.push({ minute, child: best.child });
+  };
+
+  /** Once the trait grid is open, line up bingos on the team. */
+  const arrangeGrids = () => {
+    if (!traitGridUnlocked(s)) return;
+    for (const m of s.roster) {
+      const g = autoArrange(content, m.traits);
+      if (bingoCount(content, g) > bingoCount(content, m.traits)) m.traits = g;
     }
   };
 
@@ -70,7 +140,9 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     if (buildingsUnlocked(s)) {
       for (const b of BUILDINGS) {
         const cost = buildingCost(s, b.id);
-        if (cost !== null && s.gold >= cost * 2) s = upgradeBuilding(s, b.id, now);
+        // The permit is worth saving for: a third party. Everything else waits for a cushion.
+        const cushion = b.id === "permit" ? 1 : 2;
+        if (cost !== null && buildingAvailable(s, b.id) && s.gold >= cost * cushion) s = upgradeBuilding(s, b.id, now);
       }
     }
   };
@@ -80,17 +152,23 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     now += 10 * ENCOUNTER_MS;
     s = advance(s, content, now).state;
     tend();
+    if (minute % 60 === 0) {
+      fuseSpares(minute);
+      arrangeGrids();
+    }
     const next = main.find((t) => tourneyStatus(s, t) === "open");
     if (!next) break;
-    const team = [...s.roster]
-      .sort((a, b) => power(content, s, b.uid) - power(content, s, a.uid))
+    const team = byPower()
       .slice(0, next.teamSize)
       .map((m) => m.uid);
     attempts[next.id] = (attempts[next.id] ?? 0) + 1;
     const { state, run } = runTourney(s, content, next.id, team, now);
     s = state;
-    if (run.won) clearedAt[next.id] = (now - start) / 60_000;
+    if (run.won) {
+      clearedAt[next.id] = (now - start) / 60_000;
+      goldAt[next.id] = s.gold;
+    }
     reassign();
   }
-  return { clearedAt, attempts, finalState: s };
+  return { clearedAt, attempts, fusions, goldAt, finalState: s };
 }

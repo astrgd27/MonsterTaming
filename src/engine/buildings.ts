@@ -41,7 +41,7 @@ export const BUILDINGS: BuildingDef[] = [
   {
     id: "permit",
     name: "Expansion Permit",
-    costs: [40000],
+    costs: [25000],
     requires: PERMIT_UNLOCK,
     describe: (lv) => (lv === 0 ? "Two scouting parties." : "A third scouting party slot."),
   },
