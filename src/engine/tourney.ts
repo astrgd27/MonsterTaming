@@ -2,9 +2,11 @@ import type { ContentIndex } from "./data/load";
 import type { Tourney } from "./data/schema";
 import { runBattle } from "./battle/sim";
 import type { BattleResult, Tactic } from "./battle/types";
-import { grantXp, xpValue, type LevelUp } from "./leveling";
+import { grantXp, xpGapMultiplier, xpValue, type LevelUp } from "./leveling";
 import { Rng } from "./rng";
-import { addFeed, findMonster, toMember, type GameState } from "./state";
+import { careUnlocked } from "./care";
+import { tryEvolve, type Evolution } from "./evolution";
+import { addFeed, addItem, findMonster, toMember, type GameState } from "./state";
 
 export type TourneyStatus = "locked" | "open" | "cleared";
 
@@ -26,7 +28,22 @@ export interface TourneyRun {
   fights: TourneyFightResult[];
   gold: number;
   granted: string[];
+  /** Items given on first clear. */
+  items: { item: string; count: number }[];
   levelUps: LevelUp[];
+  evolutions: Evolution[];
+}
+
+/** Why a monster can't enter under a tourney's restrictions, or null if it can. */
+export function entryProblem(content: ContentIndex, t: Tourney, speciesId: string): string | null {
+  const sp = content.species.get(speciesId);
+  if (!sp) return "Unknown monster.";
+  const r = t.restrict;
+  if (r?.sizes && !r.sizes.includes(sp.size)) return `Only ${r.sizes.join(" or ")} monsters may enter.`;
+  if (r?.families && !r.families.includes(sp.family)) {
+    return `Only ${r.families.map((f) => content.families.get(f)?.name ?? f).join(" or ")} monsters may enter.`;
+  }
+  return null;
 }
 
 /** Checks a tourney's special rules against a team. Returns a problem or null. */
@@ -38,8 +55,8 @@ export function teamProblem(state: GameState, content: ContentIndex, t: Tourney,
   for (const uid of uids) {
     const m = state.roster.find((r) => r.uid === uid);
     if (!m) return "Unknown monster.";
-    const size = content.species.get(m.species)?.size;
-    if (t.rules.includes("Tiny monsters only") && size !== "tiny") return "Only tiny monsters may enter.";
+    const problem = entryProblem(content, t, m.species);
+    if (problem) return problem;
   }
   return null;
 }
@@ -76,7 +93,7 @@ export function runTourney(
     const result = runBattle(content, {
       seed: rng.nextUint32(),
       teams: [
-        { name: "You", tactic, members: entering.map((m) => ({ ...toMember(m), hp: health.get(m.uid)!.hp, mp: health.get(m.uid)!.mp })) },
+        { name: "You", tactic, members: entering.map((m) => ({ ...toMember(m, careUnlocked(s)), hp: health.get(m.uid)!.hp, mp: health.get(m.uid)!.mp })) },
         { name: fight.name, members: fight.team.map((f) => ({ species: f.species, level: f.level })) },
       ],
     });
@@ -86,12 +103,14 @@ export function runTourney(
       won = false;
       break;
     }
+    for (const m of entering) m.battlesWon++;
     // Re-runs of a cleared tourney give no XP, so training stays in the idle loop.
     if (status === "cleared") continue;
     const standing = result.teams[0].filter((r) => !r.fainted);
-    const xp = fight.team.reduce((sum, f) => sum + xpValue(content, f.species, f.level), 0) * 1.5;
     for (const r of standing) {
-      const up = grantXp(content, findMonster(s, r.uid!), xp / standing.length);
+      const m = findMonster(s, r.uid!);
+      const xp = fight.team.reduce((sum, f) => sum + xpValue(content, f.species, f.level) * xpGapMultiplier(m.level, f.level), 0) * 1.5;
+      const up = grantXp(content, m, xp / standing.length);
       if (up) levelUps.push(up);
     }
   }
@@ -103,6 +122,7 @@ export function runTourney(
   const gold = status === "cleared" ? (won ? Math.round(prize * 0.1) : 0) : fightsWon * 10 * t.league + (won ? prize * 2 : 0);
   s.gold += gold;
   const granted: string[] = [];
+  const items: { item: string; count: number }[] = [];
   if (firstClear) {
     s.clearedTourneys.push(t.id);
     for (const g of t.grants) {
@@ -111,14 +131,22 @@ export function runTourney(
         granted.push(g);
       }
     }
+    for (const i of t.items) {
+      addItem(s, i.item, i.count);
+      items.push({ ...i });
+    }
   }
+  // Evolution waits until the gauntlet is over so no form changes mid-tourney.
+  const evolutions = team.map((m) => tryEvolve(s, content, m, now)).filter((e) => e !== null);
   s.rng = rng.state();
   addFeed(
     s,
     now,
     won
-      ? `Your team won ${t.name}!${granted.length ? ` Unlocked: ${granted.map((g) => content.unlocks.get(g)?.name ?? g).join(", ")}.` : ""}`
+      ? `Your team won ${t.name}!${granted.length ? ` Unlocked: ${granted.map((g) => content.unlocks.get(g)?.name ?? g).join(", ")}.` : ""}${
+          items.length ? ` Prizes: ${items.map((i) => `${content.items.get(i.item)?.name ?? i.item}${i.count > 1 ? ` × ${i.count}` : ""}`).join(", ")}.` : ""
+        }`
       : `Your team fell in ${t.name} after ${fightsWon} win${fightsWon === 1 ? "" : "s"}.`,
   );
-  return { state: s, run: { tourney: t.id, won, firstClear, fights, gold, granted, levelUps } };
+  return { state: s, run: { tourney: t.id, won, firstClear, fights, gold, granted, items, levelUps, evolutions } };
 }

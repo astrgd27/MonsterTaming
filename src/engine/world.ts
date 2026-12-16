@@ -1,10 +1,13 @@
 import type { ContentIndex } from "./data/load";
 import { runBattle } from "./battle/sim";
-import { grantXp, xpValue, type LevelUp } from "./leveling";
+import { grantXp, xpGapMultiplier, xpValue, type LevelUp } from "./leveling";
 import { Rng } from "./rng";
 import { activeEncounters } from "./schedule";
+import { rosterLimit } from "./buildings";
+import { CARE_TICK_MS, careTick, careUnlocked } from "./care";
+import { eggsUnlocked, hatchSlot } from "./eggs";
+import { tryEvolve, type Evolution } from "./evolution";
 import {
-  ROSTER_LIMIT,
   addFeed,
   addItem,
   createMonster,
@@ -72,15 +75,28 @@ export interface ProgressSummary {
   recruits: { uid: string; species: string }[];
   released: string[];
   levelUps: LevelUp[];
+  evolutions: Evolution[];
+  hatched: { uid: string; species: string }[];
+  autoFed: number;
 }
 
 function emptySummary(from: number, to: number): ProgressSummary {
-  return { from, to, battles: 0, wins: 0, gold: 0, items: {}, recruits: [], released: [], levelUps: [] };
+  return { from, to, battles: 0, wins: 0, gold: 0, items: {}, recruits: [], released: [], levelUps: [], evolutions: [], hatched: [], autoFed: 0 };
+}
+
+/** The earliest time anything in the idle loop is due: an encounter, a care tick or a hatch. */
+export function nextEventAt(state: GameState): number {
+  let t = Infinity;
+  for (const p of state.parties) t = Math.min(t, p.nextAt);
+  if (careUnlocked(state)) t = Math.min(t, state.careTickAt);
+  if (state.roster.length < rosterLimit(state)) for (const e of state.incubator) t = Math.min(t, e.hatchAt);
+  return t;
 }
 
 /**
- * Runs every encounter that has come due since the parties' last encounters, up to the
- * offline cap. The same function powers the live tick and catch-up after time away.
+ * Runs everything that has come due since the last update, in time order, up to the offline
+ * cap: party encounters (once a minute), hourly care ticks and egg hatches. The same function
+ * powers the live tick and catch-up after time away, so results don't depend on step size.
  */
 export function advance(state: GameState, content: ContentIndex, now: number): { state: GameState; summary: ProgressSummary } {
   const s = structuredClone(state);
@@ -92,9 +108,56 @@ export function advance(state: GameState, content: ContentIndex, now: number): {
     if (party.nextAt < earliest) party.nextAt = earliest;
     // A clock that jumped backward (or a save from a device that was ahead) must not stall parties.
     if (party.nextAt > now + ENCOUNTER_MS) party.nextAt = now + ENCOUNTER_MS;
-    while (party.nextAt <= now) {
-      runEncounter(s, content, party.id, party.nextAt, rng, summary);
+  }
+  const careOn = careUnlocked(s);
+  if (careOn) {
+    // Care decay is capped like the rest of offline progress.
+    if (s.careTickAt < earliest) s.careTickAt = earliest + ((s.careTickAt - earliest) % CARE_TICK_MS + CARE_TICK_MS) % CARE_TICK_MS;
+    if (s.careTickAt > now + CARE_TICK_MS) s.careTickAt = now + CARE_TICK_MS;
+  } else {
+    // Before raising unlocks, care is frozen.
+    s.careTickAt = now + CARE_TICK_MS;
+  }
+
+  // Eggs that can't hatch yet (barn full) wait for the next update.
+  const waiting = new Set<object>();
+  for (;;) {
+    let kind: "care" | "party" | "hatch" | null = null;
+    let at = Infinity;
+    let which = -1;
+    if (careOn && s.careTickAt <= now && s.careTickAt < at) {
+      kind = "care";
+      at = s.careTickAt;
+    }
+    s.parties.forEach((p, i) => {
+      if (p.nextAt <= now && p.nextAt < at) {
+        kind = "party";
+        at = p.nextAt;
+        which = i;
+      }
+    });
+    s.incubator.forEach((e, i) => {
+      if (!waiting.has(e) && e.hatchAt <= now && Math.max(e.hatchAt, earliest) < at) {
+        kind = "hatch";
+        at = Math.max(e.hatchAt, earliest);
+        which = i;
+      }
+    });
+    if (kind === null) break;
+    if (kind === "care") {
+      const r = careTick(s, content, at);
+      summary.autoFed += r.autoFed;
+      summary.evolutions.push(...r.evolutions);
+      s.careTickAt += CARE_TICK_MS;
+    } else if (kind === "party") {
+      const party = s.parties[which]!;
+      runEncounter(s, content, party.id, at, rng, summary);
       party.nextAt += ENCOUNTER_MS;
+    } else {
+      const slot = s.incubator[which]!;
+      const m = hatchSlot(s, content, which, at, rng);
+      if (m) summary.hatched.push({ uid: m.uid, species: m.species });
+      else waiting.add(slot);
     }
   }
   s.rng = rng.state();
@@ -107,7 +170,11 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   const area = content.areas.get(party.area);
   const members = party.members.map((uid) => s.roster.find((m) => m.uid === uid)).filter((m) => !!m);
   if (!area || members.length === 0) return;
-  const pool = activeEncounters(area, new Date(at));
+  // Species from families that aren't unlocked yet stay hidden.
+  const pool = activeEncounters(area, new Date(at)).filter((e) => {
+    const fam = content.families.get(content.species.get(e.species)?.family ?? "");
+    return !fam?.unlock || s.unlocks.includes(fam.unlock);
+  });
   if (pool.length === 0) return;
 
   const groupSize = Math.min(PARTY_SIZE, 1 + rng.int(0, members.length - 1));
@@ -121,7 +188,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
     seed: rng.nextUint32(),
     log: false,
     teams: [
-      { name: "Party", members: members.map(toMember) },
+      { name: "Party", members: members.map((m) => toMember(m, careUnlocked(s))) },
       { name: "Wild", members: wild },
     ],
   });
@@ -130,16 +197,19 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   if (result.winner !== 0) return;
   party.wins++;
   summary.wins++;
+  for (const m of members) m.battlesWon++;
 
   // XP is shared among monsters still standing.
   const standing = result.teams[0].filter((r) => !r.fainted).map((r) => r.uid!);
-  const xp = wild.reduce((sum, w) => sum + xpValue(content, w.species, w.level), 0);
   for (const uid of standing) {
     const m = findMonster(s, uid);
+    const xp = wild.reduce((sum, w) => sum + xpValue(content, w.species, w.level) * xpGapMultiplier(m.level, w.level), 0);
     const up = grantXp(content, m, xp / standing.length);
     if (up) {
       summary.levelUps.push(up);
       addFeed(s, at, `${displayName(content, m)} reached level ${up.level}.`);
+      const evo = tryEvolve(s, content, m, at);
+      if (evo) summary.evolutions.push(evo);
     }
   }
 
@@ -153,11 +223,20 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
       summary.items[drop.item] = (summary.items[drop.item] ?? 0) + 1;
     }
   }
+  if (eggsUnlocked(s)) {
+    for (const find of area.den) {
+      if (rng.chance(find.chance)) {
+        addItem(s, find.item);
+        summary.items[find.item] = (summary.items[find.item] ?? 0) + 1;
+        addFeed(s, at, `Your party found a ${content.items.get(find.item)?.name ?? find.item} in the ${area.name} den!`);
+      }
+    }
+  }
 
   for (const w of wild) {
     const isNew = !s.discovered.includes(w.species);
     const name = content.species.get(w.species)?.name ?? w.species;
-    const full = s.roster.length >= ROSTER_LIMIT;
+    const full = s.roster.length >= rosterLimit(s);
     // Bait is only offered (and used up) when there's room for a new monster.
     const bait = !full && (s.inventory["half-a-sandwich"] ?? 0) > 0;
     const chance = BASE_RECRUIT_CHANCE * (isNew ? NEW_SPECIES_BONUS : 1) * (bait ? BAIT_BONUS : 1);

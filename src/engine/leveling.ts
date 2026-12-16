@@ -15,6 +15,16 @@ export function xpValue(content: ContentIndex, species: string, level: number): 
   return Math.round(RANK_XP[rank] * level * (1 + level / 25));
 }
 
+/** Wild monsters far below a monster's level teach it less: full XP up to a 3-level gap, then -12% per level (min 10%). */
+export const XP_GAP_FREE = 3;
+export const XP_GAP_STEP = 0.12;
+export const XP_GAP_FLOOR = 0.1;
+
+export function xpGapMultiplier(monsterLevel: number, foeLevel: number): number {
+  const gap = monsterLevel - foeLevel - XP_GAP_FREE;
+  return gap <= 0 ? 1 : Math.max(XP_GAP_FLOOR, 1 - XP_GAP_STEP * gap);
+}
+
 export interface LevelUp {
   uid: string;
   level: number;

@@ -241,15 +241,15 @@
         "team": [
           {
             "species": "corndoggle",
-            "level": 13
+            "level": 14
           },
           {
             "species": "funnelfluff",
-            "level": 13
+            "level": 14
           },
           {
             "species": "snapper",
-            "level": 13
+            "level": 14
           }
         ]
       },
@@ -258,15 +258,15 @@
         "team": [
           {
             "species": "funnelfluff",
-            "level": 14
+            "level": 15
           },
           {
             "species": "cream-sodapup",
-            "level": 14
+            "level": 15
           },
           {
             "species": "puffball",
-            "level": 14
+            "level": 15
           }
         ]
       },
@@ -275,15 +275,15 @@
         "team": [
           {
             "species": "batt-ree",
-            "level": 14
+            "level": 15
           },
           {
             "species": "firefly-jar",
-            "level": 15
+            "level": 16
           },
           {
             "species": "trashbandit",
-            "level": 15
+            "level": 16
           }
         ]
       },
@@ -292,15 +292,15 @@
         "team": [
           {
             "species": "plunkton",
-            "level": 15
+            "level": 17
           },
           {
             "species": "funnelfluff",
-            "level": 15
+            "level": 16
           },
           {
             "species": "cereal-sprite",
-            "level": 15
+            "level": 16
           }
         ]
       }
@@ -332,15 +332,15 @@
         "team": [
           {
             "species": "keyring-hydra",
-            "level": 15
+            "level": 22
           },
           {
             "species": "measurepede",
-            "level": 15
+            "level": 22
           },
           {
             "species": "batt-ree",
-            "level": 16
+            "level": 22
           }
         ]
       },
@@ -349,15 +349,15 @@
         "team": [
           {
             "species": "gourdgantua",
-            "level": 16
+            "level": 23
           },
           {
             "species": "squealbert",
-            "level": 16
+            "level": 23
           },
           {
             "species": "grillmaster",
-            "level": 16
+            "level": 23
           }
         ]
       },
@@ -366,15 +366,15 @@
         "team": [
           {
             "species": "plunkton",
-            "level": 17
+            "level": 23
           },
           {
             "species": "sprinkler-squid",
-            "level": 17
+            "level": 24
           },
           {
             "species": "flat-fizzlet",
-            "level": 17
+            "level": 24
           }
         ]
       },
@@ -383,19 +383,19 @@
         "team": [
           {
             "species": "ferrisaurus",
-            "level": 18
+            "level": 25
           },
           {
             "species": "ribbonette",
-            "level": 18
+            "level": 24
           },
           {
             "species": "funnelfluff",
-            "level": 18
+            "level": 24
           },
           {
             "species": "cereal-sprite",
-            "level": 18
+            "level": 24
           }
         ]
       }

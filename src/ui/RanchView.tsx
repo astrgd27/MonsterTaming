@@ -1,7 +1,7 @@
 import { content } from "../content";
 import { gearUnlocked, equipGear } from "../engine/gear";
 import { xpToNext } from "../engine/leveling";
-import { ROSTER_LIMIT } from "../engine/state";
+import { rosterLimit } from "../engine/buildings";
 import { computeStats } from "../engine/stats";
 import { busyUids, releaseMonster, toggleLock } from "../engine/world";
 import { MonsterCard } from "./MonsterCard";
@@ -18,7 +18,7 @@ export function RanchView({ game }: { game: Game }) {
     <section>
       <div className="split">
         <div>
-          <h2>Your ranch ({state.roster.length}/{ROSTER_LIMIT})</h2>
+          <h2>Your ranch ({state.roster.length}/{rosterLimit(state)})</h2>
           <div className="grid">
             {state.roster.map((m) => {
               const sp = content.species.get(m.species);
