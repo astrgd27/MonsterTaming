@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { content } from "../content";
-import { activeEncounters } from "../engine/schedule";
-import { PARTY_SIZE, assignParty, busyUids, isAreaOpen, partySlots, recallParty } from "../engine/world";
+import { FEATURED_XP_MULT, rotationUnlocked } from "../engine/rotation";
+import { PARTY_SIZE, areaBonuses, assignParty, busyUids, encounterPool, isAreaOpen, partySlots, recallParty } from "../engine/world";
+import { RotationBoard } from "./RotationBoard";
 import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
@@ -19,17 +20,20 @@ export function AreasView({ game }: { game: Game }) {
         Station a party in an area and it battles wild monsters once a minute, even while the game is closed (up to 8 hours).
         Wins earn XP, gold and items, and wild monsters sometimes ask to join. Parties: {state.parties.length}/{partySlots(state)}.
       </p>
+      {rotationUnlocked(state) && <RotationBoard state={state} now={now} />}
       <div className="grid wide">
         {content.bundle.areas.map((area) => {
           const open = isAreaOpen(state, content, area.id);
           const party = state.parties.find((p) => p.area === area.id);
-          const spawns = activeEncounters(area, new Date(now));
+          const spawns = encounterPool(state, content, area.id, now);
+          const featured = open && areaBonuses(state, content, area.id, now).featured;
           const free = state.roster.filter((m) => !busy.has(m.uid) || party?.members.includes(m.uid));
           const selected = picking[area.id] ?? party?.members ?? [];
           return (
             <article key={area.id} className={`card area ${open ? "" : "locked"}`}>
               <div className="card-body">
-                <h3>{area.name} <span className="hint">· {area.region}</span></h3>
+                <h3>{area.name} <span className="hint">· {area.region}</span>{featured && <span className="badge">⭐ Featured</span>}</h3>
+                {featured && <p className="meta">Today: rare spawns more common, +{Math.round((FEATURED_XP_MULT - 1) * 100)}% XP, double drop chance.</p>}
                 <p className="flavor">{area.description}</p>
                 {!open ? (
                   <p className="hint">🔒 Unlocks with {content.unlocks.get(area.unlock!)?.name ?? "progress"}.</p>
@@ -40,7 +44,11 @@ export function AreasView({ game }: { game: Game }) {
                       {spawns.map((e) => {
                         const sp = content.species.get(e.species)!;
                         const seen = state.discovered.includes(sp.id);
-                        return <span key={e.species} className="spawn" title={seen ? sp.name : "Not in your Field Guide yet"}>{seen ? sp.art.emoji : "❔"}</span>;
+                        return (
+                          <span key={`${e.species}-${e.levels[0]}`} className={`spawn ${e.event ? "event" : ""}`} title={`${seen ? sp.name : "Not in your Field Guide yet"}${e.event ? ` (${e.event})` : ""}`}>
+                            {seen ? sp.art.emoji : "❔"}
+                          </span>
+                        );
                       })}
                     </p>
                     {party && (

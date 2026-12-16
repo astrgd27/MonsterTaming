@@ -6,6 +6,8 @@ import { evolutionBranches, evolutionUnlocked, toggleHoldEvolution } from "../en
 import { xpToNext } from "../engine/leveling";
 import { careAverage, careMultiplier, displayName } from "../engine/state";
 import { computeStats } from "../engine/stats";
+import { traitGridUnlocked } from "../engine/traitgrid";
+import { TraitGridPanel } from "./TraitGridPanel";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
 
@@ -29,6 +31,7 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
   const stats = computeStats(sp, m);
   const careOn = careUnlocked(state);
   const evoOn = evolutionUnlocked(state);
+  const gridOn = traitGridUnlocked(state);
   const branches = evolutionBranches(state, content, m, now);
   const mult = careMultiplier(m.care);
   const chosenFood = food && state.inventory[food] ? food : (foods[0]?.[0] ?? "");
@@ -48,8 +51,9 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
         </div>
         <div className="bar xp" title={`${m.xp}/${xpToNext(m.level)} XP`}><div style={{ width: `${(m.xp / xpToNext(m.level)) * 100}%` }} /></div>
         <p className="stats">HP {stats.hp} · MP {stats.mp} · ATK {stats.atk} · DEF {stats.def} · WIS {stats.wis} · AGI {stats.agi}</p>
-        <p className="meta">Traits: {m.traits.filter((t): t is string => !!t).map((t) => content.traits.get(t)?.name ?? t).join(", ") || "none"}</p>
+        {!gridOn && <p className="meta">Traits: {m.traits.filter((t): t is string => !!t).map((t) => content.traits.get(t)?.name ?? t).join(", ") || "none"}</p>}
         <p className="flavor">{sp.flavor}</p>
+        {gridOn && <TraitGridPanel game={game} m={m} />}
 
         {careOn ? (
           <>
