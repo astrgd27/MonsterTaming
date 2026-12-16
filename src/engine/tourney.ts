@@ -86,6 +86,8 @@ export function runTourney(
       won = false;
       break;
     }
+    // Re-runs of a cleared tourney give no XP, so training stays in the idle loop.
+    if (status === "cleared") continue;
     const standing = result.teams[0].filter((r) => !r.fainted);
     const xp = fight.team.reduce((sum, f) => sum + xpValue(content, f.species, f.level), 0) * 1.5;
     for (const r of standing) {
@@ -97,7 +99,8 @@ export function runTourney(
   const fightsWon = fights.filter((f) => f.result.winner === 0).length;
   const firstClear = won && status !== "cleared";
   const prize = 40 * t.league * t.tier;
-  const gold = fightsWon * 10 * t.league + (won ? (firstClear ? prize * 2 : prize) : 0);
+  // Re-clears pay a small token so they can't replace idle play as a gold source.
+  const gold = status === "cleared" ? (won ? Math.round(prize * 0.1) : 0) : fightsWon * 10 * t.league + (won ? prize * 2 : 0);
   s.gold += gold;
   const granted: string[] = [];
   if (firstClear) {

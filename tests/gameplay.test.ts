@@ -185,3 +185,35 @@ describe("pacing", () => {
     expect(r.clearedAt["backyard-brawl-2"]).toBeLessThanOrEqual(240);
   });
 });
+
+describe("review fixes", () => {
+  it("gives re-clears of a tourney no XP and only a token of gold", () => {
+    const s = withMonsters([["root-bear", 20], ["grape-ape", 20]]);
+    const team = [s.roster[1]!.uid, s.roster[2]!.uid];
+    const first = runTourney(s, content, "backyard-brawl-1", team, T0);
+    const again = runTourney(first.state, content, "backyard-brawl-1", team, T0);
+    expect(again.run.won).toBe(true);
+    expect(again.run.levelUps).toHaveLength(0);
+    expect(again.run.gold).toBeLessThan(first.run.gold / 10);
+    expect(again.state.roster.map((m) => m.xp)).toEqual(first.state.roster.map((m) => m.xp));
+  });
+
+  it("recovers parties after the clock jumps backward", () => {
+    let s = createNewGame(content, "clock", T0);
+    s = assignParty(s, content, "cul-de-sac", [s.roster[0]!.uid], T0 + 24 * 3600_000);
+    const { summary, state } = advance(s, content, T0 + 5 * ENCOUNTER_MS);
+    expect(state.parties[0]!.nextAt).toBeLessThanOrEqual(T0 + 6 * ENCOUNTER_MS);
+    expect(advance(state, content, T0 + 7 * ENCOUNTER_MS).summary.battles + summary.battles).toBeGreaterThan(0);
+  });
+
+  it("doesn't spend bait when the barn is full", () => {
+    let s = createNewGame(content, "fullbarn", T0);
+    const rng = Rng.fromSeed("fill");
+    while (s.roster.length < 30) s.roster.push(createMonster(s, content, "root-bear", 30, rng, T0));
+    s = { ...s, inventory: { "half-a-sandwich": 5 } };
+    s = assignParty(s, content, "cul-de-sac", s.roster.slice(1, 4).map((m) => m.uid), T0);
+    const { state } = advance(s, content, T0 + OFFLINE_CAP_MS);
+    expect(state.inventory["half-a-sandwich"]).toBe(5);
+    expect(state.roster).toHaveLength(30);
+  });
+});

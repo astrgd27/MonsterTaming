@@ -90,6 +90,8 @@ export function advance(state: GameState, content: ContentIndex, now: number): {
 
   for (const party of s.parties) {
     if (party.nextAt < earliest) party.nextAt = earliest;
+    // A clock that jumped backward (or a save from a device that was ahead) must not stall parties.
+    if (party.nextAt > now + ENCOUNTER_MS) party.nextAt = now + ENCOUNTER_MS;
     while (party.nextAt <= now) {
       runEncounter(s, content, party.id, party.nextAt, rng, summary);
       party.nextAt += ENCOUNTER_MS;
@@ -154,17 +156,20 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
 
   for (const w of wild) {
     const isNew = !s.discovered.includes(w.species);
-    const bait = (s.inventory["half-a-sandwich"] ?? 0) > 0;
+    const name = content.species.get(w.species)?.name ?? w.species;
+    const full = s.roster.length >= ROSTER_LIMIT;
+    // Bait is only offered (and used up) when there's room for a new monster.
+    const bait = !full && (s.inventory["half-a-sandwich"] ?? 0) > 0;
     const chance = BASE_RECRUIT_CHANCE * (isNew ? NEW_SPECIES_BONUS : 1) * (bait ? BAIT_BONUS : 1);
     if (!rng.chance(chance)) continue;
-    if (bait) addItem(s, "half-a-sandwich", -1);
-    const name = content.species.get(w.species)?.name ?? w.species;
-    if (s.roster.length >= ROSTER_LIMIT) {
+    if (full) {
       s.gold += RELEASE_GOLD;
+      summary.gold += RELEASE_GOLD;
       summary.released.push(w.species);
       addFeed(s, at, `A wild ${name} wanted to join, but the barn is full. It left a thank-you tip.`);
       continue;
     }
+    if (bait) addItem(s, "half-a-sandwich", -1);
     const recruit = createMonster(s, content, w.species, w.level, rng, at);
     s.roster.push(recruit);
     if (isNew) s.discovered.push(w.species);

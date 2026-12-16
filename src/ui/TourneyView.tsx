@@ -35,7 +35,7 @@ export function TourneyView({ game }: { game: Game }) {
                 </p>
                 <p className="meta">Rewards: {tt.grants.map((g) => content.unlocks.get(g)?.name ?? g).join(", ") || "gold"}</p>
                 {status === "locked" && <p className="hint">🔒 Needs {content.unlocks.get(tt.requires!)?.name}.</p>}
-                {status === "cleared" && <p className="hint">🏆 Cleared. You can re-enter for gold.</p>}
+                {status === "cleared" && <p className="hint">🏆 Cleared. Re-entering is for practice (a small gold tip, no XP).</p>}
                 {status !== "locked" && (
                   <button onClick={() => { setChosen(tt.id); setRun(null); setTeam([]); }}>{chosen === tt.id ? "Selected" : "Choose"}</button>
                 )}
