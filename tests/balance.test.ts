@@ -21,7 +21,8 @@ describe("balance runner", () => {
   });
 });
 
-describe("roster balance", () => {
+// With 240+ species these runs take several seconds each, more when test files run side by side.
+describe("roster balance", { timeout: 30_000 }, () => {
   for (const level of [10, 15, 25]) {
     it(`keeps every species' same-rank team win rate under 70% at level ${level}`, () => {
       const r = runBalance(content, { level, seedsPerPair: 40, outlierThreshold: 0.7 });

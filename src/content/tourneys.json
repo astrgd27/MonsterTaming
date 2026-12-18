@@ -3340,7 +3340,7 @@
           {
             "species": "trackwraith",
             "level": 98,
-            "stars": 1
+            "stars": 2
           },
           {
             "species": "rewyrm",
@@ -3350,7 +3350,7 @@
           {
             "species": "staticowl",
             "level": 98,
-            "stars": 2
+            "stars": 1
           },
           {
             "species": "dropslot-drake",
@@ -3360,7 +3360,7 @@
           {
             "species": "marqueen",
             "level": 98,
-            "stars": 1
+            "stars": 2
           }
         ],
         "weather": "storm",
@@ -3413,7 +3413,7 @@
       },
       {
         "item": "gold-star",
-        "count": 16
+        "count": 20
       },
       {
         "item": "clapperboard",
