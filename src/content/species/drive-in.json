@@ -1,0 +1,1234 @@
+[
+  {
+    "id": "speakerlet",
+    "name": "Speakerlet",
+    "family": "drive-in",
+    "elements": [
+      "metal",
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 20,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 3
+      },
+      {
+        "skill": "ring-toss",
+        "level": 8
+      },
+      {
+        "skill": "speaker-crackle",
+        "level": 13
+      },
+      {
+        "skill": "power-surge",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "double-feature"
+    ],
+    "evolutions": [
+      {
+        "to": "crackletone",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "reelhound",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "wins",
+            "min": 300
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔊",
+      "color": "#8a8f98"
+    },
+    "flavor": "A metal drive-in speaker that hangs on your car window by its little hook. It hums the previews to itself and turns its own volume knob when it gets excited.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "tirecrunch",
+    "name": "Tirecrunch",
+    "family": "drive-in",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 3
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 8
+      },
+      {
+        "skill": "gravel-spray",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "car-hop"
+    ],
+    "evolutions": [
+      {
+        "to": "tailgrab",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🛞",
+      "color": "#6b5b4b"
+    },
+    "flavor": "The slow crunch of tires creeping over the gravel lot with the headlights off. It sneaks up on you at walking speed and is very pleased with itself.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "fogling",
+    "name": "Fogling",
+    "family": "drive-in",
+    "elements": [
+      "splash",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 20,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 3
+      },
+      {
+        "skill": "night-light",
+        "level": 8
+      },
+      {
+        "skill": "window-drip",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "back-row"
+    ],
+    "evolutions": [
+      {
+        "to": "wiperwing",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "condensaur",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌫️",
+      "color": "#a9c4d6"
+    },
+    "flavor": "The fog on the inside of the windshield halfway through the second movie. Draw a heart in it and it giggles and fills the heart back in.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "coilsnail",
+    "name": "Coilsnail",
+    "family": "drive-in",
+    "elements": [
+      "heat",
+      "grime"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 3
+      },
+      {
+        "skill": "popcorn-pop",
+        "level": 8
+      },
+      {
+        "skill": "citronella-smoke",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "intermission"
+    ],
+    "evolutions": [
+      {
+        "to": "citronelf",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐌",
+      "color": "#7a8f3a"
+    },
+    "flavor": "A green mosquito coil that spiraled itself into a snail. It leaves a thin trail of smoke, and no mosquito has ever come within ten feet of it, or of you.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "lobbybox",
+    "name": "Lobbybox",
+    "family": "drive-in",
+    "elements": [
+      "heat",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 12,
+      "atk": 15,
+      "def": 14,
+      "wis": 14,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "popcorn-pop",
+        "level": 1
+      },
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "intermission-jingle",
+        "level": 10
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "intermission"
+    ],
+    "evolutions": [
+      {
+        "to": "lobbyconda",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🍿",
+      "color": "#e8c547"
+    },
+    "flavor": "A cartoon popcorn box from the intermission reel that hopped off the screen. It dances with a soda cup and a candy box, and it will not stop singing about the lobby.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "wiperwing",
+    "name": "Wiperwing",
+    "family": "drive-in",
+    "elements": [
+      "gust",
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 8,
+      "atk": 19,
+      "def": 11,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "window-drip",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "car-hop"
+    ],
+    "evolutions": [
+      {
+        "to": "beam-owl",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 32
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪟",
+      "color": "#5d8aa8"
+    },
+    "flavor": "A windshield wiper that grew dragonfly wings. Two swipes and the fog is gone, and it hovers on the hood waiting for a thank-you.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "crackletone",
+    "name": "Crackletone",
+    "family": "drive-in",
+    "elements": [
+      "spark",
+      "metal"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 16,
+      "atk": 8,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "speaker-crackle",
+        "level": 1
+      },
+      {
+        "skill": "key-jangle",
+        "level": 10
+      },
+      {
+        "skill": "neon-buzz",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "double-feature"
+    ],
+    "evolutions": [
+      {
+        "to": "polestack",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📢",
+      "color": "#b0b7c0"
+    },
+    "flavor": "A speaker that never quite tuned in. Every line of dialogue comes out as pops and crackles, and it insists that's how the director intended it.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "citronelf",
+    "name": "Citronelf",
+    "family": "drive-in",
+    "elements": [
+      "leaf",
+      "heat"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 16,
+      "atk": 8,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "candle-flicker",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 10
+      },
+      {
+        "skill": "citronella-smoke",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "back-row"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🕯️",
+      "color": "#e0d36b"
+    },
+    "flavor": "A tiny elf who lives in a citronella bucket candle on the tailgate. It shoos mosquitoes with a lemony huff and expects popcorn as payment.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "ticketaur",
+    "name": "Ticketaur",
+    "family": "drive-in",
+    "elements": [
+      "metal",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 1
+      },
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 20
+      },
+      {
+        "skill": "extra-extra",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "double-feature",
+      "car-hop"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎟️",
+      "color": "#c0392b"
+    },
+    "flavor": "The ticket booth at the front gate, stomping around on two little legs. Its stubs come out of its mouth with a satisfying zzzip, always torn along the dotted line.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "reelhound",
+    "name": "Reelhound",
+    "family": "drive-in",
+    "elements": [
+      "spark",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "swipe-again",
+        "level": 1
+      },
+      {
+        "skill": "neon-buzz",
+        "level": 20
+      },
+      {
+        "skill": "projector-beam",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "car-hop",
+      "back-row"
+    ],
+    "evolutions": [
+      {
+        "to": "marqueen",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐕",
+      "color": "#4a4e69"
+    },
+    "flavor": "A greyhound made of film reels that runs laps around the projection booth. When it gets going fast enough, a movie flickers in its spokes.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "tailgrab",
+    "name": "Tailgrab",
+    "family": "drive-in",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "gravel-peel",
+        "level": 20
+      },
+      {
+        "skill": "cave-in",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "intermission",
+      "car-hop"
+    ],
+    "evolutions": [
+      {
+        "to": "rutbelly",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦀",
+      "color": "#8d6e63"
+    },
+    "flavor": "A hermit crab living in the open hatchback of a station wagon, with pillows and a cooler in its shell. It scuttles into the best spot an hour before showtime.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "condensaur",
+    "name": "Condensaur",
+    "family": "drive-in",
+    "elements": [
+      "splash",
+      "frost"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "window-drip",
+        "level": 1
+      },
+      {
+        "skill": "snowball",
+        "level": 1
+      },
+      {
+        "skill": "fog-up",
+        "level": 1
+      },
+      {
+        "skill": "kiddie-wave",
+        "level": 20
+      },
+      {
+        "skill": "static-snow",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "back-row",
+      "double-feature"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦕",
+      "color": "#9ec9e2"
+    },
+    "flavor": "A whole windshield's worth of fog that took the shape of a dinosaur. It breathes on the glass from the outside, which should not be possible.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "lobbyconda",
+    "name": "Lobbyconda",
+    "family": "drive-in",
+    "elements": [
+      "heat",
+      "fizz"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 66,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "popcorn-pop",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "intermission-jingle",
+        "level": 1
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 24
+      },
+      {
+        "skill": "soda-geyser",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "intermission",
+      "double-feature"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐍",
+      "color": "#d35400"
+    },
+    "flavor": "The whole snack bar counter, from the popcorn machine to the soda fountain, slithering as one long beast. Its menu board still has prices from a different decade.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "beam-owl",
+    "name": "Beam Owl",
+    "family": "drive-in",
+    "elements": [
+      "glow",
+      "gust"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 55,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "high-beams",
+        "level": 24
+      },
+      {
+        "skill": "projector-beam",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "back-row",
+      "car-hop"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦉",
+      "color": "#f1e3a0"
+    },
+    "flavor": "It roosts in the projection booth window, and its eyes throw the movie onto the screen. Blink and you miss a scene; it never blinks.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "polestack",
+    "name": "Polestack",
+    "family": "drive-in",
+    "elements": [
+      "metal",
+      "spark"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "speaker-crackle",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 24
+      },
+      {
+        "skill": "third-rail",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "double-feature",
+      "intermission"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🗼",
+      "color": "#7f8c8d"
+    },
+    "flavor": "A speaker post with a speaker on each side, finally pulled up out of the gravel. It talks in stereo and settles every argument about which row is best.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "marqueen",
+    "name": "Marqueen",
+    "family": "drive-in",
+    "elements": [
+      "glow",
+      "gust"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 69,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "intermission-jingle",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 1
+      },
+      {
+        "skill": "projector-beam",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "back-row",
+      "double-feature"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦋",
+      "color": "#f7dc6f"
+    },
+    "flavor": "A moth the size of a station wagon, drawn to the marquee lights out on the highway. It spells out tonight's double feature with its wings, one letter at a time.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "rutbelly",
+    "name": "Rutbelly",
+    "family": "drive-in",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 17,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "gravel-peel",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "car-hop",
+      "intermission"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦏",
+      "color": "#8b7765"
+    },
+    "flavor": "The whole back lot of gravel, every pothole and tire rut, heaved up into one enormous beast. It lies down after the last show and is a parking lot again by morning.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "creaturama",
+    "name": "Creaturama",
+    "family": "drive-in",
+    "elements": [
+      "spook",
+      "glow"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 99,
+      "mp": 22,
+      "atk": 55,
+      "def": 38,
+      "wis": 22,
+      "agi": 39
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 5,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "projector-beam",
+        "level": 1
+      },
+      {
+        "skill": "creature-feature",
+        "level": 1
+      },
+      {
+        "skill": "high-beams",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "lights-out",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "back-row",
+      "double-feature"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "👾",
+      "color": "#6c3483"
+    },
+    "flavor": "The rubber-suit monster from the midnight creature feature, stepped right down off the big screen. The zipper up its back is real, and nobody has ever been brave enough to look.",
+    "terrain": "pavement"
+  }
+]

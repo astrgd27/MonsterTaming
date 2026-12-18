@@ -16,6 +16,8 @@ import { buyItem, shopOpen } from "../shop";
 import { createNewGame, type GameState } from "../state";
 import { computeStats } from "../stats";
 import { runTourney, tourneyStatus } from "../tourney";
+import { activeDens, challengeDen, denProblem } from "../dens";
+import { GOLD_STAR, rankUp, rankUpCost, rankUpProblem, starRanksUnlocked } from "../stars";
 import { ENCOUNTER_MS, PARTY_SIZE, advance, assignParty, isAreaOpen, partySlots } from "../world";
 
 export interface PlaythroughReport {
@@ -255,7 +257,9 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
       const spare = byPower().filter((m) => !inParty.has(m.uid)).slice(0, 3).map((m) => m.uid);
       if (spare.length === 0) return;
       const power = teamPower(s, content, spare);
-      const dest = content.bundle.expeditions.filter((d) => destinationOpen(s, d) && d.power <= power).pop() ?? content.bundle.expeditions[0]!;
+      // With star ranks: Gold Stars are the bottleneck, so head for the trip that finds them.
+      const starTrip = starRanksUnlocked(s) ? content.bundle.expeditions.find((d) => destinationOpen(s, d) && d.loot.some((l) => l.item === GOLD_STAR)) : undefined;
+      const dest = starTrip ?? content.bundle.expeditions.filter((d) => destinationOpen(s, d) && d.power <= power).pop() ?? content.bundle.expeditions[0]!;
       const hours = EXPEDITION_HOURS[EXPEDITION_HOURS.length - 1]!;
       if (expeditionProblem(s, content, dest.id, spare, hours)) return;
       s = startExpedition(s, content, dest.id, spare, hours, now);
@@ -291,14 +295,41 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     }
   };
 
+  /**
+   * Star ranks (League 8): the level 99 cap stops mattering once stars open. Rank up the top
+   * five, fewest stars first, whenever Gold Stars and gold allow (keeping a small gold cushion).
+   */
+  const rankUps = () => {
+    if (!starRanksUnlocked(s)) return;
+    for (let pass = 0; pass < 10; pass++) {
+      const top = byPower().slice(0, 5).filter((m) => !rankUpProblem(s, content, m.uid)).sort((a, b) => a.stars - b.stars);
+      const pick = top[0];
+      if (!pick) return;
+      const cost = rankUpCost(pick.stars)!;
+      if (s.gold < cost.gold * 1.1) return;
+      s = rankUp(s, content, pick.uid, now);
+    }
+  };
+
+  /** Legendary dens (League 8): once an hour, take the top five into every open den not yet won today. */
+  const dens = () => {
+    for (const den of activeDens(s, content, now)) {
+      const team = byPower().slice(0, den.teamSize).map((m) => m.uid);
+      if (denProblem(s, content, den.id, team, now)) continue;
+      s = challengeDen(s, content, den.id, team, now).state;
+    }
+  };
+
   reassign();
   for (let minute = 0; minute < maxMinutes; minute += 10) {
     now += 10 * ENCOUNTER_MS;
     s = advance(s, content, now).state;
     tend();
+    rankUps();
     workshop();
     expedition();
     if (minute % 60 === 0) {
+      dens();
       fuseSpares(minute);
       arrangeGrids();
     }

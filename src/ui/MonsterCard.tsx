@@ -1,10 +1,12 @@
 import type { Species, Stats } from "../engine/data/schema";
 import { content } from "../content";
 
-export function MonsterCard({ species, title, subtitle, stats, plus, children }: {
+export function MonsterCard({ species, title, subtitle, stats, plus, stars, children }: {
   species: Species;
   /** Plus level from fusion, shown as a badge next to the rank. */
   plus?: number;
+  /** Star tier (star ranks), shown next to the name. */
+  stars?: number;
   title?: string;
   subtitle?: string;
   stats: Stats;
@@ -16,7 +18,7 @@ export function MonsterCard({ species, title, subtitle, stats, plus, children }:
       <div className="portrait" style={{ background: species.art.color + "33" }}>{species.art.emoji}</div>
       <div className="card-body">
         <h3>
-          {title ?? species.name} <span className="rank">{species.rank}</span>
+          {title ?? species.name}{stars ? <span className="stars" title={`${stars} star${stars > 1 ? "s" : ""}: +${stars * 5}% stats`}> {"★".repeat(stars)}</span> : null} <span className="rank">{species.rank}</span>
           {plus ? <span className="plus-badge" title={`Plus ${plus}: +${plus * 2}% stats`}>+{plus}</span> : null}
         </h3>
         <p className="meta">

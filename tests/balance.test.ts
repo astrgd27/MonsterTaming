@@ -21,7 +21,8 @@ describe("balance runner", () => {
   });
 });
 
-describe("roster balance", () => {
+// With 240+ species these runs take several seconds each, more when test files run side by side.
+describe("roster balance", { timeout: 30_000 }, () => {
   for (const level of [10, 15, 25]) {
     it(`keeps every species' same-rank team win rate under 70% at level ${level}`, () => {
       const r = runBalance(content, { level, seedsPerPair: 40, outlierThreshold: 0.7 });
@@ -57,6 +58,19 @@ describe("roster balance", () => {
   it("keeps every A, B and C rank species' same-rank team win rate under 70% at level 85", () => {
     const r = runBalance(content, { level: 85, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["A", "B", "C"] });
     expect(r.byRank.A!.length).toBeGreaterThanOrEqual(8);
+    expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
+  });
+  // League 8 (Hollywood Showdown) is fought at level 99, where stars take over from levels. Balance
+  // runs with 0 stars; the movie-night families' B and A ranks join the pool.
+  it("keeps every A and B rank species' same-rank team win rate under 70% at level 99 with 0 stars", () => {
+    const r = runBalance(content, { level: 99, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["A", "B"] });
+    expect(r.byRank.A!.length).toBeGreaterThanOrEqual(10);
+    expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
+  });
+  // Rank S legendaries only face each other here (they never meet F-A in a same-rank check).
+  it("keeps every rank S legendary's win rate under 70% against the other legendaries at level 99", () => {
+    const r = runBalance(content, { level: 99, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["S"] });
+    expect(r.byRank.S!.length).toBe(6);
     expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
   });
 });

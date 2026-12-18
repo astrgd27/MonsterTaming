@@ -2,6 +2,7 @@ import type { ContentIndex } from "./data/load";
 import type { Rank } from "./data/schema";
 import { rosterLimit } from "./buildings";
 import { Rng } from "./rng";
+import { perkResummonMult } from "./perks";
 import { addFeed, createMonster, type GameState, type MonsterInstance } from "./state";
 
 /**
@@ -22,19 +23,21 @@ export function resummonUnlocked(state: GameState | { unlocks: readonly string[]
   return state.unlocks.includes(RESUMMON_UNLOCK);
 }
 
-export function resummonCost(content: ContentIndex, speciesId: string): number {
+/** Gold for a re-summon; pass the state to apply the Rerun Rights season perk. */
+export function resummonCost(content: ContentIndex, speciesId: string, state?: Pick<GameState, "season">): number {
   const sp = content.species.get(speciesId);
   if (!sp) throw new Error("Unknown monster.");
-  return RESUMMON_COST[sp.rank];
+  return Math.round(RESUMMON_COST[sp.rank] * (state ? perkResummonMult(state) : 1));
 }
 
 /** Why a species can't be re-summoned right now, or null if it can. */
 export function resummonProblem(state: GameState, content: ContentIndex, speciesId: string): string | null {
   if (!resummonUnlocked(state)) return "Re-summoning unlocks with the Big Apple Invitational: Rooftop Round.";
   if (!content.species.has(speciesId)) return "Unknown monster.";
+  if (content.species.get(speciesId)!.legendary) return "Legendaries can't be re-summoned. Find them in their den.";
   if (!state.discovered.includes(speciesId)) return "You can only re-summon monsters you've owned before.";
   if (state.roster.length >= rosterLimit(state)) return "The barn is full. Release a monster or build a bigger barn first.";
-  const cost = resummonCost(content, speciesId);
+  const cost = resummonCost(content, speciesId, state);
   if (state.gold < cost) return `Needs ${cost} gold.`;
   return null;
 }
@@ -45,8 +48,9 @@ export function resummon(state: GameState, content: ContentIndex, speciesId: str
   if (problem) throw new Error(problem);
   const s = structuredClone(state);
   const rng = new Rng(s.rng);
-  s.gold -= resummonCost(content, speciesId);
+  s.gold -= resummonCost(content, speciesId, s);
   const m = createMonster(s, content, speciesId, 1, rng, now);
+  m.origin = "summoned";
   s.roster.push(m);
   s.rng = rng.state();
   addFeed(s, now, `Re-summoned a ${content.species.get(speciesId)!.name} from the Field Guide.`);

@@ -39,7 +39,7 @@ export function RanchView({ game }: { game: Game }) {
               if (!sp) return <p key={m.uid} className="error">Unknown species {m.species}</p>;
               const party = partyOf(m.uid);
               return (
-                <MonsterCard key={m.uid} species={sp} title={m.nickname} plus={m.plus} subtitle={`Lv ${m.level} · ${m.temperament}`} stats={computeStats(sp, m)}>
+                <MonsterCard key={m.uid} species={sp} title={m.nickname} plus={m.plus} stars={m.stars} subtitle={`Lv ${m.level} · ${m.temperament}`} stats={computeStats(sp, m)}>
                   <div className="bar xp" title={`${m.xp}/${xpToNext(m.level)} XP`}><div style={{ width: `${(m.xp / xpToNext(m.level)) * 100}%` }} /></div>
                   <p className="meta">Skills: {m.skills.map((s) => content.skills.get(s)?.name ?? s).join(", ")}</p>
                   {party && <p className="meta">📍 Out at {content.areas.get(party.area)?.name}</p>}

@@ -1,0 +1,1229 @@
+[
+  {
+    "id": "tapeling",
+    "name": "Tapeling",
+    "family": "video-rental",
+    "elements": [
+      "metal",
+      "spook"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 12,
+      "wis": 12,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 3
+      },
+      {
+        "skill": "porch-scare",
+        "level": 8
+      },
+      {
+        "skill": "tape-tangle",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "be-kind"
+    ],
+    "evolutions": [
+      {
+        "to": "rewinder",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "feeline",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "wins",
+            "min": 300
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📼",
+      "color": "#2c3e50"
+    },
+    "flavor": "A rental tape with a faded BE KIND, REWIND sticker on its label. It rewinds itself every night before bed, just to be polite.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "kernelkin",
+    "name": "Kernelkin",
+    "family": "video-rental",
+    "elements": [
+      "heat",
+      "fizz"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "popcorn-pop",
+        "level": 3
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 9
+      },
+      {
+        "skill": "microwave-pop",
+        "level": 15
+      }
+    ],
+    "innateTraits": [
+      "couch-fort"
+    ],
+    "evolutions": [
+      {
+        "to": "bagpopper",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌽",
+      "color": "#f4d03f"
+    },
+    "flavor": "The one kernel at the bottom of the bag that never popped. It is waiting for exactly the wrong moment, like the quiet part of the movie.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "cushionette",
+    "name": "Cushionette",
+    "family": "video-rental",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 3
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 9
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "couch-fort"
+    ],
+    "evolutions": [
+      {
+        "to": "remotle",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "fortnook",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🛋️",
+      "color": "#a569bd"
+    },
+    "flavor": "A couch cushion that wiggled loose on movie night. It is always willing to become a wall, a roof or a drawbridge.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "trackling",
+    "name": "Trackling",
+    "family": "video-rental",
+    "elements": [
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 20,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 3
+      },
+      {
+        "skill": "tracking-lines",
+        "level": 13
+      },
+      {
+        "skill": "power-surge",
+        "level": 17
+      }
+    ],
+    "innateTraits": [
+      "staff-favorite"
+    ],
+    "evolutions": [
+      {
+        "to": "staticowl",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📺",
+      "color": "#95a5a6"
+    },
+    "flavor": "The fuzzy line that rolls up the screen when the tracking is off. Bang on the top of the VCR and it scampers off, for a while.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "rewinder",
+    "name": "Rewinder",
+    "family": "video-rental",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 8,
+      "atk": 19,
+      "def": 11,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "be-kind"
+    ],
+    "evolutions": [
+      {
+        "to": "spaghettape",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "⏪",
+      "color": "#34495e"
+    },
+    "flavor": "A little tape rewinder shaped like a sports car. It zooms the tape back to the start in seconds and leaves a whirring sound hanging in the air.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "casebug",
+    "name": "Casebug",
+    "family": "video-rental",
+    "elements": [
+      "metal",
+      "grime"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "jar-seal",
+        "level": 10
+      },
+      {
+        "skill": "late-fee",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "late-fees"
+    ],
+    "evolutions": [
+      {
+        "to": "dropslot-drake",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪲",
+      "color": "#1b2631"
+    },
+    "flavor": "A beetle that lives in a clamshell rental case. It snaps shut with a click when you get close, and it smells like the inside of a video store.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "bagpopper",
+    "name": "Bagpopper",
+    "family": "video-rental",
+    "elements": [
+      "heat"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 38,
+      "mp": 8,
+      "atk": 21,
+      "def": 15,
+      "wis": 8,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "popcorn-pop",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "rev-up",
+        "level": 10
+      },
+      {
+        "skill": "microwave-pop",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "couch-fort"
+    ],
+    "evolutions": [
+      {
+        "to": "kernelossus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "💥",
+      "color": "#e67e22"
+    },
+    "flavor": "A microwave popcorn bag puffing up like a balloon. It pops faster and faster, then slower, and then you have about four seconds.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "remotle",
+    "name": "Remotle",
+    "family": "video-rental",
+    "elements": [
+      "dirt",
+      "spook"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 8,
+      "atk": 19,
+      "def": 11,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "cat-nap",
+        "level": 10
+      },
+      {
+        "skill": "roll-the-dice",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "couch-fort"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🕹️",
+      "color": "#616a6b"
+    },
+    "flavor": "The TV remote, living deep between the couch cushions where nobody can find it. It pokes its antenna out to change the channel when you're not looking.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "feeline",
+    "name": "Feeline",
+    "family": "video-rental",
+    "elements": [
+      "grime",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 1
+      },
+      {
+        "skill": "late-fee",
+        "level": 1
+      },
+      {
+        "skill": "oil-slick",
+        "level": 20
+      },
+      {
+        "skill": "pickle-brine",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "late-fees",
+      "staff-favorite"
+    ],
+    "evolutions": [
+      {
+        "to": "trackwraith",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐈‍⬛",
+      "color": "#4d5656"
+    },
+    "flavor": "A sleek black cat that delivers late notices. It sits on your porch with a pink slip in its mouth and waits, very patiently, for you to find your wallet.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "fortnook",
+    "name": "Fortnook",
+    "family": "video-rental",
+    "elements": [
+      "dirt",
+      "leaf"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 1
+      },
+      {
+        "skill": "leftovers",
+        "level": 20
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "couch-fort",
+      "be-kind"
+    ],
+    "evolutions": [
+      {
+        "to": "sofathom",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 80
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🏰",
+      "color": "#af7ac5"
+    },
+    "flavor": "A couch cushion fort with blanket walls and a flashlight inside. Crawl in, and it props the roof up with an extra pillow to keep you safe from the scary part.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "staticowl",
+    "name": "Staticowl",
+    "family": "video-rental",
+    "elements": [
+      "spark",
+      "frost"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "snowball",
+        "level": 1
+      },
+      {
+        "skill": "tracking-lines",
+        "level": 1
+      },
+      {
+        "skill": "static-snow",
+        "level": 20
+      },
+      {
+        "skill": "third-rail",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "staff-favorite",
+      "be-kind"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "❄️",
+      "color": "#d5dbdb"
+    },
+    "flavor": "An owl made of TV snow from a channel that went off the air. It hoots in white noise, and it is wide awake at three in the morning.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "boxartie",
+    "name": "Boxartie",
+    "family": "video-rental",
+    "elements": [
+      "spook",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "flicker",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 20
+      },
+      {
+        "skill": "creature-feature",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "late-fees",
+      "staff-favorite"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🧟",
+      "color": "#7d3c98"
+    },
+    "flavor": "The screaming face on the horror shelf's box art, slightly more dramatic than the movie inside. It hides behind the new releases and jumps out at kids in the wrong aisle.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "dropslot-drake",
+    "name": "Dropslot Drake",
+    "family": "video-rental",
+    "elements": [
+      "metal",
+      "spook"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 72,
+      "mp": 14,
+      "atk": 23,
+      "def": 40,
+      "wis": 14,
+      "agi": 17
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "tape-tangle",
+        "level": 1
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 24
+      },
+      {
+        "skill": "eject",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "late-fees",
+      "be-kind"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐉",
+      "color": "#212f3d"
+    },
+    "flavor": "The after-hours return slot by the front door, with a dragon living behind it. Feed it your tapes at midnight and it rumbles, satisfied, from the bin below.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "kernelossus",
+    "name": "Kernelossus",
+    "family": "video-rental",
+    "elements": [
+      "heat",
+      "fizz"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 66,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "popcorn-pop",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "microwave-pop",
+        "level": 24
+      },
+      {
+        "skill": "boiler-blast",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "couch-fort",
+      "late-fees"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🧈",
+      "color": "#f5b041"
+    },
+    "flavor": "A mountain of extra-butter popcorn that never fit back in the bowl. Every step it takes leaves a trail of kernels to the couch.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "spaghettape",
+    "name": "Spaghettape",
+    "family": "video-rental",
+    "elements": [
+      "metal",
+      "grime"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "tape-tangle",
+        "level": 1
+      },
+      {
+        "skill": "fire-escape-drop",
+        "level": 24
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "late-fees",
+      "staff-favorite"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍝",
+      "color": "#5d6d7e"
+    },
+    "flavor": "Six hours of tape the VCR chewed up and spat out in a tangle. It is trying very hard to wind itself back into its cassette, and it would like a pencil, please.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "sofathom",
+    "name": "Sofathom",
+    "family": "video-rental",
+    "elements": [
+      "dirt",
+      "splash"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 17,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 1
+      },
+      {
+        "skill": "flash-flood",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "couch-fort",
+      "be-kind"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐙",
+      "color": "#7e5109"
+    },
+    "flavor": "The family couch, which has eaten forty-one remotes, two hundred dollars in change and one whole cat (the cat is fine). It lets everything out after the credits.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "trackwraith",
+    "name": "Trackwraith",
+    "family": "video-rental",
+    "elements": [
+      "spark",
+      "spook"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 69,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "tracking-lines",
+        "level": 1
+      },
+      {
+        "skill": "power-surge",
+        "level": 1
+      },
+      {
+        "skill": "lights-out",
+        "level": 1
+      },
+      {
+        "skill": "creature-feature",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "staff-favorite",
+      "late-fees"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "👻",
+      "color": "#85929e"
+    },
+    "flavor": "The ghost in the rolling static of a rental that's been watched too many times. Adjust the tracking all you like; it only comes in clear when it wants to be seen.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "rewyrm",
+    "name": "Rewyrm",
+    "family": "video-rental",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 99,
+      "mp": 22,
+      "atk": 55,
+      "def": 38,
+      "wis": 22,
+      "agi": 39
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 5,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "fast-forward",
+        "level": 1
+      },
+      {
+        "skill": "eject",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "tape-tangle",
+        "level": 1
+      },
+      {
+        "skill": "express-rush",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "be-kind",
+      "staff-favorite"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐲",
+      "color": "#1a5276"
+    },
+    "flavor": "An ancient serpent of magnetic tape wound on two great reels. It rewinds the whole fight back to the start whenever it's losing, or so the store clerks swear.",
+    "terrain": "indoors"
+  }
+]

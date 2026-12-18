@@ -19,6 +19,9 @@ import subway from "./species/subway.json";
 import bodega from "./species/bodega.json";
 import countyRoad from "./species/county-road.json";
 import stormCellar from "./species/storm-cellar.json";
+import driveIn from "./species/drive-in.json";
+import videoRental from "./species/video-rental.json";
+import roadsideLegends from "./species/roadside-legends.json";
 import areas from "./areas.json";
 import tourneys from "./tourneys.json";
 import recipes from "./recipes.json";
@@ -33,11 +36,12 @@ import weatherList from "./weather.json";
 import terrains from "./terrains.json";
 import gearSets from "./gear-sets.json";
 import events from "./events.json";
+import dens from "./dens.json";
 
 /** Species live in one file per family; add new family files here (scripts run under tsx, so no glob imports). */
-const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega, ...countyRoad, ...stormCellar];
+const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega, ...countyRoad, ...stormCellar, ...driveIn, ...videoRental, ...roadsideLegends];
 
-export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, specialRecipes, unlocks, fusionChart, bingo, crafting, quests, expeditions, weather: weatherList, terrains, gearSets, events };
+export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, specialRecipes, unlocks, fusionChart, bingo, crafting, quests, expeditions, weather: weatherList, terrains, gearSets, events, dens };
 
 /** The validated game content. Importing this throws at startup if any content is broken. */
 export const content = loadContent(rawContent);

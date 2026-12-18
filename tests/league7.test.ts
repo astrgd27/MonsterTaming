@@ -103,7 +103,7 @@ describe("League 7 content", () => {
     }
     expect(t("big-apple-3").grants).toContain("league-7");
     expect(content.unlocks.get("league-7")!.description).not.toMatch(/coming soon/i);
-    expect(content.unlocks.get("league-8")!.description).toMatch(/coming soon/i);
+    expect(content.unlocks.get("league-9")!.description).toMatch(/coming soon/i);
   });
 
   it("has the Storm Chaser Stakes side cup (seven side cups in all)", () => {
@@ -510,7 +510,7 @@ describe("save version 8", () => {
     expect(v7.version).toBe(7);
     const out = deserialize(JSON.stringify(v7));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(CURRENT_SAVE_VERSION).toBe(8);
+    expect(CURRENT_SAVE_VERSION).toBeGreaterThanOrEqual(8);
     expect(out.relics).toEqual([]);
     expect(out.guideRewards).toEqual([]);
     expect(out.roster.map((m) => m.traits)).toEqual(v7.roster.map((m) => m.traits));
@@ -522,7 +522,7 @@ describe("save version 8", () => {
     // League 7 opens on the migrated save.
     expect(isAreaOpen(out, content, "county-road")).toBe(true);
     const fresh = createNewGame(content, "v8", T0);
-    expect(fresh).toMatchObject({ version: 8, relics: [], guideRewards: [] });
+    expect(fresh).toMatchObject({ version: CURRENT_SAVE_VERSION, relics: [], guideRewards: [] });
     expect(deserialize(JSON.stringify(fresh))).toEqual(fresh);
   });
 });

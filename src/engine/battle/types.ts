@@ -13,6 +13,10 @@ export interface MemberInput {
   /** Owned monster id, so results can be written back to the roster. */
   uid?: string;
   plus?: number;
+  /** Star tier 0-5 (star ranks): +5% to every stat per star. */
+  stars?: number;
+  /** Multiplies max HP only (legendary den bosses). Defaults to 1. */
+  hpMult?: number;
   potentials?: Partial<Record<StatKey, number>>;
   temperament?: Temperament;
   /** Skills to use; defaults to everything learned by this level (last 6). */

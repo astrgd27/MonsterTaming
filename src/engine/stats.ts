@@ -13,18 +13,22 @@ const TEMPERAMENT_LEAN: Record<Temperament, Partial<Record<StatKey, number>>> = 
   lazy: { hp: 1.15, agi: 0.85 },
 };
 
+/** Each star tier (star ranks, Hollywood Showdown tier 1) adds this much to every stat. */
+export const STAR_STAT_BONUS = 0.05;
+
 /**
  * Effective stats for a monster: base + growth per level, scaled by potentials (0..31 adds up to +15%),
- * temperament lean, and plus level (+2% per plus). Gear and traits are applied later in battle.
+ * temperament lean, plus level (+2% per plus) and stars (+5% per star). Gear and traits are applied later in battle.
  */
-export function computeStats(species: Species, m: Pick<MonsterInstance, "level" | "potentials" | "temperament" | "plus">): Stats {
+export function computeStats(species: Species, m: Pick<MonsterInstance, "level" | "potentials" | "temperament" | "plus"> & { stars?: number }): Stats {
   const out = {} as Stats;
   for (const k of STAT_KEYS) {
     const raw = species.baseStats[k] + species.growth[k] * (m.level - 1);
     const potential = 1 + (m.potentials[k] / 31) * 0.15;
     const lean = TEMPERAMENT_LEAN[m.temperament][k] ?? 1;
     const plus = 1 + m.plus * 0.02;
-    out[k] = Math.max(k === "hp" ? 1 : 0, Math.round(raw * potential * lean * plus));
+    const stars = 1 + (m.stars ?? 0) * STAR_STAT_BONUS;
+    out[k] = Math.max(k === "hp" ? 1 : 0, Math.round(raw * potential * lean * plus * stars));
   }
   return out;
 }

@@ -48,7 +48,7 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
   const species = content.species.get(m.species);
   if (!species) throw new Error(`Battle: unknown species ${m.species}`);
   const potentials = { hp: 15, mp: 15, atk: 15, def: 15, wis: 15, agi: 15, ...m.potentials } as Record<StatKey, number>;
-  const stats = computeStats(species, { level: m.level, plus: m.plus ?? 0, temperament: m.temperament ?? "steady", potentials });
+  const stats = computeStats(species, { level: m.level, plus: m.plus ?? 0, temperament: m.temperament ?? "steady", potentials, stars: m.stars });
   if (m.statMult !== undefined && m.statMult !== 1) {
     for (const k of Object.keys(stats) as StatKey[]) stats[k] = Math.max(k === "hp" ? 1 : 0, Math.round(stats[k] * m.statMult));
   }
@@ -99,6 +99,7 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
   // Home terrain: +10% to every stat.
   const onHomeTerrain = !!terrain && species.terrain === terrain;
   if (onHomeTerrain) for (const k of Object.keys(stats) as StatKey[]) stats[k] = Math.round(stats[k] * TERRAIN_BONUS);
+  if (m.hpMult && m.hpMult !== 1) stats.hp = Math.round(stats.hp * m.hpMult);
 
   const skillIds = m.skills ?? species.learnset.filter((l) => l.level <= m.level).map((l) => l.skill).slice(-MAX_EQUIPPED_SKILLS);
   const skills = skillIds.map((id) => {

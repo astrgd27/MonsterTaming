@@ -2980,5 +2980,762 @@
         "count": 1
       }
     ]
+  },
+  {
+    "id": "hollywood-1",
+    "name": "Hollywood Showdown: Drive-In Double Feature",
+    "track": "main",
+    "league": 8,
+    "tier": 1,
+    "requires": "league-8",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five",
+      "Opponents may bring star tiers"
+    ],
+    "fights": [
+      {
+        "name": "Gravel Lot Row Three",
+        "team": [
+          {
+            "species": "lobbyconda",
+            "level": 95
+          },
+          {
+            "species": "polestack",
+            "level": 95
+          },
+          {
+            "species": "beam-owl",
+            "level": 95
+          },
+          {
+            "species": "tailgrab",
+            "level": 95
+          },
+          {
+            "species": "reelhound",
+            "level": 95
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Concession Stand Rush",
+        "team": [
+          {
+            "species": "lobbyconda",
+            "level": 95
+          },
+          {
+            "species": "kernelossus",
+            "level": 95
+          },
+          {
+            "species": "lobbybox",
+            "level": 96
+          },
+          {
+            "species": "citronelf",
+            "level": 95
+          },
+          {
+            "species": "ticketaur",
+            "level": 95,
+            "stars": 1
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Speaker Post Alley",
+        "team": [
+          {
+            "species": "polestack",
+            "level": 96
+          },
+          {
+            "species": "crackletone",
+            "level": 96,
+            "stars": 1
+          },
+          {
+            "species": "reelhound",
+            "level": 96
+          },
+          {
+            "species": "staticowl",
+            "level": 96
+          },
+          {
+            "species": "rutbelly",
+            "level": 96
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Intermission Reel",
+        "team": [
+          {
+            "species": "marqueen",
+            "level": 96,
+            "stars": 1
+          },
+          {
+            "species": "lobbybox",
+            "level": 96
+          },
+          {
+            "species": "beam-owl",
+            "level": 96,
+            "stars": 1
+          },
+          {
+            "species": "condensaur",
+            "level": 96
+          },
+          {
+            "species": "dropslot-drake",
+            "level": 96
+          }
+        ],
+        "weather": "wind",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Fogged Windshield Row",
+        "team": [
+          {
+            "species": "condensaur",
+            "level": 96,
+            "stars": 1
+          },
+          {
+            "species": "wiperwing",
+            "level": 97
+          },
+          {
+            "species": "sofathom",
+            "level": 96,
+            "stars": 1
+          },
+          {
+            "species": "beam-owl",
+            "level": 96
+          },
+          {
+            "species": "rutbelly",
+            "level": 97,
+            "stars": 1
+          }
+        ],
+        "weather": "rain",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Double Feature Finale",
+        "team": [
+          {
+            "species": "creaturama",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "marqueen",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "rutbelly",
+            "level": 97
+          },
+          {
+            "species": "lobbyconda",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "polestack",
+            "level": 97,
+            "stars": 1
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      }
+    ],
+    "grants": [
+      "star-ranks",
+      "area-video-store"
+    ],
+    "items": [
+      {
+        "item": "drive-in-egg",
+        "count": 1
+      },
+      {
+        "item": "ticket-stub",
+        "count": 10
+      },
+      {
+        "item": "gold-star",
+        "count": 15
+      },
+      {
+        "item": "spare-reel",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "hollywood-2",
+    "name": "Hollywood Showdown: Backlot Brawl",
+    "track": "main",
+    "league": 8,
+    "tier": 2,
+    "requires": "area-video-store",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five",
+      "Opponents may bring star tiers"
+    ],
+    "fights": [
+      {
+        "name": "Prop Department",
+        "team": [
+          {
+            "species": "spaghettape",
+            "level": 96,
+            "stars": 1
+          },
+          {
+            "species": "dropslot-drake",
+            "level": 96,
+            "stars": 1
+          },
+          {
+            "species": "boxartie",
+            "level": 96,
+            "stars": 1
+          },
+          {
+            "species": "kernelossus",
+            "level": 96,
+            "stars": 1
+          },
+          {
+            "species": "polestack",
+            "level": 96,
+            "stars": 1
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Stunt Double Pit",
+        "team": [
+          {
+            "species": "rutbelly",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "sofathom",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "tailgrab",
+            "level": 97,
+            "stars": 2
+          },
+          {
+            "species": "grand-torque",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "midnight-harvester",
+            "level": 97,
+            "stars": 1
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "field"
+      },
+      {
+        "name": "Western Town Facade",
+        "team": [
+          {
+            "species": "marqueen",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "jamboree",
+            "level": 97,
+            "stars": 2
+          },
+          {
+            "species": "beam-owl",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "trackwraith",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "roadside-rex",
+            "level": 97,
+            "stars": 1
+          }
+        ],
+        "weather": "wind",
+        "terrain": "field"
+      },
+      {
+        "name": "Wardrobe Racks",
+        "team": [
+          {
+            "species": "fortnook",
+            "level": 97,
+            "stars": 2
+          },
+          {
+            "species": "casebug",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "sofathom",
+            "level": 97,
+            "stars": 1
+          },
+          {
+            "species": "kernelossus",
+            "level": 97,
+            "stars": 2
+          },
+          {
+            "species": "feeline",
+            "level": 97,
+            "stars": 1
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Soundstage Nine",
+        "team": [
+          {
+            "species": "trackwraith",
+            "level": 98,
+            "stars": 2
+          },
+          {
+            "species": "rewyrm",
+            "level": 98,
+            "stars": 2
+          },
+          {
+            "species": "staticowl",
+            "level": 98,
+            "stars": 1
+          },
+          {
+            "species": "dropslot-drake",
+            "level": 98,
+            "stars": 1
+          },
+          {
+            "species": "marqueen",
+            "level": 98,
+            "stars": 2
+          }
+        ],
+        "weather": "storm",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Craft Services Table",
+        "team": [
+          {
+            "species": "creaturama",
+            "level": 98,
+            "stars": 2
+          },
+          {
+            "species": "rewyrm",
+            "level": 98,
+            "stars": 1
+          },
+          {
+            "species": "lobbyconda",
+            "level": 98,
+            "stars": 2
+          },
+          {
+            "species": "kernelossus",
+            "level": 98,
+            "stars": 2
+          },
+          {
+            "species": "sofathom",
+            "level": 98,
+            "stars": 1
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      }
+    ],
+    "grants": [
+      "legendary-dens"
+    ],
+    "items": [
+      {
+        "item": "rental-egg",
+        "count": 1
+      },
+      {
+        "item": "rental-case",
+        "count": 10
+      },
+      {
+        "item": "gold-star",
+        "count": 20
+      },
+      {
+        "item": "clapperboard",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "hollywood-3",
+    "name": "Hollywood Showdown: Midnight Premiere",
+    "track": "main",
+    "league": 8,
+    "tier": 3,
+    "requires": "legendary-dens",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five",
+      "Opponents may bring star tiers"
+    ],
+    "fights": [
+      {
+        "name": "Creature Feature Matinee",
+        "team": [
+          {
+            "species": "creaturama",
+            "level": 97,
+            "stars": 2
+          },
+          {
+            "species": "boxartie",
+            "level": 97,
+            "stars": 3
+          },
+          {
+            "species": "trackwraith",
+            "level": 97,
+            "stars": 2
+          },
+          {
+            "species": "marqueen",
+            "level": 97,
+            "stars": 3
+          },
+          {
+            "species": "rutbelly",
+            "level": 97,
+            "stars": 2
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Rubber Suit Rumble",
+        "team": [
+          {
+            "species": "creaturama",
+            "level": 98,
+            "stars": 3
+          },
+          {
+            "species": "rutbelly",
+            "level": 98,
+            "stars": 3
+          },
+          {
+            "species": "sofathom",
+            "level": 98,
+            "stars": 2
+          },
+          {
+            "species": "rewyrm",
+            "level": 98,
+            "stars": 2
+          },
+          {
+            "species": "polestack",
+            "level": 98,
+            "stars": 3
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Matte Painting Skyline",
+        "team": [
+          {
+            "species": "marqueen",
+            "level": 98,
+            "stars": 3
+          },
+          {
+            "species": "beam-owl",
+            "level": 98,
+            "stars": 3
+          },
+          {
+            "species": "lamplight-keeper",
+            "level": 98,
+            "stars": 2
+          },
+          {
+            "species": "trackwraith",
+            "level": 98,
+            "stars": 3
+          },
+          {
+            "species": "concourse-colossus",
+            "level": 98,
+            "stars": 2
+          }
+        ],
+        "weather": "wind",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Rear Projection Drive",
+        "team": [
+          {
+            "species": "rewyrm",
+            "level": 98,
+            "stars": 3
+          },
+          {
+            "species": "reelhound",
+            "level": 98,
+            "stars": 4
+          },
+          {
+            "species": "wiperwing",
+            "level": 98,
+            "stars": 4
+          },
+          {
+            "species": "midnight-harvester",
+            "level": 98,
+            "stars": 2
+          },
+          {
+            "species": "grand-torque",
+            "level": 98,
+            "stars": 3
+          }
+        ],
+        "weather": "rain",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Ticket Stub Line",
+        "team": [
+          {
+            "species": "kernelossus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "lobbyconda",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "dropslot-drake",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "spaghettape",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "sofathom",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "storm",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Midnight Premiere",
+        "team": [
+          {
+            "species": "screen-phantom",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "creaturama",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "rewyrm",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "marqueen",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "trackwraith",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      }
+    ],
+    "grants": [
+      "seasons",
+      "league-9"
+    ],
+    "items": [
+      {
+        "item": "drive-in-egg",
+        "count": 2
+      },
+      {
+        "item": "rental-egg",
+        "count": 2
+      },
+      {
+        "item": "gold-star",
+        "count": 20
+      },
+      {
+        "item": "popcorn-bucket",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "saturday-matinee",
+    "name": "Saturday Matinee Cup",
+    "track": "side",
+    "league": 8,
+    "tier": 1,
+    "requires": "league-8",
+    "teamSize": 3,
+    "rules": [
+      "No fusions allowed: tamed or hatched monsters only",
+      "Teams of three"
+    ],
+    "restrict": {
+      "noFused": true
+    },
+    "fights": [
+      {
+        "name": "Cartoon Shorts",
+        "team": [
+          {
+            "species": "lobbybox",
+            "level": 92
+          },
+          {
+            "species": "kernelkin",
+            "level": 92
+          },
+          {
+            "species": "fogling",
+            "level": 93
+          }
+        ],
+        "weather": "clear"
+      },
+      {
+        "name": "Newsreel",
+        "team": [
+          {
+            "species": "crackletone",
+            "level": 93
+          },
+          {
+            "species": "ticketaur",
+            "level": 93
+          },
+          {
+            "species": "feeline",
+            "level": 94
+          }
+        ],
+        "weather": "clear"
+      },
+      {
+        "name": "The Main Picture",
+        "team": [
+          {
+            "species": "beam-owl",
+            "level": 94
+          },
+          {
+            "species": "dropslot-drake",
+            "level": 94,
+            "stars": 1
+          },
+          {
+            "species": "lobbyconda",
+            "level": 95
+          }
+        ],
+        "weather": "clear"
+      }
+    ],
+    "items": [
+      {
+        "item": "drive-in-egg",
+        "count": 2
+      },
+      {
+        "item": "gold-star",
+        "count": 6
+      },
+      {
+        "item": "ticket-stub",
+        "count": 8
+      }
+    ]
   }
 ]

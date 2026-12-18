@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { content } from "../content";
 import { FEATURED_XP_MULT, rotationUnlocked } from "../engine/rotation";
-import { PARTY_SIZE, areaBonuses, assignParty, busyUids, encounterPool, isAreaOpen, partySlots, recallParty } from "../engine/world";
+import { PARTY_SIZE, areaBonuses, assignParty, busyUids, encounterPool, isAreaOpen, offlineCap, partySlots, recallParty } from "../engine/world";
+import { DenPanel } from "./DenPanel";
+import { activeDens, densUnlocked } from "../engine/dens";
 import { RotationBoard } from "./RotationBoard";
 import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
@@ -18,9 +20,18 @@ export function AreasView({ game }: { game: Game }) {
     <section>
       <h2>Areas</h2>
       <p className="hint">
-        Station a party in an area and it battles wild monsters once a minute, even while the game is closed (up to 8 hours).
+        Station a party in an area and it battles wild monsters once a minute, even while the game is closed (up to {offlineCap(state) / 3_600_000} hours).
         Wins earn XP, gold and items, and wild monsters sometimes ask to join. Parties: {state.parties.length}/{partySlots(state)}.
       </p>
+      {densUnlocked(state) && (() => {
+        const today = activeDens(state, content, now);
+        return (
+          <p className="dup-hint">
+            👑 Legendary dens open today:{" "}
+            {today.length ? today.map((d) => `${d.name} (${content.areas.get(d.area)?.name})`).join(", ") : "none. Check the weekdays and the weather."}
+          </p>
+        );
+      })()}
       {rotationUnlocked(state) && <RotationBoard state={state} now={now} />}
       <div className="grid wide">
         {content.bundle.areas.map((area) => {
@@ -56,6 +67,7 @@ export function AreasView({ game }: { game: Game }) {
                         );
                       })}
                     </p>
+                    <DenPanel game={game} area={area.id} now={now} />
                     {party && (
                       <p className="meta">
                         Party record {party.wins}/{party.battles} · next battle in {Math.max(0, Math.ceil((party.nextAt - now) / 1000))}s

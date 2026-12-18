@@ -3,6 +3,7 @@ import { STAT_KEYS, type StatKey } from "./data/schema";
 import { incubatorSlots, rosterLimit } from "./buildings";
 import { Rng } from "./rng";
 import { questEvent } from "./quests";
+import { perkHatchMult } from "./perks";
 import { addFeed, addItem, createMonster, type GameState, type MonsterInstance } from "./state";
 
 export const EGGS_UNLOCK = "eggs";
@@ -22,7 +23,7 @@ export function placeEgg(state: GameState, content: ContentIndex, itemId: string
   if (state.incubator.length >= incubatorSlots(state)) throw new Error("Every incubator slot is full.");
   const s = structuredClone(state);
   addItem(s, itemId, -1);
-  s.incubator.push({ egg: itemId, placedAt: now, hatchAt: now + item.egg.hatchMinutes * 60_000 });
+  s.incubator.push({ egg: itemId, placedAt: now, hatchAt: now + Math.round(item.egg.hatchMinutes * 60_000 * perkHatchMult(s)) });
   return s;
 }
 
@@ -41,6 +42,7 @@ export function hatchSlot(s: GameState, content: ContentIndex, index: number, at
   }
   const species = rng.weighted(egg.pool.map((p) => ({ value: p.species, weight: p.weight })));
   const m = createMonster(s, content, species, 1, rng, at);
+  m.origin = "hatched";
   m.potentials = Object.fromEntries(STAT_KEYS.map((k) => [k, rng.int(HATCH_POTENTIAL_MIN, 31)])) as Record<StatKey, number>;
   m.care = { food: 70, mood: 70, discipline: 50, fitness: 50 };
   s.roster.push(m);

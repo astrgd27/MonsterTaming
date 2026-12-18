@@ -44,6 +44,11 @@ export const Family = z.object({
    * after each won idle battle once gear crafting is unlocked. Table shape: [{ item, chance }].
    */
   drops: z.array(z.object({ item: id, chance: z.number().min(0).max(1) })).default([]),
+  /**
+   * Legendary family (Hollywood Showdown tier 2): holds only rank S legendaries from legendary dens.
+   * It stays out of the fusion chart, and its monsters are never fusion parents or children.
+   */
+  legendary: z.boolean().default(false),
 });
 
 export const StatusMod = z.discriminatedUnion("type", [
@@ -182,6 +187,11 @@ export const Species = z.object({
   terrain: id.optional(),
   /** Seasonal event species (events.json): only spawns during its event and is never a fusion child. */
   event: id.optional(),
+  /**
+   * Rank S legendary (legendary dens, Hollywood Showdown tier 2): only tamed from its den. Never a
+   * fusion parent or child, never re-summoned, never in the wild or in eggs. Lives in a legendary family.
+   */
+  legendary: z.boolean().default(false),
 });
 
 export const Schedule = z.object({
@@ -238,13 +248,16 @@ export const Tourney = z.object({
       elements: z.array(id).optional(),
       /** "all" (default): every listed limit must pass. "any": passing one listed limit is enough. */
       match: z.enum(["all", "any"]).default("all"),
+      /** No fusions allowed: only monsters that were tamed or hatched (never fused or re-summoned) may enter. Checked on top of the rest. */
+      noFused: z.boolean().optional(),
     })
     .optional(),
   fights: z
     .array(
       z.object({
         name: z.string(),
-        team: z.array(z.object({ species: id, level: z.number().int().positive() })).min(1),
+        /** Opponents may declare star tiers (0-5, +5% stats each, see stars.ts). */
+        team: z.array(z.object({ species: id, level: z.number().int().positive(), stars: z.number().int().min(0).max(5).optional() })).min(1),
         /** Declared weather: always applies to this fight (weather.json). */
         weather: id.optional(),
         /** Declared terrain: applies once weather-affinities is owned (terrains.json). */
@@ -381,6 +394,31 @@ export const GearSet = z.object({
   }),
 });
 
+/**
+ * Legendary den (dens.json, Hollywood Showdown tier 2): a single boss fight against a rank S
+ * legendary (with a couple of escorts) that appears in one area on certain weekdays and/or in certain weather (see dens.ts).
+ * At least one of days or weather must be set.
+ */
+export const Den = z.object({
+  id,
+  name: z.string(),
+  description: z.string(),
+  area: id,
+  /** The legendary boss (a species marked legendary). */
+  species: id,
+  /** 0 = Sunday ... 6 = Saturday, local time. Omit for any day. */
+  days: z.array(z.number().int().min(0).max(6)).optional(),
+  /** The area's weather that day must be one of these (weather.json). Omit for any weather. */
+  weather: z.array(id).optional(),
+  level: z.number().int().positive(),
+  stars: z.number().int().min(0).max(5),
+  /** Boss max HP multiplier. */
+  hpMult: z.number().min(1).max(20),
+  /** Monsters that fight beside the boss (never tamed). */
+  escorts: z.array(z.object({ species: id, level: z.number().int().positive(), stars: z.number().int().min(0).max(5).optional() })).max(4).default([]),
+  teamSize: z.number().int().min(1).max(6),
+});
+
 const MonthDay = z.tuple([z.number().int().min(1).max(12), z.number().int().min(1).max(31)]);
 
 /** When a seasonal event runs, in the player's local time, every year. */
@@ -441,6 +479,7 @@ export const ContentBundle = z.object({
   terrains: z.array(Terrain),
   gearSets: z.array(GearSet),
   events: z.array(GameEvent),
+  dens: z.array(Den),
 });
 
 export type Element = z.infer<typeof Element>;
@@ -469,6 +508,7 @@ export type GearSet = z.infer<typeof GearSet>;
 export type RelicEffect = z.infer<typeof RelicEffect>;
 export type EventWindow = z.infer<typeof EventWindow>;
 export type GameEvent = z.infer<typeof GameEvent>;
+export type Den = z.infer<typeof Den>;
 export type Stats = z.infer<typeof Stats>;
 export type Rank = z.infer<typeof Rank>;
 export type ContentBundle = z.infer<typeof ContentBundle>;

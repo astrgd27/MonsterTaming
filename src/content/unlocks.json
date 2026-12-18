@@ -43,5 +43,10 @@
   {"id": "area-storm-cellar", "name": "Farmhouse Storm Cellar", "system": "world", "layer": 7, "description": "A farmhouse, a root cellar and a pantry full of peaches. A new place to scout, home of the Storm Cellar family."},
   {"id": "trait-grid-4x4", "name": "Trait Grid 4x4", "system": "traits", "layer": 7, "description": "Trait grids grow to 4x4. Lines of four score a bigger bingo, and fused children inherit more traits."},
   {"id": "relics", "name": "Relics", "system": "tourney", "layer": 7, "description": "Bring one relic into each tourney: a team-wide passive found in League 7 prizes, expeditions and the Workshop."},
-  {"id": "league-8", "name": "League 8", "system": "tourney", "layer": 8, "description": "The next circuit. Coming soon."}
+  {"id": "league-8", "name": "League 8", "system": "tourney", "layer": 8, "description": "The Hollywood Showdown opens out where the movies are made and watched, with the Starlight Drive-In to scout and the Drive-In Night and Video Rental Night families to meet."},
+  {"id": "star-ranks", "name": "Star Ranks", "system": "raising", "layer": 8, "description": "Level 99 monsters can rank up for Gold Stars and gold, up to five stars. Each star adds 5% to every stat."},
+  {"id": "area-video-store", "name": "Strip Mall Video Store", "system": "world", "layer": 8, "description": "A video store between a laundromat and a pizza place. A new place to scout, home of the Video Rental Night family."},
+  {"id": "legendary-dens", "name": "Legendary Dens", "system": "world", "layer": 8, "description": "Rank S legends appear in certain areas on certain days or in certain weather. Challenge them for Gold Stars and a chance to tame them."},
+  {"id": "seasons", "name": "Seasons", "system": "upgrades", "layer": 8, "description": "Close the Season to start the circuit over at level 1 for Season Tokens, and spend them on permanent perks."},
+  {"id": "league-9", "name": "League 9", "system": "tourney", "layer": 9, "description": "The next circuit. Coming soon."}
 ]
