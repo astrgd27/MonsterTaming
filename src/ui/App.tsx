@@ -11,8 +11,12 @@ import { CheckInModal } from "./CheckInModal";
 import { ShopView } from "./ShopView";
 import { fusionUnlocked } from "../engine/fusion";
 import { shopOpen } from "../engine/shop";
+import { craftingUnlocked } from "../engine/crafting";
+import { questsUnlocked } from "../engine/quests";
+import { WorkshopView } from "./WorkshopView";
+import { QuestView } from "./QuestView";
 
-type Tab = "ranch" | "areas" | "fusion" | "shop" | "tourneys" | "guide" | "lab" | "save";
+type Tab = "ranch" | "areas" | "fusion" | "shop" | "workshop" | "quests" | "tourneys" | "guide" | "lab" | "save";
 
 export function App() {
   const game = useGame();
@@ -26,6 +30,8 @@ export function App() {
     ["areas", "Areas"],
     ["fusion", fusionUnlocked(game.state) ? "Fusion" : "Fusion 🔒"],
     ["shop", shopOpen(game.state) ? "Shop & Upgrades" : "Shop 🔒"],
+    ["workshop", craftingUnlocked(game.state) ? "Workshop" : "Workshop 🔒"],
+    ["quests", questsUnlocked(game.state) ? "Quests" : "Quests 🔒"],
     ["tourneys", "Tourneys"],
     ["guide", "Field Guide"],
     ["lab", "Battle Lab (dev)"],
@@ -48,6 +54,8 @@ export function App() {
       {tab === "areas" && <AreasView game={game} />}
       {tab === "fusion" && <FusionView game={game} />}
       {tab === "shop" && <ShopView game={game} />}
+      {tab === "workshop" && <WorkshopView game={game} />}
+      {tab === "quests" && <QuestView game={game} />}
       {tab === "tourneys" && <TourneyView game={game} />}
       {tab === "guide" && <FieldGuideView discovered={game.state.discovered} />}
       {tab === "lab" && <BattleLabView />}

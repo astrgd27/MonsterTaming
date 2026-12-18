@@ -1,7 +1,20 @@
 import { useMemo, useState } from "react";
 import { content } from "../content";
 import { RANKS } from "../engine/data/schema";
-import { FUSION_MIN_LEVEL, childFamily, crossFusionUnlocked, fuse, fusionCandidates, fusionFinder, fusionProblem, fusionUnlocked, INHERITED_TRAITS } from "../engine/fusion";
+import {
+  FUSION_MIN_LEVEL,
+  INHERITED_TRAITS,
+  autoPickSkills,
+  childFamily,
+  crossFusionUnlocked,
+  fuse,
+  fusionCandidates,
+  fusionFinder,
+  fusionProblem,
+  fusionUnlocked,
+  inheritSlots,
+  skillInheritanceUnlocked,
+} from "../engine/fusion";
 import { displayName, type MonsterInstance } from "../engine/state";
 import type { Game } from "./useGame";
 
@@ -18,6 +31,8 @@ export function FusionView({ game }: { game: Game }) {
   const [b, setB] = useState("");
   const [target, setTarget] = useState("");
   const [last, setLast] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  const picking = skillInheritanceUnlocked(state);
   const cross = crossFusionUnlocked(state);
   const pairs = useMemo(() => (target ? fusionFinder(state, content, target) : []), [state, target]);
 
@@ -35,12 +50,20 @@ export function FusionView({ game }: { game: Game }) {
   const sa = ma && content.species.get(ma.species);
   const sb = mb && content.species.get(mb.species);
   const problem = ma && mb ? fusionProblem(state, content, ma, mb) : null;
-  const candidates = ma && mb && ma.uid !== mb.uid ? fusionCandidates(content, ma, mb) : [];
+  const candidates = ma && mb && ma.uid !== mb.uid ? fusionCandidates(content, ma, mb, state.unlocks) : [];
+  const parentSkills = ma && mb ? [...new Set([...ma.skills, ...mb.skills])] : [];
+  const slots = ma && mb ? inheritSlots(ma, mb) : 0;
+  const pickFor = (childId: string) => {
+    const own = new Set(content.species.get(childId)!.learnset.filter((l) => l.level <= 1).map((l) => l.skill));
+    return picked.filter((sk) => parentSkills.includes(sk) && !own.has(sk));
+  };
+  const toggleSkill = (sk: string) =>
+    setPicked((cur) => (cur.includes(sk) ? cur.filter((x) => x !== sk) : cur.length < slots ? [...cur, sk] : cur));
   const resultFamily = sa && sb ? childFamily(content, sa.family, sb.family) : undefined;
   const discovered = content.bundle.species.filter((s) => state.discovered.includes(s.id)).sort((x, y) => x.name.localeCompare(y.name));
 
   const select = (value: string, set: (v: string) => void, aria: string) => (
-    <select value={value} onChange={(e) => set(e.target.value)} aria-label={aria}>
+    <select value={value} onChange={(e) => { set(e.target.value); setPicked([]); }} aria-label={aria}>
       <option value="">Pick a parent</option>
       {options.map((m) => (
         <option key={m.uid} value={m.uid}>
@@ -55,7 +78,7 @@ export function FusionView({ game }: { game: Game }) {
       <h2>Fusion</h2>
       <p className="hint">
         Fuse two monsters (both level {FUSION_MIN_LEVEL}+) into a higher-rank child. Parents are used up; the child starts at level 1 with a plus
-        level, better potentials, up to two inherited skills and up to {INHERITED_TRAITS} of its parents' traits.{" "}
+        level, better potentials, {picking ? "the parent skills you choose" : "up to two inherited skills"} and up to {INHERITED_TRAITS} of its parents' traits.{" "}
         {cross
           ? "Monsters from different families follow the family chart: the child is one rank above the higher parent, as far as that family goes."
           : "Cross-family fusion unlocks with the Route 66 Rally; until then both parents must share a family."}
@@ -68,6 +91,28 @@ export function FusionView({ game }: { game: Game }) {
         </p>
       )}
       {problem && <p className="error">{problem}</p>}
+      {picking && ma && mb && candidates.length > 0 && (
+        <fieldset className="skill-picker">
+          <legend>
+            Skills to pass down: {picked.length}/{slots}{" "}
+            <button type="button" onClick={() => setPicked(autoPickSkills(content, parentSkills, slots))}>Suggest</button>{" "}
+            <button type="button" onClick={() => setPicked([])}>Clear</button>
+          </legend>
+          <p className="hint">More plus levels on the parents carry more skills (2 + half their average plus, up to 6). Skills the child already knows are skipped.</p>
+          <div className="skill-options">
+            {parentSkills.map((sk) => {
+              const def = content.skills.get(sk)!;
+              const on = picked.includes(sk);
+              return (
+                <label key={sk} className={on ? "on" : ""}>
+                  <input type="checkbox" checked={on} disabled={!on && picked.length >= slots} onChange={() => toggleSkill(sk)} />
+                  {def.name} <span className="hint">{def.kind}{def.power ? ` ${def.power}` : ""}</span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
       {candidates.length > 0 && (
         <div className="grid">
           {candidates.map((c) => {
@@ -84,13 +129,14 @@ export function FusionView({ game }: { game: Game }) {
                     disabled={!!problem}
                     onClick={() => {
                       const child = game.act((s, now) => {
-                        const out = fuse(s, content, a, b, c.id, now);
+                        const out = fuse(s, content, a, b, c.id, now, picking ? pickFor(c.id) : undefined);
                         return { state: out.state, result: out.child };
                       });
                       if (child) {
                         setLast(`${displayName(content, child)} +${child.plus} was born!`);
                         setA("");
                         setB("");
+                        setPicked([]);
                       }
                     }}
                   >

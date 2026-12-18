@@ -6,6 +6,7 @@ import { careAverage, careMultiplier } from "../engine/state";
 import { IncubatorPanel } from "./IncubatorPanel";
 import { MonsterDetail } from "./MonsterDetail";
 import { gearUnlocked, equipGear } from "../engine/gear";
+import { gearText } from "./WorkshopView";
 import { xpToNext } from "../engine/leveling";
 import { rosterLimit } from "../engine/buildings";
 import { computeStats } from "../engine/stats";
@@ -56,8 +57,8 @@ export function RanchView({ game }: { game: Game }) {
                     {gearOn && (
                       <select value={m.gear ?? ""} onChange={(e) => game.act((s) => equipGear(s, content, m.uid, e.target.value || null))}>
                         <option value="">No gear</option>
-                        {m.gear && <option value={m.gear}>{content.items.get(m.gear)?.name}</option>}
-                        {gearItems.filter(([id]) => id !== m.gear).map(([id, n]) => <option key={id} value={id}>{content.items.get(id)?.name} ({n})</option>)}
+                        {m.gear && <option value={m.gear}>{content.items.get(m.gear)?.name} · {gearText(content.items.get(m.gear))}</option>}
+                        {gearItems.filter(([id]) => id !== m.gear).map(([id, n]) => <option key={id} value={id}>{content.items.get(id)?.name} ({n}) · {gearText(content.items.get(id))}</option>)}
                       </select>
                     )}
                     {!m.locked && !busy.has(m.uid) && (

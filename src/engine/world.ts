@@ -9,7 +9,8 @@ import { eggsUnlocked, hatchSlot } from "./eggs";
 import { tryEvolve, type Evolution } from "./evolution";
 import { ownedMember } from "./member";
 import { craftingUnlocked, runCraftQueue } from "./crafting";
-import { autoClaim, questEvent, syncQuestDay } from "./quests";
+import { autoClaim, questEvent, questsUnlocked, syncQuestDay } from "./quests";
+import { dayNumber } from "./rotation";
 import { FEATURED_DROP_MULT, FEATURED_RARE_MULT, FEATURED_XP_MULT, RARE_WEIGHT_MAX, featuredArea, rotationUnlocked } from "./rotation";
 import {
   addFeed,
@@ -97,6 +98,11 @@ export function nextEventAt(state: GameState): number {
   for (const p of state.parties) t = Math.min(t, p.nextAt);
   if (careUnlocked(state)) t = Math.min(t, state.careTickAt);
   if (state.roster.length < rosterLimit(state)) for (const e of state.incubator) t = Math.min(t, e.hatchAt);
+  if (questsUnlocked(state)) {
+    // The quest board goes up right away, then refreshes at local midnight.
+    const d = new Date(state.lastSeenAt);
+    t = Math.min(t, state.quests.day !== dayNumber(d) ? state.lastSeenAt : new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime());
+  }
   return t;
 }
 
