@@ -448,8 +448,9 @@ describe("save version 5", () => {
     expect(out.quests).toEqual({ day: 0, board: [], autoClaim: false });
     expect(typeof out.questSeed).toBe("number");
     expect(deserialize(JSON.stringify(v4)).questSeed).toBe(out.questSeed);
-    // Gear became instances in v6; everything else on the roster is untouched.
-    expect(out.roster.map((m) => ({ ...m, gear: m.gear?.item ?? null }))).toEqual(v4.roster);
+    // Gear became instances in v6 (and two slots in v7); everything else on the roster is untouched.
+    expect(out.roster.map((m) => ({ ...m, gear: m.gear[0]?.item ?? null }))).toEqual(v4.roster);
+    expect(out.roster.every((m) => m.gear.length === 2 && m.gear[1] === null)).toBe(true);
     // The migrated save plays on.
     const next = advance(out, content, out.lastSeenAt + HOUR).state;
     expect(next.parties[0]!.battles).toBeGreaterThan(10);

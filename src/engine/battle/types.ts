@@ -23,6 +23,8 @@ export interface MemberInput {
   gearLevel?: number;
   /** Charm items slotted into the gear's sockets. */
   charms?: string[];
+  /** A second piece of gear (gear slot 2, Big Apple Invitational final), with its own level and charms. */
+  gear2?: { item: string; level?: number; charms?: string[] };
   /** Multiplies every stat (care bonus or hunger penalty). Defaults to 1. */
   statMult?: number;
   /** Per-stat multipliers applied after traits (trait grid bingos). */

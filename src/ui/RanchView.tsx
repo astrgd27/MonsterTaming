@@ -6,7 +6,7 @@ import { evolutionBranches, evolutionUnlocked } from "../engine/evolution";
 import { careAverage, careMultiplier } from "../engine/state";
 import { IncubatorPanel } from "./IncubatorPanel";
 import { MonsterDetail } from "./MonsterDetail";
-import { gearUnlocked, equipGear } from "../engine/gear";
+import { equipGear, gearUnlocked, openGearSlots } from "../engine/gear";
 import { bagChoices, gearName, pieceText } from "./gearText";
 import { xpToNext } from "../engine/leveling";
 import { rosterLimit } from "../engine/buildings";
@@ -19,6 +19,7 @@ export function RanchView({ game }: { game: Game }) {
   const state = game.state!;
   const busy = busyUids(state);
   const gearOn = gearUnlocked(state);
+  const slots = openGearSlots(state);
   const choices = bagChoices(state);
   const partyOf = (uid: string) => state.parties.find((p) => p.members.includes(uid));
   const expeditionOf = (uid: string) => state.expeditions.active.find((x) => x.members.includes(uid));
@@ -57,13 +58,23 @@ export function RanchView({ game }: { game: Game }) {
                   <div className="row small">
                     <button onClick={() => setDetail(m.uid)}>{careOn ? "Care" : "Details"}</button>
                     <button onClick={() => game.act((s) => toggleLock(s, m.uid))}>{m.locked ? "🔒 Locked" : "🔓 Lock"}</button>
-                    {gearOn && (
-                      <select disabled={awayUids(state).has(m.uid)} value={m.gear?.id ?? ""} onChange={(e) => game.act((s) => equipGear(s, content, m.uid, e.target.value || null))} aria-label="Gear">
-                        <option value="">No gear</option>
-                        {m.gear && <option value={m.gear.id}>{gearName(m.gear)} · {pieceText(m.gear)}</option>}
-                        {choices.map(({ gear, count }) => <option key={gear.id} value={gear.id}>{gearName(gear)}{count > 1 ? ` (${count})` : ""} · {pieceText(gear)}</option>)}
-                      </select>
-                    )}
+                    {gearOn &&
+                      Array.from({ length: slots }, (_, slot) => {
+                        const cur = m.gear[slot] ?? null;
+                        return (
+                          <select
+                            key={slot}
+                            disabled={awayUids(state).has(m.uid)}
+                            value={cur?.id ?? ""}
+                            onChange={(e) => game.act((s) => equipGear(s, content, m.uid, e.target.value || null, slot))}
+                            aria-label={slots > 1 ? `Gear slot ${slot + 1}` : "Gear"}
+                          >
+                            <option value="">{slots > 1 ? `Slot ${slot + 1}: no gear` : "No gear"}</option>
+                            {cur && <option value={cur.id}>{gearName(cur)} · {pieceText(cur)}</option>}
+                            {choices.map(({ gear, count }) => <option key={gear.id} value={gear.id}>{gearName(gear)}{count > 1 ? ` (${count})` : ""} · {pieceText(gear)}</option>)}
+                          </select>
+                        );
+                      })}
                     {!m.locked && !busy.has(m.uid) && (
                       <button className="danger" onClick={() => game.act((s, now) => releaseMonster(s, content, m.uid, now))}>Release</button>
                     )}

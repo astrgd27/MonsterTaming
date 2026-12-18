@@ -15,6 +15,7 @@ export interface ContentIndex {
   areas: Map<string, Bundle["areas"][number]>;
   tourneys: Map<string, Bundle["tourneys"][number]>;
   recipes: Map<string, Bundle["recipes"][number]>;
+  specialRecipes: Map<string, Bundle["specialRecipes"][number]>;
   unlocks: Map<string, Bundle["unlocks"][number]>;
   /** Cross-family fusion chart keyed by chartKey(a, b). */
   fusionChart: Map<string, string>;
@@ -67,6 +68,7 @@ export function loadContent(raw: unknown): ContentIndex {
     areas: indexById("area", b.areas, problems),
     tourneys: indexById("tourney", b.tourneys, problems),
     recipes: indexById("recipe", b.recipes, problems),
+    specialRecipes: indexById("special recipe", b.specialRecipes, problems),
     unlocks: indexById("unlock", b.unlocks, problems),
     fusionChart: new Map(),
     bingo: new Map(),
@@ -191,6 +193,23 @@ export function loadContent(raw: unknown): ContentIndex {
       if (p.startsWith("family:")) ref(idx.families, "family", p.slice("family:".length), w);
       else ref(idx.species, "species", p, w);
     }
+  }
+
+  // Special recipes: real parents and child, at most one family parent, no same-species pair,
+  // and each unordered pair used once.
+  const specialPairs = new Set<string>();
+  for (const r of b.specialRecipes) {
+    const w = `special recipe ${r.id}`;
+    ref(idx.species, "species", r.child, w);
+    for (const p of r.parents) {
+      if (p.startsWith("family:")) ref(idx.families, "family", p.slice("family:".length), w);
+      else ref(idx.species, "species", p, w);
+    }
+    if (r.parents.every((p) => p.startsWith("family:"))) problems.push(`${w}: at least one parent must be a species`);
+    if (r.parents[0] === r.parents[1]) problems.push(`${w}: parents must differ`);
+    const key = chartKey(r.parents[0], r.parents[1]);
+    if (specialPairs.has(key)) problems.push(`${w}: duplicate parent pair`);
+    specialPairs.add(key);
   }
 
   // Fusion chart: every pair of families that have monsters needs exactly one entry.

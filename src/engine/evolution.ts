@@ -26,7 +26,7 @@ export function conditionMet(state: GameState, m: MonsterInstance, c: Condition,
     case "wins":
       return m.battlesWon >= c.min;
     case "holding":
-      return m.gear?.item === c.item;
+      return m.gear.some((g) => g?.item === c.item);
     case "time-of-day":
       return inHours(c.fromHour, c.toHour, new Date(at).getHours());
     case "unlocked":

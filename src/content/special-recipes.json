@@ -1,0 +1,15 @@
+[
+  {"id": "third-rail-jump", "name": "Third Rail Jump", "parents": ["jumper-cable", "turnstallion"], "child": "railgon", "hint": "Something that gives a jump start and something that clacks at the gate..."},
+  {"id": "everything-machine", "name": "Everything Machine", "parents": ["vendroid", "family:junk-drawer"], "child": "newsstander", "hint": "Something fizzy and something from the junk drawer..."},
+  {"id": "king-of-the-block", "name": "King of the Block", "parents": ["countercat", "dumpster-duke"], "child": "skyline-tom", "hint": "Something that guards the register and something that rules the dumpsters..."},
+  {"id": "rooftop-reservoir", "name": "Rooftop Reservoir", "parents": ["umbrellapse", "gullywasher"], "child": "watertowl", "hint": "Something blown inside out and something that floods the gully..."},
+  {"id": "basement-cookout", "name": "Basement Cookout", "parents": ["grate-drake", "grillmaster"], "child": "boilerbeast", "hint": "Something that breathes through a grate and something that runs the backyard grill..."},
+  {"id": "all-night-neon", "name": "All-Night Neon", "parents": ["walklet", "vacancat"], "child": "owl-local", "hint": "Something that says WALK and something that says VACANCY..."},
+  {"id": "grand-terminal", "name": "Grand Terminal", "parents": ["roadside-rex", "expresstodon"], "child": "concourse-colossus", "hint": "Two giants: one from the highway, one from the tunnels..."},
+  {"id": "riddle-of-the-store", "name": "Riddle of the Store", "parents": ["skyline-tom", "hollerhorn"], "child": "bodega-sphinx", "hint": "The king of the rooftops and a voice from a tall tale..."},
+  {"id": "pull-cord-boiler", "name": "Pull-Cord Boiler", "parents": ["boilerbeast", "weedwhacken"], "child": "grand-torque", "hint": "Something that heats the building and something with a pull cord..."},
+  {"id": "tar-beach", "name": "Tar Beach", "parents": ["roof-gardenia", "firefly-jar"], "child": "kiddie-pool-kraken", "hint": "A garden up high and a summer night in a jar..."},
+  {"id": "ice-machine-drip", "name": "Ice Machine Drip", "parents": ["drip-unit", "ice-pip"], "child": "rumblechill", "hint": "Something that drips from six floors up and something from the motel ice machine..."},
+  {"id": "cart-to-grill", "name": "Cart to Grill", "parents": ["roastnut", "pretzel-golem"], "child": "roller-grill-wyrm", "hint": "Something from a street cart and a big twist of baked dough..."},
+  {"id": "rush-hour-toll", "name": "Rush Hour Toll", "parents": ["commutipede", "toll-troll"], "child": "expresstodon", "hint": "A crowd with too many legs and someone who collects at the bridge..."}
+]

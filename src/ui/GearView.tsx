@@ -1,5 +1,5 @@
 import { content } from "../content";
-import { ENHANCE_BOLT, ENHANCE_NUGGET, MAX_ENHANCE, enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, gearSockets, socketCharm } from "../engine/gear";
+import { ENHANCE_BOLT, ENHANCE_NUGGET, MAX_ENHANCE, enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, gearSlot2Unlocked, gearSockets, socketCharm } from "../engine/gear";
 import { displayName, type GearInstance } from "../engine/state";
 import { bagChoices, charmText, gearName, pieceText } from "./gearText";
 import type { Game } from "./useGame";
@@ -18,7 +18,9 @@ export function GearView({ game }: { game: Game }) {
     );
   }
   const charms = Object.entries(state.inventory).filter(([id]) => content.items.get(id)?.charm);
-  const equipped = state.roster.filter((m) => m.gear).map((m) => ({ gear: m.gear!, owner: displayName(content, m), count: 1 }));
+  const equipped = state.roster.flatMap((m) =>
+    m.gear.flatMap((g, slot) => (g ? [{ gear: g, owner: `${displayName(content, m)}${gearSlot2Unlocked(state) ? ` (slot ${slot + 1})` : ""}`, count: 1 }] : [])),
+  );
   const bag = bagChoices(state).map((c) => ({ ...c, owner: null as string | null }));
   const pieces = [...equipped, ...bag];
 

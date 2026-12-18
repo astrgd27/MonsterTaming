@@ -3,7 +3,7 @@
  * a migration from the previous version. Migrations must be pure and never throw
  * on valid old saves. Every version gets a fixture test in tests/save.test.ts.
  */
-export const CURRENT_SAVE_VERSION = 6;
+export const CURRENT_SAVE_VERSION = 7;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySave = Record<string, any>;
@@ -83,6 +83,17 @@ export const MIGRATIONS: Record<number, Migration> = {
       expeditions: { active: [], log: [], ...(s.expeditions ?? {}) },
     };
   },
+  // Phase 5a: two gear slots per monster (the old single piece moves into slot 1) and the list
+  // of special fusion recipes found.
+  6: (s) => ({
+    ...s,
+    version: 7,
+    roster: (s.roster ?? []).map((m: AnySave) => {
+      if (Array.isArray(m.gear)) return { ...m, gear: [m.gear[0] ?? null, m.gear[1] ?? null] };
+      return { ...m, gear: [m.gear && typeof m.gear === "object" ? m.gear : null, null] };
+    }),
+    recipesFound: Array.isArray(s.recipesFound) ? s.recipesFound : [],
+  }),
 };
 
 /** Every gear item that existed at save version 5 (frozen: migrations never read live content). */

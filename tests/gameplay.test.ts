@@ -134,7 +134,7 @@ describe("gear", () => {
     expect(s.gearBag.map((g) => g.item)).toEqual(["foil-cape"]);
     s = equipGear(s, content, uid, cape!.id);
     expect(s.gearBag.map((g) => g.item)).toEqual(["bendy-straw"]);
-    expect(s.roster[0]!.gear).toEqual(cape);
+    expect(s.roster[0]!.gear).toEqual([cape, null]);
     expect(s.inventory["bendy-straw"]).toBeUndefined();
   });
 });

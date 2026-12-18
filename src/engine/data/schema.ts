@@ -239,6 +239,20 @@ export const Recipe = z.object({
   hint: z.string().optional(),
 });
 
+/**
+ * Special recipe (fusion layer 5, Big Apple Invitational tier 1): a named pair of parents that
+ * fuses into one specific species, overriding the chart. Each parent is a species id, or one of
+ * them may be "family:<id>". Order doesn't matter. Inert until special-recipes is owned.
+ */
+export const SpecialRecipe = z.object({
+  id,
+  name: z.string(),
+  parents: z.tuple([z.string(), z.string()]),
+  child: id,
+  /** Vague clue shown in the Field Guide before the recipe is found. */
+  hint: z.string().min(1),
+});
+
 /** Cross-family fusion chart: an unordered pair of families and the family their child comes from. */
 export const FusionChartEntry = z.object({
   families: z.tuple([id, id]),
@@ -324,6 +338,7 @@ export const ContentBundle = z.object({
   areas: z.array(Area),
   tourneys: z.array(Tourney),
   recipes: z.array(Recipe),
+  specialRecipes: z.array(SpecialRecipe),
   unlocks: z.array(Unlock),
   fusionChart: z.array(FusionChartEntry),
   bingo: z.array(BingoBonus),
@@ -344,6 +359,7 @@ export type Species = z.infer<typeof Species>;
 export type Area = z.infer<typeof Area>;
 export type Tourney = z.infer<typeof Tourney>;
 export type Recipe = z.infer<typeof Recipe>;
+export type SpecialRecipe = z.infer<typeof SpecialRecipe>;
 export type Unlock = z.infer<typeof Unlock>;
 export type FusionChartEntry = z.infer<typeof FusionChartEntry>;
 export type BingoBonus = z.infer<typeof BingoBonus>;

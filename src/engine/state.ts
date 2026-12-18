@@ -26,6 +26,17 @@ export interface GearInstance {
   charms: (string | null)[];
 }
 
+/** A monster's two gear slots. */
+export type GearSlots = [GearInstance | null, GearInstance | null];
+
+/** How many gear slots a monster has in the save (slot 2 only takes gear once gear-slot-2 is owned). */
+export const GEAR_SLOT_COUNT = 2;
+
+/** The pieces a monster is wearing, slot order, empty slots left out. */
+export function equippedGear(m: Pick<MonsterInstance, "gear">): GearInstance[] {
+  return m.gear.filter((g): g is GearInstance => !!g);
+}
+
 /** One monster the player owns. Species data is looked up from content by id. */
 export interface MonsterInstance {
   uid: string;
@@ -42,7 +53,11 @@ export interface MonsterInstance {
   skills: string[];
   /** The 3x3 trait grid, row by row (9 slots, null = empty). See traitgrid.ts. */
   traits: (string | null)[];
-  gear: GearInstance | null;
+  /**
+   * Gear slots (save v7): slot 1 (index 0) opens with the Backyard Brawl, slot 2 (index 1) with the
+   * Big Apple Invitational final. Always two entries; null = empty.
+   */
+  gear: GearSlots;
   locked: boolean;
   bornAt: number;
   /** Battles won (idle and tourney), for "wins" evolution conditions. */
@@ -171,6 +186,8 @@ export interface GameState {
   gearBag: GearInstance[];
   nextGearId: number;
   expeditions: ExpeditionState;
+  /** Special fusion recipes found so far (ids from special-recipes.json), in discovery order. */
+  recipesFound: string[];
 }
 
 export const STARTER_SPECIES = "fizzlet";
@@ -193,7 +210,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
     care: { food: 50, mood: 50, discipline: 50, fitness: 50 },
     skills,
     traits: Array.from({ length: 9 }, (_, i) => sp.innateTraits[i] ?? null),
-    gear: null,
+    gear: [null, null],
     locked: false,
     bornAt: now,
     battlesWon: 0,
@@ -205,7 +222,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
 export function createNewGame(content: ContentIndex, seed: string | number, now: number): GameState {
   const rng = Rng.fromSeed(seed);
   const state: GameState = {
-    version: 6,
+    version: 7,
     createdAt: now,
     lastSeenAt: now,
     rng: rng.state(),
@@ -229,6 +246,7 @@ export function createNewGame(content: ContentIndex, seed: string | number, now:
     gearBag: [],
     nextGearId: 1,
     expeditions: { active: [], log: [] },
+    recipesFound: [],
   };
   const starter = createMonster(state, content, STARTER_SPECIES, STARTER_LEVEL, rng, now);
   starter.locked = true;
@@ -284,6 +302,7 @@ export const BATTLE_SKILLS = 6;
  */
 export function toMember(m: MonsterInstance, careOn = false, statBonus?: Partial<Record<StatKey, number>>, maxSkills = BATTLE_SKILLS) {
   const mult = careOn ? careMultiplier(m.care) : 1;
+  const [g1, g2] = m.gear;
   return {
     statMult: mult === 1 ? undefined : mult,
     statBonus: statBonus && Object.keys(statBonus).length ? statBonus : undefined,
@@ -296,8 +315,9 @@ export function toMember(m: MonsterInstance, careOn = false, statBonus?: Partial
     temperament: m.temperament,
     skills: m.skills.slice(-maxSkills),
     traits: m.traits.filter((t): t is string => !!t),
-    gear: m.gear?.item ?? null,
-    gearLevel: m.gear?.level ? m.gear.level : undefined,
-    charms: m.gear?.charms.some((c) => c) ? m.gear.charms.filter((c): c is string => !!c) : undefined,
+    gear: g1?.item ?? null,
+    gearLevel: g1?.level ? g1.level : undefined,
+    charms: g1?.charms.some((c) => c) ? g1.charms.filter((c): c is string => !!c) : undefined,
+    gear2: g2 ? { item: g2.item, level: g2.level || undefined, charms: g2.charms.some((c) => c) ? g2.charms.filter((c): c is string => !!c) : undefined } : undefined,
   };
 }
