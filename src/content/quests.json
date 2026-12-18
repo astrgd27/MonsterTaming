@@ -1,0 +1,11 @@
+[
+  {"id": "deliver-splash", "kind": "deliver", "element": "splash", "minLevel": 30, "reward": {"gold": 1500, "items": [{"item": "fishing-lure", "count": 2}]}},
+  {"id": "deliver-spook", "kind": "deliver", "element": "spook", "minLevel": 35, "reward": {"gold": 1800, "items": [{"item": "lucky-clover", "count": 2}], "recipe": "four-leaf-locket"}},
+  {"id": "deliver-folklore", "kind": "deliver", "family": "folklore", "minLevel": 35, "reward": {"gold": 1000, "items": [{"item": "bayou-egg", "count": 1}]}},
+  {"id": "area-wins-50", "kind": "area-wins", "count": 50, "reward": {"gold": 1200, "items": [{"item": "spanish-moss", "count": 4}]}},
+  {"id": "area-wins-120", "kind": "area-wins", "count": 120, "reward": {"gold": 2500, "items": [{"item": "cypress-knot", "count": 4}], "recipe": "porch-swing-cushion"}},
+  {"id": "hatch-2", "kind": "hatch", "count": 2, "reward": {"gold": 500, "items": [{"item": "lucky-charm-egg", "count": 1}]}},
+  {"id": "fuse-folklore", "kind": "fuse-family", "family": "folklore", "count": 1, "reward": {"gold": 2000, "recipe": "gator-tooth-necklace"}},
+  {"id": "craft-1", "kind": "craft", "count": 1, "reward": {"gold": 800, "items": [{"item": "screen-door-spring", "count": 3}]}},
+  {"id": "craft-3", "kind": "craft", "count": 3, "reward": {"gold": 1500, "items": [{"item": "bayou-egg", "count": 1}]}}
+]

@@ -5,6 +5,8 @@ export const BASE_ROSTER_LIMIT = 30;
 export const BASE_INCUBATOR_SLOTS = 1;
 /** The Expansion Permit is for sale once League 3 opens. */
 export const PERMIT_UNLOCK = "league-3";
+/** The Workshop is built once gear crafting unlocks (Bayou Bash tier 2). */
+export const WORKSHOP_UNLOCK = "gear-crafting";
 
 export type BuildingId = keyof Buildings;
 
@@ -45,7 +47,22 @@ export const BUILDINGS: BuildingDef[] = [
     requires: PERMIT_UNLOCK,
     describe: (lv) => (lv === 0 ? "Two scouting parties." : "A third scouting party slot."),
   },
+  {
+    id: "workshop",
+    name: "Workshop",
+    costs: [6000, 15000, 30000],
+    requires: WORKSHOP_UNLOCK,
+    describe: (lv) =>
+      lv === 0
+        ? "Tier 1 crafting recipes at full gold cost."
+        : `Tier ${Math.min(3, lv + 1)} recipes open; crafting costs ${Math.round(workshopDiscount(lv) * 100)}% less gold.`,
+  },
 ];
+
+/** Fraction taken off crafting gold costs. */
+export function workshopDiscount(level: number): number {
+  return 0.15 * level;
+}
 
 export function buildingsUnlocked(state: GameState) {
   return state.unlocks.includes(BUILDINGS_UNLOCK);

@@ -6,5 +6,6 @@
   {"tag": "mind", "name": "Level Head", "stat": "wis", "bonus": 0.08},
   {"tag": "fair", "name": "Grand Champion", "stat": "atk", "bonus": 0.08},
   {"tag": "road", "name": "Open Road", "stat": "agi", "bonus": 0.08},
-  {"tag": "sky", "name": "Big Sky", "stat": "def", "bonus": 0.08}
+  {"tag": "sky", "name": "Big Sky", "stat": "def", "bonus": 0.08},
+  {"tag": "bayou", "name": "Bayou Born", "stat": "hp", "bonus": 0.08}
 ]

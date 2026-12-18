@@ -30,6 +30,10 @@ export function CheckInModal({ summary, onClose }: { summary: ProgressSummary; o
               {summary.evolutions.map((e) => `${content.species.get(e.from)?.name ?? e.from} → ${content.species.get(e.to)?.name ?? e.to}`).join(", ")}.
             </li>
           )}
+          {Object.keys(summary.crafted ?? {}).length > 0 && (
+            <li>The craft queue made {Object.entries(summary.crafted).map(([id, n]) => `${content.items.get(id)?.name ?? id} × ${n}`).join(", ")}.</li>
+          )}
+          {(summary.questsClaimed ?? 0) > 0 && <li>Auto-claimed {summary.questsClaimed} finished quest{summary.questsClaimed === 1 ? "" : "s"}.</li>}
           {summary.autoFed > 0 && <li>Hungry monsters ate {summary.autoFed} Ranch Kibble from the bag.</li>}
           {summary.released.length > 0 && <li>{summary.released.length} wild monsters wanted to join but the barn was full.</li>}
         </ul>

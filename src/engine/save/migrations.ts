@@ -3,7 +3,7 @@
  * a migration from the previous version. Migrations must be pure and never throw
  * on valid old saves. Every version gets a fixture test in tests/save.test.ts.
  */
-export const CURRENT_SAVE_VERSION = 4;
+export const CURRENT_SAVE_VERSION = 5;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySave = Record<string, any>;
@@ -46,7 +46,28 @@ export const MIGRATIONS: Record<number, Migration> = {
     }),
     buildings: { barn: 0, incubator: 0, kitchen: 0, ...(s.buildings ?? {}), permit: s.buildings?.permit ?? 0 },
   }),
+  // Phase 4b: Workshop building, gear crafting (queue and revealed recipes) and the side quest
+  // board. The quest seed comes from the save's creation time so it is stable per save.
+  4: (s) => ({
+    ...s,
+    version: 5,
+    buildings: { barn: 0, incubator: 0, kitchen: 0, permit: 0, ...(s.buildings ?? {}), workshop: s.buildings?.workshop ?? 0 },
+    questSeed: typeof s.questSeed === "number" ? s.questSeed : seedFromTime(s.createdAt),
+    crafting: { queue: null, known: [], ...(s.crafting ?? {}) },
+    quests: { day: 0, board: [], autoClaim: false, ...(s.quests ?? {}) },
+  }),
 };
+
+/** A 32-bit seed from a timestamp (FNV-1a over its digits). */
+function seedFromTime(t: unknown): number {
+  const str = String(typeof t === "number" ? t : 0);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h;
+}
 
 export function migrate(save: AnySave, target = CURRENT_SAVE_VERSION, migrations = MIGRATIONS): AnySave {
   let current = save;

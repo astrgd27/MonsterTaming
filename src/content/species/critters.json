@@ -312,5 +312,355 @@
       "color": "#607d8b"
     },
     "flavor": "Rules the alley behind the diner. Accepts tribute in fries."
+  },
+  {
+    "id": "skeeterling",
+    "name": "Skeeterling",
+    "family": "critters",
+    "elements": [
+      "grime",
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "skeeter-sip",
+        "level": 4
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 9
+      },
+      {
+        "skill": "wind-chime",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "bog-dweller"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦟",
+      "color": "#a4b0be"
+    },
+    "flavor": "Finds the one gap in the screen door every single time. Whines a little victory song.",
+    "unlock": "league-4"
+  },
+  {
+    "id": "crawdaddle",
+    "name": "Crawdaddle",
+    "family": "critters",
+    "elements": [
+      "splash",
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 3
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 8
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "cold-blooded"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦞",
+      "color": "#d63031"
+    },
+    "flavor": "Backs up when it's scared, which is always, claws held high like it's being robbed.",
+    "unlock": "league-4"
+  },
+  {
+    "id": "bellowfrog",
+    "name": "Bellowfrog",
+    "family": "critters",
+    "elements": [
+      "splash",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 17,
+      "atk": 8,
+      "def": 14,
+      "wis": 19,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 3
+      },
+      {
+        "skill": "sprinkle",
+        "level": 6
+      },
+      {
+        "skill": "bog-belch",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "mossy"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐸",
+      "color": "#6ab04c"
+    },
+    "flavor": "Sounds like somebody blowing across a jug. Keeps the whole bayou up and is very proud of it.",
+    "unlock": "league-4"
+  },
+  {
+    "id": "stiltwader",
+    "name": "Stiltwader",
+    "family": "critters",
+    "elements": [
+      "gust",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 12
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 22
+      }
+    ],
+    "innateTraits": [
+      "cold-blooded"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🪶",
+      "color": "#dfe6e9"
+    },
+    "flavor": "Stands in the shallows on one leg for an hour, then strikes before you finish blinking.",
+    "unlock": "league-4"
+  },
+  {
+    "id": "whiskerdeep",
+    "name": "Whiskerdeep",
+    "family": "critters",
+    "elements": [
+      "splash",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 72,
+      "mp": 14,
+      "atk": 23,
+      "def": 40,
+      "wis": 14,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "bog-belch",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 20
+      },
+      {
+        "skill": "kiddie-wave",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "bog-dweller",
+      "mossy"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐡",
+      "color": "#636e72"
+    },
+    "flavor": "The catfish under the pier that ate a lure in 1985 and still wears it like a medal.",
+    "unlock": "league-4"
+  },
+  {
+    "id": "swampjaw",
+    "name": "Swampjaw",
+    "family": "critters",
+    "elements": [
+      "splash",
+      "grime"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 81,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "gator-roll",
+        "level": 1
+      },
+      {
+        "skill": "skeeter-sip",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "cold-blooded",
+      "bog-dweller"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐊",
+      "color": "#2d3436"
+    },
+    "flavor": "Floats like a log with eyes. Sunbathes on the boat ramp and refuses to move for anyone.",
+    "unlock": "league-4"
   }
 ]

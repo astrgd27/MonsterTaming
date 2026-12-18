@@ -1,0 +1,811 @@
+[
+  {
+    "id": "wisplet",
+    "name": "Wisplet",
+    "family": "folklore",
+    "elements": [
+      "glow",
+      "spook"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 3
+      },
+      {
+        "skill": "think-cap",
+        "level": 6
+      },
+      {
+        "skill": "bog-belch",
+        "level": 10
+      }
+    ],
+    "innateTraits": [
+      "campfire-teller"
+    ],
+    "evolutions": [
+      {
+        "to": "lanternwick",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 12
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      },
+      {
+        "to": "hushpuppy-haint",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 12
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🕯️",
+      "color": "#c7ecee"
+    },
+    "flavor": "A little light bobbing over the marsh. Follow it and you'll end up somewhere, just never where you meant."
+  },
+  {
+    "id": "jackalump",
+    "name": "Jackalump",
+    "family": "folklore",
+    "elements": [
+      "dirt",
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 4
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 8
+      },
+      {
+        "skill": "wind-chime",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "lucky-streak"
+    ],
+    "evolutions": [
+      {
+        "to": "antlerope",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 14
+          },
+          {
+            "type": "wins",
+            "min": 150
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐇",
+      "color": "#c8a27a"
+    },
+    "flavor": "A bunny with tiny antlers, as seen on every postcard from a gas station that's never heard of it."
+  },
+  {
+    "id": "charmlet",
+    "name": "Charmlet",
+    "family": "folklore",
+    "elements": [
+      "glow",
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 3
+      },
+      {
+        "skill": "lucky-break",
+        "level": 7
+      },
+      {
+        "skill": "night-light",
+        "level": 10
+      }
+    ],
+    "innateTraits": [
+      "lucky-streak"
+    ],
+    "evolutions": [
+      {
+        "to": "wishbone",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 12
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🍀",
+      "color": "#55efc4"
+    },
+    "flavor": "Found in the third patch of clover you checked. Keeps showing up in coat pockets after."
+  },
+  {
+    "id": "lanternwick",
+    "name": "Lanternwick",
+    "family": "folklore",
+    "elements": [
+      "glow",
+      "spook"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "bog-belch",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 8
+      },
+      {
+        "skill": "ghost-story",
+        "level": 14
+      },
+      {
+        "skill": "lucky-break",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "campfire-teller",
+      "bog-dweller"
+    ],
+    "evolutions": [
+      {
+        "to": "yarnspinner",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 26
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🏮",
+      "color": "#ffeaa7"
+    },
+    "flavor": "The swamp light grown up. Hums the same three notes your grandpa did when he couldn't remember the words."
+  },
+  {
+    "id": "hushpuppy-haint",
+    "name": "Hushpuppy Haint",
+    "family": "folklore",
+    "elements": [
+      "spook",
+      "heat"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 38,
+      "mp": 8,
+      "atk": 21,
+      "def": 15,
+      "wis": 8,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 8
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 14
+      },
+      {
+        "skill": "tall-tale",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "mossy"
+    ],
+    "evolutions": [
+      {
+        "to": "creaky-rocker",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 26
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "👻",
+      "color": "#e1b382"
+    },
+    "flavor": "A ghost made of fry-basket steam. Smells like a fish fry and moans only when the cornmeal runs out."
+  },
+  {
+    "id": "antlerope",
+    "name": "Antlerope",
+    "family": "folklore",
+    "elements": [
+      "dirt",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 6
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 15
+      },
+      {
+        "skill": "tall-tale",
+        "level": 20
+      }
+    ],
+    "innateTraits": [
+      "lucky-streak"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦌",
+      "color": "#b08968"
+    },
+    "flavor": "Twice as fast as the story says, and the story already says it outran a pickup."
+  },
+  {
+    "id": "wishbone",
+    "name": "Wishbone",
+    "family": "folklore",
+    "elements": [
+      "glow",
+      "metal"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "lucky-break",
+        "level": 10
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 14
+      },
+      {
+        "skill": "ring-toss",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "lucky-streak"
+    ],
+    "evolutions": [
+      {
+        "to": "horseshoo",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 26
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦴",
+      "color": "#fdf2e9"
+    },
+    "flavor": "Dried on the windowsill since Thanksgiving. Whoever gets the bigger half gets a wish; it gets the rest."
+  },
+  {
+    "id": "yarnspinner",
+    "name": "Yarnspinner",
+    "family": "folklore",
+    "elements": [
+      "heat",
+      "spook"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "tall-tale",
+        "level": 20
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "campfire-teller",
+      "bog-dweller"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🔥",
+      "color": "#e17055"
+    },
+    "flavor": "A campfire that tells stories back. Each one ends with \"and that's why you never go out past the dock at night.\""
+  },
+  {
+    "id": "creaky-rocker",
+    "name": "Creaky Rocker",
+    "family": "folklore",
+    "elements": [
+      "spook",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "tall-tale",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 20
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "mossy",
+      "night-owl"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🪑",
+      "color": "#8d6e63"
+    },
+    "flavor": "The rocking chair on the porch that rocks by itself. Nobody sits in it. It doesn't mind."
+  },
+  {
+    "id": "horseshoo",
+    "name": "Horseshoo",
+    "family": "folklore",
+    "elements": [
+      "metal",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "lucky-break",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 14
+      },
+      {
+        "skill": "midway-lights",
+        "level": 24
+      }
+    ],
+    "innateTraits": [
+      "lucky-streak",
+      "souvenir-hoarder"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🧲",
+      "color": "#b2bec3"
+    },
+    "flavor": "Nailed over the barn door points-up so the luck can't spill out. Very particular about which way is up."
+  },
+  {
+    "id": "fishtale",
+    "name": "Fishtale",
+    "family": "folklore",
+    "elements": [
+      "splash",
+      "spook"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 60,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 36,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "tall-tale",
+        "level": 22
+      },
+      {
+        "skill": "kiddie-wave",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "mossy",
+      "campfire-teller"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐟",
+      "color": "#74b9ff"
+    },
+    "flavor": "The one that got away. It was this big. No, this big. It grows a foot every time somebody tells it."
+  },
+  {
+    "id": "hollerhorn",
+    "name": "Hollerhorn",
+    "family": "folklore",
+    "elements": [
+      "dirt",
+      "spook"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "tall-tale",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "campfire-teller",
+      "lucky-streak"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🫎",
+      "color": "#6d4c41"
+    },
+    "flavor": "A tall tale as big as a hayloft, antlers like a TV antenna. You can hear it across three hollers and one county line."
+  }
+]

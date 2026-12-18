@@ -106,3 +106,25 @@ textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-siz
   .trait-grid .slot { min-height: 52px; }
 }
 select { max-width: 100%; }
+
+/* Phase 4b: skill picker, Workshop, quest board */
+.skill-picker { border: 1px solid #e2d6b5; border-radius: 8px; padding: 8px 10px; margin: 8px 0; background: #fffdf6; }
+.skill-picker legend { font-weight: 600; font-size: 0.95rem; }
+.skill-picker legend button { padding: 2px 8px; font-size: 0.8rem; }
+.skill-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-options label { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #ddd; border-radius: 14px; padding: 3px 9px; font-size: 0.85rem; background: #fff; cursor: pointer; }
+.skill-options label.on { border-color: #e056fd; background: #fbeaff; }
+.workshop-level { border-color: #c9b98f; margin-bottom: 8px; }
+.mats { list-style: none; padding: 0; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.82rem; }
+.mats .ok { color: #2d7a2d; }
+.mats .short { color: #b03a2e; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 10px; }
+.quests { list-style: none; padding: 0; margin: 0; }
+.quests li { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 10px; margin-bottom: 6px; border: 1px solid #e2d6b5; border-radius: 8px; background: #fff; }
+.quests li.done { border-color: #44bd32; }
+.quests li.claimed { opacity: 0.6; }
+.quests li > div { min-width: 0; overflow-wrap: anywhere; }
+select { max-width: 100%; }
+.card-body { min-width: 0; }
+.card-body select { max-width: 100%; text-overflow: ellipsis; }
+.grid > * { min-width: 0; }

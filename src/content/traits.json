@@ -17,5 +17,10 @@
   {"id": "night-owl", "name": "Night Owl", "tags": ["night", "mind"], "effects": [{"type": "status-immune", "status": "snoozing"}], "description": "Up all night humming. Never dozes off."},
   {"id": "sweet-tooth", "name": "Sweet Tooth", "tags": ["snack", "fizz"], "effects": [{"type": "regen", "resource": "hp", "percentPerTurn": 2}], "description": "Always has a taffy stashed somewhere. Slowly regains HP."},
   {"id": "hometown-hero", "name": "Hometown Hero", "tags": ["fair", "mind"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.05}], "description": "Every water tower it passes feels like home. A bit stronger."},
-  {"id": "prize-winner", "name": "Prize Winner", "tags": ["fair", "snack"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.05}], "description": "Won a goldfish once and never let anyone forget. Extra hearty."}
+  {"id": "prize-winner", "name": "Prize Winner", "tags": ["fair", "snack"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.05}], "description": "Won a goldfish once and never let anyone forget. Extra hearty."},
+  {"id": "bog-dweller", "name": "Bog Dweller", "tags": ["bayou", "night"], "effects": [{"type": "status-immune", "status": "swamp-gas"}], "description": "Grew up breathing marsh gas. Can't be hurt by Swamp Gas."},
+  {"id": "mossy", "name": "Mossy", "tags": ["bayou", "snack"], "effects": [{"type": "regen", "resource": "hp", "percentPerTurn": 2}], "description": "Draped in Spanish moss that never quite dries. Slowly regains HP."},
+  {"id": "cold-blooded", "name": "Cold Blooded", "tags": ["bayou", "sky"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.06}], "description": "Unbothered by anything until it's had its sun. Sturdier."},
+  {"id": "lucky-streak", "name": "Lucky Streak", "tags": ["bayou", "fair"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.06}], "description": "Always finds a penny heads-up. A little quicker."},
+  {"id": "campfire-teller", "name": "Campfire Teller", "tags": ["night", "mind"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.06}], "description": "Knows exactly when to pause the story. Sharper wits."}
 ]

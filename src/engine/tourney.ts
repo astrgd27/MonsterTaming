@@ -40,14 +40,21 @@ export function entryProblem(content: ContentIndex, t: Tourney, speciesId: strin
   const sp = content.species.get(speciesId);
   if (!sp) return "Unknown monster.";
   const r = t.restrict;
-  if (r?.sizes && !r.sizes.includes(sp.size)) return `Only ${r.sizes.join(" or ")} monsters may enter.`;
-  if (r?.families && !r.families.includes(sp.family)) {
-    return `Only ${r.families.map((f) => content.families.get(f)?.name ?? f).join(" or ")} monsters may enter.`;
+  if (!r) return null;
+  const problems: string[] = [];
+  if (r.sizes && !r.sizes.includes(sp.size)) problems.push(`Only ${r.sizes.join(" or ")} monsters may enter.`);
+  if (r.families && !r.families.includes(sp.family)) {
+    problems.push(`Only ${r.families.map((f) => content.families.get(f)?.name ?? f).join(" or ")} monsters may enter.`);
   }
-  if (r?.elements && !sp.elements.some((e) => r.elements!.includes(e))) {
-    return `Only ${r.elements.map((e) => content.elements.get(e)?.name ?? e).join(", ").replace(/, ([^,]*)$/, " or $1")} monsters may enter.`;
+  if (r.elements && !sp.elements.some((e) => r.elements!.includes(e))) {
+    problems.push(`Only ${r.elements.map((e) => content.elements.get(e)?.name ?? e).join(", ").replace(/, ([^,]*)$/, " or $1")} monsters may enter.`);
   }
-  return null;
+  if (r.match === "any") {
+    const listed = [r.sizes, r.families, r.elements].filter((x) => x).length;
+    if (listed === 0 || problems.length < listed) return null;
+    return t.rules[0] ? `${t.rules[0]}.` : problems.join(" ");
+  }
+  return problems[0] ?? null;
 }
 
 /** Checks a tourney's special rules against a team. Returns a problem or null. */

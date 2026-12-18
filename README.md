@@ -2,7 +2,7 @@
 
 A browser idle monster-taming game. You scout, tame, raise, fuse and gear monsters drawn from small everyday American life (soda pop, junk drawers, backyards, corner stores), then enter tourney gauntlets by hand where your team fights on its own with no healing between battles.
 
-Status: **Phase 4a (League 3 playable)**. Station parties in areas to train and recruit (online and offline), level up, fuse same-family monsters, equip gear and clear the Backyard Brawl. The County Fair Cup then unlocks raising (care, feeding, branched evolution), eggs and the incubator, and ranch upgrades. Its final opens League 3, the Route 66 Rally, with Road Trip and Weather monsters (the first rank B), cross-family fusion, the 3x3 trait grid, the area rotation board, and new gold sinks.
+Status: **Phase 4b (League 4 playable)**. Station parties in areas to train and recruit (online and offline), level up, fuse same-family monsters, equip gear and clear the Backyard Brawl. The County Fair Cup then unlocks raising (care, feeding, branched evolution), eggs and the incubator, and ranch upgrades. Its final opens League 3, the Route 66 Rally, with Road Trip and Weather monsters (the first rank B), cross-family fusion, the 3x3 trait grid, the area rotation board, and new gold sinks. The Route 66 final opens League 4, the Bayou Bash, with Folklore monsters and swamp critters, skill inheritance picking, gear crafting at the Workshop with an offline craft queue, and a daily side quest board.
 
 ## Running it
 
@@ -38,6 +38,10 @@ npm run pacing     # bot playthroughs: minutes to clear each main tourney
 | `src/engine/rotation.ts` | Area rotation board: daily featured area and weekly event spawns |
 | `src/engine/member.ts` | Battle entry for an owned monster with care and bingo bonuses |
 | `src/engine/gear.ts` | Gear slot |
+| `src/content/crafting.json` | Gear crafting recipes (materials + gold, tier, `hidden` flag) |
+| `src/content/quests.json` | Side quest templates the daily board draws from |
+| `src/engine/crafting.ts` | Gear crafting, Workshop tiers and discount, craft queue |
+| `src/engine/quests.ts` | Daily side quest board: draw, progress events, claiming, auto-claim |
 | `src/engine/tourney.ts` | Manual tourney gauntlets with HP carry-over, entry restrictions, unlocks and item prizes |
 | `src/engine/care.ts` | Care stats: hourly decay, auto-feed, Feed/Play/Train |
 | `src/engine/evolution.ts` | Branched evolution conditions, automatic evolution, hold toggle |
@@ -79,6 +83,15 @@ The engine never imports UI code, so the same logic can run in tests and in a he
 - **Area rotation board** (tier 3). Each local calendar day one open area is featured (day number mod open areas, in content order): encounters with weight 5 or less are 3x as likely, wins give +25% XP and drop chances double. Encounters with an `event` name are event spawns on their schedule; they only roll once the board unlocks. The Areas tab shows today plus six days.
 - **Gold sinks**. Barn levels 4-5 (18,000 and 32,000 gold, 70 and 80 monsters), Incubator level 3 (16,000), Kitchen level 3 (9,000) and the Expansion Permit (25,000 gold once League 3 opens) for a third scouting party. Earlier level costs are unchanged so League 2 pacing holds.
 - **Night Drive Derby** side cup: tourney `restrict.elements` admits monsters with at least one listed element.
+
+## League 4 systems
+
+- **Region South.** Cypress Bayou opens with `league-4`; Porch & Pier with Bayou Bash tier 1. The Folklore family (12 species, F-B) is locked behind `league-4`. Six swamp critters join the existing Critters family with a per-species `unlock: "league-4"`: they don't spawn and aren't fusion children until then (`speciesAvailable` in fusion.ts), so earlier Critters fusions are unchanged.
+- **Bayou Bash** (League 4, tiers 1-3, five fights each, teams of 4/4/5). Every fight has a monster that spreads **Swamp Gas** (Grime DoT, 6% max HP a round). Side cup: **Crawdad Boil Invitational**, Critters or Splash (`restrict.match: "any"` admits a monster that passes any listed limit).
+- **Skill inheritance** (tier 1). The Fusion screen lists the parents' skills as checkboxes. Slots = 2 + floor(average parent plus / 2), max 6. "Suggest" (and the pacing bot) picks the strongest damaging skills plus one heal or buff. Before the unlock the child gets 2 random parent skills, exactly as before.
+- **Gear crafting** (tier 2). Recipes turn materials + gold into gear instantly. The Workshop (3 levels: 6,000 / 15,000 / 30,000 gold) opens tier 2 at level 1 and tier 3 at level 2, and takes 15% off crafting gold per level. Materials come from area drops and, once crafting is unlocked, from defeated wild monsters by family: each family in `families.json` has `drops: [{ item, chance }]`, rolled per defeated wild monster after a won idle battle (doubled in the featured area). Gear can carry passives in `gear.effects`, using the trait effect shapes (stat-mult, regen, element-resist, status-immune). The **craft queue** auto-crafts one chosen recipe from the idle loop (offline too) whenever materials and gold allow, until 5 are in the bag.
+- **Side quest board** (tier 3). Each local day the board draws 3-5 requests (one per kind: deliver, area wins, hatch, fuse a family, craft) from `quests.json`, seeded by the save's `questSeed` and the day number. Progress counts idle wins, hatches, fusions and crafts; deliver quests only inspect the roster. Rewards are gold, materials, rare eggs, and some reveal `hidden` crafting recipes. Claim by hand or turn on auto-claim (claims from the idle loop, and before the board turns over at midnight).
+- Save version 5 adds `buildings.workshop`, `crafting`, `quests` and `questSeed` (from `createdAt` for migrated saves).
 
 ## Adding a monster
 

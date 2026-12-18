@@ -1,0 +1,219 @@
+{
+  "version": 4,
+  "createdAt": 1790000000000,
+  "lastSeenAt": 1790000000000,
+  "rng": [
+    -1492411158,
+    -935495213,
+    799202575,
+    -133888463
+  ],
+  "nextUid": 4,
+  "gold": 23456,
+  "unlocks": [
+    "area-corner-store",
+    "scout-party-2",
+    "fusion-same-family",
+    "gear-slot-1",
+    "area-fairgrounds",
+    "raising-care",
+    "eggs",
+    "ranch-buildings",
+    "league-3",
+    "fusion-cross-family",
+    "area-rest-stop",
+    "trait-grid",
+    "area-rotation",
+    "league-4"
+  ],
+  "clearedTourneys": [
+    "backyard-brawl-1",
+    "backyard-brawl-2",
+    "county-fair-1",
+    "county-fair-2",
+    "county-fair-3",
+    "route-66-1",
+    "route-66-2",
+    "route-66-3"
+  ],
+  "roster": [
+    {
+      "uid": "m1",
+      "species": "fizzlet",
+      "level": 3,
+      "xp": 0,
+      "plus": 0,
+      "potentials": {
+        "hp": 7,
+        "mp": 1,
+        "atk": 22,
+        "def": 28,
+        "wis": 29,
+        "agi": 20
+      },
+      "temperament": "clever",
+      "care": {
+        "food": 50,
+        "mood": 50,
+        "discipline": 50,
+        "fitness": 50
+      },
+      "skills": [
+        "tackle"
+      ],
+      "traits": [
+        "carbonated",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": null,
+      "locked": true,
+      "bornAt": 1790000000000,
+      "battlesWon": 0,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 0,
+        "train": 0
+      }
+    },
+    {
+      "uid": "m2",
+      "species": "foldzilla",
+      "level": 40,
+      "xp": 0,
+      "plus": 0,
+      "potentials": {
+        "hp": 24,
+        "mp": 25,
+        "atk": 11,
+        "def": 9,
+        "wis": 19,
+        "agi": 18
+      },
+      "temperament": "steady",
+      "care": {
+        "food": 50,
+        "mood": 50,
+        "discipline": 50,
+        "fitness": 50
+      },
+      "skills": [
+        "wind-chime",
+        "leaf-blower",
+        "tailwind",
+        "grass-clipping",
+        "sandblast"
+      ],
+      "traits": [
+        "souvenir-hoarder",
+        "cruise-control",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": "fuzzy-dice",
+      "locked": false,
+      "bornAt": 1790000000000,
+      "battlesWon": 0,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 0,
+        "train": 0
+      }
+    },
+    {
+      "uid": "m3",
+      "species": "gullywasher",
+      "level": 38,
+      "xp": 0,
+      "plus": 0,
+      "potentials": {
+        "hp": 26,
+        "mp": 12,
+        "atk": 16,
+        "def": 7,
+        "wis": 8,
+        "agi": 20
+      },
+      "temperament": "lazy",
+      "care": {
+        "food": 50,
+        "mood": 50,
+        "discipline": 50,
+        "fitness": 50
+      },
+      "skills": [
+        "puddle-stomp",
+        "spill",
+        "dunk",
+        "flash-flood"
+      ],
+      "traits": [
+        "rust-proof",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": null,
+      "locked": false,
+      "bornAt": 1790000000000,
+      "battlesWon": 0,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 0,
+        "train": 0
+      }
+    }
+  ],
+  "inventory": {
+    "kibble": 5,
+    "half-a-sandwich": 2,
+    "bottle-cap": 12,
+    "rubber-band": 9,
+    "pressed-penny": 7,
+    "glovebox-egg": 1
+  },
+  "parties": [
+    {
+      "id": "p-rest-stop",
+      "area": "rest-stop",
+      "members": [
+        "m2"
+      ],
+      "nextAt": 1790000060000,
+      "battles": 10,
+      "wins": 9
+    }
+  ],
+  "discovered": [
+    "fizzlet"
+  ],
+  "feed": [],
+  "settings": {
+    "battleSpeed": 1,
+    "autoFeed": true
+  },
+  "careTickAt": 1790003600000,
+  "buildings": {
+    "barn": 3,
+    "incubator": 1,
+    "kitchen": 2,
+    "permit": 1
+  },
+  "incubator": []
+}

@@ -8,6 +8,9 @@ import { CARE_TICK_MS, careTick, careUnlocked } from "./care";
 import { eggsUnlocked, hatchSlot } from "./eggs";
 import { tryEvolve, type Evolution } from "./evolution";
 import { ownedMember } from "./member";
+import { craftingUnlocked, runCraftQueue } from "./crafting";
+import { autoClaim, questEvent, questsUnlocked, syncQuestDay } from "./quests";
+import { dayNumber } from "./rotation";
 import { FEATURED_DROP_MULT, FEATURED_RARE_MULT, FEATURED_XP_MULT, RARE_WEIGHT_MAX, featuredArea, rotationUnlocked } from "./rotation";
 import {
   addFeed,
@@ -79,10 +82,14 @@ export interface ProgressSummary {
   evolutions: Evolution[];
   hatched: { uid: string; species: string }[];
   autoFed: number;
+  /** Gear made by the craft queue, by item id. */
+  crafted: Record<string, number>;
+  /** Side quests auto-claimed. */
+  questsClaimed: number;
 }
 
 function emptySummary(from: number, to: number): ProgressSummary {
-  return { from, to, battles: 0, wins: 0, gold: 0, items: {}, recruits: [], released: [], levelUps: [], evolutions: [], hatched: [], autoFed: 0 };
+  return { from, to, battles: 0, wins: 0, gold: 0, items: {}, recruits: [], released: [], levelUps: [], evolutions: [], hatched: [], autoFed: 0, crafted: {}, questsClaimed: 0 };
 }
 
 /** The earliest time anything in the idle loop is due: an encounter, a care tick or a hatch. */
@@ -91,6 +98,11 @@ export function nextEventAt(state: GameState): number {
   for (const p of state.parties) t = Math.min(t, p.nextAt);
   if (careUnlocked(state)) t = Math.min(t, state.careTickAt);
   if (state.roster.length < rosterLimit(state)) for (const e of state.incubator) t = Math.min(t, e.hatchAt);
+  if (questsUnlocked(state)) {
+    // The quest board goes up right away, then refreshes at local midnight.
+    const d = new Date(state.lastSeenAt);
+    t = Math.min(t, state.quests.day !== dayNumber(d) ? state.lastSeenAt : new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime());
+  }
   return t;
 }
 
@@ -152,15 +164,26 @@ export function advance(state: GameState, content: ContentIndex, now: number): {
       s.careTickAt += CARE_TICK_MS;
     } else if (kind === "party") {
       const party = s.parties[which]!;
+      syncQuestDay(s, content, at);
       runEncounter(s, content, party.id, at, rng, summary);
       party.nextAt += ENCOUNTER_MS;
+      const queued = s.crafting?.queue;
+      const made = runCraftQueue(s, content, at);
+      if (made && queued) {
+        const out = content.crafting.get(queued)!.output;
+        summary.crafted[out] = (summary.crafted[out] ?? 0) + made;
+      }
+      if (s.quests?.autoClaim) summary.questsClaimed += autoClaim(s, content, at);
     } else {
+      syncQuestDay(s, content, at);
       const slot = s.incubator[which]!;
       const m = hatchSlot(s, content, which, at, rng);
       if (m) summary.hatched.push({ uid: m.uid, species: m.species });
       else waiting.add(slot);
     }
   }
+  syncQuestDay(s, content, now);
+  if (s.quests?.autoClaim) summary.questsClaimed += autoClaim(s, content, now);
   s.rng = rng.state();
   s.lastSeenAt = now;
   return { state: s, summary };
@@ -194,7 +217,9 @@ export function encounterPool(state: GameState, content: ContentIndex, areaId: s
   return activeEncounters(area, new Date(at))
     .filter((e) => {
       if (e.event && !rotationOn) return false;
-      const fam = content.families.get(content.species.get(e.species)?.family ?? "");
+      const sp = content.species.get(e.species);
+      if (sp?.unlock && !state.unlocks.includes(sp.unlock)) return false;
+      const fam = content.families.get(sp?.family ?? "");
       return !fam?.unlock || state.unlocks.includes(fam.unlock);
     })
     .map((e) => ({ ...e, weight: e.weight <= RARE_WEIGHT_MAX ? e.weight * rare : e.weight }));
@@ -230,6 +255,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   party.wins++;
   summary.wins++;
   for (const m of members) m.battlesWon++;
+  questEvent(s, content, { type: "win", area: area.id });
 
   // XP is shared among monsters still standing.
   const standing = result.teams[0].filter((r) => !r.fainted).map((r) => r.uid!);
@@ -253,6 +279,18 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
     if (rng.chance(Math.min(1, drop.chance * bonus.drops))) {
       addItem(s, drop.item);
       summary.items[drop.item] = (summary.items[drop.item] ?? 0) + 1;
+    }
+  }
+  // Crafting materials by family (gear crafting only): one roll per defeated wild monster.
+  if (craftingUnlocked(s)) {
+    for (const w of wild) {
+      const fam = content.families.get(content.species.get(w.species)?.family ?? "");
+      for (const drop of fam?.drops ?? []) {
+        if (rng.chance(Math.min(1, drop.chance * bonus.drops))) {
+          addItem(s, drop.item);
+          summary.items[drop.item] = (summary.items[drop.item] ?? 0) + 1;
+        }
+      }
     }
   }
   if (eggsUnlocked(s)) {
