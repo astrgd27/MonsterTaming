@@ -3,10 +3,13 @@ import { BUILDINGS, buildingAvailable, buildingCost, buildingsUnlocked, upgradeB
 import { RANKS } from "../data/schema";
 import { autoPickSkills, candidatesForSpecies, crossFusionUnlocked, fuse, fusionProblem, inheritableSkills, inheritSlots, plusLevelsUnlocked, skillInheritanceUnlocked } from "../fusion";
 import { craftGear, craftProblem, craftingUnlocked, recipeTierOpen, setCraftQueue, visibleRecipes } from "../crafting";
-import { enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, equipGear, gearSetsUnlocked, gearSockets, gearStats, openGearSlots, ownedCount, socketCharm } from "../gear";
+import { enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, equipGear, gearSetsUnlocked, gearSockets, gearStats, openGearSlots, ownedCount, socketCharm, wornGearStats, isMythicGear, mythicGearUnlocked, equipMythicGear } from "../gear";
 import { usableRelics } from "../relics";
-import { heldCatalysts, mutationUnlocked } from "../mutation";
-import { EXPEDITION_HOURS, awayUids, expeditionProblem, expeditionSlots, expeditionsUnlocked, destinationOpen, startExpedition, teamPower } from "../expeditions";
+import { heldCatalysts, mutationUnlocked, opponentMutation } from "../mutation";
+import { weatherUnlocked } from "../weather";
+import type { MonsterInstance } from "../state";
+import type { Tourney } from "../data/schema";
+import { EXPEDITION_HOURS, awayUids, expeditionProblem, expeditionSlots, expeditionsUnlocked, destinationOpen, monsterPower, startExpedition, teamPower } from "../expeditions";
 import { equippedGear, type GearInstance } from "../state";
 import { questsUnlocked, setAutoClaim } from "../quests";
 import { autoArrange, bingoCount, traitGridUnlocked } from "../traitgrid";
@@ -21,7 +24,7 @@ import { activeDens, challengeDen, denProblem } from "../dens";
 import { GOLD_STAR, rankUp, rankUpCost, rankUpProblem, starRanksUnlocked } from "../stars";
 import { ENCOUNTER_MS, PARTY_SIZE, advance, assignParty, busyUids, isAreaOpen, partySlots, releaseMonster } from "../world";
 import { LEAGUE_10_UNLOCK, usedInEarlierRounds } from "../liberty";
-import { resummon, resummonCost, resummonProblem } from "../resummon";
+import { resummon, resummonCost, resummonProblem, resummonUnlocked } from "../resummon";
 import { rosterLimit } from "../buildings";
 
 export interface PlaythroughReport {
@@ -32,6 +35,10 @@ export interface PlaythroughReport {
   fusions: { minute: number; child: string }[];
   /** Gold on hand when each main tourney was first cleared. */
   goldAt: Record<string, number>;
+  /** Expedition power of the bot's three strongest monsters when each main tourney was first cleared. */
+  powerAt: Record<string, number>;
+  /** For each main tourney, how many lost attempts ended at each fight (1-based), and how many of those went the distance. */
+  lostAt: Record<string, Record<string, number>>;
   finalState: GameState;
 }
 
@@ -40,6 +47,21 @@ const rankOf = (content: ContentIndex, species: string) => RANKS.indexOf(content
 const TRAINEE_MIN_RANK = RANKS.indexOf("C");
 /** League 10: rank B and up are worth raising for a Liberty team. */
 const FINALS_TRAINEE_MIN_RANK = RANKS.indexOf("B");
+/** Gold the bot keeps after a re-summon before League 10. */
+const RECRUIT_CUSHION = 30_000;
+/** Free barn slots the bot keeps for taming late-area monsters. */
+const BARN_ROOM = 10;
+/** The barn clearing starts with League 8, whose areas tame rank B and A monsters in their high 90s. */
+const BARN_LEAGUE = "league-8";
+/** Strong monsters League 10 needs: three Liberty teams of six. */
+const FINALS_ROSTER = 18;
+/** League 10: the star tier the bot stops at while gold is short, and what counts as gold to spare. */
+const FINALS_STARS = 3;
+const FINALS_RICH = 500_000;
+/** League 10: failed attempts before the bot sends its next-stronger group of six. */
+const FINALS_ESCALATE = 24;
+/** Failed attempts at a weather tourney before the bot tries a different line-up. */
+const LINEUP_TRIES = 6;
 
 function power(content: ContentIndex, s: GameState, uid: string) {
   const m = s.roster.find((r) => r.uid === uid)!;
@@ -64,6 +86,8 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
 
   const fusions: { minute: number; child: string }[] = [];
   const goldAt: Record<string, number> = {};
+  const powerAt: Record<string, number> = {};
+  const lostAt: Record<string, Record<string, number>> = {};
   /** Monsters at the ranch (not away on an expedition), strongest first. */
   const byPower = () => {
     const away = awayUids(s);
@@ -105,7 +129,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     }
     const ranked = byPower();
     const bar = ranked[3]?.level ?? 0;
-    return ranked.filter((m) => rankOf(content, m.species) >= TRAINEE_MIN_RANK && m.level < bar - 2 && m.plus > 0);
+    return ranked.filter((m) => rankOf(content, m.species) >= TRAINEE_MIN_RANK && m.level < bar - 2 && (m.plus > 0 || m.origin === "summoned"));
   };
 
   const reassign = () => {
@@ -162,14 +186,18 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     if (!finals() || !finalsLeft()) return;
     const used = retired();
     const strong = s.roster.filter((m) => !used.has(m.uid) && rankOf(content, m.species) >= FINALS_TRAINEE_MIN_RANK).length;
-    if (strong >= 6 * finalsLeft()) return;
-    const base = (id: string) => Object.values(content.species.get(id)!.baseStats).reduce((a, v) => a + v, 0);
-    // A mixed team covers more matchups: species it owns the fewest of come first, then rank and stats.
+    // Three spares beyond the six per round left, so team picks have matchups to choose from.
+    if (strong >= 6 * finalsLeft() + 3) return;
+    // A mixed team covers more matchups: species it owns the fewest of come first, then rank, then
+    // how well the species suits the last Liberty round.
     const owned = (id: string) => s.roster.filter((m) => m.species === id && !used.has(m.uid)).length;
+    const last = main.filter((t) => t.restrict?.noRepeats && tourneyStatus(s, t) !== "cleared").pop()!;
     const pick = s.discovered
       .map((id) => content.species.get(id)!)
       .filter((sp) => (sp.rank === "A" || sp.rank === "B") && !sp.event && !sp.legendary && !sp.mythic)
-      .sort((a, b) => owned(a.id) - owned(b.id) || RANKS.indexOf(b.rank) - RANKS.indexOf(a.rank) || base(b.id) - base(a.id))[0];
+      // Gold is short in League 10, so cheaper rank B monsters are weighed by cost too.
+      .map((sp) => ({ sp, score: recruitScore(sp.id, last, owned(sp.id)) / Math.sqrt(resummonCost(content, sp.id, s)) }))
+      .sort((a, b) => b.score - a.score)[0]?.sp;
     if (!pick || s.gold < resummonCost(content, pick.id, s) + 40_000) return;
     if (s.roster.length >= rosterLimit(s)) {
       const busy = busyUids(s);
@@ -181,12 +209,107 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     s = resummon(s, content, pick.id, now).state;
   };
 
+  /**
+   * Gold sink before League 10: once re-summon is open, spend spare gold on the strongest species
+   * in the Field Guide (rank A, else B) while the bot owns fewer than its core team plus one at
+   * that rank or better, keeping enough gold for about two more. A re-summoned monster starts at
+   * level 1 and rides along as a trainee.
+   */
+  const strongCount = () => s.roster.filter((m) => rankOf(content, m.species) >= RANKS.indexOf("A")).length;
+  const recruitPick = (target = top() + 1) => {
+    if (finals() || !resummonUnlocked(s)) return undefined;
+    if (strongCount() >= target) return undefined;
+    const base = (id: string) => Object.values(content.species.get(id)!.baseStats).reduce((a, v) => a + v, 0);
+    const owned = (id: string) => s.roster.filter((m) => m.species === id).length;
+    const next = nextMain();
+    const fit = (id: string) => (next ? recruitScore(id, next, owned(id)) : base(id) / (1 + 0.15 * owned(id)));
+    return s.discovered
+      .map((id) => content.species.get(id)!)
+      .filter((sp) => (sp.rank === "A" || sp.rank === "B") && !sp.event && !sp.legendary && !sp.mythic)
+      .sort((a, b) => fit(b.id) - fit(a.id))[0];
+  };
+  /** Gear polish waits while the bot saves up for a re-summon (a stronger species beats +1 polish). */
+  const savingForRecruit = () => {
+    const pick = recruitPick();
+    return !!pick && !trainees().length && s.gold < resummonCost(content, pick.id, s) + RECRUIT_CUSHION;
+  };
+  const recruit = () => {
+    if (finals()) return recruitForFinals();
+    if (trainees().length) return;
+    // In League 9, with gold to spare, start on the eighteen Liberty monsters League 10 will need.
+    const extra = s.unlocks.includes("league-9") && strongCount() >= top() + 1;
+    const pick = recruitPick(extra ? FINALS_ROSTER : top() + 1);
+    if (!pick) return;
+    const cost = resummonCost(content, pick.id, s);
+    if (s.gold < (extra ? cost * 3 : cost + RECRUIT_CUSHION)) return;
+    if (s.roster.length >= rosterLimit(s)) {
+      const busy = busyUids(s);
+      const spare = [...byPower()].reverse().find((m) => !m.locked && !busy.has(m.uid) && rankOf(content, m.species) < TRAINEE_MIN_RANK);
+      if (!spare) return;
+      s = releaseMonster(s, content, spare.uid, now);
+    }
+    if (resummonProblem(s, content, pick.id)) return;
+    s = resummon(s, content, pick.id, now).state;
+  };
+
+  /**
+   * From League 8 the wild monsters in the newest areas are rank B and A in their high 90s, so the
+   * bot keeps room in the barn to tame them: when it's nearly full, it releases its weakest rank F-D
+   * monsters (never the starter, a party member or one away on an expedition).
+   */
+  const clearBarn = () => {
+    if (!s.unlocks.includes(BARN_LEAGUE)) return;
+    const limit = rosterLimit(s);
+    if (s.roster.length < limit - BARN_ROOM / 2) return;
+    const busy = busyUids(s);
+    const junk = [...byPower()].reverse().filter((m) => !m.locked && !busy.has(m.uid) && m.origin !== "starter" && rankOf(content, m.species) < TRAINEE_MIN_RANK);
+    for (const m of junk) {
+      if (s.roster.length <= limit - BARN_ROOM) break;
+      s = releaseMonster(s, content, m.uid, now);
+    }
+  };
+
   /** After a Liberty round: retired monsters hand their gear back so the next team can wear it. */
   const retireGear = () => {
     for (const uid of retired()) {
       const m = s.roster.find((r) => r.uid === uid);
       if (!m || s.expeditions.active.some((e) => e.members.includes(uid))) continue;
       for (let slot = 0; slot < openGearSlots(s); slot++) if (m.gear[slot]) s = equipGear(s, content, uid, null, slot);
+      if (m.mythicGear) s = equipMythicGear(s, content, uid, null);
+    }
+  };
+
+  /** Mythic pieces in the order the bot wants them. */
+  const MYTHIC_ORDER = ["turn-heal", "endure", "reflect", "status-immune", "no-spread", "first-strike"];
+  /**
+   * Mythic gear (League 10): once the core team is at the star cap (Gold Stars go to stars first),
+   * craft one of each piece and put them on the core team, one piece per monster and each piece
+   * once (the tourney rule). Only the core team wears mythic gear, so any team the bot picks stays legal.
+   */
+  const mythicGear = () => {
+    if (!mythicGearUnlocked(s)) return;
+    const team = core();
+    const ids = new Set(team.map((m) => m.uid));
+    const away = awayUids(s);
+    for (const m of s.roster) if (m.mythicGear && !ids.has(m.uid) && !away.has(m.uid)) s = equipMythicGear(s, content, m.uid, null);
+    if (!team.every((m) => rankUpCost(m.stars) === null)) return;
+    const kind = (item: string) => content.items.get(item)?.gear?.mythic ?? "";
+    for (const m of team) {
+      const cur = s.roster.find((r) => r.uid === m.uid)!;
+      if (cur.mythicGear) continue;
+      const worn = new Set(s.roster.filter((r) => ids.has(r.uid)).map((r) => r.mythicGear?.item).filter((x): x is string => !!x));
+      const order = (item: string) => MYTHIC_ORDER.indexOf(kind(item));
+      let piece = s.gearBag.filter((g) => isMythicGear(content, g.item) && !worn.has(g.item)).sort((a, b) => order(a.item) - order(b.item))[0];
+      if (!piece) {
+        const recipe = visibleRecipes(s, content)
+          .filter((r) => recipeTierOpen(s, r) && isMythicGear(content, r.output) && !worn.has(r.output) && !s.gearBag.some((g) => g.item === r.output))
+          .sort((a, b) => order(a.output) - order(b.output))[0];
+        if (!recipe || s.gold < recipe.gold * 1.2 || craftProblem(s, content, recipe.id)) return;
+        s = craftGear(s, content, recipe.id, now);
+        piece = s.gearBag.find((g) => g.item === recipe.output);
+        if (!piece) return;
+      }
+      s = equipMythicGear(s, content, m.uid, piece.id);
     }
   };
 
@@ -199,6 +322,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     const ranked = byPower();
     const spares = ranked.slice(6).filter((m) => !m.locked);
     let best: { a: string; b: string; child: string; rank: number; total: number } | null = null;
+    const owned = (id: string) => s.roster.filter((m) => m.species === id).length;
     for (let x = 0; x < spares.length; x++) {
       for (let y = x + 1; y < spares.length; y++) {
         const a = spares[x]!;
@@ -209,7 +333,10 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
           const rank = RANKS.indexOf(c.rank);
           const total = Object.values(c.baseStats).reduce((p, v) => p + v, 0);
           if (rank <= parent || rank < TRAINEE_MIN_RANK) continue;
-          if (!best || rank > best.rank || (rank === best.rank && total > best.total)) best = { a: a.uid, b: b.uid, child: c.id, rank, total };
+          // From League 6, ties (every rank A has the same stat total) go to the species owned least, for a
+          // mixed team that can cover weather and element matchups.
+          const fewer = s.unlocks.includes("league-6") && best && rank === best.rank && total === best.total && owned(c.id) < owned(best.child);
+          if (!best || rank > best.rank || (rank === best.rank && total > best.total) || fewer) best = { a: a.uid, b: b.uid, child: c.id, rank, total };
         }
       }
     }
@@ -260,7 +387,8 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     if (questsUnlocked(s) && !s.quests.autoClaim) s = setAutoClaim(s, true);
     if (!craftingUnlocked(s)) return;
     const open = visibleRecipes(s, content)
-      .filter((r) => recipeTierOpen(s, r) && content.items.get(r.output)?.gear)
+      // Mythic gear (League 10) costs Gold Stars and has its own slot: mythicGear() handles it.
+      .filter((r) => recipeTierOpen(s, r) && content.items.get(r.output)?.gear && !isMythicGear(content, r.output))
       .sort((x, y) => itemScore(y.output) - itemScore(x.output));
     const team = core();
     for (const r of open) {
@@ -333,7 +461,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     // In League 6 the team is at the level cap, so gold goes into polish with a thinner cushion.
     const cushion = s.unlocks.includes("league-6") ? 1.25 : 2;
     // In League 9, Gold Stars pile up faster than gold: save for the next star before polishing.
-    if (savingForStar()) return;
+    if (savingForStar() || savingForRecruit()) return;
     for (let pass = 0; pass < 10; pass++) {
       let did = false;
       for (const m of core()) {
@@ -356,7 +484,16 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     // League 10: keep the next Liberty team home so it can enter the tourney.
     if (finals() && finalsLeft()) for (const m of eligible().slice(0, 6)) inParty.add(m.uid);
     while (s.expeditions.active.length < expeditionSlots(s)) {
-      const spare = byPower().filter((m) => !inParty.has(m.uid)).slice(0, 3).map((m) => m.uid);
+      // League 10: a learner still catching up goes along with the two strongest spares: a long
+      // trip's XP takes it most of the way to the level cap. It leaves its scouting party.
+      const learner = finals() ? trainees()[0] : undefined;
+      if (learner && inParty.has(learner.uid) && !eligible().slice(0, finals() ? 6 : 0).some((m) => m.uid === learner.uid)) {
+        s = { ...s, parties: s.parties.map((p) => ({ ...p, members: p.members.filter((u) => u !== learner.uid) })).filter((p) => p.members.length > 0) };
+        inParty.delete(learner.uid);
+      }
+      const spare = learner && !inParty.has(learner.uid)
+        ? [learner.uid, ...byPower().filter((m) => m.uid !== learner.uid && !inParty.has(m.uid)).slice(0, 2).map((m) => m.uid)]
+        : byPower().filter((m) => !inParty.has(m.uid)).slice(0, 3).map((m) => m.uid);
       if (spare.length === 0) return;
       const power = teamPower(s, content, spare);
       // With star ranks: Gold Stars are the bottleneck, so head for the trip that finds them.
@@ -404,7 +541,13 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
   const rankUps = () => {
     if (!starRanksUnlocked(s)) return;
     for (let pass = 0; pass < 10; pass++) {
-      const ready = core().filter((m) => !rankUpProblem(s, content, m.uid)).sort((a, b) => a.stars - b.stars);
+      // Once the whole core team is at the star cap, spare Gold Stars and gold go to the next six
+      // (rank B and up), so team picks by matchup and later Liberty rounds have starred choices.
+      const team = core();
+      const target = starTarget();
+      const capped = team.every((m) => m.stars >= target);
+      const bench = capped ? eligible().filter((m) => rankOf(content, m.species) >= FINALS_TRAINEE_MIN_RANK && !team.includes(m)).slice(0, 6) : [];
+      const ready = [...team, ...bench].filter((m) => m.stars < target && !rankUpProblem(s, content, m.uid)).sort((a, b) => a.stars - b.stars);
       const pick = ready[0];
       if (!pick) return;
       const cost = rankUpCost(pick.stars)!;
@@ -413,13 +556,19 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     }
   };
 
+  /**
+   * Stars the bot aims for. In League 10 gold is the bottleneck (eighteen monsters to raise), so
+   * it stops at FINALS_STARS unless it has gold to spare.
+   */
+  const starTarget = () => (finals() && s.gold < FINALS_RICH ? FINALS_STARS : 5);
+
   /** League 9: a top monster could take its next star now if the gold were there. */
   const savingForStar = () => {
     if (!s.unlocks.includes("league-9") || !starRanksUnlocked(s)) return false;
     return core()
       .some((m) => {
         const cost = rankUpCost(m.stars);
-        return cost !== null && m.level >= 99 && (s.inventory[GOLD_STAR] ?? 0) >= cost.goldStars && s.gold < cost.gold * 1.1;
+        return cost !== null && m.stars < starTarget() && m.level >= 99 && (s.inventory[GOLD_STAR] ?? 0) >= cost.goldStars && s.gold < cost.gold * 1.1;
       });
   };
 
@@ -432,6 +581,116 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     }
   };
 
+  /** Element multiplier of an attack element on a set of defending elements (resists left out). */
+  const elementMult = (atk: string, defs: readonly string[]) => {
+    const a = content.elements.get(atk);
+    if (!a) return 1;
+    let mult = 1;
+    for (const d of defs) {
+      if (a.noEffectOn.includes(d)) mult *= 0;
+      else if (a.strongAgainst.includes(d)) mult *= 1.5;
+      else if (content.elements.get(d)?.strongAgainst.includes(atk)) mult *= 0.75;
+    }
+    return mult;
+  };
+  /**
+   * How well a monster suits a tourney whose fights declare weather (League 7 on): for every foe,
+   * the best of its damaging skill elements against the foe (with the fight's weather) over the
+   * foe's best own element against it, square-rooted both ways, plus the home terrain bonus. 1 is
+   * neutral; most monsters land between 0.7 and 1.4. Tourneys without declared weather score 1.
+   */
+  const matchup = (m: MonsterInstance, t: Tourney) => {
+    if (!t.fights.some((f) => f.weather)) return 1;
+    const sp = content.species.get(m.species)!;
+    const mine = m.mutation?.elements ?? sp.elements;
+    const attacks = [...new Set(m.skills.map((id) => content.skills.get(id)).filter((k) => k && (k.kind === "attack" || k.kind === "magic") && k.power > 0).map((k) => k!.element))];
+    let total = 0;
+    let n = 0;
+    for (const f of t.fights) {
+      const w = content.weather.get(f.weather ?? "clear");
+      const wm = (e: string) => (w?.boost.includes(e) ? 1.2 : w?.dampen.includes(e) ? 0.8 : 1);
+      const home = weatherUnlocked(s) && f.terrain && sp.terrain === f.terrain ? 1.1 : 1;
+      for (const foe of f.team) {
+        const theirs = foe.mutation ? opponentMutation(content, foe.species, foe.mutation).elements : content.species.get(foe.species)!.elements;
+        const off = attacks.length ? Math.max(...attacks.map((e) => elementMult(e, theirs) * wm(e))) : 1;
+        const def = Math.max(...theirs.map((e) => elementMult(e, mine) * wm(e)));
+        total += (Math.sqrt(Math.max(0.5, off)) / Math.sqrt(Math.max(0.5, def))) * home;
+        n++;
+      }
+    }
+    return n ? total / n : 1;
+  };
+  /** The bot's power score with worn gear counted. */
+  const gearedPower = (m: MonsterInstance) => {
+    const g = wornGearStats(content, m);
+    return power(content, s, m.uid) + (g.hp ?? 0) + 2 * (g.atk ?? 0) + (g.def ?? 0) + 2 * (g.wis ?? 0) + (g.agi ?? 0);
+  };
+  /** Group g (0 = strongest) of six in a pool is level 99, rank B or better and starred. */
+  const groupReady = (pool: MonsterInstance[], g: number, size: number) => {
+    const group = pool.slice(g * size, (g + 1) * size);
+    return group.length === size && group.every((m) => m.level >= 99 && m.stars > 0 && rankOf(content, m.species) >= FINALS_TRAINEE_MIN_RANK);
+  };
+  /**
+   * How much the bot wants another monster of a species for a tourney: its base stat total times
+   * its matchup score there, less 15% for each one already owned (a mixed team covers more fights).
+   */
+  const recruitScore = (id: string, t: Tourney, owned: number) => {
+    const base = Object.values(content.species.get(id)!.baseStats).reduce((a, v) => a + v, 0);
+    return (base * speciesMatchup(id, t)) / (1 + 0.15 * owned);
+  };
+  /** A species' matchup score for a tourney, as a fresh level 99 monster with its own learnset. */
+  const speciesMatchup = (id: string, t: Tourney) => {
+    const sp = content.species.get(id)!;
+    const skills = sp.learnset.filter((l) => l.level <= 99).map((l) => l.skill).slice(-8);
+    return matchup({ species: id, skills, mutation: null } as unknown as MonsterInstance, t);
+  };
+  /**
+   * The team for a main tourney: its strongest eligible monsters, or, when the fights declare
+   * weather, the best by power x matchup among the strongest teamSize + 4.
+   */
+  const pickTeam = (t: Tourney) => {
+    let pool = eligible();
+    // No-repeats rounds: send a weaker six first and save the best for the last round, stepping up
+    // one group of six every FINALS_ESCALATE failed attempts. A group only goes if all six are
+    // level 99, rank B or better and starred.
+    if (t.restrict?.noRepeats) {
+      const step = Math.floor((attempts[t.id] ?? 0) / FINALS_ESCALATE);
+      let skip = Math.max(0, finalsLeft() - 1 - step);
+      while (skip > 0 && !groupReady(pool, skip, t.teamSize)) skip--;
+      pool = pool.slice(skip * t.teamSize);
+    }
+    if (!t.fights.some((f) => f.weather)) return pool.slice(0, t.teamSize).map((m) => m.uid);
+    const ranked = pool
+      .slice(0, t.teamSize + 4)
+      .map((m) => ({ m, score: gearedPower(m) * matchup(m, t) }))
+      .sort((a, b) => b.score - a.score);
+    // A team that keeps losing gets shuffled like a player would: every LINEUP_TRIES failed
+    // attempts, one of the picks (weakest first) sits out for the best candidate left over.
+    const variant = Math.floor((attempts[t.id] ?? 0) / LINEUP_TRIES) % (t.teamSize + 1);
+    const picks = ranked.slice(0, t.teamSize);
+    if (variant > 0 && ranked.length > t.teamSize) picks.splice(t.teamSize - variant, 1, ranked[t.teamSize]!);
+    return picks.map((x) => x.m.uid);
+  };
+
+  /** The relic for a tourney: the biggest HP fight-heal, else a team-wide stat bonus, else the first. */
+  const pickRelic = () => {
+    const score = (id: string) => {
+      let v = 0;
+      for (const e of content.items.get(id)?.relic?.effects ?? []) {
+        if (e.type === "fight-heal" && e.resource === "hp") v += 100 * e.percent * 10;
+        else if (e.type === "stat-mult" && !("family" in e && e.family) && !("element" in e && e.element)) v += (e.mult - 1) * 100;
+      }
+      return v;
+    };
+    return usableRelics(s).sort((a, b) => score(b) - score(a))[0] ?? null;
+  };
+
+  /** Expedition power of the n strongest monsters on the ranch. */
+  const topPower = (n: number) => {
+    const all = s.roster.map((m) => monsterPower(s, content, m.uid)).sort((a, b) => b - a);
+    return all.slice(0, n).reduce((a, v) => a + v, 0);
+  };
+
   reassign();
   for (let minute = 0; minute < maxMinutes; minute += 10) {
     now += 10 * ENCOUNTER_MS;
@@ -439,33 +698,41 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     tend();
     rankUps();
     workshop();
+    mythicGear();
     expedition();
     if (minute % 60 === 0) {
       dens();
       fuseSpares(minute);
       arrangeGrids();
-      recruitForFinals();
+      clearBarn();
+      recruit();
     }
     const next = nextMain();
     if (!next) break;
     // Its best monsters, or in League 10 its best six that haven't won an earlier Liberty round.
-    const team = eligible()
-      .slice(0, next.teamSize)
-      .map((m) => m.uid);
+    const team = pickTeam(next);
     attempts[next.id] = (attempts[next.id] ?? 0) + 1;
-    // With relics: bring the first one (the bot doesn't weigh relics against each other).
-    const relic = usableRelics(s)[0] ?? null;
+    // With relics: a fight-heal relic for HP helps most in a no-healing gauntlet, then team-wide
+    // stat relics, then whatever is first.
+    const relic = pickRelic();
     // Liberty gauntlets punish stalling, so every other attempt goes all-out on attack.
     const tactic = next.restrict?.noRepeats && attempts[next.id]! % 2 === 0 ? "attack" : "balanced";
     const { state, run } = runTourney(s, content, next.id, team, now, tactic, relic);
     s = state;
+    if (!run.won) {
+      const last = run.fights[run.fights.length - 1]!;
+      const key = `${run.fights.length}${last.result.rounds >= 40 ? "t" : ""}`;
+      const at = (lostAt[next.id] ??= {});
+      at[key] = (at[key] ?? 0) + 1;
+    }
     if (run.won) {
       clearedAt[next.id] = (now - start) / 60_000;
       goldAt[next.id] = s.gold;
+      powerAt[next.id] = topPower(3);
       if (next.id === opts.stopAfter) break;
       if (next.restrict?.noRepeats) retireGear();
     }
     reassign();
   }
-  return { clearedAt, attempts, fusions, goldAt, finalState: s };
+  return { clearedAt, attempts, fusions, goldAt, powerAt, lostAt, finalState: s };
 }

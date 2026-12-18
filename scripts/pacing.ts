@@ -1,9 +1,14 @@
-/** Headless pacing check: npm run pacing -- [runs] [maxMinutes] */
+/**
+ * Headless pacing check: npm run pacing -- [runs] [maxMinutes] [--check]
+ * With --check, exits with an error unless every run cleared the last main tourney (npm run pacing:check).
+ */
 import { content } from "../src/content";
 import { simulatePlaythrough } from "../src/engine/sim/playthrough";
 
-const runs = Number(process.argv[2] ?? 10);
-const maxMinutes = Number(process.argv[3] ?? 600);
+const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const check = process.argv.includes("--check");
+const runs = Number(args[0] ?? 10);
+const maxMinutes = Number(args[1] ?? 600);
 const times: Record<string, number[]> = {};
 const fusions: number[] = [];
 const finalGold: number[] = [];
@@ -21,3 +26,13 @@ for (const t of content.bundle.tourneys.filter((t) => t.track === "main")) {
 }
 const mid = (l: number[]) => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)];
 console.log(`Cross-family fusions per run: median ${mid(fusions)}; gold on hand at the end: median ${mid(finalGold)}`);
+const mains = content.bundle.tourneys.filter((t) => t.track === "main");
+const last = mains[mains.length - 1]!;
+const cleared = (times[last.id] ?? []).length;
+if (check) {
+  if (cleared < runs) {
+    console.error(`Pacing check failed: ${last.name} cleared in ${cleared}/${runs} runs within ${maxMinutes} min.`);
+    process.exit(1);
+  }
+  console.log(`Pacing check passed: ${last.name} cleared in every run within ${maxMinutes} min.`);
+}

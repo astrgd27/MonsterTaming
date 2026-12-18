@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "balance": "tsx scripts/balance.ts",
-    "pacing": "tsx scripts/pacing.ts"
+    "pacing": "tsx scripts/pacing.ts",
+    "pacing:check": "tsx scripts/pacing.ts 11 18000 --check"
   },
   "dependencies": {
     "react": "^19.3.1",
