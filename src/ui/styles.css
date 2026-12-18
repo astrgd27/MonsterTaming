@@ -144,3 +144,4 @@ select { max-width: 100%; }
   .dest-list { grid-template-columns: 1fr; }
   .gear-piece .sockets select { width: 100%; }
 }
+.finder.recipes li { gap: 8px; }

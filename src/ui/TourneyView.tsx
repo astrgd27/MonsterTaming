@@ -24,6 +24,7 @@ export function TourneyView({ game }: { game: Game }) {
     <section>
       <h2>Tourneys</h2>
       <p className="hint">Tourneys are always entered by hand. Your team fights every round back to back with no healing in between.</p>
+      {state.unlocks.includes("league-7") && <p className="dup-hint">🗽 You won the Big Apple Invitational. League 7 is coming soon.</p>}
       <div className="grid wide">
         {content.bundle.tourneys.map((tt) => {
           const status = tourneyStatus(state, tt);
