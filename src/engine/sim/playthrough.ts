@@ -215,7 +215,8 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
    * that rank or better, keeping enough gold for about two more. A re-summoned monster starts at
    * level 1 and rides along as a trainee.
    */
-  const strongCount = () => s.roster.filter((m) => rankOf(content, m.species) >= RANKS.indexOf("A")).length;
+  // Counts the ranks recruitPick can return (B and A), so the recruiting target is always reachable.
+  const strongCount = () => s.roster.filter((m) => rankOf(content, m.species) >= RANKS.indexOf("B")).length;
   const recruitPick = (target = top() + 1) => {
     if (finals() || !resummonUnlocked(s)) return undefined;
     if (strongCount() >= target) return undefined;
@@ -297,7 +298,8 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     for (const m of team) {
       const cur = s.roster.find((r) => r.uid === m.uid)!;
       if (cur.mythicGear) continue;
-      const worn = new Set(s.roster.filter((r) => ids.has(r.uid)).map((r) => r.mythicGear?.item).filter((x): x is string => !!x));
+      // Every piece already worn by anyone, away monsters included, so no duplicate is ever crafted.
+      const worn = new Set(s.roster.map((r) => r.mythicGear?.item).filter((x): x is string => !!x));
       const order = (item: string) => MYTHIC_ORDER.indexOf(kind(item));
       let piece = s.gearBag.filter((g) => isMythicGear(content, g.item) && !worn.has(g.item)).sort((a, b) => order(a.item) - order(b.item))[0];
       if (!piece) {
