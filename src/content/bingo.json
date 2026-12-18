@@ -16,7 +16,5 @@
   {"tag": "rental", "name": "Friday Night In", "stat": "def", "bonus": 0.08},
   {"tag": "legend", "name": "Local Legend", "stat": "hp", "bonus": 0.08},
   {"tag": "stargazer", "name": "Clear Night", "stat": "agi", "bonus": 0.08},
-  {"tag": "sciencefair", "name": "First Place", "stat": "wis", "bonus": 0.08},
-  {"tag": "mythic", "name": "Out of This World", "stat": "atk", "bonus": 0.08},
-  {"tag": "mutant", "name": "Strange Glow", "stat": "hp", "bonus": 0.08}
+  {"tag": "sciencefair", "name": "First Place", "stat": "wis", "bonus": 0.08}
 ]

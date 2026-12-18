@@ -282,6 +282,8 @@ function useSkill(ctx: BattleContext, actor: Combatant, skill: Skill, targets: C
       // Reflect (mythic gear): a share of the hit goes back at the attacker.
       if (target.mythic === "reflect" && amount > 0 && target !== actor && actor.hp > 0) {
         dealDamage(ctx, actor, Math.max(1, Math.round(amount * MYTHIC_REFLECT)), false, "normal");
+        // A fainted attacker's skill stops here: no more targets, no status from this hit.
+        if (actor.hp <= 0) break;
       }
     } else if (skill.kind === "heal") {
       const amount = Math.min(target.maxHp - target.hp, Math.round(healAmount(ctx, actor, skill, target)));

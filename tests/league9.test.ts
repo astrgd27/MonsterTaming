@@ -2,6 +2,7 @@ import { content } from "../src/content";
 import { MYTHIC_REFLECT, MYTHIC_TURN_HEAL, runBattle } from "../src/engine/battle/sim";
 import type { BattleEvent, MemberInput } from "../src/engine/battle/types";
 import { craftGear, craftProblem } from "../src/engine/crafting";
+import { tryEvolve } from "../src/engine/evolution";
 import { guideTotals } from "../src/engine/fieldguide";
 import {
   TRIPLE_MIN_LEVEL,
@@ -231,6 +232,18 @@ describe("mutation fusion", () => {
   });
 });
 
+describe("mutation review fixes", () => {
+  it("re-derives a mutation's elements when the monster evolves", () => {
+    const s = game(M1, [["fizzlet", 20]]);
+    const m = s.roster.at(-1)!;
+    m.mutation = { catalyst: "static-balloon", elements: mutatedElements(sp("fizzlet").elements, "spark"), trait: content.items.get("static-balloon")!.catalyst!.traits[0]! };
+    m.care.mood = 90;
+    const evo = tryEvolve(s, content, m, T0);
+    expect(evo?.to).toBe("root-bear");
+    expect(m.mutation.elements).toEqual(mutatedElements(sp("root-bear").elements, "spark"));
+  });
+});
+
 describe("triple fusion", () => {
   const recipe = content.bundle.tripleRecipes.find((r) => r.id === "keeper-of-the-coast")!;
   const trio = (unlocks = M2, level = 60) => {
@@ -397,7 +410,8 @@ describe("mythic gear", () => {
     expect(of(plain.log, "status").some((e) => (e as { target: string }).target === "0-0")).toBe(true);
     const guarded = battle([{ ...target, mythicGear: "space-blanket" }], [lull]);
     expect(of(guarded.log, "status").some((e) => (e as { target: string }).target === "0-0")).toBe(false);
-    expect(of(guarded.log, "status-blocked").length).toBeGreaterThan(0);
+    // The AI knows the blanket blocks it, so it doesn't waste turns on the debuff.
+    expect(of(guarded.log, "status-blocked")).toHaveLength(0);
   });
 
   it("is deterministic for a seed", () => {
