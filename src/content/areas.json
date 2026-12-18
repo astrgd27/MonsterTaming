@@ -3686,6 +3686,10 @@
         "chance": 0.02
       },
       {
+        "item": "gold-star",
+        "chance": 0.006
+      },
+      {
         "item": "meteorite-shard",
         "chance": 0.0015
       },
@@ -3992,6 +3996,10 @@
       {
         "item": "moon-rock",
         "chance": 0.02
+      },
+      {
+        "item": "gold-star",
+        "chance": 0.006
       },
       {
         "item": "fizz-crystal",

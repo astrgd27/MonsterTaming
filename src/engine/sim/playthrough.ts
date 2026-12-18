@@ -239,6 +239,8 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     }
     // In League 6 the team is at the level cap, so gold goes into polish with a thinner cushion.
     const cushion = s.unlocks.includes("league-6") ? 1.25 : 2;
+    // In League 9, Gold Stars pile up faster than gold: save for the next star before polishing.
+    if (savingForStar()) return;
     for (let pass = 0; pass < 10; pass++) {
       let did = false;
       for (const m of byPower().slice(0, top())) {
@@ -314,6 +316,17 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
       if (s.gold < cost.gold * 1.1) return;
       s = rankUp(s, content, pick.uid, now);
     }
+  };
+
+  /** League 9: a top monster could take its next star now if the gold were there. */
+  const savingForStar = () => {
+    if (!s.unlocks.includes("league-9") || !starRanksUnlocked(s)) return false;
+    return byPower()
+      .slice(0, top())
+      .some((m) => {
+        const cost = rankUpCost(m.stars);
+        return cost !== null && m.level >= 99 && (s.inventory[GOLD_STAR] ?? 0) >= cost.goldStars && s.gold < cost.gold * 1.1;
+      });
   };
 
   /** Legendary dens (League 8): once an hour, take the top five into every open den not yet won today. */

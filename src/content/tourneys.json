@@ -3910,12 +3910,12 @@
           {
             "species": "perseidragon",
             "level": 99,
-            "stars": 2
+            "stars": 3
           },
           {
             "species": "loungeasaurus",
             "level": 99,
-            "stars": 2
+            "stars": 3
           },
           {
             "species": "rocketkit",
@@ -3925,7 +3925,7 @@
           {
             "species": "fireballer",
             "level": 99,
-            "stars": 2,
+            "stars": 3,
             "mutation": {
               "catalyst": "meteorite-shard",
               "trait": "impact-crater"
@@ -3934,12 +3934,12 @@
           {
             "species": "cloverleaf",
             "level": 99,
-            "stars": 2
+            "stars": 3
           },
           {
             "species": "solarsaur",
             "level": 99,
-            "stars": 2
+            "stars": 3
           }
         ],
         "weather": "heat-wave",
@@ -3961,7 +3961,7 @@
           {
             "species": "bodega-sphinx",
             "level": 99,
-            "stars": 2
+            "stars": 3
           },
           {
             "species": "loungeasaurus",
@@ -3971,7 +3971,7 @@
           {
             "species": "concourse-colossus",
             "level": 99,
-            "stars": 2
+            "stars": 3
           },
           {
             "species": "coilossus",
@@ -4153,12 +4153,12 @@
           {
             "species": "egg-dropper",
             "level": 99,
-            "stars": 3
+            "stars": 4
           },
           {
             "species": "hydraularm",
             "level": 99,
-            "stars": 3,
+            "stars": 4,
             "mutation": {
               "catalyst": "static-balloon",
               "trait": "grounded"
@@ -4175,17 +4175,17 @@
             "stars": 3
           },
           {
-            "species": "cloverleaf",
+            "species": "lemonvolt",
             "level": 99,
             "stars": 3
           },
           {
-            "species": "nebulynx",
+            "species": "slimeball",
             "level": 99,
             "stars": 3
           }
         ],
-        "weather": "rain",
+        "weather": "clear",
         "terrain": "water"
       },
       {
@@ -4194,12 +4194,12 @@
           {
             "species": "trophytron",
             "level": 99,
-            "stars": 3
+            "stars": 4
           },
           {
             "species": "coilossus",
             "level": 99,
-            "stars": 3
+            "stars": 4
           },
           {
             "species": "perseidragon",
@@ -4240,12 +4240,12 @@
           {
             "species": "trophytron",
             "level": 99,
-            "stars": 3
+            "stars": 4
           },
           {
             "species": "solarsaur",
             "level": 99,
-            "stars": 3
+            "stars": 4
           },
           {
             "species": "coilossus",
@@ -4281,7 +4281,7 @@
           {
             "species": "perseidragon",
             "level": 99,
-            "stars": 3
+            "stars": 4
           },
           {
             "species": "trackwraith",
@@ -4308,7 +4308,7 @@
             "stars": 3
           }
         ],
-        "weather": "storm",
+        "weather": "clear",
         "terrain": "pavement"
       },
       {
@@ -4317,17 +4317,17 @@
           {
             "species": "lamplight-keeper",
             "level": 99,
-            "stars": 3
+            "stars": 4
           },
           {
             "species": "trophytron",
             "level": 99,
-            "stars": 3
+            "stars": 4
           },
           {
             "species": "loungeasaurus",
             "level": 99,
-            "stars": 4,
+            "stars": 3,
             "mutation": {
               "catalyst": "meteorite-shard",
               "trait": "space-iron"
@@ -4349,7 +4349,7 @@
             "stars": 3
           }
         ],
-        "weather": "heat-wave",
+        "weather": "clear",
         "terrain": "indoors"
       }
     ],
@@ -4405,27 +4405,27 @@
         "name": "Press Site Bleachers",
         "team": [
           {
-            "species": "perseidragon",
+            "species": "streakit",
             "level": 99,
             "stars": 4
           },
           {
-            "species": "trophytron",
+            "species": "telescoop",
             "level": 99,
             "stars": 4
           },
           {
-            "species": "nebulynx",
+            "species": "hootenova",
             "level": 99,
             "stars": 4
           },
           {
-            "species": "coilossus",
+            "species": "dipperbear",
             "level": 99,
             "stars": 4
           },
           {
-            "species": "antcolossus",
+            "species": "formicarium",
             "level": 99,
             "stars": 4
           },
@@ -4436,7 +4436,7 @@
           }
         ],
         "weather": "clear",
-        "terrain": "field"
+        "terrain": "pavement"
       },
       {
         "name": "Sighting Log",
@@ -4451,12 +4451,12 @@
             }
           },
           {
-            "species": "creaturama",
+            "species": "lunamoth",
             "level": 99,
             "stars": 4
           },
           {
-            "species": "trackwraith",
+            "species": "tripodactyl",
             "level": 99,
             "stars": 4
           },
@@ -4466,7 +4466,7 @@
             "stars": 4
           },
           {
-            "species": "rewyrm",
+            "species": "wishfox",
             "level": 99,
             "stars": 4
           },
@@ -4485,16 +4485,16 @@
           {
             "species": "perseidragon",
             "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "fireballer",
+            "level": 99,
             "stars": 4,
             "mutation": {
               "catalyst": "meteorite-shard",
               "trait": "impact-crater"
             }
-          },
-          {
-            "species": "fireballer",
-            "level": 99,
-            "stars": 4
           },
           {
             "species": "loungeasaurus",
@@ -4512,7 +4512,7 @@
             "stars": 4
           },
           {
-            "species": "wishfox",
+            "species": "streakit",
             "level": 99,
             "stars": 5
           }
@@ -4526,11 +4526,7 @@
           {
             "species": "trophytron",
             "level": 99,
-            "stars": 4,
-            "mutation": {
-              "catalyst": "static-balloon",
-              "trait": "static-cling"
-            }
+            "stars": 5
           },
           {
             "species": "antcolossus",
@@ -4538,12 +4534,16 @@
             "stars": 4
           },
           {
-            "species": "coilossus",
+            "species": "ribbonaut",
             "level": 99,
-            "stars": 4
+            "stars": 4,
+            "mutation": {
+              "catalyst": "static-balloon",
+              "trait": "static-cling"
+            }
           },
           {
-            "species": "solarsaur",
+            "species": "slimeball",
             "level": 99,
             "stars": 4
           },
@@ -4553,9 +4553,9 @@
             "stars": 4
           },
           {
-            "species": "rocketkit",
+            "species": "crystalisk",
             "level": 99,
-            "stars": 5
+            "stars": 4
           }
         ],
         "weather": "clear",
@@ -4567,15 +4567,20 @@
           {
             "species": "freezedry-wyrm",
             "level": 99,
-            "stars": 4
+            "stars": 5
           },
           {
-            "species": "trophytron",
+            "species": "formicarium",
             "level": 99,
             "stars": 4
           },
           {
             "species": "creaturama",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "egg-dropper",
             "level": 99,
             "stars": 4,
             "mutation": {
@@ -4584,14 +4589,9 @@
             }
           },
           {
-            "species": "midnight-harvester",
+            "species": "magnetmouse",
             "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "candle-keeper",
-            "level": 99,
-            "stars": 4
+            "stars": 5
           },
           {
             "species": "sofathom",
@@ -4599,7 +4599,7 @@
             "stars": 4
           }
         ],
-        "weather": "heat-wave",
+        "weather": "clear",
         "terrain": "indoors"
       },
       {
@@ -4608,12 +4608,12 @@
           {
             "species": "bodega-sphinx",
             "level": 99,
-            "stars": 4
+            "stars": 5
           },
           {
             "species": "nebulynx",
             "level": 99,
-            "stars": 5
+            "stars": 4
           },
           {
             "species": "coilossus",
@@ -4630,14 +4630,14 @@
             "stars": 4
           },
           {
-            "species": "antcolossus",
+            "species": "rocketkit",
             "level": 99,
             "stars": 4
           },
           {
-            "species": "rutbelly",
+            "species": "spinisphere",
             "level": 99,
-            "stars": 4
+            "stars": 5
           }
         ],
         "weather": "wind",
@@ -4649,7 +4649,7 @@
           {
             "species": "saucerwing",
             "level": 99,
-            "stars": 4
+            "stars": 5
           },
           {
             "species": "perseidragon",
@@ -4668,7 +4668,7 @@
           {
             "species": "nebulynx",
             "level": 99,
-            "stars": 4
+            "stars": 5
           },
           {
             "species": "jackalope-king",
@@ -4676,7 +4676,7 @@
             "stars": 4
           },
           {
-            "species": "creaturama",
+            "species": "solarsaur",
             "level": 99,
             "stars": 4
           }
