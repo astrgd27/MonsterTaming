@@ -25,6 +25,24 @@ export const TERRAIN_BONUS = 1.1;
 export const MYTHIC_TURN_HEAL = 0.05;
 /** Reflect mythic gear: share of each hit's damage sent back at the attacker. */
 export const MYTHIC_REFLECT = 0.15;
+/**
+ * Sudden death: from this round on, damage grows and healing shrinks so long fights end.
+ * Damage is x SUDDEN_DEATH_STEP compounding per round from round 30 (x1.10 in round 30, x1.21 in
+ * 31, ... x2.85 in round 40); every heal (skills, regen, turn heal) is halved.
+ */
+export const SUDDEN_DEATH_ROUND = 30;
+export const SUDDEN_DEATH_STEP = 1.1;
+export const SUDDEN_DEATH_HEAL = 0.5;
+
+/** Damage multiplier in a given round: 1 before sudden death, then 1.1^(round - 29). */
+export function suddenDeathDamage(round: number): number {
+  return round < SUDDEN_DEATH_ROUND ? 1 : Math.pow(SUDDEN_DEATH_STEP, round - SUDDEN_DEATH_ROUND + 1);
+}
+
+/** Healing multiplier in a given round: 1 before sudden death, then halved. */
+export function suddenDeathHeal(round: number): number {
+  return round < SUDDEN_DEATH_ROUND ? 1 : SUDDEN_DEATH_HEAL;
+}
 
 /** Used when a monster has no MP for any of its skills. */
 export const SCUFFLE: Skill = {
@@ -46,6 +64,8 @@ export interface BattleContext {
   log: BattleEvent[] | null;
   /** Battle weather, if any (undefined = clear). */
   weather?: { boost: readonly string[]; dampen: readonly string[] };
+  /** Current round (0 before the first), for sudden death. */
+  round?: number;
 }
 
 function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot: number, teamTactic: BattleInput["teams"][0]["tactic"], terrain?: string): Combatant {
@@ -276,7 +296,7 @@ function useSkill(ctx: BattleContext, actor: Combatant, skill: Skill, targets: C
       const { effect } = elementMultiplier(ctx, skill.element, target);
       const crit = effect !== "none" && ctx.rng.chance(CRIT_CHANCE);
       const variance = 0.9 + ctx.rng.next() * 0.2;
-      let amount = expectedDamage(ctx, actor, skill, target, targets.length) * variance * (crit ? CRIT_MULT : 1);
+      let amount = expectedDamage(ctx, actor, skill, target, targets.length) * variance * (crit ? CRIT_MULT : 1) * suddenDeathDamage(ctx.round ?? 0);
       amount = effect === "none" ? 0 : Math.max(1, Math.round(amount));
       dealDamage(ctx, target, amount, crit, effect);
       // Reflect (mythic gear): a share of the hit goes back at the attacker.
@@ -286,7 +306,7 @@ function useSkill(ctx: BattleContext, actor: Combatant, skill: Skill, targets: C
         if (actor.hp <= 0) break;
       }
     } else if (skill.kind === "heal") {
-      const amount = Math.min(target.maxHp - target.hp, Math.round(healAmount(ctx, actor, skill, target)));
+      const amount = Math.min(target.maxHp - target.hp, Math.round(healAmount(ctx, actor, skill, target) * suddenDeathHeal(ctx.round ?? 0)));
       target.hp += amount;
       emit(ctx, { t: "heal", target: target.key, amount, hp: target.hp });
     }
@@ -347,7 +367,7 @@ export function tickStatuses(ctx: BattleContext, c: Combatant) {
 /** Turn heal (mythic gear): MYTHIC_TURN_HEAL of max HP at the end of each of the wearer's own turns. */
 function turnHeal(ctx: BattleContext, c: Combatant) {
   if (c.mythic !== "turn-heal" || c.hp <= 0 || c.hp >= c.maxHp) return;
-  const amount = Math.min(c.maxHp - c.hp, Math.max(1, Math.round(c.maxHp * MYTHIC_TURN_HEAL)));
+  const amount = Math.min(c.maxHp - c.hp, Math.max(1, Math.round(c.maxHp * MYTHIC_TURN_HEAL * suddenDeathHeal(ctx.round ?? 0))));
   c.hp += amount;
   emit(ctx, { t: "regen", target: c.key, amount, hp: c.hp });
 }
@@ -359,7 +379,7 @@ function endOfRound(ctx: BattleContext) {
       const def = ctx.content.statuses.get(s.id)!;
       for (const mod of def.mods) {
         if (mod.type === "dot" && c.hp > 0) {
-          const amount = Math.max(1, Math.round(c.maxHp * mod.percent));
+          const amount = Math.max(1, Math.round(c.maxHp * mod.percent * suddenDeathDamage(ctx.round ?? 0)));
           c.hp = Math.max(0, c.hp - amount);
           emit(ctx, { t: "dot", target: c.key, status: s.id, amount, hp: c.hp });
           if (c.hp === 0) {
@@ -371,7 +391,7 @@ function endOfRound(ctx: BattleContext) {
     }
     if (c.hp <= 0) continue;
     if (c.regen.hp > 0 && c.hp < c.maxHp) {
-      const amount = Math.min(c.maxHp - c.hp, Math.max(1, Math.round(c.maxHp * c.regen.hp)));
+      const amount = Math.min(c.maxHp - c.hp, Math.max(1, Math.round(c.maxHp * c.regen.hp * suddenDeathHeal(ctx.round ?? 0))));
       c.hp += amount;
       emit(ctx, { t: "regen", target: c.key, amount, hp: c.hp });
     }
@@ -430,7 +450,9 @@ export function runBattle(content: ContentIndex, input: BattleInput): BattleResu
   while (round < maxRounds) {
     if (!sideAlive(ctx, 0) || !sideAlive(ctx, 1)) break;
     round++;
+    ctx.round = round;
     emit(ctx, { t: "round", round });
+    if (round === SUDDEN_DEATH_ROUND) emit(ctx, { t: "sudden-death", round });
 
     // First strike (mythic gear): in round 1 its wearers act before everyone else.
     const first = (c: Combatant) => (round === 1 && c.mythic === "first-strike" ? 1 : 0);
@@ -468,9 +490,21 @@ export function runBattle(content: ContentIndex, input: BattleInput): BattleResu
 
   const alive0 = sideAlive(ctx, 0);
   const alive1 = sideAlive(ctx, 1);
+  let onHp = false;
   if (alive0 && !alive1) winner = 0;
   else if (alive1 && !alive0) winner = 1;
-  emit(ctx, { t: "end", winner, rounds: round });
+  else if (!alive0 && !alive1) winner = 1; // both wiped out on the same hit (reflect): the defender holds
+  else {
+    // Round cap reached with both sides standing: the higher share of total HP left wins, and a
+    // tie goes to the defender (side 1, the opponent). Battles never end in a draw.
+    const share = (side: Side) => {
+      const team = ctx.combatants.filter((c) => c.side === side);
+      return team.reduce((a, c) => a + c.hp, 0) / Math.max(1, team.reduce((a, c) => a + c.maxHp, 0));
+    };
+    winner = share(0) > share(1) ? 0 : 1;
+    onHp = true;
+  }
+  emit(ctx, { t: "end", winner, rounds: round, ...(onHp ? { onHp: true } : {}) });
 
   const results = (side: Side): MemberResult[] =>
     ctx.combatants

@@ -1,5 +1,5 @@
 import { content } from "../src/content";
-import { applyStatus, elementMultiplier, runBattle, tickStatuses, type BattleContext } from "../src/engine/battle/sim";
+import { DEFAULT_MAX_ROUNDS, SUDDEN_DEATH_ROUND, applyStatus, elementMultiplier, runBattle, suddenDeathDamage, suddenDeathHeal, tickStatuses, type BattleContext } from "../src/engine/battle/sim";
 import type { BattleInput, Combatant, TeamInput } from "../src/engine/battle/types";
 
 const team = (name: string, members: TeamInput["members"]): TeamInput => ({ name, members });
@@ -187,5 +187,56 @@ describe("review fixes", () => {
     }
     tickStatuses(ctx, holder);
     expect(holder.statuses).toHaveLength(0);
+  });
+});
+
+describe("sudden death and the round cap", () => {
+  it("raises damage 10% a round, compounding, from round 30 and halves healing", () => {
+    expect(suddenDeathDamage(29)).toBe(1);
+    expect(suddenDeathDamage(SUDDEN_DEATH_ROUND)).toBeCloseTo(1.1, 10);
+    expect(suddenDeathDamage(31)).toBeCloseTo(1.21, 10);
+    expect(suddenDeathDamage(DEFAULT_MAX_ROUNDS)).toBeCloseTo(Math.pow(1.1, 11), 10);
+    expect(suddenDeathHeal(29)).toBe(1);
+    expect(suddenDeathHeal(SUDDEN_DEATH_ROUND)).toBe(0.5);
+  });
+
+  it("never ends a lone tank against a lone tank in a draw", () => {
+    for (let i = 0; i < 20; i++) {
+      const r = runBattle(content, {
+        seed: `tank-${i}`,
+        teams: [
+          team("A", [{ species: "great-twine", level: 99 }]),
+          team("B", [{ species: "old-deepwater", level: 99 }]),
+        ],
+      });
+      expect(r.winner).not.toBe("draw");
+      if (r.rounds >= SUDDEN_DEATH_ROUND) expect(r.log.some((e) => e.t === "sudden-death")).toBe(true);
+      const end = r.log.at(-1)!;
+      if (end.t === "end" && end.onHp) {
+        const share = (side: 0 | 1) => r.teams[side].reduce((a, m) => a + m.hp, 0) / r.teams[side].reduce((a, m) => a + m.maxHp, 0);
+        expect(share(r.winner as 0 | 1)).toBeGreaterThanOrEqual(share(r.winner === 0 ? 1 : 0));
+      }
+    }
+  });
+
+  it("gives a fight still standing at the cap to the side with more HP left, ties to the defender", () => {
+    // A cap of zero rounds: nobody acts, both sides keep all their HP, and the tie goes to side 1.
+    const stuck = runBattle(content, {
+      seed: "stuck",
+      maxRounds: 0,
+      teams: [team("A", [{ species: "pretzel-knot", level: 20 }]), team("B", [{ species: "pretzel-knot", level: 20 }])],
+    });
+    expect(stuck.winner).toBe(1);
+    expect(stuck.log.at(-1)).toMatchObject({ t: "end", winner: 1, onHp: true });
+    // The defender starts the fight hurt, so at a short cap the attacker has more of its HP left.
+    const chip = runBattle(content, {
+      seed: "chip",
+      maxRounds: 2,
+      teams: [
+        team("A", [{ species: "great-twine", level: 99 }]),
+        team("B", [{ species: "great-twine", level: 99, hp: 1000 }]),
+      ],
+    });
+    expect(chip.winner).toBe(0);
   });
 });

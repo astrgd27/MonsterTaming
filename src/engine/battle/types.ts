@@ -138,7 +138,10 @@ export type BattleEvent =
   /** Mythic gear: endure kept it standing at 1 HP. */
   | { t: "endure"; target: string }
   | { t: "switch-in"; target: string }
-  | { t: "end"; winner: Side | "draw"; rounds: number };
+  /** Sudden death starts (damage up, healing halved from here on). */
+  | { t: "sudden-death"; round: number }
+  /** onHp: the round cap was reached and the winner had more of its total HP left. */
+  | { t: "end"; winner: Side | "draw"; rounds: number; onHp?: boolean };
 
 export interface MemberResult {
   key: string;
