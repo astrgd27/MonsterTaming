@@ -22,8 +22,10 @@ import { enhanceUnlocked } from "../engine/gear";
 import { expeditionsUnlocked } from "../engine/expeditions";
 import { activeEvents } from "../engine/events";
 import { useNow } from "./useNow";
+import { SeasonsView } from "./SeasonsView";
+import { seasonsUnlocked } from "../engine/seasons";
 
-type Tab = "ranch" | "areas" | "fusion" | "shop" | "workshop" | "gear" | "expeditions" | "quests" | "tourneys" | "guide" | "lab" | "save";
+type Tab = "ranch" | "areas" | "fusion" | "shop" | "workshop" | "gear" | "expeditions" | "quests" | "tourneys" | "seasons" | "guide" | "lab" | "save";
 
 export function App() {
   const game = useGame();
@@ -43,6 +45,7 @@ export function App() {
     ["expeditions", expeditionsUnlocked(game.state) ? "Expeditions" : "Expeditions 🔒"],
     ["quests", questsUnlocked(game.state) ? "Quests" : "Quests 🔒"],
     ["tourneys", "Tourneys"],
+    ["seasons", seasonsUnlocked(game.state) ? "Seasons" : "Seasons 🔒"],
     ["guide", "Field Guide"],
     ["lab", "Battle Lab (dev)"],
     ["save", "Save"],
@@ -52,6 +55,7 @@ export function App() {
     <main className="app">
       <header className="topbar">
         <h1>MonsterTaming</h1>
+        {seasonsUnlocked(game.state) && <span className="season" title="Current Season">🎬 Season {game.state.season.number}</span>}
         <span className="gold">💰 {game.state.gold}</span>
       </header>
       <nav className="tabs">
@@ -72,6 +76,7 @@ export function App() {
       {tab === "expeditions" && <ExpeditionsView game={game} />}
       {tab === "quests" && <QuestView game={game} />}
       {tab === "tourneys" && <TourneyView game={game} />}
+      {tab === "seasons" && <SeasonsView game={game} />}
       {tab === "guide" && <FieldGuideView game={game} />}
       {tab === "lab" && <BattleLabView />}
       {tab === "save" && <SaveView game={game} />}

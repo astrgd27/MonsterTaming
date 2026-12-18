@@ -10,6 +10,7 @@ import { traitGridUnlocked } from "../engine/traitgrid";
 import { TraitGridPanel } from "./TraitGridPanel";
 import { setBonus } from "../engine/gear";
 import { weatherUnlocked } from "../engine/weather";
+import { GOLD_STAR, MAX_STARS, rankUp, rankUpCost, rankUpProblem, starRanksUnlocked } from "../engine/stars";
 import { setBonusText } from "./gearText";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
@@ -47,7 +48,7 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
         <div className="detail-head">
           <div className="portrait" style={{ background: sp.art.color + "33" }}>{sp.art.emoji}</div>
           <div>
-            <h2>{displayName(content, m)} <span className="rank">{sp.rank}</span></h2>
+            <h2>{displayName(content, m)}{m.stars ? <span className="stars"> {"★".repeat(m.stars)}</span> : null} <span className="rank">{sp.rank}</span></h2>
             <p className="meta">{sp.name} · Lv {m.level}{m.plus ? ` +${m.plus}` : ""} · {m.temperament} · {m.battlesWon} wins</p>
           </div>
           <button className="close" onClick={onClose} aria-label="Close">✕</button>
@@ -56,6 +57,21 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
         <p className="stats">HP {stats.hp} · MP {stats.mp} · ATK {stats.atk} · DEF {stats.def} · WIS {stats.wis} · AGI {stats.agi}</p>
         {!gridOn && <p className="meta">Traits: {m.traits.filter((t): t is string => !!t).map((t) => content.traits.get(t)?.name ?? t).join(", ") || "none"}</p>}
         <p className="flavor">{sp.flavor}</p>
+        {sp.legendary && <p className="meta">👑 Legendary: it can't be fused or re-summoned.</p>}
+        {starRanksUnlocked(state) && (() => {
+          const cost = rankUpCost(m.stars);
+          const problem = rankUpProblem(state, content, m.uid);
+          return (
+            <div className="row small rank-up">
+              <span className="meta">
+                Stars {"★".repeat(m.stars)}{"☆".repeat(MAX_STARS - m.stars)} (+{m.stars * 5}% stats)
+                {cost ? ` · Next star: ${cost.goldStars} Gold Stars (have ${state.inventory[GOLD_STAR] ?? 0}) + ${cost.gold} gold` : ""}
+              </span>
+              {cost && <button disabled={!!problem} title={problem ?? undefined} onClick={() => game.act((s, t) => rankUp(s, content, m.uid, t))}>Rank up ★</button>}
+              {cost && problem && <span className="hint">{problem}</span>}
+            </div>
+          );
+        })()}
         {sp.terrain && weatherUnlocked(state) && (
           <p className="meta">Home terrain: {content.terrains.get(sp.terrain)?.emoji} {content.terrains.get(sp.terrain)?.name} (+10% stats when a battle is fought there)</p>
         )}

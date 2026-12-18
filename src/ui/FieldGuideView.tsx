@@ -129,7 +129,8 @@ export function FieldGuideView({ game }: { game: Game }) {
                     .join(" or ")}
                 </p>
               )}
-              {resummonOn && discovered.includes(sp.id) && (
+              {sp.legendary && <p className="meta">👑 Legendary: only found in its den. It can't be fused or re-summoned.</p>}
+              {resummonOn && discovered.includes(sp.id) && !sp.legendary && (
                 <div className="row small">
                   <button
                     disabled={!!problem}
@@ -142,7 +143,7 @@ export function FieldGuideView({ game }: { game: Game }) {
                       if (m) setMessage(`${sp.name} answered the call and moved into the barn at level 1.`);
                     }}
                   >
-                    Re-summon · {resummonCost(content, sp.id)} gold
+                    Re-summon · {resummonCost(content, sp.id, state)} gold
                   </button>
                   {problem && <span className="hint">{problem}</span>}
                 </div>

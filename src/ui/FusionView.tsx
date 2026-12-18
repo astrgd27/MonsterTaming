@@ -13,6 +13,7 @@ import {
   fusionProblem,
   fusionUnlocked,
   childPlus,
+  childStars,
   inheritSlots,
   isDuplicateFusion,
   plusLevelsUnlocked,
@@ -27,7 +28,7 @@ const familyName = (id: string | undefined) => (id ? (content.families.get(id)?.
 
 function label(m: MonsterInstance) {
   const sp = content.species.get(m.species)!;
-  return `${sp.art.emoji} ${displayName(content, m)} ${sp.rank}${m.plus ? ` +${m.plus}` : ""} Lv ${m.level}`;
+  return `${sp.art.emoji} ${displayName(content, m)}${m.stars ? ` ${"★".repeat(m.stars)}` : ""} ${sp.rank}${m.plus ? ` +${m.plus}` : ""} Lv ${m.level}`;
 }
 
 export function FusionView({ game }: { game: Game }) {
@@ -169,6 +170,7 @@ export function FusionView({ game }: { game: Game }) {
                 <div className="card-body">
                   <h3>
                     {seen ? c.name : "???"} {!secret && <span className="rank">{c.rank}</span>} <span className="plus-badge">+{plus}</span>
+                    {childStars(ma!, mb!) > 0 && <span className="stars" title="Fused children keep floor(average parent stars / 2)"> {"★".repeat(childStars(ma!, mb!))}</span>}
                   </h3>
                   <p className="meta">
                     {secret ? "??? special result" : familyName(c.family)}

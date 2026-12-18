@@ -162,3 +162,8 @@ select { max-width: 100%; }
   .trait-grid.four .slot { min-height: 44px; font-size: 0.62rem; }
   .trait-grid.four .slot .tags { display: none; }
 }
+.stars { color: #d4a017; font-weight: 700; letter-spacing: 1px; text-shadow: 0 0 1px #8a6500; }
+.topbar .season { font-size: 0.9rem; background: #2c2240; color: #f7dc6f; padding: 2px 10px; border-radius: 10px; }
+.panel.den { border-color: #d4a017; background: #fffdf3; }
+.panel.den h4 { margin: 0 0 4px; }
+.rank-up { align-items: center; gap: 6px; }
