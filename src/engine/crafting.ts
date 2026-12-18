@@ -3,6 +3,7 @@ import type { CraftRecipe } from "./data/schema";
 import { workshopDiscount } from "./buildings";
 import { questEvent } from "./quests";
 import { addFeed, addItem, type GameState } from "./state";
+import { gainItem, ownedCount } from "./gear";
 
 /**
  * Gear crafting (gear layer 2, Bayou Bash tier 2). Recipes in src/content/crafting.json turn
@@ -21,8 +22,9 @@ export function craftingUnlocked(state: GameState) {
   return state.unlocks.includes(CRAFTING_UNLOCK);
 }
 
-/** Recipes the player can see: every normal recipe, plus hidden ones once revealed. */
+/** Recipes the player can see: every normal recipe, plus hidden ones once revealed; recipes with an unlock key only once it's owned. */
 export function recipeVisible(state: GameState, r: CraftRecipe): boolean {
+  if (r.unlock && !state.unlocks.includes(r.unlock)) return false;
   return !r.hidden || state.crafting.known.includes(r.id);
 }
 
@@ -56,7 +58,7 @@ export function craftProblem(state: GameState, content: ContentIndex, recipeId: 
 function craftInto(s: GameState, content: ContentIndex, r: CraftRecipe, at: number, quiet: boolean) {
   for (const m of r.materials) addItem(s, m.item, -m.count);
   s.gold -= craftCost(s, r);
-  addItem(s, r.output);
+  gainItem(s, content, r.output);
   questEvent(s, content, { type: "craft" });
   if (!quiet) addFeed(s, at, `Crafted a ${content.items.get(r.output)?.name ?? r.output} at the Workshop.`);
 }
@@ -92,7 +94,7 @@ export function runCraftQueue(s: GameState, content: ContentIndex, at: number): 
   const r = content.crafting.get(id);
   if (!r) return 0;
   let made = 0;
-  while ((s.inventory[r.output] ?? 0) < QUEUE_KEEP && craftProblem(s, content, id) === null) {
+  while (ownedCount(s, content, r.output) < QUEUE_KEEP && craftProblem(s, content, id) === null) {
     craftInto(s, content, r, at, true);
     made++;
   }

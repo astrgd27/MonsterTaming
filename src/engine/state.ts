@@ -12,6 +12,20 @@ export interface CareStats {
   fitness: number;
 }
 
+/**
+ * One owned piece of gear. Gear has identity (save v6) so it can carry an enhancement level and
+ * charms in its sockets. Unequipped gear sits in GameState.gearBag; equipped gear sits on its monster.
+ */
+export interface GearInstance {
+  id: string;
+  /** The gear item in content. */
+  item: string;
+  /** Enhancement level 0..10 (gear enhancement, Gold Rush Open tier 2). */
+  level: number;
+  /** Charm item ids by socket index (null = empty). Only as long as the item has sockets. */
+  charms: (string | null)[];
+}
+
 /** One monster the player owns. Species data is looked up from content by id. */
 export interface MonsterInstance {
   uid: string;
@@ -28,7 +42,7 @@ export interface MonsterInstance {
   skills: string[];
   /** The 3x3 trait grid, row by row (9 slots, null = empty). See traitgrid.ts. */
   traits: (string | null)[];
-  gear: string | null;
+  gear: GearInstance | null;
   locked: boolean;
   bornAt: number;
   /** Battles won (idle and tourney), for "wins" evolution conditions. */
@@ -47,6 +61,34 @@ export interface Buildings {
   permit: number;
   /** Workshop (gear crafting): cheaper recipes and higher recipe tiers. */
   workshop: number;
+  /** Pop-up Camper: a second expedition slot. */
+  camper: number;
+}
+
+/** A party away on an expedition (see expeditions.ts). */
+export interface ExpeditionRun {
+  id: string;
+  destination: string;
+  members: string[];
+  hours: number;
+  startedAt: number;
+  returnAt: number;
+}
+
+/** What an expedition brought home. */
+export interface ExpeditionReport {
+  destination: string;
+  at: number;
+  members: string[];
+  gold: number;
+  xp: number;
+  items: Record<string, number>;
+}
+
+export interface ExpeditionState {
+  active: ExpeditionRun[];
+  /** Most recent returns, newest first, capped. */
+  log: ExpeditionReport[];
 }
 
 /** Gear crafting state (see crafting.ts). */
@@ -123,6 +165,10 @@ export interface GameState {
   questSeed: number;
   crafting: CraftingState;
   quests: QuestBoard;
+  /** Unequipped gear, one entry per piece. */
+  gearBag: GearInstance[];
+  nextGearId: number;
+  expeditions: ExpeditionState;
 }
 
 export const STARTER_SPECIES = "fizzlet";
@@ -157,7 +203,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
 export function createNewGame(content: ContentIndex, seed: string | number, now: number): GameState {
   const rng = Rng.fromSeed(seed);
   const state: GameState = {
-    version: 5,
+    version: 6,
     createdAt: now,
     lastSeenAt: now,
     rng: rng.state(),
@@ -172,12 +218,15 @@ export function createNewGame(content: ContentIndex, seed: string | number, now:
     feed: [],
     settings: { battleSpeed: 1, autoFeed: true },
     careTickAt: now + 60 * 60 * 1000,
-    buildings: { barn: 0, incubator: 0, kitchen: 0, permit: 0, workshop: 0 },
+    buildings: { barn: 0, incubator: 0, kitchen: 0, permit: 0, workshop: 0, camper: 0 },
     incubator: [],
     // A separate stream so the main RNG (and every earlier roll) is unchanged.
     questSeed: Rng.fromSeed(`${seed}:quests`).nextUint32(),
     crafting: { queue: null, known: [] },
     quests: { day: 0, board: [], autoClaim: false },
+    gearBag: [],
+    nextGearId: 1,
+    expeditions: { active: [], log: [] },
   };
   const starter = createMonster(state, content, STARTER_SPECIES, STARTER_LEVEL, rng, now);
   starter.locked = true;
@@ -224,11 +273,14 @@ export function careMultiplier(c: CareStats): number {
   return 1;
 }
 
+/** Skills an owned monster brings into battle (its most recent ones); plus levels raise it. */
+export const BATTLE_SKILLS = 6;
+
 /**
  * The battle line-up entry for an owned monster. Pass careOn once raising is unlocked so
  * care affects battle stats, and statBonus for trait grid bingos (see member.ts).
  */
-export function toMember(m: MonsterInstance, careOn = false, statBonus?: Partial<Record<StatKey, number>>) {
+export function toMember(m: MonsterInstance, careOn = false, statBonus?: Partial<Record<StatKey, number>>, maxSkills = BATTLE_SKILLS) {
   const mult = careOn ? careMultiplier(m.care) : 1;
   return {
     statMult: mult === 1 ? undefined : mult,
@@ -240,8 +292,10 @@ export function toMember(m: MonsterInstance, careOn = false, statBonus?: Partial
     plus: m.plus,
     potentials: m.potentials,
     temperament: m.temperament,
-    skills: m.skills.slice(-6),
+    skills: m.skills.slice(-maxSkills),
     traits: m.traits.filter((t): t is string => !!t),
-    gear: m.gear,
+    gear: m.gear?.item ?? null,
+    gearLevel: m.gear?.level ? m.gear.level : undefined,
+    charms: m.gear?.charms.some((c) => c) ? m.gear.charms.filter((c): c is string => !!c) : undefined,
   };
 }

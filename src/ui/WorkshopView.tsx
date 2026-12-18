@@ -1,30 +1,11 @@
 import { content } from "../content";
 import { buildingCost, buildingDef, upgradeBuilding } from "../engine/buildings";
 import { QUEUE_KEEP, craftCost, craftGear, craftProblem, craftingUnlocked, recipeTierOpen, setCraftQueue, visibleRecipes } from "../engine/crafting";
-import type { Item } from "../engine/data/schema";
+import { ownedCount } from "../engine/gear";
+import { charmText, gearText } from "./gearText";
 import type { Game } from "./useGame";
 
 const itemName = (id: string) => content.items.get(id)?.name ?? id;
-
-/** Short text for a gear piece's stats and passives. */
-export function gearText(item: Item | undefined): string {
-  const g = item?.gear;
-  if (!g) return "";
-  const stats = Object.entries(g.stats).map(([k, v]) => `${k.toUpperCase()} +${v}`);
-  const effects = g.effects.map((e) => {
-    switch (e.type) {
-      case "stat-mult":
-        return `${e.stat.toUpperCase()} +${Math.round((e.mult - 1) * 100)}%`;
-      case "regen":
-        return `regains ${e.percentPerTurn}% ${e.resource.toUpperCase()} a round`;
-      case "element-resist":
-        return `takes ${Math.round((1 - e.mult) * 100)}% less ${content.elements.get(e.element)?.name ?? e.element}`;
-      case "status-immune":
-        return `can't be ${content.statuses.get(e.status)?.name ?? e.status}`;
-    }
-  });
-  return [...stats, ...effects].join(", ");
-}
 
 /** Gear crafting: Workshop level, recipes, and the craft queue. */
 export function WorkshopView({ game }: { game: Game }) {
@@ -91,7 +72,7 @@ export function WorkshopView({ game }: { game: Game }) {
                 <h3>
                   {out?.name} <span className="hint">· tier {r.tier}{r.hidden ? " · secret" : ""}</span>
                 </h3>
-                <p className="meta">{gearText(out)}</p>
+                <p className="meta">{out?.charm ? `Charm: ${charmText(out)}` : gearText(out)}</p>
                 <p className="flavor">{out?.description}</p>
                 <ul className="mats">
                   {r.materials.map((m) => {
@@ -106,7 +87,7 @@ export function WorkshopView({ game }: { game: Game }) {
                 </ul>
                 <div className="row small">
                   <button disabled={!!problem} onClick={() => game.act((s, t) => craftGear(s, content, r.id, t))}>Craft</button>
-                  <span className="hint">Have {state.inventory[r.output] ?? 0}</span>
+                  <span className="hint">Have {ownedCount(state, content, r.output)}</span>
                   {!tierOpen && <span className="hint">🔒 Workshop level {r.tier - 1}</span>}
                 </div>
               </div>

@@ -159,7 +159,7 @@ describe("evolution", () => {
     const s = game(["raising-care"], [["fizzlet", 12]]);
     const m = s.roster[1]!;
     m.battlesWon = 5;
-    m.gear = "bendy-straw";
+    m.gear = { id: "g-test", item: "bendy-straw", level: 0, charms: [] };
     m.care.mood = 20;
     expect(conditionMet(s, m, { type: "level", min: 12 }, T0)).toBe(true);
     expect(conditionMet(s, m, { type: "level", min: 13 }, T0)).toBe(false);
@@ -216,7 +216,7 @@ describe("evolution", () => {
     expect(tryEvolve(s, content, snap!, T0)).toBeNull();
     snap!.battlesWon = 120;
     expect(tryEvolve(s, content, snap!, T0)?.to).toBe("slingshot");
-    flat!.gear = "bendy-straw";
+    flat!.gear = { id: "g-test", item: "bendy-straw", level: 0, charms: [] };
     expect(tryEvolve(s, content, flat!, T0)?.to).toBe("soda-fountain");
     // Fizzlet with high mood evolves into Root Bear as soon as it reaches level 15 while out training.
     fizz!.care.mood = 90;
@@ -346,13 +346,15 @@ describe("shop and buildings", () => {
 
   it("costs escalate per level and stop at the max", () => {
     let s = game(["raising-care"]);
-    s.gold = 200_000;
+    s.gold = 300_000;
     expect(() => upgradeBuilding(s, "barn", T0)).toThrow(/unlock/);
     s.unlocks.push("ranch-buildings");
     expect(() => upgradeBuilding(s, "permit", T0)).toThrow(/for sale/);
     s.unlocks.push("league-3");
     expect(() => upgradeBuilding(s, "workshop", T0)).toThrow(/for sale/);
     s.unlocks.push("gear-crafting");
+    expect(() => upgradeBuilding(s, "camper", T0)).toThrow(/for sale/);
+    s.unlocks.push("expeditions");
     for (const b of BUILDINGS) {
       const costs: number[] = [];
       let cost = buildingCost(s, b.id);
@@ -365,8 +367,8 @@ describe("shop and buildings", () => {
       expect(costs).toHaveLength(b.costs.length);
       expect(() => upgradeBuilding(s, b.id, T0)).toThrow(/fully/);
     }
-    expect(s.buildings).toEqual({ barn: 5, incubator: 3, kitchen: 3, permit: 1, workshop: 3 });
-    expect(s.gold).toBe(200_000 - BUILDINGS.flatMap((b) => b.costs).reduce((a, c) => a + c, 0));
+    expect(s.buildings).toEqual({ barn: 5, incubator: 3, kitchen: 3, permit: 1, workshop: 3, camper: 1 });
+    expect(s.gold).toBe(300_000 - BUILDINGS.flatMap((b) => b.costs).reduce((a, c) => a + c, 0));
     expect(() => upgradeBuilding({ ...game(["ranch-buildings"]), gold: 0 }, "barn", T0)).toThrow(/need/);
   });
 
@@ -374,7 +376,7 @@ describe("shop and buildings", () => {
     const s = game(["raising-care", "ranch-buildings"]);
     expect(rosterLimit(s)).toBe(30);
     expect(incubatorSlots(s)).toBe(1);
-    const built = { ...s, buildings: { barn: 3, incubator: 2, kitchen: 2, permit: 0, workshop: 0 } };
+    const built = { ...s, buildings: { barn: 3, incubator: 2, kitchen: 2, permit: 0, workshop: 0, camper: 0 } };
     expect(rosterLimit(built)).toBe(60);
     expect(incubatorSlots(built)).toBe(3);
     const kibble = content.items.get("kibble")!;
@@ -409,7 +411,7 @@ describe("save version 3", () => {
     expect(v2.version).toBe(2);
     const out = deserialize(JSON.stringify(v2));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(out.buildings).toEqual({ barn: 0, incubator: 0, kitchen: 0, permit: 0, workshop: 0 });
+    expect(out.buildings).toEqual({ barn: 0, incubator: 0, kitchen: 0, permit: 0, workshop: 0, camper: 0 });
     expect(out.incubator).toEqual([]);
     expect(out.settings.autoFeed).toBe(true);
     expect(out.careTickAt).toBe((v2.lastSeenAt as number) + HOUR);

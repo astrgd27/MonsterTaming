@@ -22,5 +22,10 @@
   {"id": "mossy", "name": "Mossy", "tags": ["bayou", "snack"], "effects": [{"type": "regen", "resource": "hp", "percentPerTurn": 2}], "description": "Draped in Spanish moss that never quite dries. Slowly regains HP."},
   {"id": "cold-blooded", "name": "Cold Blooded", "tags": ["bayou", "sky"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.06}], "description": "Unbothered by anything until it's had its sun. Sturdier."},
   {"id": "lucky-streak", "name": "Lucky Streak", "tags": ["bayou", "fair"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.06}], "description": "Always finds a penny heads-up. A little quicker."},
-  {"id": "campfire-teller", "name": "Campfire Teller", "tags": ["night", "mind"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.06}], "description": "Knows exactly when to pause the story. Sharper wits."}
+  {"id": "campfire-teller", "name": "Campfire Teller", "tags": ["night", "mind"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.06}], "description": "Knows exactly when to pause the story. Sharper wits."},
+  {"id": "grease-monkey", "name": "Grease Monkey", "tags": ["garage", "junk"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.05}], "description": "Knuckles always a little black. Attack +5%."},
+  {"id": "weatherstripped", "name": "Weatherstripped", "tags": ["garage", "sky"], "effects": [{"type": "element-resist", "element": "frost", "mult": 0.6}], "description": "Sealed up tight for winter. Takes much less Frost damage."},
+  {"id": "handy", "name": "Handy", "tags": ["garage", "mind"], "effects": [{"type": "regen", "resource": "mp", "percentPerTurn": 3}], "description": "Can fix anything with what's on hand. Regains 3% MP a round."},
+  {"id": "prospector", "name": "Prospector", "tags": ["garage", "road"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.05}], "description": "Spent a lifetime up in the hills. HP +5%."},
+  {"id": "hard-hat", "name": "Hard Hat", "tags": ["garage", "night"], "effects": [{"type": "status-immune", "status": "dazed"}], "description": "Bonk-proof. Can't be Dazed."}
 ]

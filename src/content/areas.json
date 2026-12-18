@@ -1254,5 +1254,419 @@
         "chance": 0.003
       }
     ]
+  },
+  {
+    "id": "prospectors-creek",
+    "name": "Prospector's Creek",
+    "region": "Mountain West",
+    "description": "A cold, quick creek below the pines, lined with old sluice boxes, rusty trucks and a hardware store that sells pans and bait.",
+    "unlock": "league-5",
+    "encounters": [
+      {
+        "species": "duct-tapir",
+        "weight": 22,
+        "levels": [
+          48,
+          52
+        ]
+      },
+      {
+        "species": "lugnut",
+        "weight": 22,
+        "levels": [
+          48,
+          52
+        ]
+      },
+      {
+        "species": "dripcan",
+        "weight": 18,
+        "levels": [
+          48,
+          52
+        ]
+      },
+      {
+        "species": "tumblewisp",
+        "weight": 14,
+        "levels": [
+          48,
+          53
+        ]
+      },
+      {
+        "species": "holsterhound",
+        "weight": 12,
+        "levels": [
+          50,
+          54
+        ]
+      },
+      {
+        "species": "wrenchwren",
+        "weight": 12,
+        "levels": [
+          50,
+          54
+        ]
+      },
+      {
+        "species": "extensnake",
+        "weight": 12,
+        "levels": [
+          50,
+          54
+        ]
+      },
+      {
+        "species": "ice-pip",
+        "weight": 10,
+        "levels": [
+          48,
+          52
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            6
+          ]
+        }
+      },
+      {
+        "species": "gold-panda",
+        "weight": 5,
+        "levels": [
+          52,
+          56
+        ]
+      },
+      {
+        "species": "mowhawk",
+        "weight": 6,
+        "levels": [
+          52,
+          56
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            12
+          ]
+        }
+      },
+      {
+        "species": "vac-yak",
+        "weight": 5,
+        "levels": [
+          52,
+          56
+        ]
+      },
+      {
+        "species": "peghog",
+        "weight": 5,
+        "levels": [
+          52,
+          56
+        ]
+      },
+      {
+        "species": "gullywasher",
+        "weight": 3,
+        "levels": [
+          53,
+          57
+        ],
+        "schedule": {
+          "days": [
+            1,
+            4
+          ],
+          "hours": [
+            13,
+            19
+          ]
+        }
+      },
+      {
+        "species": "weedwhacken",
+        "weight": 2,
+        "levels": [
+          55,
+          58
+        ]
+      },
+      {
+        "species": "gold-panda",
+        "weight": 12,
+        "levels": [
+          54,
+          58
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            8,
+            14
+          ]
+        },
+        "event": "Gold Strike Saturday"
+      },
+      {
+        "species": "blizzardon",
+        "weight": 2,
+        "levels": [
+          58,
+          60
+        ],
+        "schedule": {
+          "days": [
+            1
+          ],
+          "hours": [
+            5,
+            9
+          ]
+        },
+        "event": "First Snow on the Pass"
+      }
+    ],
+    "drops": [
+      {
+        "item": "fools-gold",
+        "chance": 0.2
+      },
+      {
+        "item": "scrap-bolt",
+        "chance": 0.15
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      },
+      {
+        "item": "duct-tape-bracer",
+        "chance": 0.004
+      }
+    ],
+    "den": [
+      {
+        "item": "toolbox-egg",
+        "chance": 0.005
+      },
+      {
+        "item": "prospector-egg",
+        "chance": 0.003
+      }
+    ]
+  },
+  {
+    "id": "old-mine-shaft",
+    "name": "Old Mine Shaft",
+    "region": "Mountain West",
+    "description": "Timbered tunnels above the creek, played out for a century. Lanterns still flicker deep inside, and the tailings glitter with lost trinkets.",
+    "unlock": "area-old-mine",
+    "encounters": [
+      {
+        "species": "glowhat",
+        "weight": 18,
+        "levels": [
+          54,
+          58
+        ]
+      },
+      {
+        "species": "pickaxolotl",
+        "weight": 18,
+        "levels": [
+          54,
+          58
+        ]
+      },
+      {
+        "species": "peghog",
+        "weight": 14,
+        "levels": [
+          54,
+          58
+        ]
+      },
+      {
+        "species": "gold-panda",
+        "weight": 12,
+        "levels": [
+          54,
+          58
+        ]
+      },
+      {
+        "species": "vac-yak",
+        "weight": 12,
+        "levels": [
+          54,
+          58
+        ]
+      },
+      {
+        "species": "extensnake",
+        "weight": 10,
+        "levels": [
+          54,
+          58
+        ]
+      },
+      {
+        "species": "mowhawk",
+        "weight": 8,
+        "levels": [
+          55,
+          59
+        ]
+      },
+      {
+        "species": "porch-light-moth",
+        "weight": 6,
+        "levels": [
+          54,
+          58
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            5
+          ]
+        }
+      },
+      {
+        "species": "garagantuan",
+        "weight": 5,
+        "levels": [
+          56,
+          60
+        ]
+      },
+      {
+        "species": "vise-grizzly",
+        "weight": 5,
+        "levels": [
+          56,
+          60
+        ]
+      },
+      {
+        "species": "drawerlord",
+        "weight": 4,
+        "levels": [
+          56,
+          60
+        ]
+      },
+      {
+        "species": "bonanza-cart",
+        "weight": 3,
+        "levels": [
+          58,
+          62
+        ]
+      },
+      {
+        "species": "weedwhacken",
+        "weight": 2,
+        "levels": [
+          58,
+          62
+        ]
+      },
+      {
+        "species": "mother-lode",
+        "weight": 2,
+        "levels": [
+          62,
+          64
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            20,
+            24
+          ]
+        },
+        "event": "Mother Lode Rumor"
+      },
+      {
+        "species": "grand-torque",
+        "weight": 2,
+        "levels": [
+          62,
+          64
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            9,
+            14
+          ]
+        },
+        "event": "Swap Meet Sunday"
+      }
+    ],
+    "drops": [
+      {
+        "item": "gold-nugget",
+        "chance": 0.15
+      },
+      {
+        "item": "fools-gold",
+        "chance": 0.15
+      },
+      {
+        "item": "scrap-bolt",
+        "chance": 0.1
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      },
+      {
+        "item": "heads-up-penny",
+        "chance": 0.008
+      },
+      {
+        "item": "railroad-spike",
+        "chance": 0.008
+      },
+      {
+        "item": "canary-feather",
+        "chance": 0.006
+      },
+      {
+        "item": "dust-bandana",
+        "chance": 0.006
+      },
+      {
+        "item": "foam-earplugs",
+        "chance": 0.005
+      },
+      {
+        "item": "miners-headlamp",
+        "chance": 0.003
+      }
+    ],
+    "den": [
+      {
+        "item": "geode-egg",
+        "chance": 0.004
+      },
+      {
+        "item": "prospector-egg",
+        "chance": 0.004
+      }
+    ]
   }
 ]

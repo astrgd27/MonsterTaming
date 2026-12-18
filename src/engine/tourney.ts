@@ -7,7 +7,9 @@ import { Rng } from "./rng";
 import { CARE_TICK_MS, CARE_UNLOCK } from "./care";
 import { tryEvolve, type Evolution } from "./evolution";
 import { ownedMember } from "./member";
-import { addFeed, addItem, findMonster, type GameState } from "./state";
+import { addFeed, findMonster, type GameState } from "./state";
+import { gainItem } from "./gear";
+import { awayUids } from "./expeditions";
 
 export type TourneyStatus = "locked" | "open" | "cleared";
 
@@ -63,9 +65,12 @@ export function teamProblem(state: GameState, content: ContentIndex, t: Tourney,
   if (uids.length > t.teamSize) return `This tourney allows ${t.teamSize} monsters.`;
   if (new Set(uids).size !== uids.length) return "Each monster can only enter once.";
   // Party members may enter: a tourney resolves instantly, then they go back to their area.
+  // Monsters away on an expedition can't.
+  const away = awayUids(state);
   for (const uid of uids) {
     const m = state.roster.find((r) => r.uid === uid);
     if (!m) return "Unknown monster.";
+    if (away.has(uid)) return "That monster is away on an expedition.";
     const problem = entryProblem(content, t, m.species);
     if (problem) return problem;
   }
@@ -145,7 +150,7 @@ export function runTourney(
       }
     }
     for (const i of t.items) {
-      addItem(s, i.item, i.count);
+      gainItem(s, content, i.item, i.count);
       items.push({ ...i });
     }
   }

@@ -671,5 +671,194 @@
     "power": 40,
     "mpCost": 5,
     "description": "Finds a four-leaf clover at just the right moment."
+  },
+  {
+    "id": "lug-wrench",
+    "name": "Lug Wrench",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 4,
+    "accuracy": 1,
+    "description": "Righty-tighty, right on the noggin."
+  },
+  {
+    "id": "oil-slick",
+    "name": "Oil Slick",
+    "element": "grime",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "accuracy": 1,
+    "status": {
+      "id": "sticky",
+      "chance": 0.6
+    },
+    "description": "A puddle under the car that nobody wants to explain."
+  },
+  {
+    "id": "mower-blade",
+    "name": "Mower Blade",
+    "element": "leaf",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 42,
+    "mpCost": 7,
+    "accuracy": 1,
+    "description": "Saturday morning, 8 a.m. sharp, right under everyone's window."
+  },
+  {
+    "id": "suction",
+    "name": "Suction",
+    "element": "gust",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 70,
+    "mpCost": 6,
+    "accuracy": 1,
+    "description": "Pulls up sawdust, screws and the occasional sock."
+  },
+  {
+    "id": "extension-zap",
+    "name": "Extension Zap",
+    "element": "spark",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 34,
+    "mpCost": 7,
+    "accuracy": 1,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "Too many things plugged into one outlet."
+  },
+  {
+    "id": "elbow-grease",
+    "name": "Elbow Grease",
+    "element": "metal",
+    "kind": "heal",
+    "target": "self",
+    "power": 40,
+    "mpCost": 4,
+    "accuracy": 1,
+    "description": "A little hard work and it's good as new."
+  },
+  {
+    "id": "torque-twist",
+    "name": "Torque Twist",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 88,
+    "mpCost": 8,
+    "accuracy": 1,
+    "description": "Cranked well past the spec on the box."
+  },
+  {
+    "id": "pickaxe-swing",
+    "name": "Pickaxe Swing",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 72,
+    "mpCost": 5,
+    "accuracy": 1,
+    "description": "Thar's gold in that foe."
+  },
+  {
+    "id": "cave-in",
+    "name": "Cave-In",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 44,
+    "mpCost": 8,
+    "accuracy": 1,
+    "description": "Someone forgot to check the timbers."
+  },
+  {
+    "id": "lantern-flare",
+    "name": "Lantern Flare",
+    "element": "glow",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 70,
+    "mpCost": 6,
+    "accuracy": 1,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Turned all the way up, right in your eyes."
+  },
+  {
+    "id": "creek-rinse",
+    "name": "Creek Rinse",
+    "element": "splash",
+    "kind": "heal",
+    "target": "all-allies",
+    "power": 22,
+    "mpCost": 6,
+    "accuracy": 1,
+    "description": "Cold mountain water washes the grit off everyone."
+  },
+  {
+    "id": "fools-gold",
+    "name": "Fool's Gold",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 38,
+    "mpCost": 8,
+    "accuracy": 1,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "Everyone stops to look. It's never real."
+  },
+  {
+    "id": "whiteout",
+    "name": "Whiteout",
+    "element": "frost",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 40,
+    "mpCost": 8,
+    "accuracy": 1,
+    "status": {
+      "id": "brain-freeze",
+      "chance": 0.3
+    },
+    "description": "School's closed. So is the road. So is the fight."
+  },
+  {
+    "id": "rev-up",
+    "name": "Rev Up",
+    "element": "heat",
+    "kind": "buff",
+    "target": "self",
+    "power": 0,
+    "mpCost": 4,
+    "accuracy": 1,
+    "status": {
+      "id": "pumped",
+      "chance": 1
+    },
+    "description": "Pull the cord twice, choke it, and vroom."
+  },
+  {
+    "id": "rush-hour",
+    "name": "Rush Hour",
+    "element": "metal",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 44,
+    "mpCost": 8,
+    "accuracy": 1,
+    "description": "Bumper to bumper, everybody gets bumped."
   }
 ]

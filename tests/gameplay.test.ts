@@ -1,5 +1,5 @@
 import { content } from "../src/content";
-import { equipGear } from "../src/engine/gear";
+import { equipGear, gainItem } from "../src/engine/gear";
 import { fuse, fusionCandidates, fusionProblem } from "../src/engine/fusion";
 import { grantXp, xpToNext } from "../src/engine/leveling";
 import { migrate } from "../src/engine/save/migrations";
@@ -125,13 +125,17 @@ describe("fusion", () => {
 describe("gear", () => {
   it("equips from the bag and returns the old item", () => {
     let s = createNewGame(content, "gear", T0);
-    s = { ...s, unlocks: ["gear-slot-1"], inventory: { "bendy-straw": 1, "foil-cape": 1 } };
+    s = { ...s, unlocks: ["gear-slot-1"] };
+    gainItem(s, content, "bendy-straw");
+    gainItem(s, content, "foil-cape");
+    const [straw, cape] = s.gearBag;
     const uid = s.roster[0]!.uid;
-    s = equipGear(s, content, uid, "bendy-straw");
+    s = equipGear(s, content, uid, straw!.id);
+    expect(s.gearBag.map((g) => g.item)).toEqual(["foil-cape"]);
+    s = equipGear(s, content, uid, cape!.id);
+    expect(s.gearBag.map((g) => g.item)).toEqual(["bendy-straw"]);
+    expect(s.roster[0]!.gear).toEqual(cape);
     expect(s.inventory["bendy-straw"]).toBeUndefined();
-    s = equipGear(s, content, uid, "foil-cape");
-    expect(s.inventory["bendy-straw"]).toBe(1);
-    expect(s.roster[0]!.gear).toBe("foil-cape");
   });
 });
 

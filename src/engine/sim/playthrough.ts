@@ -1,9 +1,11 @@
 import type { ContentIndex } from "../data/load";
 import { BUILDINGS, buildingAvailable, buildingCost, buildingsUnlocked, upgradeBuilding } from "../buildings";
 import { RANKS } from "../data/schema";
-import { autoPickSkills, candidatesForSpecies, crossFusionUnlocked, fuse, fusionProblem, inheritableSkills, inheritSlots, skillInheritanceUnlocked } from "../fusion";
+import { autoPickSkills, candidatesForSpecies, crossFusionUnlocked, fuse, fusionProblem, inheritableSkills, inheritSlots, plusLevelsUnlocked, skillInheritanceUnlocked } from "../fusion";
 import { craftGear, craftProblem, craftingUnlocked, recipeTierOpen, setCraftQueue, visibleRecipes } from "../crafting";
-import { equipGear } from "../gear";
+import { enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, equipGear, gearSockets, gearStats, ownedCount, socketCharm } from "../gear";
+import { EXPEDITION_HOURS, awayUids, expeditionProblem, expeditionSlots, expeditionsUnlocked, destinationOpen, startExpedition, teamPower } from "../expeditions";
+import type { GearInstance } from "../state";
 import { questsUnlocked, setAutoClaim } from "../quests";
 import { autoArrange, bingoCount, traitGridUnlocked } from "../traitgrid";
 import { careUnlocked, feedMonster, playWith, trainMonster } from "../care";
@@ -51,7 +53,11 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
 
   const fusions: { minute: number; child: string }[] = [];
   const goldAt: Record<string, number> = {};
-  const byPower = () => [...s.roster].sort((a, b) => power(content, s, b.uid) - power(content, s, a.uid));
+  /** Monsters at the ranch (not away on an expedition), strongest first. */
+  const byPower = () => {
+    const away = awayUids(s);
+    return s.roster.filter((m) => !away.has(m.uid)).sort((a, b) => power(content, s, b.uid) - power(content, s, a.uid));
+  };
   /** Fused high-rank children still catching up: they ride along in a party to soak up XP. */
   const trainees = () => {
     const ranked = byPower();
@@ -111,7 +117,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     // With skill inheritance: keep the strongest damaging skills plus one heal or buff.
     const ma = s.roster.find((m) => m.uid === best!.a)!;
     const mb = s.roster.find((m) => m.uid === best!.b)!;
-    const picked = skillInheritanceUnlocked(s) ? autoPickSkills(content, inheritableSkills(content, ma, mb, best.child), inheritSlots(ma, mb)) : undefined;
+    const picked = skillInheritanceUnlocked(s) ? autoPickSkills(content, inheritableSkills(content, ma, mb, best.child), inheritSlots(ma, mb, plusLevelsUnlocked(s))) : undefined;
     s = fuse(s, content, best.a, best.b, best.child, now, picked).state;
     fusions.push({ minute, child: best.child });
   };
@@ -126,10 +132,18 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
   };
 
   /** Gear score: total stat bonus plus a little for each passive. */
-  const gearScore = (id: string | null) => {
-    const g = id ? content.items.get(id)?.gear : undefined;
+  const itemScore = (id: string) => {
+    const g = content.items.get(id)?.gear;
     if (!g) return 0;
-    return Object.values(g.stats).reduce((a: number, v) => a + (v ?? 0), 0) + 6 * g.effects.length;
+    return Object.values(g.stats).reduce((a: number, v) => a + (v ?? 0), 0) + 6 * g.effects.length + 4 * g.sockets;
+  };
+  /** A piece's score with its enhancement and charms. */
+  const gearScore = (g: GearInstance | null) => {
+    if (!g) return 0;
+    const def = content.items.get(g.item)?.gear;
+    if (!def) return 0;
+    const charmEffects = g.charms.filter((c) => c).reduce((n, c) => n + (content.items.get(c!)?.charm?.effects.length ?? 0), 0);
+    return Object.values(gearStats(content, g)).reduce((a: number, v) => a + (v ?? 0), 0) + 6 * (def.effects.length + charmEffects) + 4 * def.sockets;
   };
 
   /**
@@ -139,17 +153,74 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
   const workshop = () => {
     if (questsUnlocked(s) && !s.quests.autoClaim) s = setAutoClaim(s, true);
     if (!craftingUnlocked(s)) return;
-    const open = visibleRecipes(s, content).filter((r) => recipeTierOpen(s, r)).sort((x, y) => gearScore(y.output) - gearScore(x.output));
+    const open = visibleRecipes(s, content)
+      .filter((r) => recipeTierOpen(s, r) && content.items.get(r.output)?.gear)
+      .sort((x, y) => itemScore(y.output) - itemScore(x.output));
     const top = byPower().slice(0, 5);
     for (const r of open) {
-      const owned = top.filter((m) => m.gear === r.output).length + (s.inventory[r.output] ?? 0);
+      const owned = top.filter((m) => m.gear?.item === r.output).length + ownedCount(s, content, r.output);
       if (owned < 2 && s.gold >= 2 * (r.gold) && !craftProblem(s, content, r.id)) s = craftGear(s, content, r.id, now);
     }
     const best = open[0];
     if (best && s.crafting.queue !== best.id) s = setCraftQueue(s, content, best.id);
     for (const m of byPower().slice(0, 5)) {
-      const bag = Object.keys(s.inventory).filter((id) => content.items.get(id)?.gear).sort((x, y) => gearScore(y) - gearScore(x))[0];
-      if (bag && gearScore(bag) > gearScore(m.gear)) s = equipGear(s, content, m.uid, bag);
+      const bag = [...s.gearBag].sort((x, y) => gearScore(y) - gearScore(x))[0];
+      const cur = s.roster.find((r) => r.uid === m.uid)!;
+      if (bag && gearScore(bag) > gearScore(cur.gear)) s = equipGear(s, content, m.uid, bag.id);
+    }
+    enhance();
+  };
+
+  /**
+   * Once gear enhancement opens: craft stat charms with spare gold, slot the best charms into the
+   * top team's sockets, and polish the top team's gear while keeping a gold cushion.
+   */
+  const enhance = () => {
+    if (!enhanceUnlocked(s)) return;
+    const charmScore = (id: string) => {
+      const c = content.items.get(id)?.charm;
+      return c ? Object.values(c.stats).reduce((a: number, v) => a + (v ?? 0), 0) + 6 * c.effects.length : 0;
+    };
+    for (const r of visibleRecipes(s, content)) {
+      if (!content.items.get(r.output)?.charm || !recipeTierOpen(s, r)) continue;
+      if (ownedCount(s, content, r.output) < 2 && s.gold >= 3 * r.gold && !craftProblem(s, content, r.id)) s = craftGear(s, content, r.id, now);
+    }
+    for (const m of byPower().slice(0, 5)) {
+      const g = s.roster.find((r) => r.uid === m.uid)!.gear;
+      if (!g) continue;
+      for (let slot = 0; slot < gearSockets(content, g); slot++) {
+        if (g.charms[slot]) continue;
+        const charm = Object.keys(s.inventory).filter((id) => content.items.get(id)?.charm).sort((x, y) => charmScore(y) - charmScore(x))[0];
+        if (charm) s = socketCharm(s, content, g.id, slot, charm);
+      }
+    }
+    for (let pass = 0; pass < 10; pass++) {
+      let did = false;
+      for (const m of byPower().slice(0, 5)) {
+        const g = s.roster.find((r) => r.uid === m.uid)!.gear;
+        if (!g) continue;
+        const cost = enhanceCost(content, g);
+        if (cost && s.gold >= cost.gold * 2 && !enhanceProblem(s, content, g.id)) {
+          s = enhanceGear(s, content, g.id, now);
+          did = true;
+        }
+      }
+      if (!did) break;
+    }
+  };
+
+  /** Once expeditions open: send spare monsters (outside the parties) on the longest trip they can make worthwhile. */
+  const expedition = () => {
+    if (!expeditionsUnlocked(s)) return;
+    const inParty = new Set(s.parties.flatMap((p) => p.members));
+    while (s.expeditions.active.length < expeditionSlots(s)) {
+      const spare = byPower().filter((m) => !inParty.has(m.uid)).slice(0, 3).map((m) => m.uid);
+      if (spare.length === 0) return;
+      const power = teamPower(s, content, spare);
+      const dest = content.bundle.expeditions.filter((d) => destinationOpen(s, d) && d.power <= power).pop() ?? content.bundle.expeditions[0]!;
+      const hours = EXPEDITION_HOURS[EXPEDITION_HOURS.length - 1]!;
+      if (expeditionProblem(s, content, dest.id, spare, hours)) return;
+      s = startExpedition(s, content, dest.id, spare, hours, now);
     }
   };
 
@@ -188,6 +259,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     s = advance(s, content, now).state;
     tend();
     workshop();
+    expedition();
     if (minute % 60 === 0) {
       fuseSpares(minute);
       arrangeGrids();

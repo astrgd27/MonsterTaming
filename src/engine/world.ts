@@ -11,6 +11,8 @@ import { ownedMember } from "./member";
 import { craftingUnlocked, runCraftQueue } from "./crafting";
 import { autoClaim, questEvent, questsUnlocked, syncQuestDay } from "./quests";
 import { dayNumber } from "./rotation";
+import { awayUids, completeExpedition } from "./expeditions";
+import { enhanceUnlocked, gainItem, stowGear } from "./gear";
 import { FEATURED_DROP_MULT, FEATURED_RARE_MULT, FEATURED_XP_MULT, RARE_WEIGHT_MAX, featuredArea, rotationUnlocked } from "./rotation";
 import {
   addFeed,
@@ -18,6 +20,7 @@ import {
   createMonster,
   displayName,
   findMonster,
+  type ExpeditionReport,
   type GameState,
 } from "./state";
 
@@ -40,9 +43,9 @@ export function isAreaOpen(state: GameState, content: ContentIndex, areaId: stri
   return !!area && (!area.unlock || state.unlocks.includes(area.unlock));
 }
 
-/** Monsters busy in a party can't be fused or released. */
+/** Monsters busy in a party or away on an expedition can't be fused or released. */
 export function busyUids(state: GameState): Set<string> {
-  return new Set(state.parties.flatMap((p) => p.members));
+  return new Set([...state.parties.flatMap((p) => p.members), ...awayUids(state)]);
 }
 
 export function assignParty(state: GameState, content: ContentIndex, areaId: string, uids: string[], now: number): GameState {
@@ -51,9 +54,11 @@ export function assignParty(state: GameState, content: ContentIndex, areaId: str
   const s = structuredClone(state);
   const existing = s.parties.find((p) => p.area === areaId);
   const busy = new Set(s.parties.filter((p) => p !== existing).flatMap((p) => p.members));
+  const away = awayUids(s);
   for (const uid of uids) {
     findMonster(s, uid);
     if (busy.has(uid)) throw new Error("That monster is already in another party.");
+    if (away.has(uid)) throw new Error("That monster is away on an expedition.");
   }
   if (existing) existing.members = [...uids];
   else {
@@ -86,10 +91,12 @@ export interface ProgressSummary {
   crafted: Record<string, number>;
   /** Side quests auto-claimed. */
   questsClaimed: number;
+  /** Expeditions that came home. */
+  expeditions: ExpeditionReport[];
 }
 
 function emptySummary(from: number, to: number): ProgressSummary {
-  return { from, to, battles: 0, wins: 0, gold: 0, items: {}, recruits: [], released: [], levelUps: [], evolutions: [], hatched: [], autoFed: 0, crafted: {}, questsClaimed: 0 };
+  return { from, to, battles: 0, wins: 0, gold: 0, items: {}, recruits: [], released: [], levelUps: [], evolutions: [], hatched: [], autoFed: 0, crafted: {}, questsClaimed: 0, expeditions: [] };
 }
 
 /** The earliest time anything in the idle loop is due: an encounter, a care tick or a hatch. */
@@ -98,6 +105,7 @@ export function nextEventAt(state: GameState): number {
   for (const p of state.parties) t = Math.min(t, p.nextAt);
   if (careUnlocked(state)) t = Math.min(t, state.careTickAt);
   if (state.roster.length < rosterLimit(state)) for (const e of state.incubator) t = Math.min(t, e.hatchAt);
+  for (const x of state.expeditions?.active ?? []) t = Math.min(t, x.returnAt);
   if (questsUnlocked(state)) {
     // The quest board goes up right away, then refreshes at local midnight.
     const d = new Date(state.lastSeenAt);
@@ -135,7 +143,7 @@ export function advance(state: GameState, content: ContentIndex, now: number): {
   // Eggs that can't hatch yet (barn full) wait for the next update.
   const waiting = new Set<object>();
   for (;;) {
-    let kind: "care" | "party" | "hatch" | null = null;
+    let kind: "care" | "party" | "hatch" | "expedition" | null = null;
     let at = Infinity;
     let which = -1;
     if (careOn && s.careTickAt <= now && s.careTickAt < at) {
@@ -153,6 +161,13 @@ export function advance(state: GameState, content: ContentIndex, now: number): {
       if (!waiting.has(e) && e.hatchAt <= now && Math.max(e.hatchAt, earliest) < at) {
         kind = "hatch";
         at = Math.max(e.hatchAt, earliest);
+        which = i;
+      }
+    });
+    s.expeditions.active.forEach((x, i) => {
+      if (x.returnAt <= now && Math.max(x.returnAt, earliest) < at) {
+        kind = "expedition";
+        at = Math.max(x.returnAt, earliest);
         which = i;
       }
     });
@@ -174,6 +189,13 @@ export function advance(state: GameState, content: ContentIndex, now: number): {
         summary.crafted[out] = (summary.crafted[out] ?? 0) + made;
       }
       if (s.quests?.autoClaim) summary.questsClaimed += autoClaim(s, content, at);
+    } else if (kind === "expedition") {
+      const r = completeExpedition(s, content, which, at, rng);
+      summary.expeditions.push(r.report);
+      summary.gold += r.report.gold;
+      summary.levelUps.push(...r.levelUps);
+      summary.evolutions.push(...r.evolutions);
+      for (const [id, n] of Object.entries(r.report.items)) summary.items[id] = (summary.items[id] ?? 0) + n;
     } else {
       syncQuestDay(s, content, at);
       const slot = s.incubator[which]!;
@@ -275,9 +297,12 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   s.gold += gold;
   summary.gold += gold;
 
+  const charmsOn = enhanceUnlocked(s);
   for (const drop of area.drops) {
+    // Charms only turn up once gear enhancement (and its sockets) unlocks.
+    if (!charmsOn && content.items.get(drop.item)?.kind === "charm") continue;
     if (rng.chance(Math.min(1, drop.chance * bonus.drops))) {
-      addItem(s, drop.item);
+      gainItem(s, content, drop.item);
       summary.items[drop.item] = (summary.items[drop.item] ?? 0) + 1;
     }
   }
@@ -296,7 +321,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   if (eggsUnlocked(s)) {
     for (const find of area.den) {
       if (rng.chance(find.chance)) {
-        addItem(s, find.item);
+        gainItem(s, content, find.item);
         summary.items[find.item] = (summary.items[find.item] ?? 0) + 1;
         addFeed(s, at, `Your party found a ${content.items.get(find.item)?.name ?? find.item} in the ${area.name} den!`);
       }
@@ -332,8 +357,8 @@ export function releaseMonster(state: GameState, content: ContentIndex, uid: str
   const s = structuredClone(state);
   const m = findMonster(s, uid);
   if (m.locked) throw new Error("Unlock this monster before releasing it.");
-  if (busyUids(s).has(uid)) throw new Error("Recall its party before releasing it.");
-  if (m.gear) addItem(s, m.gear);
+  if (busyUids(s).has(uid)) throw new Error("Recall its party or expedition before releasing it.");
+  stowGear(s, m);
   s.roster = s.roster.filter((r) => r.uid !== uid);
   s.gold += RELEASE_GOLD * m.level;
   addFeed(s, now, `${displayName(content, m)} was released back to the wild.`);

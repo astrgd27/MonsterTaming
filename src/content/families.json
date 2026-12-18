@@ -5,7 +5,7 @@
   {"id": "backyard", "name": "Backyard", "description": "Sprinklers, lawn flamingos, kiddie pools, grills and fireflies.", "drops": [{"item": "garden-twine", "chance": 0.08}]},
   {"id": "laundromat", "name": "Laundromat and Chores", "description": "Lost socks, dryer lint, clothespins and vacuums.", "unlock": "family-laundromat"},
   {"id": "school-days", "name": "School Days", "description": "Lunchboxes, No. 2 pencils, school buses and gold stars.", "unlock": "family-school-days"},
-  {"id": "garage", "name": "Garage and Workbench", "description": "Duct tape, wrenches, oil cans and lawnmowers.", "unlock": "family-garage"},
+  {"id": "garage", "name": "Garage and Workbench", "description": "Duct tape, wrenches, oil cans, lawnmowers, tool belts, extension cords, shop vacs and pegboards.", "unlock": "league-5", "drops": [{"item": "scrap-bolt", "chance": 0.08}]},
   {"id": "kitchen-drawer", "name": "Kitchen Drawer", "description": "Fridge magnets, spatulas, casserole dishes and microwave popcorn.", "unlock": "family-kitchen-drawer"},
   {"id": "road-trip", "name": "Road Trip", "description": "Rest stops, license plates, motel ice machines, air fresheners, neon signs and giant roadside statues.", "unlock": "league-3", "drops": [{"item": "pressed-penny", "chance": 0.06}]},
   {"id": "mall-arcade", "name": "Mall and Arcade", "description": "Claw machines, prize tickets, escalators and food courts.", "unlock": "family-mall-arcade"},

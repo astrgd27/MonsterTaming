@@ -6,7 +6,7 @@ import { careAverage, careMultiplier } from "../engine/state";
 import { IncubatorPanel } from "./IncubatorPanel";
 import { MonsterDetail } from "./MonsterDetail";
 import { gearUnlocked, equipGear } from "../engine/gear";
-import { gearText } from "./WorkshopView";
+import { bagChoices, gearName, pieceText } from "./gearText";
 import { xpToNext } from "../engine/leveling";
 import { rosterLimit } from "../engine/buildings";
 import { computeStats } from "../engine/stats";
@@ -18,7 +18,7 @@ export function RanchView({ game }: { game: Game }) {
   const state = game.state!;
   const busy = busyUids(state);
   const gearOn = gearUnlocked(state);
-  const gearItems = Object.entries(state.inventory).filter(([id]) => content.items.get(id)?.gear);
+  const choices = bagChoices(state);
   const partyOf = (uid: string) => state.parties.find((p) => p.members.includes(uid));
   const [detail, setDetail] = useState<string | null>(null);
   const careOn = careUnlocked(state);
@@ -55,10 +55,10 @@ export function RanchView({ game }: { game: Game }) {
                     <button onClick={() => setDetail(m.uid)}>{careOn ? "Care" : "Details"}</button>
                     <button onClick={() => game.act((s) => toggleLock(s, m.uid))}>{m.locked ? "🔒 Locked" : "🔓 Lock"}</button>
                     {gearOn && (
-                      <select value={m.gear ?? ""} onChange={(e) => game.act((s) => equipGear(s, content, m.uid, e.target.value || null))}>
+                      <select value={m.gear?.id ?? ""} onChange={(e) => game.act((s) => equipGear(s, content, m.uid, e.target.value || null))} aria-label="Gear">
                         <option value="">No gear</option>
-                        {m.gear && <option value={m.gear}>{content.items.get(m.gear)?.name} · {gearText(content.items.get(m.gear))}</option>}
-                        {gearItems.filter(([id]) => id !== m.gear).map(([id, n]) => <option key={id} value={id}>{content.items.get(id)?.name} ({n}) · {gearText(content.items.get(id))}</option>)}
+                        {m.gear && <option value={m.gear.id}>{gearName(m.gear)} · {pieceText(m.gear)}</option>}
+                        {choices.map(({ gear, count }) => <option key={gear.id} value={gear.id}>{gearName(gear)}{count > 1 ? ` (${count})` : ""} · {pieceText(gear)}</option>)}
                       </select>
                     )}
                     {!m.locked && !busy.has(m.uid) && (
