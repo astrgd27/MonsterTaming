@@ -1,5 +1,5 @@
 import { content } from "../src/content";
-import { formatBalanceReport, runBalance } from "../src/engine/balance";
+import { formatBalanceReport, runBalance, runRankVersus } from "../src/engine/balance";
 
 describe("balance runner", () => {
   const report = runBalance(content, { level: 10, seedsPerPair: 10 });
@@ -72,5 +72,18 @@ describe("roster balance", { timeout: 30_000 }, () => {
     const r = runBalance(content, { level: 99, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["S"] });
     expect(r.byRank.S!.length).toBe(6);
     expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
+  });
+  // Rank X mythics (triple fusion only) also only face each other in the same-rank check.
+  it("keeps every rank X mythic's win rate under 70% against the other mythics at level 99", () => {
+    const r = runBalance(content, { level: 99, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["X"] });
+    expect(r.byRank.X!.length).toBe(6);
+    expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
+  });
+  // Mythics should clearly beat legendaries, but not run them over: random 3v3 teams, plain monsters
+  // (no mutations, mythic gear, stars or plus).
+  it("has rank X teams beat rank S teams 60-80% of the time at level 99", () => {
+    const r = runRankVersus(content, { level: 99, a: "X", b: "S", games: 400 });
+    expect(r.winRate).toBeGreaterThan(0.6);
+    expect(r.winRate).toBeLessThan(0.8);
   });
 });
