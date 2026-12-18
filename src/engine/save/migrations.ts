@@ -3,7 +3,7 @@
  * a migration from the previous version. Migrations must be pure and never throw
  * on valid old saves. Every version gets a fixture test in tests/save.test.ts.
  */
-export const CURRENT_SAVE_VERSION = 10;
+export const CURRENT_SAVE_VERSION = 11;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySave = Record<string, any>;
@@ -127,6 +127,18 @@ export const MIGRATIONS: Record<number, Migration> = {
       mythicGear: m.mythicGear && typeof m.mythicGear === "object" ? m.mythicGear : null,
       mutation: m.mutation && typeof m.mutation === "object" ? m.mutation : null,
     })),
+  }),
+  // Phase 6c: no ascended stars yet, no Liberty League Finals teams or champion title, and fresh
+  // weekly cup and Marathon records.
+  10: (s) => ({
+    ...s,
+    version: 11,
+    roster: (s.roster ?? []).map((m: AnySave) => ({ ...m, ascended: typeof m.ascended === "number" ? m.ascended : 0 })),
+    liberty: { teams: {}, championAt: null, ...(s.liberty ?? {}) },
+    postGame: {
+      cup: { week: 0, wonWeek: -1, ...(s.postGame?.cup ?? {}) },
+      marathon: { day: 0, best: 0, personalBest: 0, ...(s.postGame?.marathon ?? {}) },
+    },
   }),
 };
 

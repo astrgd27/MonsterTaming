@@ -1,0 +1,854 @@
+[
+  {
+    "id": "family-reunion",
+    "name": "Family Reunion Cup",
+    "emoji": "🧺",
+    "description": "Every cousin shows up. One family only.",
+    "rules": [
+      "One family only"
+    ],
+    "restrict": {
+      "oneFamily": true
+    },
+    "fights": [
+      {
+        "name": "Picnic Pavilion",
+        "team": [
+          {
+            "species": "ghostorian",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "counselowl",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "fibberghost",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "lakeloon",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Three-Legged Race",
+        "team": [
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "loungeasaurus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "hootenova",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "fireballer",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Group Photo",
+        "team": [
+          {
+            "species": "trophytron",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "antcolossus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "formicarium",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "ribbonaut",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Grandma's Table",
+        "team": [
+          {
+            "species": "creaturama",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "marqueen",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "rutbelly",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "polestack",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "beam-owl",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "lobbyconda",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      }
+    ]
+  },
+  {
+    "id": "little-league",
+    "name": "Little League Cup",
+    "emoji": "⚾",
+    "description": "The small fries get their turn. Ranks D and below only.",
+    "rules": [
+      "Ranks D and below"
+    ],
+    "restrict": {
+      "maxRank": "D"
+    },
+    "fights": [
+      {
+        "name": "Tee-Ball Field",
+        "team": [
+          {
+            "species": "smorelet",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "skeeto",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "toastmallow",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "netwing",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Dugout Snacks",
+        "team": [
+          {
+            "species": "trayceratops",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "canoodle",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "fibberghost",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "braceletail",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "buglet",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Seventh-Inning Stretch",
+        "team": [
+          {
+            "species": "telescoop",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "wishfox",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "lunamoth",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "ticketaur",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "reelhound",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "field"
+      },
+      {
+        "name": "Little League Final",
+        "team": [
+          {
+            "species": "reveillion",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "canoodle",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "fibberghost",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "condensaur",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "tailgrab",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "wishfox",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      }
+    ]
+  },
+  {
+    "id": "plain-folks",
+    "name": "Plain Folks Cup",
+    "emoji": "👖",
+    "description": "Leave the fancy stuff at home. No mythic gear.",
+    "rules": [
+      "No mythic gear"
+    ],
+    "restrict": {
+      "noMythicGear": true
+    },
+    "fights": [
+      {
+        "name": "Hardware Store Lot",
+        "team": [
+          {
+            "species": "grand-torque",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "elevatower",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "bonanza-cart",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "hunkerdown",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Feed Store Porch",
+        "team": [
+          {
+            "species": "midnight-harvester",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "twine-titan",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "pivotail",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "haboomer",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "weedwhacken",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "wind",
+        "terrain": "field"
+      },
+      {
+        "name": "Diner Counter",
+        "team": [
+          {
+            "species": "bodega-sphinx",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "skyline-tom",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "boilerbeast",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "manhole-monarch",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "expresstodon",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Town Hall Steps",
+        "team": [
+          {
+            "species": "concourse-colossus",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "mother-lode",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "cloverleaf",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "rewyrm",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "candle-keeper",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "blizzardon",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      }
+    ]
+  },
+  {
+    "id": "true-colors",
+    "name": "True Colors Cup",
+    "emoji": "🎨",
+    "description": "Paint the team one color. Every member must share an element.",
+    "rules": [
+      "The whole team shares an element"
+    ],
+    "restrict": {
+      "oneElement": true
+    },
+    "fights": [
+      {
+        "name": "All Glow",
+        "team": [
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "marqueen",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "beam-owl",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "hootenova",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "All Metal",
+        "team": [
+          {
+            "species": "concourse-colossus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "expresstodon",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "trophytron",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "elevatower",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "polestack",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      },
+      {
+        "name": "All Splash",
+        "team": [
+          {
+            "species": "cloverleaf",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "swampjaw",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "pivotail",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "thunderhead",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "lakeloon",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "rain",
+        "terrain": "water"
+      },
+      {
+        "name": "All Heat",
+        "team": [
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "bonfiremaw",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "boilerbeast",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "roadside-rex",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "grand-torque",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "fireballer",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "field"
+      }
+    ]
+  },
+  {
+    "id": "junior-varsity",
+    "name": "Junior Varsity Cup",
+    "emoji": "🏈",
+    "description": "Everyone plays at level 50. Higher-level monsters are scaled down for the day.",
+    "rules": [
+      "Level 50 cap (higher levels are scaled down)"
+    ],
+    "restrict": {
+      "levelCap": 50
+    },
+    "fights": [
+      {
+        "name": "Practice Field",
+        "team": [
+          {
+            "species": "lakeloon",
+            "level": 50,
+            "stars": 3
+          },
+          {
+            "species": "counselowl",
+            "level": 50,
+            "stars": 3
+          },
+          {
+            "species": "tetherbrawl",
+            "level": 50,
+            "stars": 3
+          },
+          {
+            "species": "fireballer",
+            "level": 50,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Locker Room",
+        "team": [
+          {
+            "species": "ghostorian",
+            "level": 50,
+            "stars": 3
+          },
+          {
+            "species": "messhall-mammoth",
+            "level": 50,
+            "stars": 3
+          },
+          {
+            "species": "nebulynx",
+            "level": 50,
+            "stars": 3
+          },
+          {
+            "species": "coilossus",
+            "level": 50,
+            "stars": 3
+          },
+          {
+            "species": "marqueen",
+            "level": 50,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Homecoming Game",
+        "team": [
+          {
+            "species": "perseidragon",
+            "level": 50,
+            "stars": 4
+          },
+          {
+            "species": "creaturama",
+            "level": 50,
+            "stars": 4
+          },
+          {
+            "species": "trophytron",
+            "level": 50,
+            "stars": 4
+          },
+          {
+            "species": "rewyrm",
+            "level": 50,
+            "stars": 4
+          },
+          {
+            "species": "bodega-sphinx",
+            "level": 50,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "JV Championship",
+        "team": [
+          {
+            "species": "bonfiremaw",
+            "level": 50,
+            "stars": 4
+          },
+          {
+            "species": "candle-keeper",
+            "level": 50,
+            "stars": 4
+          },
+          {
+            "species": "mother-lode",
+            "level": 50,
+            "stars": 4
+          },
+          {
+            "species": "concourse-colossus",
+            "level": 50,
+            "stars": 4
+          },
+          {
+            "species": "blizzardon",
+            "level": 50,
+            "stars": 4
+          },
+          {
+            "species": "cloverleaf",
+            "level": 50,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      }
+    ]
+  },
+  {
+    "id": "homegrown",
+    "name": "Homegrown Cup",
+    "emoji": "🌽",
+    "description": "Raised right here. Tamed or hatched monsters only: no fusions, no re-summons.",
+    "rules": [
+      "No fusions allowed"
+    ],
+    "restrict": {
+      "noFused": true
+    },
+    "fights": [
+      {
+        "name": "Farm Stand",
+        "team": [
+          {
+            "species": "antcolossus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "twine-titan",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "pivotail",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "haboomer",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Root Cellar",
+        "team": [
+          {
+            "species": "hunkerdown",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "allclear",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "sofathom",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "trackwraith",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "rutbelly",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "storm",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Corn Maze",
+        "team": [
+          {
+            "species": "midnight-harvester",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "weedwhacken",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "elevatower",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "hollerhorn",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "loungeasaurus",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "wind",
+        "terrain": "field"
+      },
+      {
+        "name": "Harvest Dance",
+        "team": [
+          {
+            "species": "bonfiremaw",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "ghostorian",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "messhall-mammoth",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "lakeloon",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "counselowl",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "tetherbrawl",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "water"
+      }
+    ]
+  }
+]

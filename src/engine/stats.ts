@@ -16,16 +16,19 @@ const TEMPERAMENT_LEAN: Record<Temperament, Partial<Record<StatKey, number>>> = 
 /** Each star tier (star ranks, Hollywood Showdown tier 1) adds this much to every stat. */
 export const STAR_STAT_BONUS = 0.05;
 
+/** Each ascended star (Ascension, post-game: stars 6-10) adds this much to every stat. */
+export const ASCENSION_STAT_BONUS = 0.04;
+
 /** A mutation (mutation fusion, Space Coast Grand Prix tier 1) adds this much to every stat. */
 export const MUTATION_STAT_BONUS = 0.1;
 
 /**
  * Effective stats for a monster: base + growth per level, scaled by potentials (0..31 adds up to +15%),
- * temperament lean, plus level (+2% per plus), stars (+5% per star) and a mutation (+10%). Gear and traits are applied later in battle.
+ * temperament lean, plus level (+2% per plus), stars (+5% per star), ascended stars (+4% each) and a mutation (+10%). Gear and traits are applied later in battle.
  */
 export function computeStats(
   species: Species,
-  m: Pick<MonsterInstance, "level" | "potentials" | "temperament" | "plus"> & { stars?: number; mutation?: unknown },
+  m: Pick<MonsterInstance, "level" | "potentials" | "temperament" | "plus"> & { stars?: number; ascended?: number; mutation?: unknown },
 ): Stats {
   const out = {} as Stats;
   for (const k of STAT_KEYS) {
@@ -34,8 +37,9 @@ export function computeStats(
     const lean = TEMPERAMENT_LEAN[m.temperament][k] ?? 1;
     const plus = 1 + m.plus * 0.02;
     const stars = 1 + (m.stars ?? 0) * STAR_STAT_BONUS;
+    const ascended = m.ascended ? 1 + m.ascended * ASCENSION_STAT_BONUS : 1;
     const mutated = m.mutation ? 1 + MUTATION_STAT_BONUS : 1;
-    out[k] = Math.max(k === "hp" ? 1 : 0, Math.round(raw * potential * lean * plus * stars * mutated));
+    out[k] = Math.max(k === "hp" ? 1 : 0, Math.round(raw * potential * lean * plus * stars * ascended * mutated));
   }
   return out;
 }

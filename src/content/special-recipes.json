@@ -20,5 +20,7 @@
   {"id": "couch-potato", "name": "Couch Potato", "parents": ["sofathom", "trackwraith"], "child": "rewyrm", "hint": "The couch that eats remotes and the ghost in the static..."},
   {"id": "meteor-science", "name": "Meteor Science", "parents": ["fireballer", "rocketkit"], "child": "perseidragon", "hint": "Something that burns up on the way down and something you launch from the ball field..."},
   {"id": "grand-prize-telescope", "name": "Grand Prize Telescope", "parents": ["telescoop", "trifoldo"], "child": "trophytron", "hint": "Something from the back page of a comic book and something covered in glitter glue..."},
-  {"id": "planet-report", "name": "Planet Report", "parents": ["hootenova", "family:science-fair"], "child": "solarsaur", "hint": "Something that hoots at the planets and anything from the science fair..."}
+  {"id": "planet-report", "name": "Planet Report", "parents": ["hootenova", "family:science-fair"], "child": "solarsaur", "hint": "Something that hoots at the planets and anything from the science fair..."},
+  {"id": "campfire-tales", "name": "Campfire Tales", "parents": ["fibberghost", "yarnspinner"], "child": "ghostorian", "hint": "The ghost that lives under the flashlight and the campfire that tells stories back..."},
+  {"id": "potluck-supper", "name": "Potluck Supper", "parents": ["trayceratops", "gourdgantua"], "child": "messhall-mammoth", "hint": "A tower of mess-hall trays and the biggest gourd at the county fair..."}
 ]

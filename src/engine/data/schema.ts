@@ -257,6 +257,32 @@ export const Area = z.object({
   terrain: id.optional(),
 });
 
+/**
+ * One gauntlet fight (tourneys, weekly cups). Opponents may declare star tiers, a mutation and a
+ * piece of mythic gear (Liberty League Finals).
+ */
+export const TourneyFight = z.object({
+  name: z.string(),
+  /** Opponents may declare star tiers (0-5, +5% stats each, see stars.ts). */
+  team: z
+    .array(
+      z.object({
+        species: id,
+        level: z.number().int().positive(),
+        stars: z.number().int().min(0).max(5).optional(),
+        /** A mutated opponent: the catalyst's element rule, +10% stats and this trait from its pool (mutation.ts). */
+        mutation: z.object({ catalyst: id, trait: id }).optional(),
+        /** A piece of mythic gear the opponent wears (always active for opponents). */
+        mythicGear: id.optional(),
+      }),
+    )
+    .min(1),
+  /** Declared weather: always applies to this fight (weather.json). */
+  weather: id.optional(),
+  /** Declared terrain: applies once weather-affinities is owned (terrains.json). */
+  terrain: id.optional(),
+});
+
 export const Tourney = z.object({
   id,
   name: z.string(),
@@ -281,31 +307,14 @@ export const Tourney = z.object({
       noFused: z.boolean().optional(),
       /** One family only: every team member must share a family. Checked on top of the rest. */
       oneFamily: z.boolean().optional(),
+      /**
+       * No repeats from earlier rounds (Liberty League Finals): a monster on the first-clear winning
+       * team of an earlier tier of the same league can't enter (see liberty.ts).
+       */
+      noRepeats: z.boolean().optional(),
     })
     .optional(),
-  fights: z
-    .array(
-      z.object({
-        name: z.string(),
-        /** Opponents may declare star tiers (0-5, +5% stats each, see stars.ts). */
-        team: z
-          .array(
-            z.object({
-              species: id,
-              level: z.number().int().positive(),
-              stars: z.number().int().min(0).max(5).optional(),
-              /** A mutated opponent: the catalyst's element rule, +10% stats and this trait from its pool (mutation.ts). */
-              mutation: z.object({ catalyst: id, trait: id }).optional(),
-            }),
-          )
-          .min(1),
-        /** Declared weather: always applies to this fight (weather.json). */
-        weather: id.optional(),
-        /** Declared terrain: applies once weather-affinities is owned (terrains.json). */
-        terrain: id.optional(),
-      }),
-    )
-    .min(1),
+  fights: z.array(TourneyFight).min(1),
   /** Unlock keys granted on first clear. */
   grants: z.array(id).default([]),
   /** Items granted on first clear. */
@@ -503,6 +512,34 @@ export const GameEvent = z.object({
   shop: z.array(z.object({ item: id, price: z.number().int().positive() })).default([]),
 });
 
+/**
+ * Weekly cup (cups.json, post-game): one rule set from the pool runs each week (see cups.ts). Every
+ * listed limit must pass. Opponents are declared like tourney fights.
+ */
+export const WeeklyCup = z.object({
+  id,
+  name: z.string(),
+  emoji: z.string(),
+  description: z.string(),
+  /** Rule text shown to the player. */
+  rules: z.array(z.string()).min(1),
+  restrict: z.object({
+    /** One family only: every team member shares a family. */
+    oneFamily: z.boolean().optional(),
+    /** Every team member is this rank or lower. */
+    maxRank: Rank.optional(),
+    /** No mythic gear on the team (and none counts in battle). */
+    noMythicGear: z.boolean().optional(),
+    /** Every team member shares at least one element. */
+    oneElement: z.boolean().optional(),
+    /** Monsters above this level fight at this level. */
+    levelCap: z.number().int().positive().max(98).optional(),
+    /** Tamed or hatched monsters only (no fused or re-summoned ones). */
+    noFused: z.boolean().optional(),
+  }),
+  fights: z.array(TourneyFight).min(1),
+});
+
 export const Unlock = z.object({
   id,
   name: z.string(),
@@ -535,6 +572,7 @@ export const ContentBundle = z.object({
   gearSets: z.array(GearSet),
   events: z.array(GameEvent),
   dens: z.array(Den),
+  cups: z.array(WeeklyCup),
 });
 
 export type Element = z.infer<typeof Element>;
@@ -566,6 +604,8 @@ export type RelicEffect = z.infer<typeof RelicEffect>;
 export type EventWindow = z.infer<typeof EventWindow>;
 export type GameEvent = z.infer<typeof GameEvent>;
 export type Den = z.infer<typeof Den>;
+export type WeeklyCup = z.infer<typeof WeeklyCup>;
+export type TourneyFight = z.infer<typeof TourneyFight>;
 export type Stats = z.infer<typeof Stats>;
 export type Rank = z.infer<typeof Rank>;
 export type ContentBundle = z.infer<typeof ContentBundle>;

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "jubileon",
+    "name": "Jubileon",
+    "family": "jubilee-mythics",
+    "elements": [
+      "gust",
+      "splash"
+    ],
+    "rank": "X",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 120,
+      "mp": 34,
+      "atk": 66,
+      "def": 50,
+      "wis": 40,
+      "agi": 50
+    },
+    "growth": {
+      "hp": 9,
+      "mp": 2,
+      "atk": 5,
+      "def": 3,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "bandstand-brass",
+        "level": 1
+      },
+      {
+        "skill": "gator-roll",
+        "level": 1
+      },
+      {
+        "skill": "grand-jubilee",
+        "level": 1
+      },
+      {
+        "skill": "reveille",
+        "level": 1
+      },
+      {
+        "skill": "campfire-singalong",
+        "level": 1
+      },
+      {
+        "skill": "tetherball-wallop",
+        "level": 1
+      }
+    ],
+    "innateTraits": [
+      "grand-marshal",
+      "camp-spirit"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎆",
+      "color": "#d63031"
+    },
+    "flavor": "The whole town's finals night in one creature: a bandstand hung with bunting, a mane of county-fair ribbons, a brass section for a roar and fireworks for a tail. It only appears when everyone comes out to watch.",
+    "terrain": "water",
+    "mythic": true
+  }
+]

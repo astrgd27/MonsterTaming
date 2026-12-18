@@ -52,7 +52,7 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
   const species = content.species.get(m.species);
   if (!species) throw new Error(`Battle: unknown species ${m.species}`);
   const potentials = { hp: 15, mp: 15, atk: 15, def: 15, wis: 15, agi: 15, ...m.potentials } as Record<StatKey, number>;
-  const stats = computeStats(species, { level: m.level, plus: m.plus ?? 0, temperament: m.temperament ?? "steady", potentials, stars: m.stars, mutation: m.mutation });
+  const stats = computeStats(species, { level: m.level, plus: m.plus ?? 0, temperament: m.temperament ?? "steady", potentials, stars: m.stars, ascended: m.ascended, mutation: m.mutation });
   if (m.statMult !== undefined && m.statMult !== 1) {
     for (const k of Object.keys(stats) as StatKey[]) stats[k] = Math.max(k === "hp" ? 1 : 0, Math.round(stats[k] * m.statMult));
   }

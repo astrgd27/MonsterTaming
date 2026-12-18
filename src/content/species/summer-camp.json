@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "smorelet",
+    "name": "S'morelet",
+    "family": "summer-camp",
+    "elements": [
+      "heat"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 20,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "marshmallow-roast",
+        "level": 3
+      },
+      {
+        "skill": "flash-glow",
+        "level": 8
+      },
+      {
+        "skill": "candle-flicker",
+        "level": 13
+      },
+      {
+        "skill": "think-cap",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "after-lights-out"
+    ],
+    "evolutions": [
+      {
+        "to": "toastmallow",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "fibberghost",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🍫",
+      "color": "#c8925a"
+    },
+    "flavor": "A s'more that slid off the stick and decided to stay up past lights-out. Its chocolate is always exactly half melted, and it leaves graham crumbs on every bunk.",
+    "terrain": "field"
+  },
+  {
+    "id": "skeeto",
+    "name": "Skeeto",
+    "family": "summer-camp",
+    "elements": [
+      "gust",
+      "splash"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "mosquito-dive",
+        "level": 3
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 8
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 12
+      }
+    ],
+    "innateTraits": [
+      "buddy-system"
+    ],
+    "evolutions": [
+      {
+        "to": "netwing",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦟",
+      "color": "#7f8c8d"
+    },
+    "flavor": "The one mosquito that got inside the cabin. It waits until the flashlight goes off, then whines right next to your ear, every night, all summer.",
+    "terrain": "water"
+  },
+  {
+    "id": "bugjuicey",
+    "name": "Bug Juicey",
+    "family": "summer-camp",
+    "elements": [
+      "splash",
+      "fizz"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 20,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 3
+      },
+      {
+        "skill": "bug-juice-splash",
+        "level": 8
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "bug-juice-break"
+    ],
+    "evolutions": [
+      {
+        "to": "canoodle",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧃",
+      "color": "#e84393"
+    },
+    "flavor": "A paper cup of mess-hall bug juice, a red flavor nobody can name. It sloshes along behind the line for seconds and turns every tongue the same color.",
+    "terrain": "water"
+  },
+  {
+    "id": "lanyardling",
+    "name": "Lanyardling",
+    "family": "summer-camp",
+    "elements": [
+      "leaf",
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 3
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 8
+      },
+      {
+        "skill": "friendship-band",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "camp-spirit"
+    ],
+    "evolutions": [
+      {
+        "to": "braceletail",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪢",
+      "color": "#00b894"
+    },
+    "flavor": "A box-stitch lanyard from arts and crafts, still clipped to a whistle. It tangles itself on purpose so somebody has to sit down and fix it.",
+    "terrain": "field"
+  },
+  {
+    "id": "toastmallow",
+    "name": "Toastmallow",
+    "family": "summer-camp",
+    "elements": [
+      "heat",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 12,
+      "atk": 15,
+      "def": 14,
+      "wis": 14,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "marshmallow-roast",
+        "level": 1
+      },
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "smore-squish",
+        "level": 10
+      },
+      {
+        "skill": "campfire-singalong",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "bug-juice-break"
+    ],
+    "evolutions": [
+      {
+        "to": "counselowl",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔥",
+      "color": "#f6b26b"
+    },
+    "flavor": "A perfectly golden marshmallow, toasted by the most patient camper in Cabin 4. It glows like an ember and hums the campfire song a beat ahead of everyone.",
+    "terrain": "field"
+  },
+  {
+    "id": "netwing",
+    "name": "Netwing",
+    "family": "summer-camp",
+    "elements": [
+      "gust",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 8,
+      "atk": 19,
+      "def": 11,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "buddy-system"
+    ],
+    "evolutions": [
+      {
+        "to": "lakeloon",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 32
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🥅",
+      "color": "#a3cb38"
+    },
+    "flavor": "A mosquito net that caught so many bugs it learned to fly like one. It drifts over the bunks at dusk and snaps shut on anything that buzzes.",
+    "terrain": "water"
+  },
+  {
+    "id": "braceletail",
+    "name": "Braceletail",
+    "family": "summer-camp",
+    "elements": [
+      "leaf",
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 16,
+      "atk": 8,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "poster-paper-cut",
+        "level": 1
+      },
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 10
+      },
+      {
+        "skill": "static-crackle",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "camp-spirit"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🧶",
+      "color": "#fd79a8"
+    },
+    "flavor": "A friendship bracelet with a tail of loose embroidery floss. It ties itself around two wrists at once and refuses to come off until the last day of camp.",
+    "terrain": "field"
+  },
+  {
+    "id": "buglet",
+    "name": "Buglet",
+    "family": "summer-camp",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 16,
+      "atk": 8,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "reveille",
+        "level": 10
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "buddy-system"
+    ],
+    "evolutions": [
+      {
+        "to": "reveillion",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎺",
+      "color": "#f1c40f"
+    },
+    "flavor": "A dented brass bugle that plays reveille at six sharp. It only knows the one tune, and it plays it louder every time somebody groans.",
+    "terrain": "field"
+  },
+  {
+    "id": "trayceratops",
+    "name": "Trayceratops",
+    "family": "summer-camp",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "mess-hall-clatter",
+        "level": 20
+      },
+      {
+        "skill": "cave-in",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "camp-spirit",
+      "bug-juice-break"
+    ],
+    "evolutions": [
+      {
+        "to": "messhall-mammoth",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🍽️",
+      "color": "#b2bec3"
+    },
+    "flavor": "A stack of divided mess-hall trays with three horns made of sporks. It charges the dish pit at the end of every meal and never once drops the tower.",
+    "terrain": "field"
+  },
+  {
+    "id": "canoodle",
+    "name": "Canoodle",
+    "family": "summer-camp",
+    "elements": [
+      "splash",
+      "leaf"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "paddle-whack",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "window-drip",
+        "level": 1
+      },
+      {
+        "skill": "hay-toss",
+        "level": 20
+      },
+      {
+        "skill": "gator-roll",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "buddy-system",
+      "camp-spirit"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🛶",
+      "color": "#16a085"
+    },
+    "flavor": "A green aluminum canoe with a paddle for a tail. It glides across the reservoir at sunrise and has tipped every counselor into the lake at least once.",
+    "terrain": "water"
+  },
+  {
+    "id": "fibberghost",
+    "name": "Fibberghost",
+    "family": "summer-camp",
+    "elements": [
+      "spook",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "flicker",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 20
+      },
+      {
+        "skill": "flashlight-tale",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "after-lights-out",
+      "camp-spirit"
+    ],
+    "evolutions": [
+      {
+        "to": "ghostorian",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔦",
+      "color": "#dfe6e9"
+    },
+    "flavor": "The ghost from the story about the hook on the cabin door. It only exists while a flashlight is held under somebody's chin, which is more often than you'd think.",
+    "terrain": "field"
+  },
+  {
+    "id": "reveillion",
+    "name": "Reveillion",
+    "family": "summer-camp",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "reveille",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 20
+      },
+      {
+        "skill": "tripod-stomp",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "buddy-system",
+      "bug-juice-break"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "📯",
+      "color": "#e1b12c"
+    },
+    "flavor": "A bugle that grew into a whole marching band: a sousaphone for a body, cymbals for feet. It leads the parade from the mess hall to the flagpole field every morning.",
+    "terrain": "field"
+  },
+  {
+    "id": "lakeloon",
+    "name": "Lakeloon",
+    "family": "summer-camp",
+    "elements": [
+      "splash",
+      "gust"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 66,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "canoe-capsize",
+        "level": 24
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "buddy-system",
+      "camp-spirit"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦆",
+      "color": "#2d3436"
+    },
+    "flavor": "The loon that calls across the reservoir after taps. It dives under the swim dock and comes up on the far side of the cove before anyone can count to ten.",
+    "terrain": "water"
+  },
+  {
+    "id": "counselowl",
+    "name": "Counselowl",
+    "family": "summer-camp",
+    "elements": [
+      "glow",
+      "spook"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 55,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "campfire-singalong",
+        "level": 24
+      },
+      {
+        "skill": "flashlight-tale",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "after-lights-out",
+      "bug-juice-break"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦉",
+      "color": "#a29bfe"
+    },
+    "flavor": "The counselor who does bed checks with a lantern and a whistle. It knows exactly which cabin is still talking and exactly what they're talking about.",
+    "terrain": "field"
+  },
+  {
+    "id": "tetherbrawl",
+    "name": "Tetherbrawl",
+    "family": "summer-camp",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "lawn-chair-fold",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 24
+      },
+      {
+        "skill": "tetherball-wallop",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "camp-spirit",
+      "buddy-system"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏐",
+      "color": "#fab1a0"
+    },
+    "flavor": "The tetherball pole behind the mess hall, and the ball that has wrapped around it ten thousand times. Nobody has ever beaten it, but everyone gets one more try.",
+    "terrain": "field"
+  },
+  {
+    "id": "ghostorian",
+    "name": "Ghostorian",
+    "family": "summer-camp",
+    "elements": [
+      "spook",
+      "glow"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 69,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "flicker",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "campfire-singalong",
+        "level": 1
+      },
+      {
+        "skill": "flashlight-tale",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "after-lights-out",
+      "camp-spirit"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "👻",
+      "color": "#ecf0f1"
+    },
+    "flavor": "Every ghost story ever told around the campfire, stitched into one long white sheet. It tells them all at once, and somehow each camper hears the scariest one.",
+    "terrain": "field"
+  },
+  {
+    "id": "messhall-mammoth",
+    "name": "Mess Hall Mammoth",
+    "family": "summer-camp",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 17,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "mess-hall-clatter",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "bug-juice-break",
+      "camp-spirit"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦣",
+      "color": "#95a5a6"
+    },
+    "flavor": "The whole mess hall on four legs: picnic benches, a dinner bell and the potluck table on its back. When the bell rings, the ground shakes and everybody lines up.",
+    "terrain": "field"
+  },
+  {
+    "id": "bonfiremaw",
+    "name": "Bonfiremaw",
+    "family": "summer-camp",
+    "elements": [
+      "heat",
+      "leaf"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 99,
+      "mp": 22,
+      "atk": 55,
+      "def": 38,
+      "wis": 22,
+      "agi": 39
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 5,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "smore-squish",
+        "level": 1
+      },
+      {
+        "skill": "hay-toss",
+        "level": 1
+      },
+      {
+        "skill": "bonfire-roar",
+        "level": 1
+      },
+      {
+        "skill": "campfire-singalong",
+        "level": 1
+      },
+      {
+        "skill": "meteor-streak",
+        "level": 1
+      },
+      {
+        "skill": "bonfire-blaze",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "after-lights-out",
+      "camp-spirit"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏕️",
+      "color": "#e17055"
+    },
+    "flavor": "The last-night-of-camp bonfire, piled taller than the cabins. Its sparks rise over the reservoir like fireworks, and it remembers every song ever sung around it.",
+    "terrain": "field"
+  }
+]

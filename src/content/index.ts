@@ -25,6 +25,8 @@ import roadsideLegends from "./species/roadside-legends.json";
 import stargazing from "./species/stargazing.json";
 import scienceFair from "./species/science-fair.json";
 import spaceAgeMythics from "./species/space-age-mythics.json";
+import summerCamp from "./species/summer-camp.json";
+import jubileeMythics from "./species/jubilee-mythics.json";
 import areas from "./areas.json";
 import tourneys from "./tourneys.json";
 import recipes from "./recipes.json";
@@ -41,11 +43,12 @@ import terrains from "./terrains.json";
 import gearSets from "./gear-sets.json";
 import events from "./events.json";
 import dens from "./dens.json";
+import cups from "./cups.json";
 
 /** Species live in one file per family; add new family files here (scripts run under tsx, so no glob imports). */
-const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega, ...countyRoad, ...stormCellar, ...driveIn, ...videoRental, ...roadsideLegends, ...stargazing, ...scienceFair, ...spaceAgeMythics];
+const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega, ...countyRoad, ...stormCellar, ...driveIn, ...videoRental, ...roadsideLegends, ...stargazing, ...scienceFair, ...spaceAgeMythics, ...summerCamp, ...jubileeMythics];
 
-export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, specialRecipes, tripleRecipes, unlocks, fusionChart, bingo, crafting, quests, expeditions, weather: weatherList, terrains, gearSets, events, dens };
+export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, specialRecipes, tripleRecipes, unlocks, fusionChart, bingo, crafting, quests, expeditions, weather: weatherList, terrains, gearSets, events, dens, cups };
 
 /** The validated game content. Importing this throws at startup if any content is broken. */
 export const content = loadContent(rawContent);
