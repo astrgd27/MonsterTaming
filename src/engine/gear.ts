@@ -32,6 +32,22 @@ export function enhanceUnlocked(state: GameState) {
   return state.unlocks.includes(ENHANCE_UNLOCK);
 }
 
+/**
+ * Gear layer 6 (Space Coast Grand Prix final): a third, mythic gear slot (MonsterInstance.mythicGear)
+ * that takes only mythic gear, one piece per monster. Mythic pieces are crafted at the Workshop;
+ * they have no stats, sockets or enhancement, only an effect the battle sim resolves. A tourney
+ * team may bring each mythic piece once (see mythicTeamProblem).
+ */
+export const MYTHIC_GEAR_UNLOCK = "mythic-gear";
+
+export function mythicGearUnlocked(state: GameState | { unlocks: readonly string[] }) {
+  return state.unlocks.includes(MYTHIC_GEAR_UNLOCK);
+}
+
+export function isMythicGear(content: ContentIndex, item: string): boolean {
+  return !!content.items.get(item)?.gear?.mythic;
+}
+
 /** A fresh, unenhanced piece of gear with its own id (mutates `s` for the id counter). */
 export function newGear(s: GameState, item: string): GearInstance {
   return { id: `g${s.nextGearId++}`, item, level: 0, charms: [] };
@@ -66,7 +82,7 @@ export function findGear(s: GameState, gearId: string): { gear: GearInstance; ow
   const inBag = s.gearBag.find((g) => g.id === gearId);
   if (inBag) return { gear: inBag, owner: null };
   for (const owner of s.roster) {
-    const worn = owner.gear.find((g) => g?.id === gearId);
+    const worn = owner.gear.find((g) => g?.id === gearId) ?? (owner.mythicGear?.id === gearId ? owner.mythicGear : undefined);
     if (worn) return { gear: worn, owner };
   }
   throw new Error("You don't have that gear.");
@@ -92,12 +108,45 @@ export function equipGear(state: GameState, content: ContentIndex, uid: string, 
     const i = s.gearBag.findIndex((g) => g.id === gearId);
     if (i < 0) throw new Error("That gear isn't in the bag.");
     if (!content.items.get(s.gearBag[i]!.item)?.gear) throw new Error("That isn't gear.");
+    if (isMythicGear(content, s.gearBag[i]!.item)) throw new Error("Mythic gear goes in the mythic slot.");
     next = s.gearBag.splice(i, 1)[0]!;
   }
   const old = m.gear[slot];
   if (old) s.gearBag.push(old);
   m.gear[slot] = next;
   return s;
+}
+
+/** Puts a piece of mythic gear from the bag in a monster's mythic slot (or null to empty it). The old piece goes back to the bag. */
+export function equipMythicGear(state: GameState, content: ContentIndex, uid: string, gearId: string | null): GameState {
+  if (!mythicGearUnlocked(state)) throw new Error("The mythic gear slot opens with the Space Coast Grand Prix: Liftoff Final.");
+  if ((state.expeditions?.active ?? []).some((e) => e.members.includes(uid))) throw new Error("That monster is away on an expedition.");
+  const s = structuredClone(state);
+  const m = findMonster(s, uid);
+  if (gearId && m.mythicGear?.id === gearId) return s;
+  let next: GearInstance | null = null;
+  if (gearId) {
+    const i = s.gearBag.findIndex((g) => g.id === gearId);
+    if (i < 0) throw new Error("That gear isn't in the bag.");
+    if (!isMythicGear(content, s.gearBag[i]!.item)) throw new Error("Only mythic gear fits the mythic slot.");
+    next = s.gearBag.splice(i, 1)[0]!;
+  }
+  if (m.mythicGear) s.gearBag.push(m.mythicGear);
+  m.mythicGear = next;
+  return s;
+}
+
+/** Why a team can't bring its mythic gear into a tourney or den: each mythic piece once per team. */
+export function mythicTeamProblem(state: GameState, content: ContentIndex, uids: readonly string[]): string | null {
+  if (!mythicGearUnlocked(state)) return null;
+  const seen = new Set<string>();
+  for (const uid of uids) {
+    const item = state.roster.find((m) => m.uid === uid)?.mythicGear?.item;
+    if (!item) continue;
+    if (seen.has(item)) return `Only one ${content.items.get(item)?.name ?? item} per team.`;
+    seen.add(item);
+  }
+  return null;
 }
 
 /** Equip any plain piece of an item from the bag (convenience for tests, the bot and old call sites). */
@@ -175,6 +224,7 @@ export function enhanceProblem(state: GameState, content: ContentIndex, gearId: 
   } catch (e) {
     return (e as Error).message;
   }
+  if (isMythicGear(content, g.item)) return "Mythic gear can't be polished.";
   const cost = enhanceCost(content, g);
   if (!cost) return "Already at +10.";
   for (const m of cost.materials) {
@@ -225,6 +275,8 @@ export function socketCharm(state: GameState, content: ContentIndex, gearId: str
 export function stowGear(s: GameState, m: MonsterInstance) {
   for (const g of equippedGear(m)) s.gearBag.push(g);
   m.gear = [null, null];
+  if (m.mythicGear) s.gearBag.push(m.mythicGear);
+  m.mythicGear = null;
 }
 
 /** Gear layer 5 (Tornado Alley Classic tier 1): two different pieces of one set worn together give its bonus. */

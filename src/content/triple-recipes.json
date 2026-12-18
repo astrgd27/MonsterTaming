@@ -1,0 +1,90 @@
+[
+  {
+    "id": "keeper-of-the-coast",
+    "name": "Keeper of the Coast",
+    "parents": [
+      "hootenova",
+      "nebulynx",
+      "coilossus"
+    ],
+    "child": "lamplight-keeper",
+    "hint": "Three lights in the dark: one hoots at planets, one prowls a bedroom ceiling, one crackles in the gym..."
+  },
+  {
+    "id": "jackalope-sighting",
+    "name": "Jackalope Sighting",
+    "parents": [
+      "wishfox",
+      "tripodactyl",
+      "family:county-road"
+    ],
+    "child": "jackalope-king",
+    "hint": "A fox you wish on, a three-legged watcher on the roof and anything from out on the county road..."
+  },
+  {
+    "id": "blurry-photo",
+    "name": "Blurry Photo",
+    "parents": [
+      "nebulynx",
+      "trophytron",
+      "screen-phantom"
+    ],
+    "child": "saucerwing",
+    "hint": "A ceiling full of stars, the first-prize robot and the ghost on the big screen..."
+  },
+  {
+    "id": "t-minus-zero",
+    "name": "T-Minus Zero",
+    "parents": [
+      "perseidragon",
+      "rocketkit",
+      "family:road-trip"
+    ],
+    "child": "countdown-colossus",
+    "hint": "The August meteor dragon, a rocket with crooked fins and anything that ever rode along on a road trip..."
+  },
+  {
+    "id": "astronaut-ice-cream",
+    "name": "Astronaut Ice Cream",
+    "parents": [
+      "dipperbear",
+      "egg-dropper",
+      "old-deepwater"
+    ],
+    "child": "freezedry-wyrm",
+    "hint": "The bear that scoops, the egg that never cracks and the thing from deep, cold water..."
+  },
+  {
+    "id": "planetarium-night",
+    "name": "Planetarium Night",
+    "parents": [
+      "nebulynx",
+      "solarsaur",
+      "lamplight-keeper"
+    ],
+    "child": "orrerion",
+    "hint": "A ceiling of stars, a model of the planets and the keeper of the great lamp..."
+  },
+  {
+    "id": "best-in-show",
+    "name": "Best in Show",
+    "parents": [
+      "antcolossus",
+      "coilossus",
+      "family:soda-pop"
+    ],
+    "child": "kaboomcano",
+    "hint": "The queen of the ant farm, the coil that makes the TVs fuzzy and anything that fizzes..."
+  },
+  {
+    "id": "no-vacancy",
+    "name": "No Vacancy",
+    "parents": [
+      "loungeasaurus",
+      "hydraularm",
+      "family:drive-in"
+    ],
+    "child": "rocket-sentinel",
+    "hint": "A lounge chair by the pool, an arm full of colored water and anything from the drive-in..."
+  }
+]

@@ -5,6 +5,7 @@ import { autoPickSkills, candidatesForSpecies, crossFusionUnlocked, fuse, fusion
 import { craftGear, craftProblem, craftingUnlocked, recipeTierOpen, setCraftQueue, visibleRecipes } from "../crafting";
 import { enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, equipGear, gearSetsUnlocked, gearSockets, gearStats, openGearSlots, ownedCount, socketCharm } from "../gear";
 import { usableRelics } from "../relics";
+import { heldCatalysts, mutationUnlocked } from "../mutation";
 import { EXPEDITION_HOURS, awayUids, expeditionProblem, expeditionSlots, expeditionsUnlocked, destinationOpen, startExpedition, teamPower } from "../expeditions";
 import { equippedGear, type GearInstance } from "../state";
 import { questsUnlocked, setAutoClaim } from "../quests";
@@ -44,9 +45,9 @@ function power(content: ContentIndex, s: GameState, uid: string) {
 /**
  * A simple bot that plays the idle loop: keeps its strongest monsters in parties, tends
  * them a little (food, play, training, eggs, upgrades), tries the next main tourney every 10 minutes, and reports how long each takes.
- * Used to check pacing targets headlessly.
+ * Used to check pacing targets headlessly. `stopAfter` ends the run once that tourney is first cleared.
  */
-export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinutes: number): PlaythroughReport {
+export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinutes: number, opts: { stopAfter?: string } = {}): PlaythroughReport {
   // A Monday in mid-January, clear of every seasonal event window (Snow Day ends January 5), so
   // pacing measures the everyday game; events are a bonus on top.
   let now = Date.UTC(2027, 0, 11, 15, 0, 0);
@@ -63,6 +64,8 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     const away = awayUids(s);
     return s.roster.filter((m) => !away.has(m.uid)).sort((a, b) => power(content, s, b.uid) - power(content, s, a.uid));
   };
+  /** The core team the bot gears and ranks up: five, or six once League 9 (teams of six) opens. */
+  const top = () => (s.unlocks.includes("league-9") ? 6 : 5);
   /** Fused high-rank children still catching up: they ride along in a party to soak up XP. */
   const trainees = () => {
     const ranked = byPower();
@@ -123,7 +126,9 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     const ma = s.roster.find((m) => m.uid === best!.a)!;
     const mb = s.roster.find((m) => m.uid === best!.b)!;
     const picked = skillInheritanceUnlocked(s) ? autoPickSkills(content, inheritableSkills(content, ma, mb, best.child), inheritSlots(ma, mb, plusLevelsUnlocked(s))) : undefined;
-    s = fuse(s, content, best.a, best.b, best.child, now, picked).state;
+    // With mutation fusion: spend a catalyst on the child if one is on hand.
+    const catalyst = mutationUnlocked(s) ? (heldCatalysts(s, content)[0]?.id ?? null) : null;
+    s = fuse(s, content, best.a, best.b, best.child, now, picked, catalyst).state;
     fusions.push({ minute, child: best.child });
   };
 
@@ -164,9 +169,9 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     const open = visibleRecipes(s, content)
       .filter((r) => recipeTierOpen(s, r) && content.items.get(r.output)?.gear)
       .sort((x, y) => itemScore(y.output) - itemScore(x.output));
-    const top = byPower().slice(0, 5);
+    const core = byPower().slice(0, top());
     for (const r of open) {
-      const owned = top.filter((m) => m.gear.some((g) => g?.item === r.output)).length + ownedCount(s, content, r.output);
+      const owned = core.filter((m) => m.gear.some((g) => g?.item === r.output)).length + ownedCount(s, content, r.output);
       if (owned < 2 * openGearSlots(s) && s.gold >= 2 * (r.gold) && !craftProblem(s, content, r.id)) s = craftGear(s, content, r.id, now);
     }
     const best = open[0];
@@ -174,7 +179,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     // With gear sets: give each top monster the best two different pieces of one set when the
     // set bonus (scored as SET_SCORE) beats what it wears.
     if (gearSetsUnlocked(s) && openGearSlots(s) === 2) {
-      for (const m of byPower().slice(0, 5)) {
+      for (const m of byPower().slice(0, top())) {
         const cur = s.roster.find((r) => r.uid === m.uid)!;
         const now2 = gearScore(cur.gear[0] ?? null) + gearScore(cur.gear[1] ?? null) + (setOf(cur.gear[0]) && setOf(cur.gear[0]) === setOf(cur.gear[1]) && cur.gear[0]!.item !== cur.gear[1]!.item ? SET_SCORE : 0);
         let best: { a: GearInstance; b: GearInstance; score: number } | null = null;
@@ -197,7 +202,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     }
     // Fill every open slot (two once gear-slot-2 is in) with the best piece in the bag.
     for (let slot = 0; slot < openGearSlots(s); slot++) {
-      for (const m of byPower().slice(0, 5)) {
+      for (const m of byPower().slice(0, top())) {
         const bag = [...s.gearBag].sort((x, y) => gearScore(y) - gearScore(x))[0];
         const cur = s.roster.find((r) => r.uid === m.uid)!;
         // Don't break up a worn set for a slightly better single piece.
@@ -223,7 +228,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
       if (!content.items.get(r.output)?.charm || !recipeTierOpen(s, r)) continue;
       if (ownedCount(s, content, r.output) < 2 && s.gold >= 3 * r.gold && !craftProblem(s, content, r.id)) s = craftGear(s, content, r.id, now);
     }
-    for (const m of byPower().slice(0, 5)) {
+    for (const m of byPower().slice(0, top())) {
       for (const g of equippedGear(s.roster.find((r) => r.uid === m.uid)!)) {
         for (let slot = 0; slot < gearSockets(content, g); slot++) {
           if (g.charms[slot]) continue;
@@ -236,7 +241,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     const cushion = s.unlocks.includes("league-6") ? 1.25 : 2;
     for (let pass = 0; pass < 10; pass++) {
       let did = false;
-      for (const m of byPower().slice(0, 5)) {
+      for (const m of byPower().slice(0, top())) {
         for (const g of equippedGear(s.roster.find((r) => r.uid === m.uid)!)) {
           const cost = enhanceCost(content, g);
           if (cost && s.gold >= cost.gold * cushion && !enhanceProblem(s, content, g.id)) {
@@ -297,13 +302,13 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
 
   /**
    * Star ranks (League 8): the level 99 cap stops mattering once stars open. Rank up the top
-   * five, fewest stars first, whenever Gold Stars and gold allow (keeping a small gold cushion).
+   * five (six in League 9), fewest stars first, whenever Gold Stars and gold allow (keeping a small gold cushion).
    */
   const rankUps = () => {
     if (!starRanksUnlocked(s)) return;
     for (let pass = 0; pass < 10; pass++) {
-      const top = byPower().slice(0, 5).filter((m) => !rankUpProblem(s, content, m.uid)).sort((a, b) => a.stars - b.stars);
-      const pick = top[0];
+      const ready = byPower().slice(0, top()).filter((m) => !rankUpProblem(s, content, m.uid)).sort((a, b) => a.stars - b.stars);
+      const pick = ready[0];
       if (!pick) return;
       const cost = rankUpCost(pick.stars)!;
       if (s.gold < cost.gold * 1.1) return;
@@ -346,6 +351,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     if (run.won) {
       clearedAt[next.id] = (now - start) / 60_000;
       goldAt[next.id] = s.gold;
+      if (next.id === opts.stopAfter) break;
     }
     reassign();
   }

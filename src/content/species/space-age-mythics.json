@@ -1,0 +1,392 @@
+[
+  {
+    "id": "saucerwing",
+    "name": "Saucerwing",
+    "family": "space-age-mythics",
+    "elements": [
+      "metal",
+      "glow"
+    ],
+    "rank": "X",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 111,
+      "mp": 29,
+      "atk": 65,
+      "def": 36,
+      "wis": 34,
+      "agi": 88
+    },
+    "growth": {
+      "hp": 9,
+      "mp": 2,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 7
+    },
+    "learnset": [
+      {
+        "skill": "probe-beam",
+        "level": 1
+      },
+      {
+        "skill": "magnet-pull",
+        "level": 1
+      },
+      {
+        "skill": "fast-forward",
+        "level": 1
+      },
+      {
+        "skill": "constellation",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      }
+    ],
+    "innateTraits": [
+      "unidentified",
+      "night-sky"
+    ],
+    "art": {
+      "emoji": "🛸",
+      "color": "#95a5a6"
+    },
+    "flavor": "The flying saucer from every blurry photo ever taken over a cornfield: two hubcaps and a pie tin, spinning. It hovers over the motel at 2 a.m. and blinks its lights in what might be a greeting.",
+    "terrain": "field",
+    "mythic": true
+  },
+  {
+    "id": "countdown-colossus",
+    "name": "Countdown Colossus",
+    "family": "space-age-mythics",
+    "elements": [
+      "heat",
+      "gust"
+    ],
+    "rank": "X",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 131,
+      "mp": 28,
+      "atk": 72,
+      "def": 50,
+      "wis": 28,
+      "agi": 50
+    },
+    "growth": {
+      "hp": 10,
+      "mp": 2,
+      "atk": 5,
+      "def": 3,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "liftoff",
+        "level": 1
+      },
+      {
+        "skill": "perseid-plunge",
+        "level": 1
+      },
+      {
+        "skill": "ignition",
+        "level": 1
+      },
+      {
+        "skill": "meteor-streak",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "rev-up",
+        "level": 1
+      }
+    ],
+    "innateTraits": [
+      "t-minus-zero",
+      "meteor-watch"
+    ],
+    "art": {
+      "emoji": "🗼",
+      "color": "#e67e22"
+    },
+    "flavor": "It rises out of the beach parking lot at T-minus zero while a thousand people on folding chairs cheer and the car radios count down together. The windows rattle for miles.",
+    "terrain": "field",
+    "mythic": true
+  },
+  {
+    "id": "freezedry-wyrm",
+    "name": "Freezedry Wyrm",
+    "family": "space-age-mythics",
+    "elements": [
+      "frost",
+      "heat"
+    ],
+    "rank": "X",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 135,
+      "mp": 27,
+      "atk": 43,
+      "def": 74,
+      "wis": 27,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 9,
+      "mp": 2,
+      "atk": 3,
+      "def": 5,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "freeze-dry",
+        "level": 1
+      },
+      {
+        "skill": "vinegar-fizz",
+        "level": 1
+      },
+      {
+        "skill": "crystal-spike",
+        "level": 1
+      },
+      {
+        "skill": "whiteout",
+        "level": 1
+      },
+      {
+        "skill": "leftovers",
+        "level": 1
+      },
+      {
+        "skill": "big-dipper-scoop",
+        "level": 1
+      }
+    ],
+    "innateTraits": [
+      "freeze-dried",
+      "lab-goggles"
+    ],
+    "art": {
+      "emoji": "🍨",
+      "color": "#f5b7b1"
+    },
+    "flavor": "A dragon of freeze-dried astronaut ice cream from the souvenir shop, Neapolitan stripes and all. It crunches when it walks, never melts, and tastes like chalky strawberry.",
+    "terrain": "indoors",
+    "mythic": true
+  },
+  {
+    "id": "orrerion",
+    "name": "Orrerion",
+    "family": "space-age-mythics",
+    "elements": [
+      "glow",
+      "spook"
+    ],
+    "rank": "X",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 106,
+      "mp": 52,
+      "atk": 25,
+      "def": 35,
+      "wis": 77,
+      "agi": 51
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 3,
+      "atk": 2,
+      "def": 3,
+      "wis": 5,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "planetarium-show",
+        "level": 1
+      },
+      {
+        "skill": "north-star",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "star-chart",
+        "level": 1
+      },
+      {
+        "skill": "constellation",
+        "level": 1
+      },
+      {
+        "skill": "creature-feature",
+        "level": 1
+      }
+    ],
+    "innateTraits": [
+      "star-projector",
+      "dark-adapted"
+    ],
+    "art": {
+      "emoji": "🔮",
+      "color": "#1b2631"
+    },
+    "flavor": "The great brass star projector from the planetarium, awake after the last show. When it turns, the whole night sky turns with it, and the ceiling fills with planets that aren't on any chart.",
+    "terrain": "indoors",
+    "mythic": true
+  },
+  {
+    "id": "kaboomcano",
+    "name": "Kaboomcano",
+    "family": "space-age-mythics",
+    "elements": [
+      "fizz",
+      "dirt"
+    ],
+    "rank": "X",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 104,
+      "mp": 52,
+      "atk": 25,
+      "def": 34,
+      "wis": 75,
+      "agi": 50
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 3,
+      "atk": 2,
+      "def": 3,
+      "wis": 5,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "grand-eruption",
+        "level": 1
+      },
+      {
+        "skill": "volcano-eruption",
+        "level": 1
+      },
+      {
+        "skill": "vinegar-fizz",
+        "level": 1
+      },
+      {
+        "skill": "scientific-method",
+        "level": 1
+      },
+      {
+        "skill": "cave-in",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 1
+      }
+    ],
+    "innateTraits": [
+      "grand-prize",
+      "hypothesis"
+    ],
+    "art": {
+      "emoji": "🌋",
+      "color": "#cb4335"
+    },
+    "flavor": "Every baking soda volcano that ever won a ribbon, grown into one mountain behind the middle school. It erupts on the hour with pink foam and a smell of vinegar.",
+    "terrain": "indoors",
+    "mythic": true
+  },
+  {
+    "id": "rocket-sentinel",
+    "name": "Rocket Sentinel",
+    "family": "space-age-mythics",
+    "elements": [
+      "spark",
+      "splash"
+    ],
+    "rank": "X",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 145,
+      "mp": 29,
+      "atk": 46,
+      "def": 80,
+      "wis": 29,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 10,
+      "mp": 2,
+      "atk": 3,
+      "def": 6,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "cannonball-dive",
+        "level": 1
+      },
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "egg-drop",
+        "level": 1
+      },
+      {
+        "skill": "tesla-arc",
+        "level": 1
+      },
+      {
+        "skill": "kiddie-wave",
+        "level": 1
+      },
+      {
+        "skill": "jar-seal",
+        "level": 1
+      }
+    ],
+    "innateTraits": [
+      "no-vacancy",
+      "control-group"
+    ],
+    "art": {
+      "emoji": "🏨",
+      "color": "#48c9b0"
+    },
+    "flavor": "The rocket-shaped neon sign over the motel pool, come down off its pole to guard the deep end. It flashes VACANCY at friends and NO VACANCY at everyone else.",
+    "terrain": "water",
+    "mythic": true
+  }
+]

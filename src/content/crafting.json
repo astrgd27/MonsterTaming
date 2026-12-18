@@ -40,5 +40,11 @@
   {"id": "mason-jar-buckler", "output": "mason-jar-buckler", "tier": 3, "gold": 9000, "materials": [{"item": "canning-lid", "count": 10}, {"item": "gold-nugget", "count": 4}], "unlock": "league-7"},
   {"id": "cellar-lantern", "output": "cellar-lantern", "tier": 3, "gold": 10000, "materials": [{"item": "canning-lid", "count": 12}, {"item": "storm-glass", "count": 4}], "unlock": "league-7"},
   {"id": "grain-scale", "output": "grain-scale", "tier": 3, "gold": 30000, "materials": [{"item": "baling-twine", "count": 20}, {"item": "gold-nugget", "count": 10}], "unlock": "relics"},
-  {"id": "pantry-key", "output": "pantry-key", "tier": 3, "gold": 30000, "materials": [{"item": "canning-lid", "count": 20}, {"item": "gold-nugget", "count": 10}], "unlock": "relics"}
+  {"id": "pantry-key", "output": "pantry-key", "tier": 3, "gold": 30000, "materials": [{"item": "canning-lid", "count": 20}, {"item": "gold-nugget", "count": 10}], "unlock": "relics"},
+  {"id": "countdown-clock", "output": "countdown-clock", "tier": 3, "gold": 280000, "materials": [{"item": "gold-star", "count": 25}, {"item": "glow-star-sticker", "count": 20}, {"item": "moon-rock", "count": 6}], "unlock": "mythic-gear"},
+  {"id": "bubble-helmet", "output": "bubble-helmet", "tier": 3, "gold": 300000, "materials": [{"item": "gold-star", "count": 30}, {"item": "tri-fold-scrap", "count": 20}, {"item": "moon-rock", "count": 8}], "unlock": "mythic-gear"},
+  {"id": "rooftop-antenna", "output": "rooftop-antenna", "tier": 3, "gold": 260000, "materials": [{"item": "gold-star", "count": 25}, {"item": "glow-star-sticker", "count": 15}, {"item": "tri-fold-scrap", "count": 15}, {"item": "moon-rock", "count": 6}], "unlock": "mythic-gear"},
+  {"id": "freeze-dried-pouch", "output": "freeze-dried-pouch", "tier": 3, "gold": 260000, "materials": [{"item": "gold-star", "count": 25}, {"item": "glow-star-sticker", "count": 20}, {"item": "moon-rock", "count": 6}], "unlock": "mythic-gear"},
+  {"id": "gold-foil-visor", "output": "gold-foil-visor", "tier": 3, "gold": 280000, "materials": [{"item": "gold-star", "count": 25}, {"item": "tri-fold-scrap", "count": 20}, {"item": "moon-rock", "count": 6}], "unlock": "mythic-gear"},
+  {"id": "space-blanket", "output": "space-blanket", "tier": 3, "gold": 240000, "materials": [{"item": "gold-star", "count": 20}, {"item": "glow-star-sticker", "count": 10}, {"item": "tri-fold-scrap", "count": 10}, {"item": "moon-rock", "count": 5}], "unlock": "mythic-gear"}
 ]

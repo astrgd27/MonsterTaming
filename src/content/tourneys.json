@@ -3737,5 +3737,1116 @@
         "count": 8
       }
     ]
+  },
+  {
+    "id": "space-coast-1",
+    "name": "Space Coast Grand Prix: Beach Lot Qualifier",
+    "track": "main",
+    "league": 9,
+    "tier": 1,
+    "requires": "league-9",
+    "teamSize": 6,
+    "rules": [
+      "No healing between fights",
+      "Teams of six",
+      "Opponents bring star tiers, and some are mutated"
+    ],
+    "fights": [
+      {
+        "name": "Causeway Lawn Chairs",
+        "team": [
+          {
+            "species": "tripodactyl",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "dipperbear",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "fireballer",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "telescoop",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "wishfox",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "hootenova",
+            "level": 99,
+            "stars": 2
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Cooler Row",
+        "team": [
+          {
+            "species": "loungeasaurus",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "fireballer",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "lunamoth",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "solarsaur",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "rocketkit",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "snugbag",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "field"
+      },
+      {
+        "name": "Radio Countdown",
+        "team": [
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 2,
+            "mutation": {
+              "catalyst": "static-balloon",
+              "trait": "static-cling"
+            }
+          },
+          {
+            "species": "tripodactyl",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "hydraularm",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "hootenova",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "egg-dropper",
+            "level": 99,
+            "stars": 2
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Scrubbed Launch",
+        "team": [
+          {
+            "species": "antcolossus",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "dipperbear",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "egg-dropper",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "wishfox",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "marqueen",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "sofathom",
+            "level": 99,
+            "stars": 2
+          }
+        ],
+        "weather": "storm",
+        "terrain": "field"
+      },
+      {
+        "name": "Sunburn Hour",
+        "team": [
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "loungeasaurus",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "rocketkit",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "fireballer",
+            "level": 99,
+            "stars": 2,
+            "mutation": {
+              "catalyst": "meteorite-shard",
+              "trait": "impact-crater"
+            }
+          },
+          {
+            "species": "cloverleaf",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "solarsaur",
+            "level": 99,
+            "stars": 2
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "field"
+      },
+      {
+        "name": "Telescope Night",
+        "team": [
+          {
+            "species": "creaturama",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "bodega-sphinx",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "loungeasaurus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "concourse-colossus",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Liftoff Viewing Final",
+        "team": [
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "trophytron",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 3,
+            "mutation": {
+              "catalyst": "glow-stick-goo",
+              "trait": "glow-in-the-dark"
+            }
+          },
+          {
+            "species": "mother-lode",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "blizzardon",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "antcolossus",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "wind",
+        "terrain": "field"
+      }
+    ],
+    "grants": [
+      "mutation-fusion",
+      "area-rocket-motel"
+    ],
+    "items": [
+      {
+        "item": "stargazing-egg",
+        "count": 1
+      },
+      {
+        "item": "glow-star-sticker",
+        "count": 10
+      },
+      {
+        "item": "gold-star",
+        "count": 20
+      },
+      {
+        "item": "meteorite-shard",
+        "count": 2
+      },
+      {
+        "item": "glow-stick-goo",
+        "count": 2
+      },
+      {
+        "item": "moon-rock",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "space-coast-2",
+    "name": "Space Coast Grand Prix: Rocket Motel Semifinal",
+    "track": "main",
+    "league": 9,
+    "tier": 2,
+    "requires": "area-rocket-motel",
+    "teamSize": 6,
+    "rules": [
+      "No healing between fights",
+      "Teams of six",
+      "Opponents bring star tiers, and some are mutated"
+    ],
+    "fights": [
+      {
+        "name": "Check-In Desk",
+        "team": [
+          {
+            "species": "solarsaur",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "hydraularm",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "rocketkit",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "egg-dropper",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "formicarium",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "crystalisk",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Ice Machine Alcove",
+        "team": [
+          {
+            "species": "dipperbear",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "crystalisk",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "antcolossus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "hootenova",
+            "level": 99,
+            "stars": 3,
+            "mutation": {
+              "catalyst": "fizz-crystal",
+              "trait": "effervescent"
+            }
+          },
+          {
+            "species": "solarsaur",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "sofathom",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "rain",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Deep End",
+        "team": [
+          {
+            "species": "egg-dropper",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "hydraularm",
+            "level": 99,
+            "stars": 3,
+            "mutation": {
+              "catalyst": "static-balloon",
+              "trait": "grounded"
+            }
+          },
+          {
+            "species": "loungeasaurus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "swampjaw",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "cloverleaf",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "rain",
+        "terrain": "water"
+      },
+      {
+        "name": "Souvenir Shop Aisle",
+        "team": [
+          {
+            "species": "trophytron",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "rocketkit",
+            "level": 99,
+            "stars": 3,
+            "mutation": {
+              "catalyst": "fizz-crystal",
+              "trait": "popping-crystals"
+            }
+          },
+          {
+            "species": "marqueen",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "tripodactyl",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Science Fair Judging",
+        "team": [
+          {
+            "species": "antcolossus",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "trophytron",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "solarsaur",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 3,
+            "mutation": {
+              "catalyst": "tinfoil-hat-scrap",
+              "trait": "tinfoil-lined"
+            }
+          },
+          {
+            "species": "formicarium",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "ribbonaut",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Neon Sign Rooftop",
+        "team": [
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "trackwraith",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "creaturama",
+            "level": 99,
+            "stars": 3,
+            "mutation": {
+              "catalyst": "glow-stick-goo",
+              "trait": "snap-and-shake"
+            }
+          },
+          {
+            "species": "concourse-colossus",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "bodega-sphinx",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "storm",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Poolside Grand Opening",
+        "team": [
+          {
+            "species": "lamplight-keeper",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "trophytron",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "loungeasaurus",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "meteorite-shard",
+              "trait": "space-iron"
+            }
+          },
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "mother-lode",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "blizzardon",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "indoors"
+      }
+    ],
+    "grants": [
+      "triple-fusion"
+    ],
+    "items": [
+      {
+        "item": "science-fair-egg",
+        "count": 1
+      },
+      {
+        "item": "tri-fold-scrap",
+        "count": 10
+      },
+      {
+        "item": "gold-star",
+        "count": 25
+      },
+      {
+        "item": "static-balloon",
+        "count": 2
+      },
+      {
+        "item": "fizz-crystal",
+        "count": 2
+      },
+      {
+        "item": "tinfoil-hat-scrap",
+        "count": 2
+      },
+      {
+        "item": "moon-rock",
+        "count": 5
+      }
+    ]
+  },
+  {
+    "id": "space-coast-3",
+    "name": "Space Coast Grand Prix: Liftoff Final",
+    "track": "main",
+    "league": 9,
+    "tier": 3,
+    "requires": "triple-fusion",
+    "teamSize": 6,
+    "rules": [
+      "No healing between fights",
+      "Teams of six",
+      "Opponents bring star tiers, and some are mutated"
+    ],
+    "fights": [
+      {
+        "name": "Press Site Bleachers",
+        "team": [
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "trophytron",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "antcolossus",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "loungeasaurus",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Sighting Log",
+        "team": [
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "tinfoil-hat-scrap",
+              "trait": "signal-blocker"
+            }
+          },
+          {
+            "species": "creaturama",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "trackwraith",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "dipperbear",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "rewyrm",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "hootenova",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "storm",
+        "terrain": "field"
+      },
+      {
+        "name": "Midnight Meteor Party",
+        "team": [
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "meteorite-shard",
+              "trait": "impact-crater"
+            }
+          },
+          {
+            "species": "fireballer",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "loungeasaurus",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "tripodactyl",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "lunamoth",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "wishfox",
+            "level": 99,
+            "stars": 5
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Blue Ribbon Round",
+        "team": [
+          {
+            "species": "trophytron",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "static-balloon",
+              "trait": "static-cling"
+            }
+          },
+          {
+            "species": "antcolossus",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "solarsaur",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "hydraularm",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "rocketkit",
+            "level": 99,
+            "stars": 5
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Gift Shop Stampede",
+        "team": [
+          {
+            "species": "freezedry-wyrm",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "trophytron",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "creaturama",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "fizz-crystal",
+              "trait": "effervescent"
+            }
+          },
+          {
+            "species": "midnight-harvester",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "candle-keeper",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "sofathom",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Hold at T-Minus Ten",
+        "team": [
+          {
+            "species": "bodega-sphinx",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 5
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "glow-stick-goo",
+              "trait": "glow-in-the-dark"
+            }
+          },
+          {
+            "species": "concourse-colossus",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "antcolossus",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "rutbelly",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "wind",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Grand Prix Liftoff",
+        "team": [
+          {
+            "species": "saucerwing",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "meteorite-shard",
+              "trait": "space-iron"
+            }
+          },
+          {
+            "species": "trophytron",
+            "level": 99,
+            "stars": 5
+          },
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "jackalope-king",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "creaturama",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      }
+    ],
+    "grants": [
+      "mythic-gear",
+      "league-10"
+    ],
+    "items": [
+      {
+        "item": "stargazing-egg",
+        "count": 2
+      },
+      {
+        "item": "science-fair-egg",
+        "count": 2
+      },
+      {
+        "item": "gold-star",
+        "count": 30
+      },
+      {
+        "item": "meteorite-shard",
+        "count": 1
+      },
+      {
+        "item": "glow-stick-goo",
+        "count": 1
+      },
+      {
+        "item": "static-balloon",
+        "count": 1
+      },
+      {
+        "item": "fizz-crystal",
+        "count": 1
+      },
+      {
+        "item": "tinfoil-hat-scrap",
+        "count": 1
+      },
+      {
+        "item": "moon-rock",
+        "count": 8
+      }
+    ]
+  },
+  {
+    "id": "model-rocket-club",
+    "name": "Model Rocket Club Cup",
+    "track": "side",
+    "league": 9,
+    "tier": 1,
+    "requires": "league-9",
+    "teamSize": 4,
+    "rules": [
+      "One family only: every team member must share a family",
+      "Teams of four"
+    ],
+    "restrict": {
+      "oneFamily": true
+    },
+    "fights": [
+      {
+        "name": "Ball Field Pad",
+        "team": [
+          {
+            "species": "rocketkit",
+            "level": 99,
+            "stars": 1
+          },
+          {
+            "species": "lemonvolt",
+            "level": 99,
+            "stars": 1
+          },
+          {
+            "species": "trifoldo",
+            "level": 99,
+            "stars": 1
+          },
+          {
+            "species": "magnetmouse",
+            "level": 99,
+            "stars": 1
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Parachute Recovery",
+        "team": [
+          {
+            "species": "fireballer",
+            "level": 99,
+            "stars": 1
+          },
+          {
+            "species": "streakit",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "tripodactyl",
+            "level": 99,
+            "stars": 1
+          },
+          {
+            "species": "wishfox",
+            "level": 99,
+            "stars": 1
+          }
+        ],
+        "weather": "wind",
+        "terrain": "field"
+      },
+      {
+        "name": "Two-Stage Launch",
+        "team": [
+          {
+            "species": "rocketkit",
+            "level": 99,
+            "stars": 2
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 1
+          },
+          {
+            "species": "hydraularm",
+            "level": 99,
+            "stars": 1
+          },
+          {
+            "species": "egg-dropper",
+            "level": 99,
+            "stars": 2
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      }
+    ],
+    "items": [
+      {
+        "item": "stargazing-egg",
+        "count": 1
+      },
+      {
+        "item": "science-fair-egg",
+        "count": 1
+      },
+      {
+        "item": "tinfoil-hat-scrap",
+        "count": 2
+      },
+      {
+        "item": "moon-rock",
+        "count": 3
+      },
+      {
+        "item": "gold-star",
+        "count": 8
+      }
+    ]
   }
 ]

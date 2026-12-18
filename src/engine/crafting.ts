@@ -78,6 +78,8 @@ export function setCraftQueue(state: GameState, content: ContentIndex, recipeId:
   if (recipeId) {
     const r = content.crafting.get(recipeId);
     if (!r || !recipeVisible(state, r)) throw new Error("Unknown recipe.");
+    // Mythic gear costs too much to make unattended.
+    if (content.items.get(r.output)?.gear?.mythic) throw new Error("Mythic gear can't go on the craft queue.");
   }
   const s = structuredClone(state);
   s.crafting.queue = recipeId;
@@ -93,7 +95,7 @@ export function runCraftQueue(s: GameState, content: ContentIndex, at: number): 
   const id = s.crafting?.queue;
   if (!id || !craftingUnlocked(s)) return 0;
   const r = content.crafting.get(id);
-  if (!r) return 0;
+  if (!r || content.items.get(r.output)?.gear?.mythic) return 0;
   let made = 0;
   while (ownedCount(s, content, r.output) < QUEUE_KEEP && craftProblem(s, content, id) === null) {
     craftInto(s, content, r, at, true);

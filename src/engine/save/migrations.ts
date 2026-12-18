@@ -3,7 +3,7 @@
  * a migration from the previous version. Migrations must be pure and never throw
  * on valid old saves. Every version gets a fixture test in tests/save.test.ts.
  */
-export const CURRENT_SAVE_VERSION = 9;
+export const CURRENT_SAVE_VERSION = 10;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySave = Record<string, any>;
@@ -116,6 +116,17 @@ export const MIGRATIONS: Record<number, Migration> = {
     })),
     dens: { wins: {}, lastWin: {}, tamed: [], ...(s.dens ?? {}) },
     season: { number: 1, tokens: 0, perks: {}, densBeaten: [], pastClears: [], ...(s.season ?? {}) },
+  }),
+  // Phase 6b: every monster gets an empty mythic gear slot and no mutation. Triple recipes found
+  // go in the existing recipesFound list, so nothing else changes.
+  9: (s) => ({
+    ...s,
+    version: 10,
+    roster: (s.roster ?? []).map((m: AnySave) => ({
+      ...m,
+      mythicGear: m.mythicGear && typeof m.mythicGear === "object" ? m.mythicGear : null,
+      mutation: m.mutation && typeof m.mutation === "object" ? m.mutation : null,
+    })),
   }),
 };
 

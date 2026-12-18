@@ -41,5 +41,7 @@
   {"id": "event-thanksgiving-wins", "kind": "area-wins", "count": 60, "event": "thanksgiving", "reward": {"gold": 2000, "items": [{"item": "parade-egg", "count": 1}]}},
   {"id": "event-snow-day-hatch", "kind": "hatch", "count": 2, "event": "snow-day", "reward": {"gold": 1500, "items": [{"item": "snowglobe-egg", "count": 1}]}},
   {"id": "wins-drive-in", "kind": "area-wins", "family": "drive-in", "count": 40, "reward": {"gold": 5000, "items": [{"item": "ticket-stub", "count": 4}]}},
-  {"id": "deliver-video-rental", "kind": "deliver", "family": "video-rental", "minLevel": 90, "reward": {"gold": 6000, "items": [{"item": "rental-case", "count": 4}]}}
+  {"id": "deliver-video-rental", "kind": "deliver", "family": "video-rental", "minLevel": 90, "reward": {"gold": 6000, "items": [{"item": "rental-case", "count": 4}]}},
+  {"id": "wins-stargazing", "kind": "area-wins", "family": "stargazing", "count": 40, "reward": {"gold": 6000, "items": [{"item": "glow-star-sticker", "count": 4}]}},
+  {"id": "deliver-science-fair", "kind": "deliver", "family": "science-fair", "minLevel": 95, "reward": {"gold": 7000, "items": [{"item": "tri-fold-scrap", "count": 4}]}}
 ]

@@ -22,10 +22,14 @@ import stormCellar from "./species/storm-cellar.json";
 import driveIn from "./species/drive-in.json";
 import videoRental from "./species/video-rental.json";
 import roadsideLegends from "./species/roadside-legends.json";
+import stargazing from "./species/stargazing.json";
+import scienceFair from "./species/science-fair.json";
+import spaceAgeMythics from "./species/space-age-mythics.json";
 import areas from "./areas.json";
 import tourneys from "./tourneys.json";
 import recipes from "./recipes.json";
 import specialRecipes from "./special-recipes.json";
+import tripleRecipes from "./triple-recipes.json";
 import unlocks from "./unlocks.json";
 import fusionChart from "./fusion-chart.json";
 import bingo from "./bingo.json";
@@ -39,9 +43,9 @@ import events from "./events.json";
 import dens from "./dens.json";
 
 /** Species live in one file per family; add new family files here (scripts run under tsx, so no glob imports). */
-const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega, ...countyRoad, ...stormCellar, ...driveIn, ...videoRental, ...roadsideLegends];
+const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega, ...countyRoad, ...stormCellar, ...driveIn, ...videoRental, ...roadsideLegends, ...stargazing, ...scienceFair, ...spaceAgeMythics];
 
-export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, specialRecipes, unlocks, fusionChart, bingo, crafting, quests, expeditions, weather: weatherList, terrains, gearSets, events, dens };
+export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, specialRecipes, tripleRecipes, unlocks, fusionChart, bingo, crafting, quests, expeditions, weather: weatherList, terrains, gearSets, events, dens };
 
 /** The validated game content. Importing this throws at startup if any content is broken. */
 export const content = loadContent(rawContent);

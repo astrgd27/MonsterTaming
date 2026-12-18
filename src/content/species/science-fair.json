@@ -1,0 +1,1234 @@
+[
+  {
+    "id": "volcanito",
+    "name": "Volcanito",
+    "family": "science-fair",
+    "elements": [
+      "fizz",
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 20,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "vinegar-fizz",
+        "level": 3
+      },
+      {
+        "skill": "crunch",
+        "level": 8
+      },
+      {
+        "skill": "scientific-method",
+        "level": 13
+      },
+      {
+        "skill": "volcano-eruption",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "hypothesis"
+    ],
+    "evolutions": [
+      {
+        "to": "slimeball",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "ribbonaut",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "wins",
+            "min": 300
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌋",
+      "color": "#c0392b"
+    },
+    "flavor": "A papier-mache volcano with a baking soda belly. Add vinegar and it erupts all over the gym floor, then looks around to see who saw.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "spudclock",
+    "name": "Spudclock",
+    "family": "science-fair",
+    "elements": [
+      "spark",
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "potato-zap",
+        "level": 3
+      },
+      {
+        "skill": "seed-spit",
+        "level": 8
+      },
+      {
+        "skill": "recharge",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "control-group"
+    ],
+    "evolutions": [
+      {
+        "to": "lemonvolt",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🥔",
+      "color": "#b7950b"
+    },
+    "flavor": "A potato wired to a little digital clock with two pennies and a nail. It keeps perfect time for about a week and then sprouts.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "antling",
+    "name": "Antling",
+    "family": "science-fair",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 3
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 9
+      },
+      {
+        "skill": "ant-march",
+        "level": 15
+      }
+    ],
+    "innateTraits": [
+      "lab-goggles"
+    ],
+    "evolutions": [
+      {
+        "to": "formicarium",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐜",
+      "color": "#6e2c00"
+    },
+    "flavor": "One very busy ant from a mail-order ant farm. It carries crumbs forty times its weight and leaves a tiny trail of dirt on your homework.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "beakerbud",
+    "name": "Beakerbud",
+    "family": "science-fair",
+    "elements": [
+      "leaf",
+      "splash"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 20,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 3
+      },
+      {
+        "skill": "poster-paper-cut",
+        "level": 8
+      },
+      {
+        "skill": "egg-drop",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "honorable-mention"
+    ],
+    "evolutions": [
+      {
+        "to": "trifoldo",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "crystalisk",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌱",
+      "color": "#58d68d"
+    },
+    "flavor": "A lima bean sprouting in a paper cup on the windowsill, for the plant-growth experiment. It leans toward the light and measures itself every morning.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "trifoldo",
+    "name": "Trifoldo",
+    "family": "science-fair",
+    "elements": [
+      "leaf",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 16,
+      "atk": 8,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "poster-paper-cut",
+        "level": 1
+      },
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "scientific-method",
+        "level": 10
+      },
+      {
+        "skill": "extra-extra",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "hypothesis"
+    ],
+    "evolutions": [
+      {
+        "to": "solarsaur",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📋",
+      "color": "#f4d03f"
+    },
+    "flavor": "A tri-fold poster board with glitter-glue headings and one photo that's peeling off. It stands up very straight whenever a judge walks by.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "magnetmouse",
+    "name": "Magnetmouse",
+    "family": "science-fair",
+    "elements": [
+      "metal",
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 8,
+      "atk": 19,
+      "def": 11,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "magnet-pull",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "control-group"
+    ],
+    "evolutions": [
+      {
+        "to": "hydraularm",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧲",
+      "color": "#e74c3c"
+    },
+    "flavor": "A red horseshoe magnet with tiny feet. It picks up every paper clip in the classroom and can't put any of them down.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "slimeball",
+    "name": "Slimeball",
+    "family": "science-fair",
+    "elements": [
+      "grime",
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "slime-toss",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "jar-seal",
+        "level": 10
+      },
+      {
+        "skill": "late-fee",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "lab-goggles"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🟢",
+      "color": "#7dcea0"
+    },
+    "flavor": "Homemade slime from glue, borax and green food coloring. It's been in the carpet since the third grade science fair and has made itself at home.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "lemonvolt",
+    "name": "Lemonvolt",
+    "family": "science-fair",
+    "elements": [
+      "spark",
+      "fizz"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 38,
+      "mp": 8,
+      "atk": 21,
+      "def": 15,
+      "wis": 8,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "lemon-squirt",
+        "level": 1
+      },
+      {
+        "skill": "potato-zap",
+        "level": 1
+      },
+      {
+        "skill": "rev-up",
+        "level": 10
+      },
+      {
+        "skill": "power-surge",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "control-group"
+    ],
+    "evolutions": [
+      {
+        "to": "rocketkit",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🍋",
+      "color": "#f7dc6f"
+    },
+    "flavor": "A lemon battery with a copper wire tail. It lights up one small bulb, very dimly, and accepts all applause.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "ribbonaut",
+    "name": "Ribbonaut",
+    "family": "science-fair",
+    "elements": [
+      "glow",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "flicker",
+        "level": 1
+      },
+      {
+        "skill": "scientific-method",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 20
+      },
+      {
+        "skill": "parade-wave",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "honorable-mention",
+      "hypothesis"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎗️",
+      "color": "#5dade2"
+    },
+    "flavor": "A participation ribbon that floats around the gym telling every project it did a great job. It means it every single time.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "crystalisk",
+    "name": "Crystalisk",
+    "family": "science-fair",
+    "elements": [
+      "frost",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crystal-spike",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "jar-seal",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 20
+      },
+      {
+        "skill": "stand-clear",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "hypothesis",
+      "lab-goggles"
+    ],
+    "evolutions": [
+      {
+        "to": "coilossus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 80
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "💎",
+      "color": "#aed6f1"
+    },
+    "flavor": "Borax crystals grown on a pipe cleaner overnight in a mason jar. It grew in the shape of a lizard and nobody at the science fair believed it was an accident.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "formicarium",
+    "name": "Formicarium",
+    "family": "science-fair",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "magnet-pull",
+        "level": 1
+      },
+      {
+        "skill": "ant-march",
+        "level": 1
+      },
+      {
+        "skill": "gravel-peel",
+        "level": 20
+      },
+      {
+        "skill": "cave-in",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "control-group",
+      "lab-goggles"
+    ],
+    "evolutions": [
+      {
+        "to": "antcolossus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🏚️",
+      "color": "#a04000"
+    },
+    "flavor": "A whole ant farm on legs, tunnels and all, with a green plastic farmhouse on top. Tap the glass and a hundred ants march out to see who's there.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "solarsaur",
+    "name": "Solarsaur",
+    "family": "science-fair",
+    "elements": [
+      "glow",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 55,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "constellation",
+        "level": 24
+      },
+      {
+        "skill": "north-star",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "hypothesis",
+      "honorable-mention"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🪐",
+      "color": "#f39c12"
+    },
+    "flavor": "A solar system model of painted foam balls on coat hanger wire, hung from the ceiling. The planets orbit it slowly, and it still counts nine.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "hydraularm",
+    "name": "Hydraularm",
+    "family": "science-fair",
+    "elements": [
+      "splash",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "egg-drop",
+        "level": 1
+      },
+      {
+        "skill": "magnet-pull",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 24
+      },
+      {
+        "skill": "fire-escape-drop",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "control-group",
+      "hypothesis"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦾",
+      "color": "#2e86c1"
+    },
+    "flavor": "A robot arm made of cardboard, popsicle sticks and syringes full of colored water. Push the plungers and it picks up a juice box, or at least tries to.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "rocketkit",
+    "name": "Rocketkit",
+    "family": "science-fair",
+    "elements": [
+      "heat",
+      "gust"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 66,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "lemon-squirt",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "meteor-shower",
+        "level": 24
+      },
+      {
+        "skill": "ignition",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "control-group",
+      "honorable-mention"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🚀",
+      "color": "#e74c3c"
+    },
+    "flavor": "A model rocket from a kit, balsa fins glued on a little crooked. It launches from the ball field every Saturday and comes down by parachute in somebody's backyard.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "egg-dropper",
+    "name": "Egg Dropper",
+    "family": "science-fair",
+    "elements": [
+      "splash",
+      "gust"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 72,
+      "mp": 14,
+      "atk": 23,
+      "def": 40,
+      "wis": 14,
+      "agi": 17
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "egg-drop",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "jar-seal",
+        "level": 1
+      },
+      {
+        "skill": "gator-roll",
+        "level": 24
+      },
+      {
+        "skill": "fast-forward",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "lab-goggles",
+      "honorable-mention"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🥚",
+      "color": "#fdebd0"
+    },
+    "flavor": "The egg drop contest winner: an egg wrapped in straws, rubber bands and a paper parachute. It has been dropped off the school roof eleven times and has never cracked.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "coilossus",
+    "name": "Coilossus",
+    "family": "science-fair",
+    "elements": [
+      "spark",
+      "frost"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 69,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "static-crackle",
+        "level": 1
+      },
+      {
+        "skill": "scientific-method",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "power-surge",
+        "level": 1
+      },
+      {
+        "skill": "tesla-arc",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "hypothesis",
+      "control-group"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "⚡",
+      "color": "#8e44ad"
+    },
+    "flavor": "A homemade spark coil that made every TV in the gym go fuzzy. Its hair stands straight up, and so does yours if you get close.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "antcolossus",
+    "name": "Antcolossus",
+    "family": "science-fair",
+    "elements": [
+      "dirt",
+      "leaf"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 17,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "ant-march",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 1
+      },
+      {
+        "skill": "grain-chute",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "lab-goggles",
+      "control-group"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "👑",
+      "color": "#784212"
+    },
+    "flavor": "The queen of the ant farm, grown far too big for the glass. She runs her colony like a science fair committee and every ant has a clipboard.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "trophytron",
+    "name": "Trophytron",
+    "family": "science-fair",
+    "elements": [
+      "metal",
+      "spark"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 99,
+      "mp": 22,
+      "atk": 55,
+      "def": 38,
+      "wis": 22,
+      "agi": 39
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 5,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "magnet-pull",
+        "level": 1
+      },
+      {
+        "skill": "first-prize",
+        "level": 1
+      },
+      {
+        "skill": "potato-zap",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "tesla-arc",
+        "level": 1
+      },
+      {
+        "skill": "rush-hour",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "honorable-mention",
+      "hypothesis"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🤖",
+      "color": "#f1c40f"
+    },
+    "flavor": "The robot that took first prize at the state science fair, built from a vacuum cleaner and two lunch boxes. It still wears the blue ribbon on its chest panel.",
+    "terrain": "indoors"
+  }
+]

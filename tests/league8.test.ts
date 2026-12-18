@@ -134,7 +134,7 @@ describe("League 8 content", () => {
     }
     expect(t("tornado-alley-3").grants).toContain("league-8");
     expect(content.unlocks.get("league-8")!.description).not.toMatch(/coming soon/i);
-    expect(content.unlocks.get("league-9")!.description).toMatch(/coming soon/i);
+    expect(content.unlocks.get("league-10")!.description).toMatch(/coming soon/i);
   });
 
   it("adds two League 8 areas with weekly event spawns, special recipes and a Gold Star expedition", () => {
@@ -516,7 +516,7 @@ describe("save version 9", () => {
     expect(v8.version).toBe(8);
     const out = deserialize(JSON.stringify(v8));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(CURRENT_SAVE_VERSION).toBe(9);
+    expect(CURRENT_SAVE_VERSION).toBeGreaterThanOrEqual(9);
     expect(out.roster.every((m) => m.stars === 0)).toBe(true);
     for (const m of out.roster) {
       const before = v8.roster.find((r) => r.uid === m.uid)!;
@@ -532,7 +532,7 @@ describe("save version 9", () => {
     const next = advance(out, content, out.lastSeenAt + 30 * HOUR).state;
     expect(next.parties[0]!.battles).toBeGreaterThan(10);
     const fresh = createNewGame(content, "v9", T0);
-    expect(fresh).toMatchObject({ version: 9, dens: { tamed: [] }, season: { number: 1 } });
+    expect(fresh).toMatchObject({ version: CURRENT_SAVE_VERSION, dens: { tamed: [] }, season: { number: 1 } });
     expect(fresh.roster[0]).toMatchObject({ stars: 0, origin: "starter" });
     expect(deserialize(JSON.stringify(fresh))).toEqual(fresh);
   });
