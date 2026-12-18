@@ -6,11 +6,12 @@ import type { Game } from "./useGame";
 
 const STAT_LABEL: Record<string, string> = { hp: "HP", mp: "MP", atk: "ATK", def: "DEF", wis: "WIS", agi: "AGI" };
 
-/** 3x3 trait grid: tap one slot, then another, to swap them. Bingo lines are highlighted. */
+/** Trait grid (3x3, or 4x4 after the Tornado Alley semifinal): tap one slot, then another, to swap them. Bingo lines are highlighted. */
 export function TraitGridPanel({ game, m }: { game: Game; m: MonsterInstance }) {
   const [picked, setPicked] = useState<number | null>(null);
   const bingos = findBingos(content, m.traits);
   const lit = new Set(bingos.flatMap((b) => [...b.line]));
+  const four = m.traits.length === 16;
 
   const tap = (i: number) => {
     if (picked === null) return setPicked(i);
@@ -21,8 +22,13 @@ export function TraitGridPanel({ game, m }: { game: Game; m: MonsterInstance }) 
   return (
     <>
       <h3>Trait grid</h3>
-      <p className="hint">Three traits sharing a tag in a row, column or diagonal score a bingo. Tap two slots to swap them.</p>
-      <div className="trait-grid" role="grid" aria-label="Trait grid">
+      <p className="hint">
+        {four
+          ? "Four traits sharing a tag in a row, column or diagonal score a bingo (worth a bit more than a line of three)."
+          : "Three traits sharing a tag in a row, column or diagonal score a bingo."}{" "}
+        Tap two slots to swap them.
+      </p>
+      <div className={`trait-grid ${four ? "four" : ""}`} role="grid" aria-label={four ? "Trait grid, 4 by 4" : "Trait grid"}>
         {m.traits.map((t, i) => {
           const trait = t ? content.traits.get(t) : undefined;
           return (
@@ -46,7 +52,7 @@ export function TraitGridPanel({ game, m }: { game: Game; m: MonsterInstance }) 
         })}
       </div>
       {bingos.length > 0 ? (
-        <p className="meta">Bingo! {bingos.map((b) => `${b.name} (+${Math.round(b.bonus * 100)}% ${STAT_LABEL[b.stat]})`).join(", ")}</p>
+        <p className="meta">Bingo! {bingos.map((b) => `${b.name} (+${Math.round(b.bonus * 1000) / 10}% ${STAT_LABEL[b.stat]})`).join(", ")}</p>
       ) : (
         <p className="hint">No bingos yet. Fusion passes traits down, so pick parents whose traits share tags.</p>
       )}

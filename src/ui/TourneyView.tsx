@@ -4,6 +4,8 @@ import { TACTICS, type Tactic } from "../engine/battle/types";
 import { entryProblem, runTourney, teamProblem, tourneyStatus, type TourneyRun } from "../engine/tourney";
 import { busyUids } from "../engine/world";
 import { awayUids } from "../engine/expeditions";
+import { relicsUnlocked, usableRelics } from "../engine/relics";
+import { conditionsLabel, fightConditions, weatherUnlocked } from "../engine/weather";
 import { BattleReplay } from "./BattleReplay";
 import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
@@ -15,6 +17,8 @@ export function TourneyView({ game }: { game: Game }) {
   const [tactic, setTactic] = useState<Tactic>("balanced");
   const [run, setRun] = useState<TourneyRun | null>(null);
   const [watching, setWatching] = useState(0);
+  const [relic, setRelic] = useState<string>("");
+  const relics = usableRelics(state);
   const busy = busyUids(state);
   const away = awayUids(state);
   const t = chosen ? content.tourneys.get(chosen) : undefined;
@@ -24,7 +28,7 @@ export function TourneyView({ game }: { game: Game }) {
     <section>
       <h2>Tourneys</h2>
       <p className="hint">Tourneys are always entered by hand. Your team fights every round back to back with no healing in between.</p>
-      {state.unlocks.includes("league-7") && <p className="dup-hint">🗽 You won the Big Apple Invitational. League 7 is coming soon.</p>}
+      {state.unlocks.includes("league-8") && <p className="dup-hint">🌪️ You won the Tornado Alley Classic. League 8 is coming soon.</p>}
       <div className="grid wide">
         {content.bundle.tourneys.map((tt) => {
           const status = tourneyStatus(state, tt);
@@ -57,18 +61,40 @@ export function TourneyView({ game }: { game: Game }) {
       {t && !run && (
         <div className="panel">
           <h3>Enter {t.name}</h3>
+          <ol className="fight-preview">
+            {t.fights.map((f, i) => {
+              const c = fightConditions(state, f);
+              const label = conditionsLabel(content, { weather: c.weather, terrain: f.terrain });
+              return (
+                <li key={i}>
+                  <strong>{f.name}</strong> · Lv {Math.min(...f.team.map((m) => m.level))}
+                  {Math.max(...f.team.map((m) => m.level)) !== Math.min(...f.team.map((m) => m.level)) ? `-${Math.max(...f.team.map((m) => m.level))}` : ""} · {f.team.length} foe{f.team.length > 1 ? "s" : ""}
+                  {label && <span className="hint"> · {label}{f.terrain && !weatherUnlocked(state) ? " (terrain bonuses open with Weather and Terrain)" : ""}</span>}
+                </li>
+              );
+            })}
+          </ol>
           <MonsterPicker monsters={state.roster.filter((m) => entryProblem(content, t, m.species) === null && !away.has(m.uid))} selected={team} max={t.teamSize} onChange={setTeam} />
           {busy.size > 0 && <p className="hint">Monsters out with a party can enter too. They head back to their area afterward.</p>}
           <div className="row">
             <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)}>
               {TACTICS.map((x) => <option key={x} value={x}>Tactic: {x}</option>)}
             </select>
+            {relicsUnlocked(state) && (
+              <select value={relic} onChange={(e) => setRelic(e.target.value)} aria-label="Relic">
+                <option value="">Relic: none</option>
+                {relics.map((r) => {
+                  const item = content.items.get(r)!;
+                  return <option key={r} value={r} title={item.description}>Relic: {item.name}</option>;
+                })}
+              </select>
+            )}
             <button
               className="active"
               disabled={!!problem}
               onClick={() => {
                 const r = game.act((s, now) => {
-                  const out = runTourney(s, content, t.id, team, now, tactic);
+                  const out = runTourney(s, content, t.id, team, now, tactic, relic || null);
                   return { state: out.state, result: out.run };
                 });
                 if (r) {
@@ -81,6 +107,7 @@ export function TourneyView({ game }: { game: Game }) {
             </button>
             {problem && team.length > 0 && <span className="error">{problem}</span>}
           </div>
+          {relic && <p className="hint">🧭 {content.items.get(relic)?.description}</p>}
         </div>
       )}
 
@@ -93,11 +120,12 @@ export function TourneyView({ game }: { game: Game }) {
             {run.items.length > 0 && ` · Prizes: ${run.items.map((i) => `${content.items.get(i.item)?.name ?? i.item}${i.count > 1 ? ` × ${i.count}` : ""}`).join(", ")}`}
             {run.evolutions.length > 0 && ` · Evolved: ${run.evolutions.map((e) => content.species.get(e.to)?.name ?? e.to).join(", ")}`}
             {run.levelUps.length > 0 && ` · ${run.levelUps.length} level-up${run.levelUps.length > 1 ? "s" : ""}`}
+            {run.relic && ` · Relic: ${content.items.get(run.relic)?.name}`}
           </p>
           <div className="row small">
             {run.fights.map((f, i) => (
               <button key={i} className={watching === i ? "active" : ""} onClick={() => setWatching(i)}>
-                {i + 1}. {f.name} {f.result.winner === 0 ? "✅" : "❌"}
+                {i + 1}. {f.name} {f.weather ? content.weather.get(f.weather)?.emoji : ""} {f.result.winner === 0 ? "✅" : "❌"}
               </button>
             ))}
             <button onClick={() => setRun(null)}>Done</button>

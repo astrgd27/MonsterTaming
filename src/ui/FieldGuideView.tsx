@@ -5,6 +5,7 @@ import { describeCondition } from "../engine/evolution";
 import { specialRecipesUnlocked } from "../engine/fusion";
 import { resummon, resummonCost, resummonProblem, resummonUnlocked } from "../engine/resummon";
 import { rosterLimit } from "../engine/buildings";
+import { GUIDE_MILESTONES, claimGuideReward, familyProgress, guideRewardGold, guideRewardKey, guideRewardProblem, guideTotals } from "../engine/fieldguide";
 import { MonsterCard } from "./MonsterCard";
 import type { Game } from "./useGame";
 
@@ -38,7 +39,38 @@ export function FieldGuideView({ game }: { game: Game }) {
   return (
     <section>
       <h2>Field Guide</h2>
-      <p className="message">Discovered {discovered.length} of {b.species.length} monsters.</p>
+      {(() => {
+        const totals = guideTotals(state, content);
+        return (
+          <p className="message">
+            Discovered {totals.found} of {totals.species} monsters and {totals.recipesFound} of {totals.recipes} special recipes ({totals.percent}% complete).
+          </p>
+        );
+      })()}
+      <div className="guide-progress">
+        {familyProgress(state, content).map((p) => {
+          const fam = content.families.get(p.family)!;
+          return (
+            <div key={p.family} className="fam">
+              <strong>{fam.name}</strong> <span className="hint">{p.found}/{p.total} · {p.percent}%</span>
+              <div className="bar"><div style={{ width: `${p.percent}%`, background: p.percent >= 100 ? "#00b894" : "#f9ca24" }} /></div>
+              <div className="row small">
+                {GUIDE_MILESTONES.map((ms) => {
+                  const claimed = (state.guideRewards ?? []).includes(guideRewardKey(p.family, ms));
+                  const problem = guideRewardProblem(state, content, p.family, ms);
+                  return claimed ? (
+                    <span key={ms} className="hint">✅ {ms}%</span>
+                  ) : (
+                    <button key={ms} disabled={!!problem} title={problem ?? undefined} onClick={() => game.act((s, now) => claimGuideReward(s, content, p.family, ms, now))}>
+                      {ms}% · {guideRewardGold(content, p.family, ms)} gold
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
       <p className="hint">
         {b.species.length} species · {b.families.length} families · {b.skills.length} skills · {b.areas.length} areas ·{" "}
         {b.tourneys.length} tourneys · {b.recipes.length + b.specialRecipes.length} recipes

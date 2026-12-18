@@ -6,8 +6,8 @@ import { evolutionBranches, evolutionUnlocked } from "../engine/evolution";
 import { careAverage, careMultiplier } from "../engine/state";
 import { IncubatorPanel } from "./IncubatorPanel";
 import { MonsterDetail } from "./MonsterDetail";
-import { equipGear, gearUnlocked, openGearSlots } from "../engine/gear";
-import { bagChoices, gearName, pieceText } from "./gearText";
+import { equipGear, gearUnlocked, openGearSlots, setBonus } from "../engine/gear";
+import { bagChoices, gearName, pieceText, setBonusText } from "./gearText";
 import { xpToNext } from "../engine/leveling";
 import { rosterLimit } from "../engine/buildings";
 import { computeStats } from "../engine/stats";
@@ -43,6 +43,10 @@ export function RanchView({ game }: { game: Game }) {
                   <div className="bar xp" title={`${m.xp}/${xpToNext(m.level)} XP`}><div style={{ width: `${(m.xp / xpToNext(m.level)) * 100}%` }} /></div>
                   <p className="meta">Skills: {m.skills.map((s) => content.skills.get(s)?.name ?? s).join(", ")}</p>
                   {party && <p className="meta">📍 Out at {content.areas.get(party.area)?.name}</p>}
+                  {(() => {
+                    const bonus = setBonus(state, content, m);
+                    return bonus ? <p className="meta set-bonus">🧩 {bonus.set.name} set: {setBonusText(bonus.set)}</p> : null;
+                  })()}
                   {expeditionOf(m.uid) && <p className="meta">🧭 Away at {content.expeditions.get(expeditionOf(m.uid)!.destination)?.name}</p>}
                   {careOn && (
                     <p className="meta care-chips">
@@ -102,6 +106,9 @@ export function RanchView({ game }: { game: Game }) {
             ))}
             {choices.map(({ gear, count }) => (
               <li key={gear.id} title={pieceText(gear)}>🛡️ {gearName(gear)} × {count}</li>
+            ))}
+            {(state.relics ?? []).map((r) => (
+              <li key={r} title={content.items.get(r)?.description}>🧭 {content.items.get(r)?.name ?? r} (relic)</li>
             ))}
           </ul>
           <h3>Ranch news</h3>

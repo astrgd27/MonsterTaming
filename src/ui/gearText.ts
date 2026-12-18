@@ -1,5 +1,5 @@
 import { content } from "../content";
-import type { Item, TraitEffect } from "../engine/data/schema";
+import type { GearSet, Item, TraitEffect } from "../engine/data/schema";
 import { gearStats, isPlainGear } from "../engine/gear";
 import type { GameState, GearInstance } from "../engine/state";
 
@@ -21,7 +21,17 @@ export function gearText(item: Item | undefined): string {
   const g = item?.gear;
   if (!g) return "";
   const stats = Object.entries(g.stats).map(([k, v]) => `${k.toUpperCase()} +${v}`);
-  return [...stats, ...g.effects.map(effectText), ...(g.sockets ? [`${g.sockets} socket${g.sockets > 1 ? "s" : ""}`] : [])].join(", ");
+  return [
+    ...stats,
+    ...g.effects.map(effectText),
+    ...(g.sockets ? [`${g.sockets} socket${g.sockets > 1 ? "s" : ""}`] : []),
+    ...(g.set ? [`${content.gearSets.get(g.set)?.name ?? g.set} set`] : []),
+  ].join(", ");
+}
+
+/** Text for a gear set's 2-piece bonus. */
+export function setBonusText(set: GearSet): string {
+  return [...Object.entries(set.bonus.stats).map(([k, v]) => `${k.toUpperCase()} +${v}`), ...set.bonus.effects.map(effectText)].join(", ");
 }
 
 /** Short text for a charm's bonus. */

@@ -8,13 +8,14 @@ const hours = (h?: [number, number]) => (h ? `${h[0]}:00–${h[1] % 24}:00` : "a
 /** The weekly area rotation: today plus the next six days, with featured areas and event spawns. */
 export function RotationBoard({ state, now }: { state: GameState; now: number }) {
   const board = rotationBoard(state, content, now);
+  const weatherOn = Object.keys(board[0]?.weather ?? {}).length > 0;
   return (
     <div className="panel rotation">
       <h3>Rotation board</h3>
-      <p className="hint">Each day one area is featured: rarer spawns show up more, wins give +25% XP and drops are twice as likely. Event spawns run on their days and hours.</p>
+      <p className="hint">Each day one area is featured: rarer spawns show up more, wins give +25% XP and drops are twice as likely. Event spawns run on their days and hours.{weatherOn ? " Each area also rolls its weather for the day." : ""}</p>
       <table>
         <thead>
-          <tr><th>Day</th><th>Featured</th><th>Events</th></tr>
+          <tr><th>Day</th><th>Featured</th><th>Events</th>{weatherOn && <th>Weather</th>}</tr>
         </thead>
         <tbody>
           {board.map((d, i) => {
@@ -36,6 +37,14 @@ export function RotationBoard({ state, now }: { state: GameState; now: number })
                     );
                   })}
                 </td>
+                {weatherOn && (
+                  <td className="weather-cell">
+                    {Object.entries(d.weather).map(([area, w]) => {
+                      const wx = content.weather.get(w);
+                      return <div key={area} title={wx?.description}>{wx?.emoji} {content.areas.get(area)?.name}</div>;
+                    })}
+                  </td>
+                )}
               </tr>
             );
           })}

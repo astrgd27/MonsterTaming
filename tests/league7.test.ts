@@ -199,7 +199,7 @@ describe("weather and terrain in battle", () => {
     const maxHp = (terrain?: string) => {
       const start = runBattle(content, duel(undefined, terrain)).log[0]!;
       if (start.t !== "start") throw new Error("no start");
-      return [start.combatants[0]!, start.combatants[1]!];
+      return [start.combatants[0]!, start.combatants[1]!] as const;
     };
     const [p0, j0] = maxHp();
     const [pw, jw] = maxHp("water");

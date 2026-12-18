@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { BattleResult } from "../engine/battle/types";
 import { content } from "../content";
 import { replayTo, type ReplayCombatant } from "./battleText";
+import { conditionsLabel } from "../engine/weather";
 
 const SPEEDS = [1, 2, 4] as const;
 const MS_PER_EVENT = 450;
@@ -25,6 +26,8 @@ export function BattleReplay({ result, teamNames }: { result: BattleResult; team
 
   const state = useMemo(() => replayTo(result.log, shown), [result, shown]);
   const sides = [0, 1].map((side) => [...state.combatants.values()].filter((c) => c.side === side));
+  const start = result.log[0];
+  const conditions = start?.t === "start" && (start.weather || start.terrain) ? conditionsLabel(content, start) : null;
 
   return (
     <div className="replay">
@@ -35,6 +38,7 @@ export function BattleReplay({ result, teamNames }: { result: BattleResult; team
         ))}
         <button onClick={() => setShown(total)}>Skip to result</button>
         <span className="hint">Round {state.round}</span>
+        {conditions && <span className="conditions">{conditions}</span>}
       </div>
       <div className="arena">
         {sides.map((list, side) => (
@@ -63,7 +67,7 @@ function CombatantRow({ c }: { c: ReplayCombatant }) {
       <span className="mini-portrait">{species?.art.emoji}</span>
       <div className="combatant-info">
         <div>
-          {c.name} <span className="hint">Lv {c.level}{!c.active && !c.fainted ? " · bench" : ""}</span>
+          {c.name} <span className="hint">Lv {c.level}{!c.active && !c.fainted ? " · bench" : ""}{c.homeTerrain ? " · home terrain" : ""}</span>
           {c.statuses.map((s) => <span key={s} className="status-chip">{content.statuses.get(s)?.name}</span>)}
         </div>
         <div className="bar"><div style={{ width: `${pct}%`, background: color }} /></div>
