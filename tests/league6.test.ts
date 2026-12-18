@@ -168,8 +168,13 @@ describe("special recipes", () => {
     expect(candidatesForSpecies(content, sp("turnstallion"), sp("jumper-cable"), u).map((c) => c.id)).toEqual(["railgon"]);
     expect(candidatesForSpecies(content, sp("jumper-cable"), sp("turnstallion"), u).map((c) => c.id)).toEqual(["railgon"]);
     // A family parent: Vendroid plus any Junk Drawer monster, either way round.
-    expect(candidatesForSpecies(content, sp("vendroid"), sp("twisttie"), u).map((c) => c.id)).toEqual(["newsstander"]);
-    expect(candidatesForSpecies(content, sp("drawerlord"), sp("vendroid"), u).map((c) => c.id)).toEqual(["newsstander"]);
+    // It puts its child first but keeps the normal chart choices, so rank-ups stay possible.
+    const ids = (x: string, y: string) => candidatesForSpecies(content, sp(x), sp(y), u).map((c) => c.id);
+    const plain = (x: string, y: string) => candidatesForSpecies(content, sp(x), sp(y), []).map((c) => c.id);
+    expect(ids("vendroid", "twisttie")[0]).toBe("newsstander");
+    expect(ids("drawerlord", "vendroid")[0]).toBe("newsstander");
+    expect(ids("vendroid", "mother-lode").slice(1)).toEqual(plain("vendroid", "mother-lode").filter((c) => c !== "newsstander"));
+    expect(ids("vendroid", "mother-lode").length).toBeGreaterThan(1);
     // The old always-on recipe and duplicate fusion are untouched.
     expect(candidatesForSpecies(content, sp("fizzlet"), sp("batt-ree"), u).map((c) => c.id)).toEqual(["vendroid"]);
     expect(specialRecipeFor(content, sp("vendroid"), sp("vendroid"), u)).toBeUndefined();
