@@ -129,7 +129,7 @@ export function FusionView({ game }: { game: Game }) {
                     disabled={!!problem}
                     onClick={() => {
                       const child = game.act((s, now) => {
-                        const out = fuse(s, content, a, b, c.id, now, picking ? pickFor(c.id) : undefined);
+                        const out = fuse(s, content, a, b, c.id, now, picking && pickFor(c.id).length > 0 ? pickFor(c.id) : undefined);
                         return { state: out.state, result: out.child };
                       });
                       if (child) {

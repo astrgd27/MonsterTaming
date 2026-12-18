@@ -52,7 +52,8 @@ export function syncQuestDay(s: GameState, content: ContentIndex, at: number) {
   if (!questsUnlocked(s)) return;
   const date = new Date(at);
   const day = dayNumber(date);
-  if (s.quests.day === day) return;
+  // Only move forward: events stamped earlier (offline catch-up, a clock moved back) never redraw an older board.
+  if (day <= s.quests.day) return;
   if (s.quests.autoClaim) autoClaim(s, content, at);
   s.quests.day = day;
   s.quests.board = drawBoard(s, content, date);

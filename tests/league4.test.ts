@@ -425,6 +425,15 @@ describe("side quest board", () => {
     expect(s.gold).toBe(gold + content.quests.get("craft-1")!.reward.gold);
     expect(s.quests.day).toBe(dayNumber(new Date(T0 + DAY)));
   });
+
+  it("never rolls the board back to an earlier day (no re-claiming)", () => {
+    const s = withBoard([{ template: "craft-1", progress: 1, claimed: true }]);
+    const today = s.quests.day;
+    const board = structuredClone(s.quests.board);
+    syncQuestDay(s, content, T0 - DAY);
+    expect(s.quests.day).toBe(today);
+    expect(s.quests.board).toEqual(board);
+  });
 });
 
 describe("save version 5", () => {
