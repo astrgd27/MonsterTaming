@@ -6,6 +6,7 @@ import { rosterLimit } from "./buildings";
 import { awayUids } from "./expeditions";
 import { MAX_LEVEL } from "./leveling";
 import { ownedMember } from "./member";
+import { mythicTeamProblem } from "./gear";
 import { perkGoldMult } from "./perks";
 import { Rng } from "./rng";
 import { dayNumber } from "./rotation";
@@ -71,7 +72,7 @@ export function denProblem(state: GameState, content: ContentIndex, denId: strin
     if (!state.roster.some((m) => m.uid === uid)) return "Unknown monster.";
     if (away.has(uid)) return "That monster is away on an expedition.";
   }
-  return null;
+  return mythicTeamProblem(state, content, uids);
 }
 
 export interface DenRun {

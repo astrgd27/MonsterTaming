@@ -1,11 +1,12 @@
 import { chartKey, type ContentIndex } from "./data/load";
-import { RANKS, STAT_KEYS, type SpecialRecipe, type Species, type StatKey } from "./data/schema";
+import { RANKS, STAT_KEYS, type SpecialRecipe, type Species, type StatKey, type TripleRecipe } from "./data/schema";
 import { Rng } from "./rng";
 import { stowGear } from "./gear";
-import { addFeed, createMonster, displayName, findMonster, type GameState, type MonsterInstance } from "./state";
+import { addFeed, addItem, createMonster, displayName, findMonster, type GameState, type MonsterInstance } from "./state";
 import { busyUids } from "./world";
 import { questEvent } from "./quests";
 import { grid4x4Unlocked, gridTraits, placeTrait, traitGridUnlocked } from "./traitgrid";
+import { catalystProblem, rollMutation } from "./mutation";
 
 export const FUSION_UNLOCK = "fusion-same-family";
 export const FUSION_MIN_LEVEL = 10;
@@ -112,6 +113,7 @@ export function fusionProblem(state: GameState, content: ContentIndex, a: Monste
   const busy = busyUids(state);
   if (busy.has(a.uid) || busy.has(b.uid)) return "Recall monsters from their party or expedition first.";
   if (content.species.get(a.species)?.legendary || content.species.get(b.species)?.legendary) return "Legendaries can't be fused.";
+  if (content.species.get(a.species)?.mythic || content.species.get(b.species)?.mythic) return "Mythics can't be fused.";
   if (a.level < FUSION_MIN_LEVEL || b.level < FUSION_MIN_LEVEL) return `Both parents must be level ${FUSION_MIN_LEVEL} or higher.`;
   const fa = content.species.get(a.species)!.family;
   const fb = content.species.get(b.species)!.family;
@@ -132,8 +134,8 @@ export function childFamily(content: ContentIndex, familyA: string, familyB: str
 export function speciesAvailable(sp: Species, unlocks: readonly string[]): boolean {
   // Seasonal event species only come from their event (spawns, eggs, re-summon), never from fusion.
   if (sp.event) return false;
-  // Legendaries only come from their dens.
-  if (sp.legendary) return false;
+  // Legendaries only come from their dens (or a triple fusion); mythics only from a triple fusion.
+  if (sp.legendary || sp.mythic) return false;
   return !sp.unlock || unlocks.includes(sp.unlock);
 }
 
@@ -240,7 +242,7 @@ export interface FinderPair {
  * already in the Field Guide. Pairs that could fuse right now come first, then by total level.
  */
 export function fusionFinder(state: GameState, content: ContentIndex, target: string, limit = 40): FinderPair[] {
-  if (!state.discovered.includes(target) || content.species.get(target)?.legendary) return [];
+  if (!state.discovered.includes(target) || content.species.get(target)?.legendary || content.species.get(target)?.mythic) return [];
   const cache = new Map<string, boolean>();
   const makes = (x: string, y: string) => {
     const key = x < y ? `${x}|${y}` : `${y}|${x}`;
@@ -280,7 +282,8 @@ export const INHERITED_TRAITS_4X4 = 6;
  * Fuses two monsters into a chosen candidate. Parents are consumed; gear returns to the bag.
  * With skill inheritance unlocked, `pickedSkills` chooses which parent skills carry over (up to
  * inheritSlots); left out, the bot's pick is used. Before the unlock, two are chosen at random
- * and passing a pick is an error.
+ * and passing a pick is an error. With mutation fusion unlocked, `catalyst` adds one catalyst item
+ * (used up) and the child is mutated (see mutation.ts).
  */
 export function fuse(
   state: GameState,
@@ -290,12 +293,15 @@ export function fuse(
   childSpecies: string,
   now: number,
   pickedSkills?: string[],
+  catalyst?: string | null,
 ): { state: GameState; child: MonsterInstance; recipe?: string } {
   const s = structuredClone(state);
   const a = findMonster(s, uidA);
   const b = findMonster(s, uidB);
   const problem = fusionProblem(s, content, a, b);
   if (problem) throw new Error(problem);
+  const catalystIssue = catalyst ? catalystProblem(s, content, catalyst) : null;
+  if (catalystIssue) throw new Error(catalystIssue);
   if (!fusionCandidates(content, a, b, s.unlocks).some((c) => c.id === childSpecies)) throw new Error("That child isn't possible from these parents.");
   const picking = skillInheritanceUnlocked(s);
   if (pickedSkills && !picking) throw new Error("Choosing inherited skills unlocks with the Bayou Bash.");
@@ -335,6 +341,11 @@ export function fuse(
       placeTrait(child.traits, traitPool.splice(rng.int(0, traitPool.length - 1), 1)[0]!);
     }
   }
+  // A catalyst mutates the child (rolled after everything else, so fusions without one roll as before).
+  if (catalyst) {
+    addItem(s, catalyst, -1);
+    child.mutation = rollMutation(content, catalyst, childSpecies, rng);
+  }
   // A special recipe is found the first time it's fused.
   const special = specialRecipeFor(content, content.species.get(a.species)!, content.species.get(b.species)!, s.unlocks);
   const found = special && special.child === childSpecies && !s.recipesFound.includes(special.id) ? special.id : undefined;
@@ -345,6 +356,175 @@ export function fuse(
   if (!s.discovered.includes(childSpecies)) s.discovered.push(childSpecies);
   s.rng = rng.state();
   questEvent(s, content, { type: "fuse", family: content.species.get(childSpecies)!.family, rank: content.species.get(childSpecies)!.rank });
-  addFeed(s, now, `${displayName(content, a)} and ${displayName(content, b)} fused into ${displayName(content, child)} +${child.plus}!${found ? " New special recipe for the Field Guide!" : ""}`);
+  addFeed(
+    s,
+    now,
+    `${displayName(content, a)} and ${displayName(content, b)} fused into ${displayName(content, child)} +${child.plus}!${child.mutation ? " It came out mutated!" : ""}${found ? " New special recipe for the Field Guide!" : ""}`,
+  );
   return { state: s, child, recipe: found };
+}
+
+/**
+ * Triple fusion (fusion layer 7, Space Coast Grand Prix tier 2). Three particular parents, in any
+ * order, fuse into a rank S legendary or a rank X mythic named by a triple recipe
+ * (triple-recipes.json); one recipe slot may take any monster of a family. Legendaries may be
+ * parents; mythics may not. A recipe stays secret (the Fusion screen shows ??? and the Field
+ * Guide a hint) until it has been made once.
+ *
+ * The child starts at level 1 like any fusion child, with:
+ * - plus: floor(average parent plus) + 1 (max 99);
+ * - stars: floor(average parent stars / 2);
+ * - potentials leaning toward the best of the three;
+ * - skills: the player's pick (or the bot's) from all three parents' skills, with as many slots
+ *   as the two parents with the most plus would give a normal fusion;
+ * - traits: the three parents' grid traits are merged into one pool, and the child picks up as
+ *   many as a normal fusion child would (4, or 6 with the 4x4 grid), at random.
+ * A catalyst may go in too (mutation fusion), exactly as with a normal fusion.
+ */
+export const TRIPLE_FUSION_UNLOCK = "triple-fusion";
+/** Every triple fusion parent must be at least this level. */
+export const TRIPLE_MIN_LEVEL = 50;
+
+export function tripleFusionUnlocked(state: GameState | { unlocks: readonly string[] }) {
+  return state.unlocks.includes(TRIPLE_FUSION_UNLOCK);
+}
+
+const PERMUTATIONS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]] as const;
+
+/** True when three species fill a recipe's three slots in some order. */
+function fillsTriple(r: TripleRecipe, trio: readonly Species[]): boolean {
+  return PERMUTATIONS.some((p) => r.parents.every((pattern, i) => matchesParent(pattern, trio[p[i]!]!)));
+}
+
+/** The triple recipe three species make, in any order: an all-species recipe beats one with a family slot. */
+export function tripleRecipeFor(content: ContentIndex, trio: readonly Species[]): TripleRecipe | undefined {
+  if (trio.length !== 3) return undefined;
+  let familyHit: TripleRecipe | undefined;
+  for (const r of content.bundle.tripleRecipes) {
+    if (!fillsTriple(r, trio)) continue;
+    if (!r.parents.some((x) => x.startsWith("family:"))) return r;
+    familyHit ??= r;
+  }
+  return familyHit;
+}
+
+/** Why three monsters can't triple-fuse, or null if they can. */
+export function tripleFusionProblem(state: GameState, content: ContentIndex, uids: readonly string[]): string | null {
+  if (!tripleFusionUnlocked(state)) return "Triple fusion unlocks with the Space Coast Grand Prix: Rocket Motel Semifinal.";
+  if (uids.length !== 3) return "Pick three monsters.";
+  if (new Set(uids).size !== 3) return "Pick three different monsters.";
+  const ms = uids.map((uid) => state.roster.find((m) => m.uid === uid));
+  if (ms.some((m) => !m)) return "Unknown monster.";
+  const trio = ms as MonsterInstance[];
+  if (trio.some((m) => m.locked)) return "Locked monsters can't be fused.";
+  const busy = busyUids(state);
+  if (trio.some((m) => busy.has(m.uid))) return "Recall monsters from their party or expedition first.";
+  if (trio.some((m) => content.species.get(m.species)?.mythic)) return "Mythics can't be fused.";
+  if (trio.some((m) => m.level < TRIPLE_MIN_LEVEL)) return `All three parents must be level ${TRIPLE_MIN_LEVEL} or higher.`;
+  if (!tripleRecipeFor(content, trio.map((m) => content.species.get(m.species)!))) return "These three don't make anything together.";
+  return null;
+}
+
+/** What the Fusion screen shows for a trio: the recipe it hits and whether it's been found (null when none). */
+export function triplePreview(state: GameState, content: ContentIndex, uids: readonly string[]): { recipe: TripleRecipe; found: boolean } | null {
+  const ms = uids.map((uid) => state.roster.find((m) => m.uid === uid));
+  if (ms.length !== 3 || ms.some((m) => !m) || new Set(uids).size !== 3) return null;
+  const recipe = tripleRecipeFor(content, (ms as MonsterInstance[]).map((m) => content.species.get(m.species)!));
+  return recipe ? { recipe, found: state.recipesFound.includes(recipe.id) } : null;
+}
+
+/** Stars a triple fusion child keeps: floor(average parent stars / 2). */
+export function tripleChildStars(ms: readonly Pick<MonsterInstance, "stars">[]): number {
+  return Math.floor(ms.reduce((n, m) => n + (m.stars ?? 0), 0) / ms.length / 2);
+}
+
+/** Plus a triple fusion child gets: floor(average parent plus) + 1, max 99. */
+export function tripleChildPlus(ms: readonly Pick<MonsterInstance, "plus">[]): number {
+  return Math.min(MAX_PLUS, Math.floor(ms.reduce((n, m) => n + m.plus, 0) / ms.length) + 1);
+}
+
+/** Skill slots for a triple fusion: what the two parents with the most plus would carry. */
+export function tripleInheritSlots(ms: readonly Pick<MonsterInstance, "plus">[], plusLevels = false): number {
+  const [x, y] = [...ms].sort((p, q) => q.plus - p.plus);
+  return inheritSlots(x!, y!, plusLevels);
+}
+
+/** Parent skills a triple child wouldn't already know at level 1, in parent order. */
+export function tripleInheritableSkills(content: ContentIndex, ms: readonly MonsterInstance[], childSpecies: string): string[] {
+  const sp = content.species.get(childSpecies);
+  const own = new Set(sp ? sp.learnset.filter((l) => l.level <= 1).map((l) => l.skill) : []);
+  return [...new Set(ms.flatMap((m) => m.skills))].filter((sk) => !own.has(sk));
+}
+
+/** Fuses three monsters by a triple recipe. Parents are consumed; their gear returns to the bag. */
+export function tripleFuse(
+  state: GameState,
+  content: ContentIndex,
+  uids: readonly string[],
+  now: number,
+  opts: { pickedSkills?: string[]; catalyst?: string | null } = {},
+): { state: GameState; child: MonsterInstance; recipe: string; firstTime: boolean } {
+  const problem = tripleFusionProblem(state, content, uids);
+  if (problem) throw new Error(problem);
+  const s = structuredClone(state);
+  const catalyst = opts.catalyst ?? null;
+  const catalystIssue = catalyst ? catalystProblem(s, content, catalyst) : null;
+  if (catalystIssue) throw new Error(catalystIssue);
+  const parents = uids.map((uid) => findMonster(s, uid));
+  const recipe = tripleRecipeFor(content, parents.map((m) => content.species.get(m.species)!))!;
+  const childSpecies = recipe.child;
+  const picking = skillInheritanceUnlocked(s);
+  if (opts.pickedSkills && !picking) throw new Error("Choosing inherited skills unlocks with the Bayou Bash.");
+  const inheritable = tripleInheritableSkills(content, parents, childSpecies);
+  const slots = tripleInheritSlots(parents, plusLevelsUnlocked(s));
+  if (opts.pickedSkills) {
+    if (new Set(opts.pickedSkills).size !== opts.pickedSkills.length) throw new Error("Pick each skill once.");
+    if (opts.pickedSkills.length > slots) throw new Error(`These three can pass down ${slots} skills.`);
+    if (opts.pickedSkills.some((sk) => !inheritable.includes(sk))) throw new Error("The child can only inherit its parents' skills.");
+  }
+
+  const rng = new Rng(s.rng);
+  const child = createMonster(s, content, childSpecies, 1, rng, now);
+  child.origin = "fused";
+  child.plus = tripleChildPlus(parents);
+  child.stars = tripleChildStars(parents);
+  child.potentials = Object.fromEntries(
+    STAT_KEYS.map((k) => {
+      const [hi, mid] = parents.map((p) => p.potentials[k]).sort((x, y) => y - x);
+      return [k, Math.min(31, Math.round((hi! * 2 + mid!) / 3) + rng.int(0, 3))];
+    }),
+  ) as Record<StatKey, number>;
+  if (picking) {
+    for (const sk of opts.pickedSkills ?? autoPickSkills(content, inheritable, slots)) if (!child.skills.includes(sk)) child.skills.push(sk);
+  } else {
+    const pool = inheritable.filter((sk) => !child.skills.includes(sk));
+    for (let i = 0; i < INHERITED_SKILLS && pool.length; i++) child.skills.push(pool.splice(rng.int(0, pool.length - 1), 1)[0]!);
+  }
+  if (traitGridUnlocked(s)) {
+    const traitPool = [...new Set(gridTraits(parents.flatMap((p) => p.traits)))].filter((t) => !child.traits.includes(t));
+    const room = grid4x4Unlocked(s) ? INHERITED_TRAITS_4X4 : INHERITED_TRAITS;
+    for (let i = 0; i < room && traitPool.length && child.traits.includes(null); i++) {
+      placeTrait(child.traits, traitPool.splice(rng.int(0, traitPool.length - 1), 1)[0]!);
+    }
+  }
+  if (catalyst) {
+    addItem(s, catalyst, -1);
+    child.mutation = rollMutation(content, catalyst, childSpecies, rng);
+  }
+  const firstTime = !s.recipesFound.includes(recipe.id);
+  if (firstTime) s.recipesFound.push(recipe.id);
+  for (const p of parents) stowGear(s, p);
+  const gone = new Set(parents.map((p) => p.uid));
+  s.roster = s.roster.filter((m) => !gone.has(m.uid));
+  s.roster.push(child);
+  if (!s.discovered.includes(childSpecies)) s.discovered.push(childSpecies);
+  s.rng = rng.state();
+  const sp = content.species.get(childSpecies)!;
+  questEvent(s, content, { type: "fuse", family: sp.family, rank: sp.rank });
+  addFeed(
+    s,
+    now,
+    `${parents.map((p) => displayName(content, p)).join(", ")} fused into ${displayName(content, child)} +${child.plus}!${child.mutation ? " It came out mutated!" : ""}${firstTime ? ` New triple recipe: ${recipe.name}!` : ""}`,
+  );
+  return { state: s, child, recipe: recipe.id, firstTime };
 }

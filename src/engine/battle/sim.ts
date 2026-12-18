@@ -21,6 +21,10 @@ export const WEATHER_BOOST = 1.2;
 export const WEATHER_DAMPEN = 0.8;
 /** Every stat multiplier for a monster on its home terrain. */
 export const TERRAIN_BONUS = 1.1;
+/** Turn-heal mythic gear: share of max HP healed at the end of each of the wearer's own turns. */
+export const MYTHIC_TURN_HEAL = 0.05;
+/** Reflect mythic gear: share of each hit's damage sent back at the attacker. */
+export const MYTHIC_REFLECT = 0.15;
 
 /** Used when a monster has no MP for any of its skills. */
 export const SCUFFLE: Skill = {
@@ -48,7 +52,7 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
   const species = content.species.get(m.species);
   if (!species) throw new Error(`Battle: unknown species ${m.species}`);
   const potentials = { hp: 15, mp: 15, atk: 15, def: 15, wis: 15, agi: 15, ...m.potentials } as Record<StatKey, number>;
-  const stats = computeStats(species, { level: m.level, plus: m.plus ?? 0, temperament: m.temperament ?? "steady", potentials, stars: m.stars });
+  const stats = computeStats(species, { level: m.level, plus: m.plus ?? 0, temperament: m.temperament ?? "steady", potentials, stars: m.stars, mutation: m.mutation });
   if (m.statMult !== undefined && m.statMult !== 1) {
     for (const k of Object.keys(stats) as StatKey[]) stats[k] = Math.max(k === "hp" ? 1 : 0, Math.round(stats[k] * m.statMult));
   }
@@ -89,6 +93,12 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
     if (!trait) throw new Error(`Battle: unknown trait ${tid}`);
     trait.effects.forEach(applyEffect);
   }
+  // A mutation's trait sits on top of the grid.
+  if (m.mutation) {
+    const trait = content.traits.get(m.mutation.trait);
+    if (!trait) throw new Error(`Battle: unknown trait ${m.mutation.trait}`);
+    trait.effects.forEach(applyEffect);
+  }
   // Gear passives use the same effect shapes as traits; then set bonuses and relics.
   gearEffects.forEach(applyEffect);
   m.extraEffects?.forEach(applyEffect);
@@ -107,6 +117,9 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
     if (!s) throw new Error(`Battle: unknown skill ${id}`);
     return s;
   });
+
+  const mythic = m.mythicGear ? content.items.get(m.mythicGear)?.gear?.mythic : undefined;
+  if (m.mythicGear && !mythic) throw new Error(`Battle: ${m.mythicGear} is not mythic gear`);
 
   const maxHp = stats.hp;
   const maxMp = stats.mp;
@@ -133,6 +146,8 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
     entered: false,
     weatherShield: m.weatherShield || undefined,
     onHomeTerrain: onHomeTerrain || undefined,
+    elements: m.mutation?.elements ?? species.elements,
+    mythic,
   };
 }
 
@@ -152,10 +167,9 @@ export function statOf(ctx: BattleContext, c: Combatant, stat: Exclude<keyof Sta
 
 export function elementMultiplier(ctx: BattleContext, attackElement: string, defender: Combatant): { mult: number; effect: "normal" | "strong" | "weak" | "none" } {
   const atk = ctx.content.elements.get(attackElement);
-  const species = ctx.content.species.get(defender.species)!;
   let mult = 1;
   if (atk) {
-    for (const de of species.elements) {
+    for (const de of defender.elements ?? ctx.content.species.get(defender.species)!.elements) {
       if (atk.noEffectOn.includes(de)) mult *= 0;
       else if (atk.strongAgainst.includes(de)) mult *= STRONG_MULT;
       else if (ctx.content.elements.get(de)?.strongAgainst.includes(attackElement)) mult *= RESISTED_MULT;
@@ -175,7 +189,8 @@ export function expectedDamage(ctx: BattleContext, attacker: Combatant, skill: S
   // Hitting several foes at once costs some power per target.
   // Fixed per action (targetCount), so knocking out one target doesn't power up the rest.
   const foes = targetCount ?? ctx.combatants.filter((c) => c.side !== attacker.side && c.active && c.hp > 0).length;
-  const spread = skill.target === "all-enemies" && foes > 1 ? 0.75 : 1;
+  // The no-spread mythic gear skips that cost.
+  const spread = skill.target === "all-enemies" && foes > 1 && attacker.mythic !== "no-spread" ? 0.75 : 1;
   return skill.power * (a / (a + d)) * levelFactor * spread * DAMAGE_SCALE * elementMultiplier(ctx, skill.element, defender).mult * weatherMultiplier(ctx, attacker, skill.element);
 }
 
@@ -202,11 +217,11 @@ function emit(ctx: BattleContext, e: BattleEvent) {
 }
 
 export function applyStatus(ctx: BattleContext, target: Combatant, statusId: string, selfApplied: boolean) {
-  if (target.immune.has(statusId)) {
+  const def = ctx.content.statuses.get(statusId)!;
+  if (target.immune.has(statusId) || (target.mythic === "status-immune" && !def.helpful)) {
     emit(ctx, { t: "status-blocked", target: target.key, status: statusId });
     return;
   }
-  const def = ctx.content.statuses.get(statusId)!;
   const existing = target.statuses.find((s) => s.id === statusId);
   if (existing) {
     existing.turnsLeft = def.durationTurns;
@@ -216,8 +231,15 @@ export function applyStatus(ctx: BattleContext, target: Combatant, statusId: str
 }
 
 function dealDamage(ctx: BattleContext, target: Combatant, amount: number, crit: boolean, effect: "normal" | "strong" | "weak" | "none") {
+  // Endure (mythic gear): the first lethal hit of the battle leaves it at 1 HP.
+  const endure = target.mythic === "endure" && !target.endured && amount > 0 && amount >= target.hp;
+  if (endure) {
+    amount = target.hp - 1;
+    target.endured = true;
+  }
   target.hp = Math.max(0, target.hp - amount);
   emit(ctx, { t: "damage", target: target.key, amount, hp: target.hp, crit, effect });
+  if (endure) emit(ctx, { t: "endure", target: target.key });
   if (target.hp === 0) {
     target.statuses = [];
     emit(ctx, { t: "faint", target: target.key });
@@ -257,6 +279,12 @@ function useSkill(ctx: BattleContext, actor: Combatant, skill: Skill, targets: C
       let amount = expectedDamage(ctx, actor, skill, target, targets.length) * variance * (crit ? CRIT_MULT : 1);
       amount = effect === "none" ? 0 : Math.max(1, Math.round(amount));
       dealDamage(ctx, target, amount, crit, effect);
+      // Reflect (mythic gear): a share of the hit goes back at the attacker.
+      if (target.mythic === "reflect" && amount > 0 && target !== actor && actor.hp > 0) {
+        dealDamage(ctx, actor, Math.max(1, Math.round(amount * MYTHIC_REFLECT)), false, "normal");
+        // A fainted attacker's skill stops here: no more targets, no status from this hit.
+        if (actor.hp <= 0) break;
+      }
     } else if (skill.kind === "heal") {
       const amount = Math.min(target.maxHp - target.hp, Math.round(healAmount(ctx, actor, skill, target)));
       target.hp += amount;
@@ -314,6 +342,14 @@ export function tickStatuses(ctx: BattleContext, c: Combatant) {
   }
   for (const s of c.statuses) if (s.turnsLeft <= 0) emit(ctx, { t: "status-end", target: c.key, status: s.id });
   c.statuses = c.statuses.filter((s) => s.turnsLeft > 0);
+}
+
+/** Turn heal (mythic gear): MYTHIC_TURN_HEAL of max HP at the end of each of the wearer's own turns. */
+function turnHeal(ctx: BattleContext, c: Combatant) {
+  if (c.mythic !== "turn-heal" || c.hp <= 0 || c.hp >= c.maxHp) return;
+  const amount = Math.min(c.maxHp - c.hp, Math.max(1, Math.round(c.maxHp * MYTHIC_TURN_HEAL)));
+  c.hp += amount;
+  emit(ctx, { t: "regen", target: c.key, amount, hp: c.hp });
 }
 
 function endOfRound(ctx: BattleContext) {
@@ -396,10 +432,12 @@ export function runBattle(content: ContentIndex, input: BattleInput): BattleResu
     round++;
     emit(ctx, { t: "round", round });
 
+    // First strike (mythic gear): in round 1 its wearers act before everyone else.
+    const first = (c: Combatant) => (round === 1 && c.mythic === "first-strike" ? 1 : 0);
     const order = ctx.combatants
       .filter((c) => c.active && c.hp > 0)
       .map((c) => ({ c, speed: statOf(ctx, c, "agi") * (0.9 + ctx.rng.next() * 0.2) }))
-      .sort((x, y) => y.speed - x.speed || x.c.key.localeCompare(y.c.key))
+      .sort((x, y) => first(y.c) - first(x.c) || y.speed - x.speed || x.c.key.localeCompare(y.c.key))
       .map((x) => x.c);
 
     for (const actor of order) {
@@ -411,11 +449,13 @@ export function runBattle(content: ContentIndex, input: BattleInput): BattleResu
       if (skipped) {
         emit(ctx, { t: "skip", actor: actor.key, status: skipped.id });
         tickStatuses(ctx, actor);
+        turnHeal(ctx, actor);
         continue;
       }
       const { skill, target } = chooseAction(ctx, actor);
       useSkill(ctx, actor, skill, resolveTargets(ctx, actor, skill, target));
       if (actor.hp > 0) tickStatuses(ctx, actor);
+      turnHeal(ctx, actor);
       // Replace fallen monsters immediately so the next actor has targets.
       fillActiveSlots(ctx, 0, activeSlots);
       fillActiveSlots(ctx, 1, activeSlots);

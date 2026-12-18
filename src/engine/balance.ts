@@ -116,6 +116,46 @@ export function runBalance(content: ContentIndex, opts: BalanceOptions = {}): Ba
   return { level, battles, avgRounds: totalRounds / battles, sideBias: decided ? side0 / decided : 0.5, byRank, outliers };
 }
 
+export interface VersusReport {
+  level: number;
+  battles: number;
+  /** Share of battles the first rank's teams won (draws count as half). */
+  winRate: number;
+  /** Each first-rank species' record in those battles. */
+  bySpecies: SpeciesRecord[];
+}
+
+/**
+ * Cross-rank check: random 3v3 teams of rank `a` fight random teams of rank `b` (sides alternate).
+ * Used to keep rank X mythics clearly ahead of the rank S legendaries without one mythic carrying
+ * the result. Plain monsters only: no mutations, gear, stars or plus.
+ */
+export function runRankVersus(content: ContentIndex, opts: { level?: number; a: Rank; b: Rank; games?: number; tactic?: Tactic }): VersusReport {
+  const level = opts.level ?? 99;
+  const games = opts.games ?? 400;
+  const tactic = opts.tactic ?? "balanced";
+  const ids = (rank: Rank) => content.bundle.species.filter((s) => s.rank === rank).map((s) => s.id);
+  const as = ids(opts.a);
+  const bs = ids(opts.b);
+  const rec = new Map(as.map((id) => [id, { species: id, rank: opts.a, wins: 0, losses: 0, draws: 0, winRate: 0 }]));
+  const rng = Rng.fromSeed(`versus-${opts.a}-${opts.b}-${level}`);
+  let score = 0;
+  for (let g = 0; g < games; g++) {
+    const ta = sample(rng, as, Math.min(3, as.length));
+    const tb = sample(rng, bs, Math.min(3, bs.length));
+    const aFirst = g % 2 === 0;
+    const teamA = { name: "A", tactic, members: ta.map((species) => ({ species, level })) };
+    const teamB = { name: "B", tactic, members: tb.map((species) => ({ species, level })) };
+    const r = runBattle(content, { seed: `versus-${g}`, log: false, teams: aFirst ? [teamA, teamB] : [teamB, teamA] });
+    const aSide = aFirst ? 0 : 1;
+    const outcome = r.winner === "draw" ? "draws" : r.winner === aSide ? "wins" : "losses";
+    score += outcome === "wins" ? 1 : outcome === "draws" ? 0.5 : 0;
+    for (const id of ta) rec.get(id)![outcome]++;
+  }
+  const bySpecies = [...rec.values()].map((r) => ({ ...r, winRate: (r.wins + r.draws / 2) / Math.max(1, r.wins + r.losses + r.draws) })).sort((x, y) => y.winRate - x.winRate);
+  return { level, battles: games, winRate: score / games, bySpecies };
+}
+
 function sample(rng: Rng, ids: string[], n: number): string[] {
   const pool = [...ids];
   const out: string[] = [];

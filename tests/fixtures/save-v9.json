@@ -1,0 +1,6338 @@
+{
+ "version": 9,
+ "createdAt": 1799679600000,
+ "lastSeenAt": 1800039000000,
+ "rng": [
+  1395845627,
+  -211890950,
+  -1809192249,
+  -1682713042
+ ],
+ "nextUid": 105,
+ "gold": 5097,
+ "unlocks": [
+  "area-corner-store",
+  "scout-party-2",
+  "fusion-same-family",
+  "gear-slot-1",
+  "area-fairgrounds",
+  "family-hometown",
+  "raising-care",
+  "eggs",
+  "ranch-buildings",
+  "league-3",
+  "fusion-cross-family",
+  "area-rest-stop",
+  "trait-grid",
+  "area-rotation",
+  "league-4",
+  "skill-inheritance",
+  "area-porch-pier",
+  "gear-crafting",
+  "side-quests",
+  "league-5",
+  "plus-levels",
+  "area-old-mine",
+  "gear-enhancement",
+  "expeditions",
+  "league-6",
+  "special-recipes",
+  "expeditions-far",
+  "area-subway",
+  "field-guide-resummon",
+  "area-rooftops",
+  "gear-slot-2",
+  "league-7",
+  "weather-affinities",
+  "gear-sets",
+  "area-storm-cellar",
+  "trait-grid-4x4",
+  "relics",
+  "league-8",
+  "star-ranks",
+  "area-video-store",
+  "legendary-dens",
+  "seasons",
+  "league-9"
+ ],
+ "clearedTourneys": [
+  "backyard-brawl-1",
+  "backyard-brawl-2",
+  "county-fair-1",
+  "county-fair-2",
+  "county-fair-3",
+  "route-66-1",
+  "route-66-2",
+  "route-66-3",
+  "bayou-bash-1",
+  "bayou-bash-2",
+  "bayou-bash-3",
+  "gold-rush-1",
+  "gold-rush-2",
+  "gold-rush-3",
+  "big-apple-1",
+  "big-apple-2",
+  "big-apple-3",
+  "tornado-alley-1",
+  "tornado-alley-2",
+  "tornado-alley-3",
+  "hollywood-1",
+  "hollywood-2",
+  "hollywood-3"
+ ],
+ "roster": [
+  {
+   "uid": "m1",
+   "species": "fizzlet",
+   "level": 9,
+   "xp": 18,
+   "plus": 0,
+   "stars": 0,
+   "origin": "starter",
+   "potentials": {
+    "hp": 0,
+    "mp": 18,
+    "atk": 22,
+    "def": 6,
+    "wis": 26,
+    "agi": 6
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "bottle-rocket",
+    "sugar-rush"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": true,
+   "bornAt": 1799679600000,
+   "battlesWon": 103,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m4",
+   "species": "wishpuff",
+   "level": 3,
+   "xp": 28,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 25,
+    "mp": 9,
+    "atk": 15,
+    "def": 1,
+    "wis": 16,
+    "agi": 27
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "wind-chime"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799681580000,
+   "battlesWon": 17,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m5",
+   "species": "snapper",
+   "level": 8,
+   "xp": 209,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 21,
+    "mp": 3,
+    "atk": 9,
+    "def": 5,
+    "wis": 14,
+    "agi": 20
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "snap-back"
+   ],
+   "traits": [
+    "stretchy",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799681700000,
+   "battlesWon": 57,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m7",
+   "species": "crumbsy",
+   "level": 4,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 13,
+    "mp": 17,
+    "atk": 1,
+    "def": 5,
+    "wis": 21,
+    "agi": 0
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "sprinkle"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799682660000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m9",
+   "species": "fizzlet",
+   "level": 3,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 5,
+    "mp": 15,
+    "atk": 6,
+    "def": 10,
+    "wis": 24,
+    "agi": 1
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799683080000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m10",
+   "species": "wishpuff",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 18,
+    "mp": 20,
+    "atk": 10,
+    "def": 31,
+    "wis": 3,
+    "agi": 5
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799683740000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m11",
+   "species": "cheese-cloud",
+   "level": 17,
+   "xp": 612,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 26,
+    "mp": 24,
+    "atk": 3,
+    "def": 9,
+    "wis": 4,
+    "agi": 1
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 68,
+    "mood": 0,
+    "discipline": 88,
+    "fitness": 11
+   },
+   "skills": [
+    "tackle",
+    "cheese-dust",
+    "trash-swipe",
+    "garbage-day",
+    "wind-chime",
+    "leaf-blower"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799685420000,
+   "battlesWon": 450,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799697000000,
+    "train": 1799697000000
+   }
+  },
+  {
+   "uid": "m12",
+   "species": "fizzlet",
+   "level": 5,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 13,
+    "mp": 20,
+    "atk": 2,
+    "def": 3,
+    "wis": 9,
+    "agi": 26
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "bottle-rocket"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799685540000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m13",
+   "species": "cream-sodapup",
+   "level": 18,
+   "xp": 470,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 0,
+    "mp": 10,
+    "atk": 13,
+    "def": 15,
+    "wis": 22,
+    "agi": 18
+   },
+   "temperament": "hardy",
+   "care": {
+    "food": 41,
+    "mood": 0,
+    "discipline": 79,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "fizz-burst",
+    "think-cap",
+    "soda-geyser"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799685600000,
+   "battlesWon": 460,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m14",
+   "species": "fizzlet",
+   "level": 10,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 22,
+    "mp": 24,
+    "atk": 12,
+    "def": 24,
+    "wis": 4,
+    "agi": 29
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "bottle-rocket",
+    "sugar-rush"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799685720000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m15",
+   "species": "fizzlet",
+   "level": 4,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 17,
+    "mp": 19,
+    "atk": 6,
+    "def": 7,
+    "wis": 7,
+    "agi": 7
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "bottle-rocket"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799685720000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m16",
+   "species": "capsule",
+   "level": 5,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 3,
+    "mp": 13,
+    "atk": 3,
+    "def": 0,
+    "wis": 18,
+    "agi": 11
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "snap-back"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799685720000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m17",
+   "species": "ribbonette",
+   "level": 10,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 21,
+    "mp": 17,
+    "atk": 21,
+    "def": 11,
+    "wis": 26,
+    "agi": 27
+   },
+   "temperament": "hardy",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "think-cap",
+    "wish-breeze",
+    "night-light"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799686320000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m18",
+   "species": "crumbsy",
+   "level": 6,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 13,
+    "mp": 22,
+    "atk": 14,
+    "def": 6,
+    "wis": 29,
+    "agi": 8
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "sprinkle"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799686740000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m19",
+   "species": "crumbsy",
+   "level": 6,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 15,
+    "mp": 14,
+    "atk": 31,
+    "def": 25,
+    "wis": 10,
+    "agi": 3
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "sprinkle"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799687160000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m20",
+   "species": "pretzel-knot",
+   "level": 5,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 2,
+    "mp": 28,
+    "atk": 27,
+    "def": 3,
+    "wis": 7,
+    "agi": 30
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799687280000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m21",
+   "species": "crumbsy",
+   "level": 6,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 15,
+    "mp": 16,
+    "atk": 18,
+    "def": 9,
+    "wis": 17,
+    "agi": 11
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "sprinkle"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799687580000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m22",
+   "species": "crumbsy",
+   "level": 3,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 31,
+    "mp": 24,
+    "atk": 27,
+    "def": 25,
+    "wis": 18,
+    "agi": 30
+   },
+   "temperament": "hardy",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799689560000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m23",
+   "species": "puffball",
+   "level": 6,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 19,
+    "mp": 8,
+    "atk": 1,
+    "def": 5,
+    "wis": 5,
+    "agi": 26
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "cheese-dust"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799689560000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m24",
+   "species": "puffball",
+   "level": 6,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 27,
+    "mp": 0,
+    "atk": 22,
+    "def": 24,
+    "wis": 14,
+    "agi": 15
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 63,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "cheese-dust"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799689980000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m25",
+   "species": "fizzlet",
+   "level": 10,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 22,
+    "mp": 17,
+    "atk": 23,
+    "def": 4,
+    "wis": 23,
+    "agi": 17
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 67,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "bottle-rocket",
+    "sugar-rush"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799690580000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m26",
+   "species": "capsule",
+   "level": 5,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 16,
+    "mp": 3,
+    "atk": 28,
+    "def": 19,
+    "wis": 5,
+    "agi": 11
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 67,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "snap-back"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799691480000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m27",
+   "species": "batt-ree",
+   "level": 6,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 24,
+    "mp": 5,
+    "atk": 28,
+    "def": 10,
+    "wis": 22,
+    "agi": 19
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 67,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "static-slap",
+    "recharge"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799691720000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m28",
+   "species": "cream-sodapup",
+   "level": 12,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 8,
+    "mp": 26,
+    "atk": 25,
+    "def": 22,
+    "wis": 31,
+    "agi": 3
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 67,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "fizz-burst",
+    "think-cap"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799692920000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m29",
+   "species": "crumbsy",
+   "level": 4,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 5,
+    "mp": 7,
+    "atk": 18,
+    "def": 21,
+    "wis": 18,
+    "agi": 13
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 67,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "sprinkle"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799693280000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m30",
+   "species": "batt-ree",
+   "level": 7,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 4,
+    "mp": 14,
+    "atk": 23,
+    "def": 28,
+    "wis": 15,
+    "agi": 30
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 67,
+    "mood": 0,
+    "discipline": 80,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "static-slap",
+    "recharge"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799693340000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m31",
+   "species": "corndoggle",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 19,
+    "mp": 19,
+    "atk": 19,
+    "def": 15,
+    "wis": 17,
+    "agi": 10
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 81,
+    "mood": 4,
+    "discipline": 78,
+    "fitness": 4
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799700000000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m32",
+   "species": "freshling",
+   "level": 18,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 2,
+    "mp": 16,
+    "atk": 13,
+    "def": 26,
+    "wis": 29,
+    "agi": 6
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 61,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "grass-clipping",
+    "wind-chime",
+    "pine-mist"
+   ],
+   "traits": [
+    "pine-fresh",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799712180000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m33",
+   "species": "freshling",
+   "level": 48,
+   "xp": 3298,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 16,
+    "mp": 23,
+    "atk": 20,
+    "def": 14,
+    "wis": 8,
+    "agi": 31
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 53,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 7
+   },
+   "skills": [
+    "tackle",
+    "grass-clipping",
+    "wind-chime",
+    "pine-mist"
+   ],
+   "traits": [
+    "pine-fresh",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799712240000,
+   "battlesWon": 299,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m34",
+   "species": "ribbonette",
+   "level": 10,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 27,
+    "mp": 7,
+    "atk": 7,
+    "def": 19,
+    "wis": 30,
+    "agi": 15
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 61,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "think-cap",
+    "wish-breeze",
+    "night-light"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799712240000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m35",
+   "species": "ribbonette",
+   "level": 12,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 29,
+    "mp": 14,
+    "atk": 31,
+    "def": 3,
+    "wis": 18,
+    "agi": 27
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 61,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "think-cap",
+    "wish-breeze",
+    "night-light"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799712600000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m36",
+   "species": "capstack",
+   "level": 12,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 14,
+    "mp": 31,
+    "atk": 22,
+    "def": 11,
+    "wis": 21,
+    "agi": 8
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 61,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "snap-back",
+    "bottle-rocket",
+    "duct-tape-wrap"
+   ],
+   "traits": [
+    "stretchy",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799712900000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m38",
+   "species": "ribbonette",
+   "level": 12,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 22,
+    "mp": 13,
+    "atk": 26,
+    "def": 19,
+    "wis": 2,
+    "agi": 25
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 61,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "think-cap",
+    "wish-breeze",
+    "night-light"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799713380000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m39",
+   "species": "puffball",
+   "level": 10,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 18,
+    "mp": 26,
+    "atk": 31,
+    "def": 25,
+    "wis": 30,
+    "agi": 14
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 61,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "cheese-dust",
+    "trash-swipe"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799713380000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m40",
+   "species": "pretzel-knot",
+   "level": 12,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 12,
+    "mp": 11,
+    "atk": 21,
+    "def": 19,
+    "wis": 11,
+    "agi": 29
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 61,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "crunch",
+    "think-cap"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799713440000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m43",
+   "species": "ribbonette",
+   "level": 11,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 1,
+    "mp": 8,
+    "atk": 19,
+    "def": 11,
+    "wis": 1,
+    "agi": 31
+   },
+   "temperament": "hardy",
+   "care": {
+    "food": 61,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "think-cap",
+    "wish-breeze",
+    "night-light"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799714280000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m44",
+   "species": "ribbonette",
+   "level": 11,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 0,
+    "mp": 10,
+    "atk": 28,
+    "def": 26,
+    "wis": 11,
+    "agi": 5
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 61,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "think-cap",
+    "wish-breeze",
+    "night-light"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799714340000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m46",
+   "species": "capsule",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 15,
+    "mp": 19,
+    "atk": 16,
+    "def": 21,
+    "wis": 13,
+    "agi": 24
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 81,
+    "mood": 4,
+    "discipline": 78,
+    "fitness": 4
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799715300000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m47",
+   "species": "flat-fizzlet",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 11,
+    "mp": 25,
+    "atk": 11,
+    "def": 26,
+    "wis": 20,
+    "agi": 15
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 81,
+    "mood": 4,
+    "discipline": 78,
+    "fitness": 4
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "unflappable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799715300000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m49",
+   "species": "pretzel-knot",
+   "level": 13,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 30,
+    "mp": 3,
+    "atk": 23,
+    "def": 1,
+    "wis": 28,
+    "agi": 0
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 65,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "crunch",
+    "think-cap"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799715900000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m50",
+   "species": "capstack",
+   "level": 11,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 3,
+    "mp": 21,
+    "atk": 25,
+    "def": 17,
+    "wis": 7,
+    "agi": 21
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 65,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "snap-back",
+    "bottle-rocket",
+    "duct-tape-wrap"
+   ],
+   "traits": [
+    "stretchy",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799717100000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m52",
+   "species": "batt-ree",
+   "level": 4,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 18,
+    "mp": 15,
+    "atk": 21,
+    "def": 25,
+    "wis": 29,
+    "agi": 1
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 69,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 1
+   },
+   "skills": [
+    "tackle",
+    "static-slap",
+    "recharge"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799720160000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m53",
+   "species": "ribbonette",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 11,
+    "mp": 10,
+    "atk": 8,
+    "def": 18,
+    "wis": 8,
+    "agi": 14
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 40,
+    "mood": 0,
+    "discipline": 74,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799721000000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m54",
+   "species": "corndoggle",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 12,
+    "mp": 29,
+    "atk": 13,
+    "def": 20,
+    "wis": 16,
+    "agi": 31
+   },
+   "temperament": "hardy",
+   "care": {
+    "food": 40,
+    "mood": 0,
+    "discipline": 74,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799721000000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m55",
+   "species": "squealbert",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 29,
+    "mp": 14,
+    "atk": 17,
+    "def": 26,
+    "wis": 27,
+    "agi": 17
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 40,
+    "mood": 0,
+    "discipline": 74,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "mud-wallow"
+   ],
+   "traits": [
+    "blue-ribbon",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799721600000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m58",
+   "species": "puffball",
+   "level": 9,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 10,
+    "mp": 30,
+    "atk": 4,
+    "def": 0,
+    "wis": 22,
+    "agi": 9
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 73,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 2
+   },
+   "skills": [
+    "tackle",
+    "cheese-dust",
+    "trash-swipe"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799725500000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m59",
+   "species": "pretzel-knot",
+   "level": 11,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 19,
+    "mp": 13,
+    "atk": 31,
+    "def": 17,
+    "wis": 18,
+    "agi": 19
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 73,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 2
+   },
+   "skills": [
+    "tackle",
+    "crunch",
+    "think-cap"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799725740000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m60",
+   "species": "ribbonette",
+   "level": 11,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 23,
+    "mp": 14,
+    "atk": 10,
+    "def": 21,
+    "wis": 4,
+    "agi": 18
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 73,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 2
+   },
+   "skills": [
+    "tackle",
+    "think-cap",
+    "wish-breeze",
+    "night-light"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799725740000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m61",
+   "species": "ice-pip",
+   "level": 19,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 20,
+    "mp": 9,
+    "atk": 29,
+    "def": 4,
+    "wis": 13,
+    "agi": 24
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 73,
+    "mood": 0,
+    "discipline": 78,
+    "fitness": 2
+   },
+   "skills": [
+    "tackle",
+    "slushie-blast",
+    "think-cap",
+    "ice-dump"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799725860000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m63",
+   "species": "foldzilla",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "stars": 1,
+   "origin": "fused",
+   "potentials": {
+    "hp": 27,
+    "mp": 23,
+    "atk": 13,
+    "def": 17,
+    "wis": 30,
+    "agi": 16
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 44,
+    "mood": 78,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "wind-chime",
+    "leaf-blower",
+    "tailwind",
+    "grass-clipping",
+    "snap-back",
+    "think-cap",
+    "sandblast"
+   ],
+   "traits": [
+    "souvenir-hoarder",
+    "cruise-control",
+    "night-owl",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g68",
+     "item": "hard-hat-gear",
+     "level": 8,
+     "charms": [
+      "railroad-spike",
+      "fools-gold-charm"
+     ]
+    },
+    {
+     "id": "g92",
+     "item": "messenger-bag",
+     "level": 7,
+     "charms": [
+      "railroad-spike",
+      "railroad-spike"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799748600000,
+   "battlesWon": 5867,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799990400000,
+    "train": 1799990400000
+   }
+  },
+  {
+   "uid": "m64",
+   "species": "squealbert",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 9,
+    "mp": 12,
+    "atk": 15,
+    "def": 8,
+    "wis": 21,
+    "agi": 23
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 68,
+    "mood": 0,
+    "discipline": 74,
+    "fitness": 1
+   },
+   "skills": [
+    "tackle",
+    "mud-wallow"
+   ],
+   "traits": [
+    "blue-ribbon",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799729400000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m65",
+   "species": "plateling",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 25,
+    "mp": 8,
+    "atk": 23,
+    "def": 20,
+    "wis": 22,
+    "agi": 28
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 76,
+    "mood": 2,
+    "discipline": 74,
+    "fitness": 3
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "cruise-control",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799731200000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m66",
+   "species": "plateling",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 14,
+    "mp": 17,
+    "atk": 20,
+    "def": 17,
+    "wis": 8,
+    "agi": 8
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 76,
+    "mood": 2,
+    "discipline": 74,
+    "fitness": 3
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "cruise-control",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799731200000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m67",
+   "species": "squealbert",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 21,
+    "mp": 27,
+    "atk": 27,
+    "def": 17,
+    "wis": 23,
+    "agi": 20
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 76,
+    "mood": 2,
+    "discipline": 74,
+    "fitness": 3
+   },
+   "skills": [
+    "tackle",
+    "mud-wallow"
+   ],
+   "traits": [
+    "blue-ribbon",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799754600000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m68",
+   "species": "ribbonette",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 25,
+    "mp": 12,
+    "atk": 10,
+    "def": 23,
+    "wis": 29,
+    "agi": 8
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 76,
+    "mood": 2,
+    "discipline": 74,
+    "fitness": 3
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799757000000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m69",
+   "species": "freshling",
+   "level": 20,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 14,
+    "mp": 25,
+    "atk": 7,
+    "def": 2,
+    "wis": 4,
+    "agi": 14
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 56,
+    "mood": 0,
+    "discipline": 74,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "grass-clipping",
+    "wind-chime",
+    "pine-mist"
+   ],
+   "traits": [
+    "pine-fresh",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799757900000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m71",
+   "species": "lanternwick",
+   "level": 42,
+   "xp": 2269,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 18,
+    "mp": 18,
+    "atk": 30,
+    "def": 23,
+    "wis": 4,
+    "agi": 2
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 56,
+    "mood": 0,
+    "discipline": 74,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "night-light",
+    "think-cap",
+    "bog-belch",
+    "ghost-story",
+    "lucky-break"
+   ],
+   "traits": [
+    "campfire-teller",
+    "bog-dweller",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799758380000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m72",
+   "species": "vanity-plate",
+   "level": 77,
+   "xp": 3790,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 7,
+    "mp": 19,
+    "atk": 14,
+    "def": 10,
+    "wis": 27,
+    "agi": 31
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 34,
+    "mood": 0,
+    "discipline": 74,
+    "fitness": 18
+   },
+   "skills": [
+    "tackle",
+    "snap-back",
+    "bottle-rocket",
+    "exact-change",
+    "ring-toss",
+    "high-beams",
+    "duct-tape-wrap"
+   ],
+   "traits": [
+    "cruise-control",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799758440000,
+   "battlesWon": 672,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m76",
+   "species": "squealbert",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 31,
+    "mp": 27,
+    "atk": 31,
+    "def": 14,
+    "wis": 16,
+    "agi": 30
+   },
+   "temperament": "hardy",
+   "care": {
+    "food": 35,
+    "mood": 0,
+    "discipline": 70,
+    "fitness": 0
+   },
+   "skills": [
+    "tackle",
+    "mud-wallow"
+   ],
+   "traits": [
+    "blue-ribbon",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799763600000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m77",
+   "species": "gourdgantua",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 17,
+    "mp": 17,
+    "atk": 17,
+    "def": 22,
+    "wis": 23,
+    "agi": 27
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 59,
+    "mood": 0,
+    "discipline": 70,
+    "fitness": 1
+   },
+   "skills": [
+    "grass-clipping",
+    "mud-wallow",
+    "crunch"
+   ],
+   "traits": [
+    "blue-ribbon",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799763600000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m78",
+   "species": "ribbonette",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 21,
+    "mp": 30,
+    "atk": 15,
+    "def": 23,
+    "wis": 25,
+    "agi": 31
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 59,
+    "mood": 0,
+    "discipline": 70,
+    "fitness": 1
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799763600000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m79",
+   "species": "tumblewisp",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 17,
+    "mp": 21,
+    "atk": 24,
+    "def": 24,
+    "wis": 23,
+    "agi": 18
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 59,
+    "mood": 0,
+    "discipline": 70,
+    "fitness": 1
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "dust-coat",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799767200000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m80",
+   "species": "tumblewisp",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 14,
+    "mp": 17,
+    "atk": 16,
+    "def": 20,
+    "wis": 14,
+    "agi": 24
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 59,
+    "mood": 0,
+    "discipline": 70,
+    "fitness": 1
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "dust-coat",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799776200000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m84",
+   "species": "bellowfrog",
+   "level": 50,
+   "xp": 880,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 30,
+    "mp": 25,
+    "atk": 25,
+    "def": 6,
+    "wis": 11,
+    "agi": 23
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 37,
+    "mood": 0,
+    "discipline": 70,
+    "fitness": 3
+   },
+   "skills": [
+    "tackle",
+    "puddle-stomp",
+    "sprinkle",
+    "bog-belch"
+   ],
+   "traits": [
+    "mossy",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799788980000,
+   "battlesWon": 11,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m85",
+   "species": "crawdaddle",
+   "level": 45,
+   "xp": 2273,
+   "plus": 0,
+   "stars": 0,
+   "origin": "tamed",
+   "potentials": {
+    "hp": 15,
+    "mp": 30,
+    "atk": 1,
+    "def": 20,
+    "wis": 11,
+    "agi": 28
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 39,
+    "mood": 0,
+    "discipline": 70,
+    "fitness": 1
+   },
+   "skills": [
+    "tackle",
+    "snap-back",
+    "puddle-stomp",
+    "duct-tape-wrap"
+   ],
+   "traits": [
+    "cold-blooded",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799789460000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m88",
+   "species": "tumblewisp",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 28,
+    "mp": 19,
+    "atk": 19,
+    "def": 27,
+    "wis": 25,
+    "agi": 12
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 75,
+    "mood": 0,
+    "discipline": 70,
+    "fitness": 5
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "dust-coat",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799797800000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m89",
+   "species": "fishtale",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "stars": 2,
+   "origin": "fused",
+   "potentials": {
+    "hp": 27,
+    "mp": 19,
+    "atk": 20,
+    "def": 16,
+    "wis": 27,
+    "agi": 22
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 43,
+    "mood": 90,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "slushie-blast",
+    "porch-scare",
+    "ghost-story",
+    "ice-dump",
+    "lucky-break",
+    "tall-tale",
+    "kiddie-wave"
+   ],
+   "traits": [
+    "campfire-teller",
+    "bog-dweller",
+    "night-owl",
+    null,
+    "mossy",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g81",
+     "item": "hard-hat-gear",
+     "level": 8,
+     "charms": [
+      "railroad-spike",
+      "railroad-spike"
+     ]
+    },
+    {
+     "id": "g93",
+     "item": "messenger-bag",
+     "level": 7,
+     "charms": [
+      "railroad-spike",
+      "railroad-spike"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799820600000,
+   "battlesWon": 4568,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800019800000,
+    "train": 1800019800000
+   }
+  },
+  {
+   "uid": "m90",
+   "species": "tumblewisp",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 19,
+    "mp": 16,
+    "atk": 30,
+    "def": 8,
+    "wis": 19,
+    "agi": 28
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 42,
+    "mood": 0,
+    "discipline": 66,
+    "fitness": 6
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "dust-coat",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799797800000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m92",
+   "species": "tumblewisp",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 31,
+    "mp": 27,
+    "atk": 29,
+    "def": 23,
+    "wis": 22,
+    "agi": 13
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 66,
+    "mood": 0,
+    "discipline": 66,
+    "fitness": 12
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "dust-coat",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799814000000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m94",
+   "species": "dust-devilkin",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 11,
+    "mp": 17,
+    "atk": 22,
+    "def": 13,
+    "wis": 18,
+    "agi": 19
+   },
+   "temperament": "hardy",
+   "care": {
+    "food": 49,
+    "mood": 0,
+    "discipline": 62,
+    "fitness": 17
+   },
+   "skills": [
+    "wind-chime",
+    "powdered-sugar"
+   ],
+   "traits": [
+    "dust-coat",
+    "static-charged",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799846400000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m95",
+   "species": "roadside-rex",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "stars": 2,
+   "origin": "fused",
+   "potentials": {
+    "hp": 21,
+    "mp": 25,
+    "atk": 16,
+    "def": 7,
+    "wis": 25,
+    "agi": 23
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 55,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "crunch",
+    "sizzle-slam",
+    "rumble-strip",
+    "big-stomp",
+    "sandblast",
+    "tailwind",
+    "cheddar-charge"
+   ],
+   "traits": [
+    "sun-baked",
+    "cruise-control",
+    "souvenir-hoarder",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g120",
+     "item": "barn-coat",
+     "level": 6,
+     "charms": [
+      "fools-gold-charm",
+      "fools-gold-charm"
+     ]
+    },
+    {
+     "id": "g98",
+     "item": "messenger-bag",
+     "level": 8,
+     "charms": [
+      "fools-gold-charm",
+      "subway-token"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799910600000,
+   "battlesWon": 2568,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800039600000,
+    "train": 1800039600000
+   }
+  },
+  {
+   "uid": "m96",
+   "species": "tumblewisp",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 12,
+    "mp": 25,
+    "atk": 20,
+    "def": 15,
+    "wis": 8,
+    "agi": 15
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 36,
+    "mood": 8,
+    "discipline": 58,
+    "fitness": 23
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "dust-coat",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799882400000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m97",
+   "species": "thunderhead",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "stars": 2,
+   "origin": "fused",
+   "potentials": {
+    "hp": 23,
+    "mp": 20,
+    "atk": 29,
+    "def": 17,
+    "wis": 5,
+    "agi": 25
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 55,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "static-slap",
+    "spill",
+    "power-surge",
+    "neon-buzz",
+    "kiddie-wave",
+    "flash-flood",
+    "duct-tape-wrap"
+   ],
+   "traits": [
+    "static-charged",
+    "rust-proof",
+    "dust-coat",
+    null,
+    "bog-dweller",
+    "sun-baked",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g80",
+     "item": "hard-hat-gear",
+     "level": 8,
+     "charms": [
+      "railroad-spike",
+      "fools-gold-charm"
+     ]
+    },
+    {
+     "id": "g118",
+     "item": "barn-coat",
+     "level": 6,
+     "charms": [
+      "railroad-spike",
+      "railroad-spike"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799935800000,
+   "battlesWon": 1956,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800039600000,
+    "train": 1800039600000
+   }
+  },
+  {
+   "uid": "m98",
+   "species": "tumblewisp",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 28,
+    "mp": 18,
+    "atk": 23,
+    "def": 14,
+    "wis": 16,
+    "agi": 29
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 64,
+    "mood": 22,
+    "discipline": 58,
+    "fitness": 30
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "dust-coat",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799907600000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m99",
+   "species": "thunderhead",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "stars": 2,
+   "origin": "fused",
+   "potentials": {
+    "hp": 27,
+    "mp": 21,
+    "atk": 22,
+    "def": 19,
+    "wis": 22,
+    "agi": 24
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 87,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "static-slap",
+    "spill",
+    "power-surge",
+    "neon-buzz",
+    "kiddie-wave",
+    "flash-flood",
+    "pine-mist"
+   ],
+   "traits": [
+    "static-charged",
+    "rust-proof",
+    "dust-coat",
+    "pine-fresh",
+    null,
+    null,
+    null,
+    "full-tank",
+    null,
+    null,
+    null,
+    "sun-baked",
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g97",
+     "item": "messenger-bag",
+     "level": 8,
+     "charms": [
+      "railroad-spike",
+      "fools-gold-charm"
+     ]
+    },
+    {
+     "id": "g116",
+     "item": "barn-coat",
+     "level": 6,
+     "charms": [
+      "subway-token",
+      "subway-token"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799968200000,
+   "battlesWon": 1464,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800039600000,
+    "train": 1800039600000
+   }
+  },
+  {
+   "uid": "m100",
+   "species": "tumblewisp",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 28,
+    "mp": 15,
+    "atk": 10,
+    "def": 17,
+    "wis": 12,
+    "agi": 20
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 47,
+    "mood": 36,
+    "discipline": 54,
+    "fitness": 35
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "dust-coat",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799940000000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m101",
+   "species": "thunderhead",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "stars": 2,
+   "origin": "fused",
+   "potentials": {
+    "hp": 25,
+    "mp": 17,
+    "atk": 12,
+    "def": 20,
+    "wis": 15,
+    "agi": 16
+   },
+   "temperament": "hardy",
+   "care": {
+    "food": 44,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "static-slap",
+    "spill",
+    "power-surge",
+    "neon-buzz",
+    "kiddie-wave",
+    "crunch",
+    "recharge",
+    "flash-flood"
+   ],
+   "traits": [
+    "static-charged",
+    "rust-proof",
+    "sun-baked",
+    "dust-coat",
+    "bog-dweller",
+    "campfire-teller",
+    "mossy",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g94",
+     "item": "messenger-bag",
+     "level": 7,
+     "charms": [
+      "railroad-spike",
+      "railroad-spike"
+     ]
+    },
+    {
+     "id": "g71",
+     "item": "hard-hat-gear",
+     "level": 8,
+     "charms": [
+      "heads-up-penny",
+      "heads-up-penny"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799997000000,
+   "battlesWon": 799,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800039600000,
+    "train": 1800039600000
+   }
+  },
+  {
+   "uid": "m102",
+   "species": "plateling",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 29,
+    "mp": 23,
+    "atk": 20,
+    "def": 20,
+    "wis": 13,
+    "agi": 27
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 79,
+    "mood": 52,
+    "discipline": 54,
+    "fitness": 43
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "cruise-control",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799968800000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m103",
+   "species": "roadside-rex",
+   "level": 73,
+   "xp": 5005,
+   "plus": 1,
+   "stars": 0,
+   "origin": "fused",
+   "potentials": {
+    "hp": 16,
+    "mp": 20,
+    "atk": 16,
+    "def": 28,
+    "wis": 25,
+    "agi": 23
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 79,
+    "mood": 46,
+    "discipline": 54,
+    "fitness": 58
+   },
+   "skills": [
+    "crunch",
+    "sizzle-slam",
+    "rumble-strip",
+    "big-stomp",
+    "cheddar-charge",
+    "lucky-break"
+   ],
+   "traits": [
+    "sun-baked",
+    "hard-hat",
+    "shelf-stable",
+    "sweet-tooth",
+    "stretchy",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1800022200000,
+   "battlesWon": 269,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m104",
+   "species": "plateling",
+   "level": 1,
+   "xp": 0,
+   "plus": 0,
+   "stars": 0,
+   "origin": "hatched",
+   "potentials": {
+    "hp": 30,
+    "mp": 24,
+    "atk": 12,
+    "def": 29,
+    "wis": 13,
+    "agi": 18
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 54,
+    "mood": 62,
+    "discipline": 50,
+    "fitness": 46
+   },
+   "skills": [
+    "tackle"
+   ],
+   "traits": [
+    "cruise-control",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799994000000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  }
+ ],
+ "inventory": {
+  "crumbs": 328,
+  "bottle-cap": 723,
+  "corn-dog": 48,
+  "pressed-penny": 552,
+  "gas-station-burrito": 94,
+  "glovebox-egg": 4,
+  "cooler-egg": 4,
+  "cypress-knot": 182,
+  "spanish-moss": 289,
+  "bayou-egg": 6,
+  "screen-door-spring": 176,
+  "fishing-lure": 192,
+  "lucky-charm-egg": 5,
+  "crawdad-shell": 71,
+  "storm-glass": 284,
+  "lucky-clover": 95,
+  "fools-gold": 164,
+  "toolbox-egg": 2,
+  "prospector-egg": 4,
+  "half-a-sandwich": 14,
+  "gold-nugget": 951,
+  "geode-egg": 5,
+  "peppermint": 5,
+  "heads-up-penny": 7,
+  "bottle-opener": 2,
+  "rubber-boot": 2,
+  "dust-bandana": 5,
+  "foam-earplugs": 6,
+  "scrap-bolt": 291,
+  "canary-feather": 3,
+  "nugget-charm": 1,
+  "subway-egg": 2,
+  "rooftop-egg": 7,
+  "deli-ticket": 335,
+  "shop-door-bell": 9,
+  "baling-twine": 716,
+  "county-road-egg": 20,
+  "canning-lid": 750,
+  "storm-cellar-egg": 16,
+  "railroad-spike": 2,
+  "fairground-egg": 4,
+  "canteen-egg": 4,
+  "garden-twine": 2,
+  "rubber-band": 7,
+  "subway-token": 2,
+  "fools-gold-charm": 2,
+  "fare-stub": 9,
+  "kibble": 17,
+  "ticket-stub": 479,
+  "drive-in-egg": 11,
+  "gold-star": 39,
+  "rental-case": 228,
+  "ribbon-scrap": 8,
+  "rental-egg": 7,
+  "blue-ribbon-egg": 1
+ },
+ "parties": [
+  {
+   "id": "p-video-store",
+   "area": "video-store",
+   "members": [
+    "m95",
+    "m99",
+    "m97"
+   ],
+   "nextAt": 1800039060000,
+   "battles": 10,
+   "wins": 10
+  },
+  {
+   "id": "p-drive-in",
+   "area": "drive-in",
+   "members": [
+    "m101",
+    "m89",
+    "m63"
+   ],
+   "nextAt": 1800039060000,
+   "battles": 10,
+   "wins": 10
+  },
+  {
+   "id": "p-rooftops",
+   "area": "rooftops",
+   "members": [
+    "m72",
+    "m33",
+    "m103"
+   ],
+   "nextAt": 1800039060000,
+   "battles": 10,
+   "wins": 10
+  }
+ ],
+ "discovered": [
+  "fizzlet",
+  "snapper",
+  "gnomelet",
+  "wishpuff",
+  "batt-ree",
+  "crumbsy",
+  "pretzel-knot",
+  "puffball",
+  "cream-sodapup",
+  "capsule",
+  "ribbonette",
+  "slingshot",
+  "gnome-guard",
+  "jumper-cable",
+  "cheese-cloud",
+  "pretzel-golem",
+  "corndoggle",
+  "freshling",
+  "spoonie",
+  "ice-pip",
+  "you-are-hare",
+  "toll-troll",
+  "flat-fizzlet",
+  "rumblechill",
+  "foldzilla",
+  "squealbert",
+  "tumblewisp",
+  "shimmerage",
+  "plateling",
+  "wisplet",
+  "skeeterling",
+  "gullywasher",
+  "lanternwick",
+  "gourdgantua",
+  "new-car-smell",
+  "yarnspinner",
+  "bellowfrog",
+  "crawdaddle",
+  "fishtale",
+  "capstack",
+  "glowhat",
+  "vanity-plate",
+  "dust-devilkin",
+  "roadside-rex",
+  "thunderhead"
+ ],
+ "feed": [
+  {
+   "at": 1800039000000,
+   "text": "Fishtale ranked up to ★★!"
+  },
+  {
+   "at": 1800038880000,
+   "text": "Roadside Rex reached level 73."
+  },
+  {
+   "at": 1800038880000,
+   "text": "A wild Rewinder wanted to join, but the barn is full. It left a thank-you tip."
+  },
+  {
+   "at": 1800038820000,
+   "text": "Vanity Plate reached level 77."
+  }
+ ],
+ "settings": {
+  "battleSpeed": 1,
+  "autoFeed": true
+ },
+ "careTickAt": 1800039600000,
+ "buildings": {
+  "barn": 5,
+  "incubator": 3,
+  "kitchen": 3,
+  "permit": 1,
+  "workshop": 3,
+  "camper": 0
+ },
+ "incubator": [
+  {
+   "egg": "glovebox-egg",
+   "placedAt": 1799936400000,
+   "hatchAt": 1799943600000
+  },
+  {
+   "egg": "glovebox-egg",
+   "placedAt": 1799968800000,
+   "hatchAt": 1799976000000
+  },
+  {
+   "egg": "glovebox-egg",
+   "placedAt": 1799997600000,
+   "hatchAt": 1800004800000
+  },
+  {
+   "egg": "glovebox-egg",
+   "placedAt": 1800022800000,
+   "hatchAt": 1800030000000
+  }
+ ],
+ "questSeed": 2545086751,
+ "crafting": {
+  "queue": "barn-coat",
+  "known": [
+   "four-leaf-locket",
+   "gator-tooth-necklace"
+  ]
+ },
+ "quests": {
+  "day": 20833,
+  "board": [
+   {
+    "template": "fuse-storm-cellar",
+    "progress": 0,
+    "claimed": false
+   },
+   {
+    "template": "area-wins-80",
+    "progress": 80,
+    "claimed": true,
+    "area": "county-road"
+   },
+   {
+    "template": "deliver-garage",
+    "progress": 0,
+    "claimed": false
+   },
+   {
+    "template": "enhance-5",
+    "progress": 5,
+    "claimed": true
+   }
+  ],
+  "autoClaim": true
+ },
+ "gearBag": [
+  {
+   "id": "g1",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g2",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g3",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g4",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g5",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g6",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g7",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g8",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g9",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g10",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g11",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g12",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g13",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g14",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g15",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g16",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g17",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g18",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g19",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g20",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g21",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g22",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g23",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g24",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g25",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g26",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g28",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g29",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g30",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g31",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g32",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g33",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g34",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g36",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g40",
+   "item": "rubber-band-ball",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g43",
+   "item": "pressed-penny-pendant",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g35",
+   "item": "mosquito-net-veil",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g39",
+   "item": "pressed-penny-pendant",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g46",
+   "item": "crawdad-claw-mitts",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g38",
+   "item": "bottle-cap-vest",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g27",
+   "item": "mosquito-net-veil",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g47",
+   "item": "crawdad-claw-mitts",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g48",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g49",
+   "item": "mosquito-net-veil",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g51",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g52",
+   "item": "campfire-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g53",
+   "item": "campfire-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g54",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g55",
+   "item": "screen-door-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g56",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g57",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g58",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g59",
+   "item": "four-leaf-locket",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g60",
+   "item": "socket-wrench",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g61",
+   "item": "socket-wrench",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g62",
+   "item": "bottle-cap-vest",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g45",
+   "item": "screen-door-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g44",
+   "item": "lucky-tackle-box",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g42",
+   "item": "screen-door-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g66",
+   "item": "gator-tooth-necklace",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g41",
+   "item": "lucky-tackle-box",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g67",
+   "item": "gator-tooth-necklace",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g69",
+   "item": "duct-tape-bracer",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g63",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g37",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g50",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g70",
+   "item": "gold-pan-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g73",
+   "item": "gold-pan-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g74",
+   "item": "duct-tape-bracer",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g75",
+   "item": "four-leaf-locket",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g77",
+   "item": "miners-headlamp",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g65",
+   "item": "tool-belt",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g79",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g64",
+   "item": "tool-belt",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g82",
+   "item": "hard-hat-gear",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g83",
+   "item": "rubber-band-ball",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g84",
+   "item": "hard-hat-gear",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g85",
+   "item": "hard-hat-gear",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g86",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g88",
+   "item": "hard-hat-gear",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g90",
+   "item": "prize-rosette",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g95",
+   "item": "transit-lanyard",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g96",
+   "item": "commuter-umbrella",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g78",
+   "item": "hard-hat-gear",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g99",
+   "item": "commuter-umbrella",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g100",
+   "item": "tool-belt",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g101",
+   "item": "gold-pan-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g102",
+   "item": "lucky-tackle-box",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g103",
+   "item": "screen-door-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g104",
+   "item": "campfire-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g105",
+   "item": "duct-tape-bracer",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g106",
+   "item": "bottle-cap-vest",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g107",
+   "item": "mosquito-net-veil",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g108",
+   "item": "pressed-penny-pendant",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g109",
+   "item": "rubber-band-ball",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g110",
+   "item": "bottle-cap-vest",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g111",
+   "item": "crawdad-claw-mitts",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g112",
+   "item": "pressed-penny-pendant",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g113",
+   "item": "rubber-band-ball",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g114",
+   "item": "crawdad-claw-mitts",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g115",
+   "item": "socket-wrench",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g117",
+   "item": "socket-wrench",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g119",
+   "item": "lucky-tackle-box",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g121",
+   "item": "four-leaf-locket",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g122",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g123",
+   "item": "campfire-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g124",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g126",
+   "item": "gator-tooth-necklace",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g127",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g128",
+   "item": "gator-tooth-necklace",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g129",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g130",
+   "item": "tool-belt",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g132",
+   "item": "gold-pan-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g133",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g134",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g135",
+   "item": "transit-lanyard",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g137",
+   "item": "transit-lanyard",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g139",
+   "item": "commuter-umbrella",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g140",
+   "item": "commuter-umbrella",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g142",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g143",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g144",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g145",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g146",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g147",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g148",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g125",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g149",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g150",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g151",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g152",
+   "item": "four-leaf-locket",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g153",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g154",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g155",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g156",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g157",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g158",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g159",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g160",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g161",
+   "item": "duct-tape-bracer",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g91",
+   "item": "transit-lanyard",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g162",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g163",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g164",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g165",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g166",
+   "item": "prize-rosette",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g167",
+   "item": "duct-tape-bracer",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g87",
+   "item": "prospectors-pick",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g168",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g169",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g170",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g171",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g172",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g173",
+   "item": "prize-rosette",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g174",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g175",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g176",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g177",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g178",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g179",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g180",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g181",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g182",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g183",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g89",
+   "item": "prospectors-pick",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g184",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g185",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g186",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g187",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g188",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g189",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g190",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g191",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g192",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g193",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g131",
+   "item": "prospectors-pick",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g194",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g195",
+   "item": "prize-rosette",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g196",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g197",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g136",
+   "item": "prospectors-pick",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g138",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g141",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g76",
+   "item": "hard-hat-gear",
+   "level": 7,
+   "charms": [
+    "heads-up-penny",
+    "dust-bandana"
+   ]
+  },
+  {
+   "id": "g72",
+   "item": "hard-hat-gear",
+   "level": 7,
+   "charms": [
+    "bottle-opener",
+    "peppermint"
+   ]
+  },
+  {
+   "id": "g198",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g199",
+   "item": "duct-tape-bracer",
+   "level": 0,
+   "charms": []
+  }
+ ],
+ "nextGearId": 200,
+ "expeditions": {
+  "active": [
+   {
+    "id": "x1800008400000-2-studio-backlot",
+    "destination": "studio-backlot",
+    "members": [
+     "m84",
+     "m85",
+     "m71"
+    ],
+    "hours": 24,
+    "startedAt": 1800008400000,
+    "returnAt": 1800094800000,
+    "power": 2152
+   }
+  ],
+  "log": [
+   {
+    "destination": "grandmas-attic",
+    "at": 1800008400000,
+    "members": [
+     "m84",
+     "m85",
+     "m71"
+    ],
+    "gold": 4904,
+    "xp": 32696,
+    "items": {
+     "crumbs": 2,
+     "ribbon-scrap": 2,
+     "garden-twine": 1,
+     "peppermint": 2,
+     "blue-ribbon-egg": 1
+    }
+   },
+   {
+    "destination": "grandmas-attic",
+    "at": 1799922000000,
+    "members": [
+     "m84",
+     "m85",
+     "m71"
+    ],
+    "gold": 4396,
+    "xp": 29304,
+    "items": {
+     "garden-twine": 1,
+     "crumbs": 2,
+     "peppermint": 1,
+     "ribbon-scrap": 2,
+     "fairground-egg": 1
+    }
+   }
+  ]
+ },
+ "recipesFound": [],
+ "relics": [
+  "weather-vane",
+  "first-aid-tin",
+  "storm-shutters",
+  "spare-reel",
+  "clapperboard",
+  "popcorn-bucket"
+ ],
+ "guideRewards": [],
+ "dens": {
+  "wins": {
+   "last-reel": 1,
+   "deepwater-hole": 1
+  },
+  "lastWin": {
+   "last-reel": 20833,
+   "deepwater-hole": 20833
+  },
+  "tamed": []
+ },
+ "season": {
+  "number": 1,
+  "tokens": 0,
+  "perks": {},
+  "densBeaten": [
+   "last-reel",
+   "deepwater-hole"
+  ],
+  "pastClears": []
+ }
+}

@@ -5,6 +5,7 @@ import { entryProblem, originProblem, runTourney, teamProblem, tourneyStatus, ty
 import { seasonsUnlocked } from "../engine/seasons";
 import { busyUids } from "../engine/world";
 import { awayUids } from "../engine/expeditions";
+import { mythicGearUnlocked } from "../engine/gear";
 import { relicsUnlocked, usableRelics } from "../engine/relics";
 import { conditionsLabel, fightConditions, weatherUnlocked } from "../engine/weather";
 import { BattleReplay } from "./BattleReplay";
@@ -29,7 +30,10 @@ export function TourneyView({ game }: { game: Game }) {
     <section>
       <h2>Tourneys</h2>
       <p className="hint">Tourneys are always entered by hand. Your team fights every round back to back with no healing in between.</p>
-      {state.unlocks.includes("league-9") && <p className="dup-hint">🎬 You won the Hollywood Showdown. League 9 is coming soon.</p>}
+      {state.unlocks.includes("league-9") && !state.unlocks.includes("league-10") && (
+        <p className="dup-hint">🚀 League 9: the Space Coast Grand Prix. Teams of six, level 99 opponents with star tiers, and some of them mutated (🧬).</p>
+      )}
+      {state.unlocks.includes("league-10") && <p className="dup-hint">🚀 You won the Space Coast Grand Prix. League 10 is coming soon.</p>}
       {seasonsUnlocked(state) && state.season.number > 1 && <p className="hint">Season {state.season.number}: a tourney first cleared this Season pays its full gold and XP again (unlocks and prizes only come once).</p>}
       <div className="grid wide">
         {content.bundle.tourneys.map((tt) => {
@@ -77,12 +81,18 @@ export function TourneyView({ game }: { game: Game }) {
                     const hi = Math.max(...st);
                     return hi > 0 ? <span className="stars" title="Opponent star tiers: +5% stats per star"> · ★{lo === hi ? lo : `${lo}-${hi}`}</span> : null;
                   })()}
+                  {f.team.some((m) => m.mutation) && (
+                    <span className="hint" title={f.team.filter((m) => m.mutation).map((m) => `${content.species.get(m.species)?.name}: ${content.items.get(m.mutation!.catalyst)?.name}`).join(", ")}>
+                      {" "}· 🧬 {f.team.filter((m) => m.mutation).length} mutated
+                    </span>
+                  )}
                   {label && <span className="hint"> · {label}{f.terrain && !weatherUnlocked(state) ? " (terrain bonuses open with Weather and Terrain)" : ""}</span>}
                 </li>
               );
             })}
           </ol>
           <MonsterPicker monsters={state.roster.filter((m) => entryProblem(content, t, m.species) === null && originProblem(t, m) === null && !away.has(m.uid))} selected={team} max={t.teamSize} onChange={setTeam} />
+          {mythicGearUnlocked(state) && <p className="hint">🌌 Mythic gear: each piece once per team.</p>}
           {busy.size > 0 && <p className="hint">Monsters out with a party can enter too. They head back to their area afterward.</p>}
           <div className="row">
             <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)}>

@@ -1,0 +1,1235 @@
+[
+  {
+    "id": "glowstarlet",
+    "name": "Glowstarlet",
+    "family": "stargazing",
+    "elements": [
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 20,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "flash-glow",
+        "level": 8
+      },
+      {
+        "skill": "constellation",
+        "level": 13
+      },
+      {
+        "skill": "star-chart",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "night-sky"
+    ],
+    "evolutions": [
+      {
+        "to": "spinisphere",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "wishfox",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "wins",
+            "min": 300
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "⭐",
+      "color": "#d9f26b"
+    },
+    "flavor": "A plastic glow-in-the-dark star that fell off a bedroom ceiling. It charges up under the lamp and then shines for exactly as long as it takes you to fall asleep.",
+    "terrain": "field"
+  },
+  {
+    "id": "porchmoth",
+    "name": "Porchmoth",
+    "family": "stargazing",
+    "elements": [
+      "gust",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 3
+      },
+      {
+        "skill": "swipe-again",
+        "level": 8
+      },
+      {
+        "skill": "mower-blade",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "meteor-watch"
+    ],
+    "evolutions": [
+      {
+        "to": "lunamoth",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      },
+      {
+        "to": "streakit",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦋",
+      "color": "#c9b98f"
+    },
+    "flavor": "A fuzzy moth that circles the porch light all night. It has never once reached the bulb and it is not about to give up now.",
+    "terrain": "field"
+  },
+  {
+    "id": "zapperling",
+    "name": "Zapperling",
+    "family": "stargazing",
+    "elements": [
+      "spark",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 20,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "flash-glow",
+        "level": 8
+      },
+      {
+        "skill": "bug-zap",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "dark-adapted"
+    ],
+    "evolutions": [
+      {
+        "to": "redlamp",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪲",
+      "color": "#7f5af0"
+    },
+    "flavor": "A backyard bug zapper with a blue glow and a very satisfying snap. It hums along with the crickets and keeps score.",
+    "terrain": "field"
+  },
+  {
+    "id": "chairling",
+    "name": "Chairling",
+    "family": "stargazing",
+    "elements": [
+      "leaf",
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "lawn-chair-fold",
+        "level": 3
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 8
+      },
+      {
+        "skill": "lawn-dew",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "lawn-chair-lounger"
+    ],
+    "evolutions": [
+      {
+        "to": "snugbag",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪑",
+      "color": "#3fa66b"
+    },
+    "flavor": "A folding lawn chair with green and white webbing that's coming loose. It shows up early on meteor shower nights to save everyone a spot.",
+    "terrain": "field"
+  },
+  {
+    "id": "spinisphere",
+    "name": "Spinisphere",
+    "family": "stargazing",
+    "elements": [
+      "metal",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 16,
+      "atk": 8,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "constellation",
+        "level": 10
+      },
+      {
+        "skill": "neon-buzz",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "night-sky"
+    ],
+    "evolutions": [
+      {
+        "to": "tripodactyl",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧭",
+      "color": "#2c3e70"
+    },
+    "flavor": "A cardboard star wheel from a museum gift shop. Turn the dial to tonight's date and it shows you the sky; turn it the wrong way and it gets dizzy.",
+    "terrain": "field"
+  },
+  {
+    "id": "streakit",
+    "name": "Streakit",
+    "family": "stargazing",
+    "elements": [
+      "heat",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 8,
+      "atk": 19,
+      "def": 11,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "meteor-streak",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "meteor-watch"
+    ],
+    "evolutions": [
+      {
+        "to": "fireballer",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "☄️",
+      "color": "#f08a24"
+    },
+    "flavor": "A tiny shooting star that never quite burned up. Everyone saw it, nobody made a wish fast enough, and now it hangs around waiting for one.",
+    "terrain": "field"
+  },
+  {
+    "id": "snugbag",
+    "name": "Snugbag",
+    "family": "stargazing",
+    "elements": [
+      "leaf",
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "lawn-chair-fold",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 10
+      },
+      {
+        "skill": "lawn-dew",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "lawn-chair-lounger"
+    ],
+    "evolutions": [
+      {
+        "to": "dipperbear",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🛌",
+      "color": "#5b7f3a"
+    },
+    "flavor": "A flannel sleeping bag with ducks on the lining, unrolled on the lawn for the meteor shower. It zips itself up whenever the dew comes in.",
+    "terrain": "field"
+  },
+  {
+    "id": "redlamp",
+    "name": "Redlamp",
+    "family": "stargazing",
+    "elements": [
+      "heat",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 32,
+      "mp": 16,
+      "atk": 8,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "red-light",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "star-chart",
+        "level": 10
+      },
+      {
+        "skill": "meteor-shower",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "dark-adapted"
+    ],
+    "evolutions": [
+      {
+        "to": "hootenova",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔦",
+      "color": "#c0392b"
+    },
+    "flavor": "A flashlight with red cellophane rubber-banded over the end, so your eyes stay used to the dark. It is very proud of knowing that.",
+    "terrain": "field"
+  },
+  {
+    "id": "telescoop",
+    "name": "Telescoop",
+    "family": "stargazing",
+    "elements": [
+      "metal",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "lawn-chair-fold",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 20
+      },
+      {
+        "skill": "tripod-stomp",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "night-sky",
+      "meteor-watch"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🔭",
+      "color": "#4a5a8a"
+    },
+    "flavor": "A mail-order telescope from the back page of a comic book, six to eight weeks for delivery. It can see Saturn's rings if you hold very, very still.",
+    "terrain": "field"
+  },
+  {
+    "id": "wishfox",
+    "name": "Wishfox",
+    "family": "stargazing",
+    "elements": [
+      "glow",
+      "heat"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "swipe-again",
+        "level": 1
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 12
+      },
+      {
+        "skill": "fast-forward",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "meteor-watch",
+      "dark-adapted"
+    ],
+    "evolutions": [
+      {
+        "to": "nebulynx",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦊",
+      "color": "#f5d76e"
+    },
+    "flavor": "A fox with a tail like a meteor trail. Make a wish when it runs past the porch light, and something nice happens, usually a cookie.",
+    "terrain": "field"
+  },
+  {
+    "id": "lunamoth",
+    "name": "Lunamoth",
+    "family": "stargazing",
+    "elements": [
+      "gust",
+      "frost"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-flutter",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "star-chart",
+        "level": 1
+      },
+      {
+        "skill": "windmill-whirl",
+        "level": 20
+      },
+      {
+        "skill": "whiteout",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "dark-adapted",
+      "night-sky"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦋",
+      "color": "#9fe2bf"
+    },
+    "flavor": "A pale green moth as wide as a dinner plate that only comes out under a full moon. The kids on the block call an emergency meeting every time it lands on the screen door.",
+    "terrain": "field"
+  },
+  {
+    "id": "fireballer",
+    "name": "Fireballer",
+    "family": "stargazing",
+    "elements": [
+      "heat",
+      "gust"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 66,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "popcorn-pop",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "meteor-streak",
+        "level": 24
+      },
+      {
+        "skill": "perseid-plunge",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "meteor-watch",
+      "lawn-chair-lounger"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🔥",
+      "color": "#e8590c"
+    },
+    "flavor": "A bright green fireball that lit up three counties and set off every car alarm on the street. The evening news called it a bolide; it prefers Fireballer.",
+    "terrain": "field"
+  },
+  {
+    "id": "hootenova",
+    "name": "Hootenova",
+    "family": "stargazing",
+    "elements": [
+      "glow",
+      "frost"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 55,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "constellation",
+        "level": 24
+      },
+      {
+        "skill": "north-star",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "dark-adapted",
+      "night-sky"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦉",
+      "color": "#5dade2"
+    },
+    "flavor": "An owl that sits on the telescope tripod and hoots once for every planet it spots. It has been known to count Pluto out of loyalty.",
+    "terrain": "field"
+  },
+  {
+    "id": "tripodactyl",
+    "name": "Tripodactyl",
+    "family": "stargazing",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "tripod-stomp",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 24
+      },
+      {
+        "skill": "fast-forward",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "night-sky",
+      "meteor-watch"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦅",
+      "color": "#7f8c8d"
+    },
+    "flavor": "A telescope tripod that learned to fly by flapping its legs. It lands on rooftops at dusk and points itself at whatever's interesting.",
+    "terrain": "field"
+  },
+  {
+    "id": "dipperbear",
+    "name": "Dipperbear",
+    "family": "stargazing",
+    "elements": [
+      "frost",
+      "spook"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 72,
+      "mp": 14,
+      "atk": 23,
+      "def": 40,
+      "wis": 14,
+      "agi": 17
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "big-dipper-scoop",
+        "level": 1
+      },
+      {
+        "skill": "roll-the-dice",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 1
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 24
+      },
+      {
+        "skill": "big-stomp",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "lawn-chair-lounger",
+      "night-sky"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐻",
+      "color": "#34495e"
+    },
+    "flavor": "A big bear with seven glowing spots on its back in the shape of the Big Dipper. It scoops ice cream with its paw, which is where the name really comes from.",
+    "terrain": "field"
+  },
+  {
+    "id": "nebulynx",
+    "name": "Nebulynx",
+    "family": "stargazing",
+    "elements": [
+      "glow",
+      "spook"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 69,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "star-chart",
+        "level": 1
+      },
+      {
+        "skill": "constellation",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "north-star",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "dark-adapted",
+      "night-sky"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐈‍⬛",
+      "color": "#6c5ce7"
+    },
+    "flavor": "A lynx made of a whole ceiling of glow-in-the-dark stars, planets and one crooked comet. It prowls over bunk beds after lights-out and purrs in constellations.",
+    "terrain": "field"
+  },
+  {
+    "id": "loungeasaurus",
+    "name": "Loungeasaurus",
+    "family": "stargazing",
+    "elements": [
+      "leaf",
+      "metal"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 17,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "lawn-chair-fold",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 1
+      },
+      {
+        "skill": "lawn-dew",
+        "level": 1
+      },
+      {
+        "skill": "tripod-stomp",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "lawn-chair-lounger",
+      "meteor-watch"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦕",
+      "color": "#27ae60"
+    },
+    "flavor": "A plastic chaise lounge the size of a pickup, with a cup holder in each arm. It lies back on the lawn for meteor showers and refuses to get up until dawn.",
+    "terrain": "field"
+  },
+  {
+    "id": "perseidragon",
+    "name": "Perseidragon",
+    "family": "stargazing",
+    "elements": [
+      "heat",
+      "gust"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 99,
+      "mp": 22,
+      "atk": 55,
+      "def": 38,
+      "wis": 22,
+      "agi": 39
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 5,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "meteor-streak",
+        "level": 1
+      },
+      {
+        "skill": "meteor-shower",
+        "level": 1
+      },
+      {
+        "skill": "perseid-plunge",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "parade-wave",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "meteor-watch",
+      "night-sky"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐉",
+      "color": "#ff6b35"
+    },
+    "flavor": "Every August it streaks across the sky sixty times an hour while whole families lie on the hoods of their cars to watch. Nobody has ever seen it land.",
+    "terrain": "field"
+  }
+]

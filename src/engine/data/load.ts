@@ -16,6 +16,7 @@ export interface ContentIndex {
   tourneys: Map<string, Bundle["tourneys"][number]>;
   recipes: Map<string, Bundle["recipes"][number]>;
   specialRecipes: Map<string, Bundle["specialRecipes"][number]>;
+  tripleRecipes: Map<string, Bundle["tripleRecipes"][number]>;
   unlocks: Map<string, Bundle["unlocks"][number]>;
   /** Cross-family fusion chart keyed by chartKey(a, b). */
   fusionChart: Map<string, string>;
@@ -74,6 +75,7 @@ export function loadContent(raw: unknown): ContentIndex {
     tourneys: indexById("tourney", b.tourneys, problems),
     recipes: indexById("recipe", b.recipes, problems),
     specialRecipes: indexById("special recipe", b.specialRecipes, problems),
+    tripleRecipes: indexById("triple recipe", b.tripleRecipes, problems),
     unlocks: indexById("unlock", b.unlocks, problems),
     fusionChart: new Map(),
     bingo: new Map(),
@@ -102,6 +104,7 @@ export function loadContent(raw: unknown): ContentIndex {
   }
   for (const f of b.families) {
     ref(idx.unlocks, "unlock", f.unlock, `family ${f.id}`);
+    if (f.legendary && f.mythic) problems.push(`family ${f.id}: can't be both legendary and mythic`);
     for (const d of f.drops) {
       ref(idx.items, "item", d.item, `family ${f.id}`);
       if (idx.items.get(d.item) && idx.items.get(d.item)!.kind !== "material") problems.push(`family ${f.id}: drop "${d.item}" must be a material`);
@@ -131,9 +134,14 @@ export function loadContent(raw: unknown): ContentIndex {
     if (sp.legendary && sp.rank !== "S") problems.push(`${w}: legendaries are rank S`);
     if (fam && sp.legendary !== fam.legendary) problems.push(`${w}: legendary species and legendary families go together`);
     if (sp.legendary && sp.evolutions.length) problems.push(`${w}: legendaries don't evolve`);
+    if (sp.mythic !== (sp.rank === "X")) problems.push(`${w}: mythics are rank X, and rank X is only for mythics`);
+    if (fam && sp.mythic !== fam.mythic) problems.push(`${w}: mythic species and mythic families go together`);
+    if (sp.mythic && sp.evolutions.length) problems.push(`${w}: mythics don't evolve`);
+    if (sp.mythic && (sp.event || sp.legendary)) problems.push(`${w}: mythics aren't event species or legendaries`);
     for (const evo of sp.evolutions) {
       ref(idx.species, "species", evo.to, w);
       if (idx.species.get(evo.to)?.legendary) problems.push(`${w}: can't evolve into a legendary`);
+      if (idx.species.get(evo.to)?.mythic) problems.push(`${w}: can't evolve into a mythic`);
       if (evo.to === sp.id) problems.push(`${w}: evolves into itself`);
       checkConditions(evo.conditions, w);
     }
@@ -144,6 +152,7 @@ export function loadContent(raw: unknown): ContentIndex {
     for (const enc of a.encounters) {
       ref(idx.species, "species", enc.species, w);
       if (idx.species.get(enc.species)?.legendary) problems.push(`${w}: legendary ${enc.species} can't be a wild encounter (use a den)`);
+      if (idx.species.get(enc.species)?.mythic) problems.push(`${w}: mythic ${enc.species} can't be a wild encounter (use triple fusion)`);
       if (enc.levels[0] > enc.levels[1]) problems.push(`${w}: ${enc.species} level range is backwards`);
       if (enc.event && !enc.schedule) problems.push(`${w}: event spawn "${enc.event}" needs a schedule`);
     }
@@ -163,6 +172,13 @@ export function loadContent(raw: unknown): ContentIndex {
     if (it.kind !== "charm" && it.charm) problems.push(`${w}: only charm items can have a charm bonus`);
     if (it.kind === "relic" && !it.relic) problems.push(`${w}: relic items need relic effects`);
     if (it.kind !== "relic" && it.relic) problems.push(`${w}: only relic items can have relic effects`);
+    if (it.kind === "catalyst" && !it.catalyst) problems.push(`${w}: catalyst items need a catalyst element and trait pool`);
+    if (it.kind !== "catalyst" && it.catalyst) problems.push(`${w}: only catalyst items can have a catalyst element and trait pool`);
+    if (it.catalyst) {
+      ref(idx.elements, "element", it.catalyst.element, w);
+      it.catalyst.traits.forEach((t) => ref(idx.traits, "trait", t, w));
+    }
+    if (it.gear?.mythic && (it.gear.sockets || it.gear.set)) problems.push(`${w}: mythic gear has no sockets and no set`);
     ref(idx.gearSets, "gear set", it.gear?.set, w);
     for (const eff of it.relic?.effects ?? []) {
       if (eff.type === "stat-mult") {
@@ -173,6 +189,7 @@ export function loadContent(raw: unknown): ContentIndex {
     }
     it.egg?.pool.forEach((p) => ref(idx.species, "species", p.species, w));
     if (it.egg?.pool.some((p) => idx.species.get(p.species)?.legendary)) problems.push(`${w}: legendaries don't hatch from eggs`);
+    if (it.egg?.pool.some((p) => idx.species.get(p.species)?.mythic)) problems.push(`${w}: mythics don't hatch from eggs`);
     for (const eff of [...(it.gear?.effects ?? []), ...(it.charm?.effects ?? [])]) {
       if (eff.type === "element-resist") ref(idx.elements, "element", eff.element, w);
       if (eff.type === "status-immune") ref(idx.statuses, "status", eff.status, w);
@@ -221,6 +238,12 @@ export function loadContent(raw: unknown): ContentIndex {
     for (const f of t.fights) {
       ref(idx.weather, "weather", f.weather, `${w} / ${f.name}`);
       ref(idx.terrains, "terrain", f.terrain, `${w} / ${f.name}`);
+      for (const m of f.team) {
+        if (!m.mutation) continue;
+        const cat = idx.items.get(m.mutation.catalyst)?.catalyst;
+        if (!cat) problems.push(`${w} / ${f.name}: "${m.mutation.catalyst}" isn't a catalyst`);
+        else if (!cat.traits.includes(m.mutation.trait)) problems.push(`${w} / ${f.name}: trait "${m.mutation.trait}" isn't in the ${m.mutation.catalyst} pool`);
+      }
     }
   }
   for (const wx of b.weather) {
@@ -259,6 +282,7 @@ export function loadContent(raw: unknown): ContentIndex {
     d.escorts.forEach((e) => {
       ref(idx.species, "species", e.species, w);
       if (idx.species.get(e.species)?.legendary) problems.push(`${w}: escort "${e.species}" can't be a legendary`);
+      if (idx.species.get(e.species)?.mythic) problems.push(`${w}: escort "${e.species}" can't be a mythic`);
     });
     if (idx.species.get(d.species) && !idx.species.get(d.species)!.legendary) problems.push(`${w}: boss "${d.species}" isn't a legendary`);
     d.weather?.forEach((x) => ref(idx.weather, "weather", x, w));
@@ -272,6 +296,7 @@ export function loadContent(raw: unknown): ContentIndex {
     const w = `recipe ${r.id}`;
     ref(idx.species, "species", r.child, w);
     if ([r.child, ...r.parents].some((x) => idx.species.get(x)?.legendary)) problems.push(`${w}: legendaries can't be in recipes`);
+    if ([r.child, ...r.parents].some((x) => idx.species.get(x)?.mythic)) problems.push(`${w}: mythics can't be in recipes`);
     for (const p of r.parents) {
       if (p.startsWith("family:")) ref(idx.families, "family", p.slice("family:".length), w);
       else ref(idx.species, "species", p, w);
@@ -293,14 +318,49 @@ export function loadContent(raw: unknown): ContentIndex {
     if ([r.child, ...r.parents].some((x) => idx.species.get(x)?.legendary || (x.startsWith("family:") && idx.families.get(x.slice(7))?.legendary))) {
       problems.push(`${w}: legendaries can't be in special recipes`);
     }
+    if ([r.child, ...r.parents].some((x) => idx.species.get(x)?.mythic || (x.startsWith("family:") && idx.families.get(x.slice(7))?.mythic))) {
+      problems.push(`${w}: mythics can't be in special recipes`);
+    }
     const key = chartKey(r.parents[0], r.parents[1]);
     if (specialPairs.has(key)) problems.push(`${w}: duplicate parent pair`);
     specialPairs.add(key);
   }
 
-  // Fusion chart: every pair of families that have monsters needs exactly one entry. Legendary
-  // families stay off the chart: their monsters never fuse.
-  const withSpecies = new Set(b.species.filter((sp) => !idx.families.get(sp.family)?.legendary).map((sp) => sp.family));
+  // Triple recipes: real parents and child, at most one family parent, no repeated parent, a rank S
+  // legendary or rank X mythic child that isn't one of its own parents, no mythic parents, ids
+  // that don't clash with special recipes (both live in recipesFound), and each parent set used once.
+  const tripleSets = new Set<string>();
+  for (const r of b.tripleRecipes) {
+    const w = `triple recipe ${r.id}`;
+    ref(idx.species, "species", r.child, w);
+    const child = idx.species.get(r.child);
+    if (child && !child.legendary && !child.mythic) problems.push(`${w}: the child must be a legendary or a mythic`);
+    for (const p of r.parents) {
+      if (p.startsWith("family:")) {
+        ref(idx.families, "family", p.slice(7), w);
+        const fam = idx.families.get(p.slice(7));
+        if (fam?.mythic || fam?.legendary) problems.push(`${w}: family parents can't be legendary or mythic families`);
+      } else {
+        ref(idx.species, "species", p, w);
+        if (idx.species.get(p)?.mythic) problems.push(`${w}: mythics can't be triple fusion parents`);
+        if (p === r.child) problems.push(`${w}: the child can't be one of its own parents`);
+        if (idx.species.get(p)?.event) problems.push(`${w}: event species can't be triple fusion parents`);
+      }
+    }
+    if (r.parents.filter((p) => p.startsWith("family:")).length > 1) problems.push(`${w}: at most one family parent`);
+    if (new Set(r.parents).size !== 3) problems.push(`${w}: parents must differ`);
+    if (idx.specialRecipes.has(r.id)) problems.push(`${w}: id clashes with a special recipe`);
+    const key = [...r.parents].sort().join("|");
+    if (tripleSets.has(key)) problems.push(`${w}: duplicate parent set`);
+    tripleSets.add(key);
+  }
+  for (const sp of b.species) {
+    if (sp.mythic && !b.tripleRecipes.some((r) => r.child === sp.id)) problems.push(`species ${sp.id}: mythic has no triple recipe`);
+  }
+
+  // Fusion chart: every pair of families that have monsters needs exactly one entry. Legendary and
+  // mythic families stay off the chart: their monsters never fuse.
+  const withSpecies = new Set(b.species.filter((sp) => !idx.families.get(sp.family)?.legendary && !idx.families.get(sp.family)?.mythic).map((sp) => sp.family));
   for (const e of b.fusionChart) {
     const [fa, fb] = e.families;
     const w = `fusion chart ${fa} + ${fb}`;
@@ -308,6 +368,7 @@ export function loadContent(raw: unknown): ContentIndex {
     ref(idx.families, "family", fb, w);
     ref(idx.families, "family", e.result, w);
     if ([fa, fb, e.result].some((f) => idx.families.get(f)?.legendary)) problems.push(`${w}: legendary families stay off the chart`);
+    if ([fa, fb, e.result].some((f) => idx.families.get(f)?.mythic)) problems.push(`${w}: mythic families stay off the chart`);
     if (fa === fb) problems.push(`${w}: same-family fusion doesn't use the chart`);
     if (!withSpecies.has(e.result)) problems.push(`${w}: result family "${e.result}" has no monsters`);
     const key = chartKey(fa, fb);

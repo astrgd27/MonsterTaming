@@ -3415,5 +3415,629 @@
       }
     ],
     "terrain": "indoors"
+  },
+  {
+    "id": "launch-beach",
+    "name": "Launch-View Beach Lot",
+    "region": "Florida's Space Coast",
+    "description": "A sandy beach parking lot across the river from the launch pads, full of lawn chairs, coolers and car radios tuned to the countdown. After dark the same lot fills up with telescopes.",
+    "unlock": "league-9",
+    "encounters": [
+      {
+        "species": "glowstarlet",
+        "weight": 20,
+        "levels": [
+          95,
+          97
+        ]
+      },
+      {
+        "species": "porchmoth",
+        "weight": 20,
+        "levels": [
+          95,
+          97
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            6
+          ]
+        }
+      },
+      {
+        "species": "zapperling",
+        "weight": 16,
+        "levels": [
+          95,
+          97
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            24
+          ]
+        }
+      },
+      {
+        "species": "chairling",
+        "weight": 18,
+        "levels": [
+          95,
+          97
+        ]
+      },
+      {
+        "species": "spinisphere",
+        "weight": 12,
+        "levels": [
+          95,
+          98
+        ]
+      },
+      {
+        "species": "streakit",
+        "weight": 12,
+        "levels": [
+          95,
+          98
+        ]
+      },
+      {
+        "species": "snugbag",
+        "weight": 12,
+        "levels": [
+          95,
+          98
+        ]
+      },
+      {
+        "species": "redlamp",
+        "weight": 10,
+        "levels": [
+          95,
+          98
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            5
+          ]
+        }
+      },
+      {
+        "species": "volcanito",
+        "weight": 10,
+        "levels": [
+          95,
+          97
+        ]
+      },
+      {
+        "species": "antling",
+        "weight": 8,
+        "levels": [
+          95,
+          97
+        ]
+      },
+      {
+        "species": "telescoop",
+        "weight": 6,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "wishfox",
+        "weight": 6,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            5
+          ]
+        }
+      },
+      {
+        "species": "lunamoth",
+        "weight": 4,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "hours": [
+            21,
+            5
+          ]
+        }
+      },
+      {
+        "species": "fireballer",
+        "weight": 4,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "tripodactyl",
+        "weight": 3,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "hootenova",
+        "weight": 3,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            6
+          ]
+        }
+      },
+      {
+        "species": "dipperbear",
+        "weight": 3,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "loungeasaurus",
+        "weight": 2,
+        "levels": [
+          98,
+          99
+        ]
+      },
+      {
+        "species": "nebulynx",
+        "weight": 2,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "hours": [
+            22,
+            5
+          ]
+        }
+      },
+      {
+        "species": "perseidragon",
+        "weight": 3,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            6,
+            14
+          ]
+        },
+        "event": "Launch Day Crowd"
+      },
+      {
+        "species": "streakit",
+        "weight": 10,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            22,
+            4
+          ]
+        },
+        "event": "Saturday Meteor Shower"
+      },
+      {
+        "species": "nebulynx",
+        "weight": 4,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            22,
+            4
+          ]
+        },
+        "event": "Saturday Meteor Shower"
+      }
+    ],
+    "drops": [
+      {
+        "item": "glow-star-sticker",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "moon-rock",
+        "chance": 0.02
+      },
+      {
+        "item": "gold-star",
+        "chance": 0.006
+      },
+      {
+        "item": "meteorite-shard",
+        "chance": 0.0015
+      },
+      {
+        "item": "glow-stick-goo",
+        "chance": 0.0015
+      },
+      {
+        "item": "static-balloon",
+        "chance": 0.001
+      }
+    ],
+    "den": [
+      {
+        "item": "stargazing-egg",
+        "chance": 0.005
+      }
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "wind",
+        "weight": 2
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "storm",
+        "weight": 1
+      }
+    ],
+    "terrain": "field"
+  },
+  {
+    "id": "rocket-motel",
+    "name": "Rocket Sign Motel",
+    "region": "Florida's Space Coast",
+    "description": "Two stories of turquoise doors around a kidney-shaped pool, under a neon sign shaped like a rocket. The souvenir shop sells astronaut ice cream, and the conference room hosts the county science fair every spring.",
+    "unlock": "area-rocket-motel",
+    "encounters": [
+      {
+        "species": "volcanito",
+        "weight": 20,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "spudclock",
+        "weight": 20,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "antling",
+        "weight": 18,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "beakerbud",
+        "weight": 16,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            18
+          ]
+        }
+      },
+      {
+        "species": "trifoldo",
+        "weight": 12,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "magnetmouse",
+        "weight": 12,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "slimeball",
+        "weight": 12,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "lemonvolt",
+        "weight": 10,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "zapperling",
+        "weight": 8,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            2
+          ]
+        }
+      },
+      {
+        "species": "chairling",
+        "weight": 8,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "ribbonaut",
+        "weight": 6,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "crystalisk",
+        "weight": 6,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            6
+          ]
+        }
+      },
+      {
+        "species": "formicarium",
+        "weight": 6,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "solarsaur",
+        "weight": 4,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "hydraularm",
+        "weight": 3,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "rocketkit",
+        "weight": 3,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "egg-dropper",
+        "weight": 3,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "coilossus",
+        "weight": 2,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            4
+          ]
+        }
+      },
+      {
+        "species": "antcolossus",
+        "weight": 2,
+        "levels": [
+          98,
+          99
+        ]
+      },
+      {
+        "species": "trophytron",
+        "weight": 3,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            9,
+            17
+          ]
+        },
+        "event": "Science Fair Saturday"
+      },
+      {
+        "species": "ribbonaut",
+        "weight": 8,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            9,
+            17
+          ]
+        },
+        "event": "Science Fair Saturday"
+      },
+      {
+        "species": "egg-dropper",
+        "weight": 6,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            11,
+            18
+          ]
+        },
+        "event": "Sunday Pool Party"
+      },
+      {
+        "species": "loungeasaurus",
+        "weight": 4,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            11,
+            18
+          ]
+        },
+        "event": "Sunday Pool Party"
+      }
+    ],
+    "drops": [
+      {
+        "item": "tri-fold-scrap",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "moon-rock",
+        "chance": 0.02
+      },
+      {
+        "item": "gold-star",
+        "chance": 0.006
+      },
+      {
+        "item": "fizz-crystal",
+        "chance": 0.0015
+      },
+      {
+        "item": "tinfoil-hat-scrap",
+        "chance": 0.0015
+      },
+      {
+        "item": "static-balloon",
+        "chance": 0.001
+      }
+    ],
+    "den": [
+      {
+        "item": "science-fair-egg",
+        "chance": 0.005
+      }
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "storm",
+        "weight": 1
+      }
+    ],
+    "terrain": "indoors"
   }
 ]

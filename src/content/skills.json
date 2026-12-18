@@ -1756,5 +1756,409 @@
       "chance": 0.25
     },
     "description": "The great lamp turns, and its beam sweeps over every foe."
+  },
+  {
+    "id": "star-sticker",
+    "name": "Star Sticker",
+    "element": "glow",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 3,
+    "description": "Peels a glowing star off the ceiling and sticks it right on the foe."
+  },
+  {
+    "id": "porch-flutter",
+    "name": "Porch Flutter",
+    "element": "gust",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 3,
+    "description": "Flutters dusty wings in the foe's face, over and over."
+  },
+  {
+    "id": "bug-zap",
+    "name": "Bug Zap",
+    "element": "spark",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 6,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "A blue flash and a very loud snap."
+  },
+  {
+    "id": "lawn-chair-fold",
+    "name": "Lawn Chair Fold",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "Snaps shut on the foe like a lawn chair on a finger."
+  },
+  {
+    "id": "meteor-streak",
+    "name": "Meteor Streak",
+    "element": "heat",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 75,
+    "mpCost": 6,
+    "description": "Streaks across the sky and straight into the foe."
+  },
+  {
+    "id": "meteor-shower",
+    "name": "Meteor Shower",
+    "element": "heat",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 8,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "Sixty little meteors an hour, all at once, on every foe."
+  },
+  {
+    "id": "red-light",
+    "name": "Red Light",
+    "element": "heat",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 5,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "A flashlight behind red cellophane, right in the eyes."
+  },
+  {
+    "id": "lawn-dew",
+    "name": "Lawn Dew",
+    "element": "leaf",
+    "kind": "heal",
+    "target": "all-allies",
+    "power": 18,
+    "mpCost": 6,
+    "description": "The cool dew on the grass after midnight refreshes the team."
+  },
+  {
+    "id": "constellation",
+    "name": "Constellation",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 7,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Connects the dots between every foe with lines of starlight."
+  },
+  {
+    "id": "star-chart",
+    "name": "Read the Star Chart",
+    "element": "glow",
+    "kind": "buff",
+    "target": "self",
+    "power": 0,
+    "mpCost": 3,
+    "status": {
+      "id": "focused",
+      "chance": 1
+    },
+    "description": "Finds its place on the star chart and focuses."
+  },
+  {
+    "id": "north-star",
+    "name": "North Star",
+    "element": "glow",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 85,
+    "mpCost": 8,
+    "description": "The one star that never moves, shining down on one foe."
+  },
+  {
+    "id": "perseid-plunge",
+    "name": "Perseid Plunge",
+    "element": "heat",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 85,
+    "mpCost": 8,
+    "description": "Plunges out of the August sky trailing sparks."
+  },
+  {
+    "id": "tripod-stomp",
+    "name": "Tripod Stomp",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 72,
+    "mpCost": 5,
+    "description": "Three metal legs come down at once."
+  },
+  {
+    "id": "big-dipper-scoop",
+    "name": "Big Dipper Scoop",
+    "element": "frost",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "description": "A heaping scoop of something very cold."
+  },
+  {
+    "id": "vinegar-fizz",
+    "name": "Vinegar Fizz",
+    "element": "fizz",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 4,
+    "status": {
+      "id": "fizzed",
+      "chance": 0.3
+    },
+    "description": "Baking soda meets vinegar. Stand back."
+  },
+  {
+    "id": "volcano-eruption",
+    "name": "Volcano Eruption",
+    "element": "fizz",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 42,
+    "mpCost": 9,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Pink foam pours down the sides and across the gym floor."
+  },
+  {
+    "id": "potato-zap",
+    "name": "Potato Zap",
+    "element": "spark",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 1,
+    "description": "A tiny jolt from two pennies and a nail."
+  },
+  {
+    "id": "magnet-pull",
+    "name": "Magnet Pull",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 4,
+    "description": "Yanks the foe close with a clank."
+  },
+  {
+    "id": "slime-toss",
+    "name": "Slime Toss",
+    "element": "grime",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 1,
+    "description": "A green glob that will never come out of the carpet."
+  },
+  {
+    "id": "scientific-method",
+    "name": "Scientific Method",
+    "element": "glow",
+    "kind": "buff",
+    "target": "self",
+    "power": 0,
+    "mpCost": 3,
+    "status": {
+      "id": "focused",
+      "chance": 1
+    },
+    "description": "Question, hypothesis, experiment. Very focused."
+  },
+  {
+    "id": "ant-march",
+    "name": "Ant March",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 40,
+    "mpCost": 7,
+    "description": "A hundred ants in a line, over every foe's toes."
+  },
+  {
+    "id": "crystal-spike",
+    "name": "Crystal Spike",
+    "element": "frost",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "description": "A sharp borax crystal, grown overnight."
+  },
+  {
+    "id": "egg-drop",
+    "name": "Egg Drop",
+    "element": "splash",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "status": {
+      "id": "soggy",
+      "chance": 0.2
+    },
+    "description": "Dropped from the school roof, right on target."
+  },
+  {
+    "id": "tesla-arc",
+    "name": "Tesla Arc",
+    "element": "spark",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "A crackling purple arc that makes every TV in the gym go fuzzy."
+  },
+  {
+    "id": "first-prize",
+    "name": "First Prize",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 88,
+    "mpCost": 8,
+    "description": "Swings its blue ribbon like it means it."
+  },
+  {
+    "id": "lemon-squirt",
+    "name": "Lemon Squirt",
+    "element": "fizz",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "Right in the eye. It stings."
+  },
+  {
+    "id": "poster-paper-cut",
+    "name": "Paper Cut",
+    "element": "leaf",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "The sharp edge of a tri-fold poster board."
+  },
+  {
+    "id": "ignition",
+    "name": "Ignition",
+    "element": "heat",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "description": "The igniter catches and the engine roars to life."
+  },
+  {
+    "id": "probe-beam",
+    "name": "Probe Beam",
+    "element": "glow",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 95,
+    "mpCost": 9,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "A cone of light from the bottom of the saucer. The foe floats up a little."
+  },
+  {
+    "id": "liftoff",
+    "name": "Liftoff",
+    "element": "heat",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 50,
+    "mpCost": 10,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "We have liftoff. Everything nearby gets a faceful of exhaust."
+  },
+  {
+    "id": "freeze-dry",
+    "name": "Freeze-Dry",
+    "element": "frost",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 95,
+    "mpCost": 9,
+    "status": {
+      "id": "brain-freeze",
+      "chance": 0.3
+    },
+    "description": "Sucks every drop of water out of the foe, astronaut style."
+  },
+  {
+    "id": "planetarium-show",
+    "name": "Planetarium Show",
+    "element": "spook",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 48,
+    "mpCost": 10,
+    "status": {
+      "id": "dazed",
+      "chance": 0.25
+    },
+    "description": "The lights go down and the whole sky turns. Every foe forgets which way is up."
+  },
+  {
+    "id": "grand-eruption",
+    "name": "Grand Eruption",
+    "element": "fizz",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 46,
+    "mpCost": 10,
+    "status": {
+      "id": "fizzed",
+      "chance": 0.2
+    },
+    "description": "The biggest baking soda eruption the county has ever seen."
+  },
+  {
+    "id": "cannonball-dive",
+    "name": "Cannonball Dive",
+    "element": "splash",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 95,
+    "mpCost": 9,
+    "status": {
+      "id": "soggy",
+      "chance": 0.3
+    },
+    "description": "Off the high board. Everyone within ten feet gets soaked."
   }
 ]

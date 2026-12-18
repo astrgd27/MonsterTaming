@@ -49,6 +49,11 @@ export const Family = z.object({
    * It stays out of the fusion chart, and its monsters are never fusion parents or children.
    */
   legendary: z.boolean().default(false),
+  /**
+   * Mythic family (Space Coast Grand Prix tier 2): holds only rank X mythics made by triple fusion.
+   * Like a legendary family it stays out of the fusion chart.
+   */
+  mythic: z.boolean().default(false),
 });
 
 export const StatusMod = z.discriminatedUnion("type", [
@@ -117,6 +122,18 @@ export const RelicEffect = z.discriminatedUnion("type", [
   z.object({ type: z.literal("weather-shield") }),
 ]);
 
+/**
+ * Mythic gear effects (Space Coast Grand Prix final), resolved in the battle sim:
+ * - first-strike: always acts before anything without it in round 1.
+ * - endure: survives the first lethal hit of each battle at 1 HP.
+ * - no-spread: skills that hit every foe take no spread penalty.
+ * - turn-heal: heals MYTHIC_TURN_HEAL of max HP at the end of each of its own turns.
+ * - reflect: sends MYTHIC_REFLECT of the damage each hit deals it back to the attacker.
+ * - status-immune: immune to every harmful status.
+ */
+export const MYTHIC_EFFECTS = ["first-strike", "endure", "no-spread", "turn-heal", "reflect", "status-immune"] as const;
+export const MythicEffect = z.enum(MYTHIC_EFFECTS);
+
 export const Item = z.object({
   id,
   name: z.string(),
@@ -131,8 +148,15 @@ export const Item = z.object({
       sockets: z.number().int().min(0).max(2).default(0),
       /** Gear set this piece belongs to (gear-sets.json); two different pieces of a set worn together give its bonus. */
       set: id.optional(),
+      /** Mythic gear (mythic-gear unlock): goes only in the mythic slot, one per monster, and has this effect. */
+      mythic: MythicEffect.optional(),
     })
     .optional(),
+  /**
+   * Fusion catalyst (mutation fusion, Space Coast Grand Prix tier 1): added to a fusion, it makes the
+   * child mutated with this element and one trait from this pool (see mutation.ts).
+   */
+  catalyst: z.object({ element: id, traits: z.array(id).min(1) }).optional(),
   /** A relic's team-wide passives (relic items, Tornado Alley Classic final). */
   relic: z.object({ effects: z.array(RelicEffect).min(1) }).optional(),
   /** What a charm adds when slotted into a gear socket (charm items). */
@@ -192,6 +216,11 @@ export const Species = z.object({
    * fusion parent or child, never re-summoned, never in the wild or in eggs. Lives in a legendary family.
    */
   legendary: z.boolean().default(false),
+  /**
+   * Rank X mythic (triple fusion, Space Coast Grand Prix tier 2): only made by a triple fusion recipe.
+   * Never a fusion parent or child, never in the wild or in eggs. Lives in a mythic family.
+   */
+  mythic: z.boolean().default(false),
 });
 
 export const Schedule = z.object({
@@ -250,6 +279,8 @@ export const Tourney = z.object({
       match: z.enum(["all", "any"]).default("all"),
       /** No fusions allowed: only monsters that were tamed or hatched (never fused or re-summoned) may enter. Checked on top of the rest. */
       noFused: z.boolean().optional(),
+      /** One family only: every team member must share a family. Checked on top of the rest. */
+      oneFamily: z.boolean().optional(),
     })
     .optional(),
   fights: z
@@ -257,7 +288,17 @@ export const Tourney = z.object({
       z.object({
         name: z.string(),
         /** Opponents may declare star tiers (0-5, +5% stats each, see stars.ts). */
-        team: z.array(z.object({ species: id, level: z.number().int().positive(), stars: z.number().int().min(0).max(5).optional() })).min(1),
+        team: z
+          .array(
+            z.object({
+              species: id,
+              level: z.number().int().positive(),
+              stars: z.number().int().min(0).max(5).optional(),
+              /** A mutated opponent: the catalyst's element rule, +10% stats and this trait from its pool (mutation.ts). */
+              mutation: z.object({ catalyst: id, trait: id }).optional(),
+            }),
+          )
+          .min(1),
         /** Declared weather: always applies to this fight (weather.json). */
         weather: id.optional(),
         /** Declared terrain: applies once weather-affinities is owned (terrains.json). */
@@ -288,6 +329,19 @@ export const SpecialRecipe = z.object({
   id,
   name: z.string(),
   parents: z.tuple([z.string(), z.string()]),
+  child: id,
+  /** Vague clue shown in the Field Guide before the recipe is found. */
+  hint: z.string().min(1),
+});
+
+/**
+ * Triple fusion recipe (Space Coast Grand Prix tier 2): three specific parents, in any order, fuse
+ * into a rank S legendary or a rank X mythic. One parent may be "family:<id>". Secret until made once.
+ */
+export const TripleRecipe = z.object({
+  id,
+  name: z.string(),
+  parents: z.tuple([z.string(), z.string(), z.string()]),
   child: id,
   /** Vague clue shown in the Field Guide before the recipe is found. */
   hint: z.string().min(1),
@@ -469,6 +523,7 @@ export const ContentBundle = z.object({
   tourneys: z.array(Tourney),
   recipes: z.array(Recipe),
   specialRecipes: z.array(SpecialRecipe),
+  tripleRecipes: z.array(TripleRecipe),
   unlocks: z.array(Unlock),
   fusionChart: z.array(FusionChartEntry),
   bingo: z.array(BingoBonus),
@@ -495,6 +550,8 @@ export type Area = z.infer<typeof Area>;
 export type Tourney = z.infer<typeof Tourney>;
 export type Recipe = z.infer<typeof Recipe>;
 export type SpecialRecipe = z.infer<typeof SpecialRecipe>;
+export type TripleRecipe = z.infer<typeof TripleRecipe>;
+export type MythicEffect = z.infer<typeof MythicEffect>;
 export type Unlock = z.infer<typeof Unlock>;
 export type FusionChartEntry = z.infer<typeof FusionChartEntry>;
 export type BingoBonus = z.infer<typeof BingoBonus>;

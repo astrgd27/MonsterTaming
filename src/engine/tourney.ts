@@ -8,7 +8,8 @@ import { CARE_TICK_MS, CARE_UNLOCK } from "./care";
 import { tryEvolve, type Evolution } from "./evolution";
 import { ownedMember } from "./member";
 import { addFeed, findMonster, type GameState, type MonsterInstance } from "./state";
-import { gainItem } from "./gear";
+import { gainItem, mythicTeamProblem } from "./gear";
+import { opponentMutation } from "./mutation";
 import { awayUids } from "./expeditions";
 import { relicFightHeal, relicProblem } from "./relics";
 import { syncGridSize } from "./traitgrid";
@@ -82,7 +83,14 @@ export function teamProblem(state: GameState, content: ContentIndex, t: Tourney,
     const problem = entryProblem(content, t, m.species) ?? originProblem(t, m);
     if (problem) return problem;
   }
-  return null;
+  return oneFamilyProblem(content, t, uids.map((uid) => state.roster.find((r) => r.uid === uid)!.species)) ?? mythicTeamProblem(state, content, uids);
+}
+
+/** The one-family rule (restrict.oneFamily): every team member shares a family. */
+export function oneFamilyProblem(content: ContentIndex, t: Tourney, species: readonly string[]): string | null {
+  if (!t.restrict?.oneFamily) return null;
+  const families = new Set(species.map((id) => content.species.get(id)?.family));
+  return families.size > 1 ? "One family only: every team member must share a family." : null;
 }
 
 /**
@@ -145,7 +153,10 @@ export function runTourney(
       ...conditions,
       teams: [
         { name: "You", tactic, members: entering.map((m) => ({ ...ownedMember(s, content, m, relic), hp: health.get(m.uid)!.hp, mp: health.get(m.uid)!.mp })) },
-        { name: fight.name, members: fight.team.map((f) => ({ species: f.species, level: f.level, stars: f.stars })) },
+        {
+          name: fight.name,
+          members: fight.team.map((f) => ({ species: f.species, level: f.level, stars: f.stars, mutation: f.mutation ? opponentMutation(content, f.species, f.mutation) : undefined })),
+        },
       ],
     });
     fights.push({ name: fight.name, result, ...conditions });

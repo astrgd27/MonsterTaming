@@ -1,4 +1,4 @@
-import type { Skill, StatKey, Stats, TraitEffect } from "../data/schema";
+import type { MythicEffect, Skill, StatKey, Stats, TraitEffect } from "../data/schema";
 import type { Temperament } from "../state";
 
 /** The one battle control the player sets: how each monster prioritizes its skills. */
@@ -29,6 +29,10 @@ export interface MemberInput {
   charms?: string[];
   /** A second piece of gear (gear slot 2, Big Apple Invitational final), with its own level and charms. */
   gear2?: { item: string; level?: number; charms?: string[] };
+  /** A piece of mythic gear (mythic-gear unlock): its effect changes how the battle runs. */
+  mythicGear?: string;
+  /** A mutation (mutation fusion or a mutated opponent): these elements, +10% to every stat and this trait. */
+  mutation?: { elements: string[]; trait: string };
   /** Multiplies every stat (care bonus or hunger penalty). Defaults to 1. */
   statMult?: number;
   /** Per-stat multipliers applied after traits (trait grid bingos). */
@@ -101,6 +105,12 @@ export interface Combatant {
   weatherShield?: boolean;
   /** Its species terrain matches the battle's terrain. */
   onHomeTerrain?: boolean;
+  /** Elements it defends with: its species' elements, or its mutation's. */
+  elements: string[];
+  /** Its mythic gear's effect, if any. */
+  mythic?: MythicEffect;
+  /** Endure (mythic gear) already used this battle. */
+  endured?: boolean;
 }
 
 export type BattleEvent =
@@ -123,6 +133,8 @@ export type BattleEvent =
   | { t: "dot"; target: string; status: string; amount: number; hp: number }
   | { t: "regen"; target: string; amount: number; hp: number }
   | { t: "faint"; target: string }
+  /** Mythic gear: endure kept it standing at 1 HP. */
+  | { t: "endure"; target: string }
   | { t: "switch-in"; target: string }
   | { t: "end"; winner: Side | "draw"; rounds: number };
 

@@ -17,5 +17,8 @@
   {"id": "the-long-night", "name": "The Long Night", "parents": ["hurricandle", "hunkerdown"], "child": "candle-keeper", "hint": "Something glowing behind glass and something that never leaves the cellar..."},
   {"id": "double-feature", "name": "Double Feature", "parents": ["lobbybox", "reelhound"], "child": "marqueen", "hint": "Something that dances at intermission and something that runs laps in the projection booth..."},
   {"id": "rubber-suit", "name": "Rubber Suit", "parents": ["marqueen", "rutbelly"], "child": "creaturama", "hint": "Something drawn to the marquee and the whole parking lot, stood up on its hind legs..."},
-  {"id": "couch-potato", "name": "Couch Potato", "parents": ["sofathom", "trackwraith"], "child": "rewyrm", "hint": "The couch that eats remotes and the ghost in the static..."}
+  {"id": "couch-potato", "name": "Couch Potato", "parents": ["sofathom", "trackwraith"], "child": "rewyrm", "hint": "The couch that eats remotes and the ghost in the static..."},
+  {"id": "meteor-science", "name": "Meteor Science", "parents": ["fireballer", "rocketkit"], "child": "perseidragon", "hint": "Something that burns up on the way down and something you launch from the ball field..."},
+  {"id": "grand-prize-telescope", "name": "Grand Prize Telescope", "parents": ["telescoop", "trifoldo"], "child": "trophytron", "hint": "Something from the back page of a comic book and something covered in glitter glue..."},
+  {"id": "planet-report", "name": "Planet Report", "parents": ["hootenova", "family:science-fair"], "child": "solarsaur", "hint": "Something that hoots at the planets and anything from the science fair..."}
 ]

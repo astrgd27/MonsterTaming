@@ -36,12 +36,13 @@ export function familyProgress(state: GameState, content: ContentIndex): FamilyP
   return out;
 }
 
-/** Overall completion: species and special recipes. */
+/** Overall completion: species, special recipes and triple recipes. */
 export function guideTotals(state: GameState, content: ContentIndex) {
   const species = content.bundle.species.length;
   const found = content.bundle.species.filter((s) => state.discovered.includes(s.id)).length;
-  const recipes = content.bundle.specialRecipes.length;
-  const recipesFound = content.bundle.specialRecipes.filter((r) => state.recipesFound.includes(r.id)).length;
+  const allRecipes = [...content.bundle.specialRecipes, ...content.bundle.tripleRecipes];
+  const recipes = allRecipes.length;
+  const recipesFound = allRecipes.filter((r) => state.recipesFound.includes(r.id)).length;
   return { species, found, recipes, recipesFound, percent: Math.floor(((found + recipesFound) / Math.max(1, species + recipes)) * 100) };
 }
 

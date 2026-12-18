@@ -75,7 +75,8 @@ export function chooseAction(ctx: BattleContext, actor: Combatant): Choice {
       case "debuff": {
         const statusId = skill.status?.id;
         if (!statusId) break;
-        const lacking = enemies.filter((e) => !e.statuses.some((s) => s.id === statusId) && !e.immune.has(statusId));
+        // Space Blanket (status-immune mythic gear) blocks every harmful status.
+        const lacking = enemies.filter((e) => !e.statuses.some((s) => s.id === statusId) && !e.immune.has(statusId) && e.mythic !== "status-immune");
         if (lacking.length === 0) break;
         const odds = (skill.status?.chance ?? 1) * skill.accuracy;
         if (skill.target === "all-enemies") candidates.push({ score: STATUS_VALUE * lacking.length * 0.7 * odds * w.debuff });

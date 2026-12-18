@@ -92,6 +92,9 @@ export function replayTo(log: BattleEvent[], count: number): ReplayState {
         }
         say(`${name(e.target)} is knocked out!`);
         break;
+      case "endure":
+        say(`${name(e.target)} hangs on at 1 HP!`);
+        break;
       case "switch-in":
         if (c) c.active = true;
         say(`${name(e.target)} jumps in from the bench!`);

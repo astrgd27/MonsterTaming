@@ -167,3 +167,4 @@ select { max-width: 100%; }
 .panel.den { border-color: #d4a017; background: #fffdf3; }
 .panel.den h4 { margin: 0 0 4px; }
 .rank-up { align-items: center; gap: 6px; }
+.mutation-badge { font-size: 0.85rem; margin-left: 4px; vertical-align: middle; }

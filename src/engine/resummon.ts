@@ -35,7 +35,8 @@ export function resummonProblem(state: GameState, content: ContentIndex, species
   if (!resummonUnlocked(state)) return "Re-summoning unlocks with the Big Apple Invitational: Rooftop Round.";
   if (!content.species.has(speciesId)) return "Unknown monster.";
   if (content.species.get(speciesId)!.legendary) return "Legendaries can't be re-summoned. Find them in their den.";
-  if (!state.discovered.includes(speciesId)) return "You can only re-summon monsters you've owned before.";
+  // Mythics stay out of re-summon unless one has been owned already (made by triple fusion): the same rule as everything else.
+  if (!state.discovered.includes(speciesId)) return content.species.get(speciesId)!.mythic ? "Mythics come from triple fusion. Make one first." : "You can only re-summon monsters you've owned before.";
   if (state.roster.length >= rosterLimit(state)) return "The barn is full. Release a monster or build a bigger barn first.";
   const cost = resummonCost(content, speciesId, state);
   if (state.gold < cost) return `Needs ${cost} gold.`;

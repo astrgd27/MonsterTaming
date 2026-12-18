@@ -1,5 +1,5 @@
 import { content } from "../content";
-import type { GearSet, Item, TraitEffect } from "../engine/data/schema";
+import type { GearSet, Item, MythicEffect, TraitEffect } from "../engine/data/schema";
 import { gearStats, isPlainGear } from "../engine/gear";
 import type { GameState, GearInstance } from "../engine/state";
 
@@ -16,12 +16,31 @@ export function effectText(e: TraitEffect): string {
   }
 }
 
+/** What a mythic gear effect does in battle. */
+export function mythicEffectText(e: MythicEffect): string {
+  switch (e) {
+    case "first-strike":
+      return "acts first in round 1";
+    case "endure":
+      return "survives one lethal hit per fight at 1 HP";
+    case "no-spread":
+      return "all-foe skills hit at full power";
+    case "turn-heal":
+      return "heals 5% HP after each of its turns";
+    case "reflect":
+      return "sends 15% of each hit back";
+    case "status-immune":
+      return "immune to harmful statuses";
+  }
+}
+
 /** Short text for a gear item's base stats, passives and sockets. */
 export function gearText(item: Item | undefined): string {
   const g = item?.gear;
   if (!g) return "";
   const stats = Object.entries(g.stats).map(([k, v]) => `${k.toUpperCase()} +${v}`);
   return [
+    ...(g.mythic ? [`Mythic: ${mythicEffectText(g.mythic)}`] : []),
     ...stats,
     ...g.effects.map(effectText),
     ...(g.sockets ? [`${g.sockets} socket${g.sockets > 1 ? "s" : ""}`] : []),
@@ -52,7 +71,7 @@ export function pieceText(g: GearInstance): string {
   if (!def) return "";
   const stats = Object.entries(gearStats(content, g)).map(([k, v]) => `${k.toUpperCase()} +${v}`);
   const charms = g.charms.filter((c) => c).map((c) => content.items.get(c!)?.name ?? c);
-  return [...stats, ...def.effects.map(effectText), ...charms.map((c) => `◆ ${c}`)].join(", ");
+  return [...(def.mythic ? [`Mythic: ${mythicEffectText(def.mythic)}`] : []), ...stats, ...def.effects.map(effectText), ...charms.map((c) => `◆ ${c}`)].join(", ");
 }
 
 /**

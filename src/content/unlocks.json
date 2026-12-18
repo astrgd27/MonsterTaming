@@ -48,5 +48,10 @@
   {"id": "area-video-store", "name": "Strip Mall Video Store", "system": "world", "layer": 8, "description": "A video store between a laundromat and a pizza place. A new place to scout, home of the Video Rental Night family."},
   {"id": "legendary-dens", "name": "Legendary Dens", "system": "world", "layer": 8, "description": "Rank S legends appear in certain areas on certain days or in certain weather. Challenge them for Gold Stars and a chance to tame them."},
   {"id": "seasons", "name": "Seasons", "system": "upgrades", "layer": 8, "description": "Close the Season to start the circuit over at level 1 for Season Tokens, and spend them on permanent perks."},
-  {"id": "league-9", "name": "League 9", "system": "tourney", "layer": 9, "description": "The next circuit. Coming soon."}
+  {"id": "league-9", "name": "League 9", "system": "tourney", "layer": 9, "description": "The Space Coast Grand Prix opens on the Atlantic shore, with the Launch-View Beach Lot to scout and the Backyard Stargazing and Science Fair families to meet. Teams of six."},
+  {"id": "mutation-fusion", "name": "Mutation Fusion", "system": "fusion", "layer": 6, "description": "Add a catalyst to a fusion and the child mutates: the catalyst's element, +10% to every stat and one strange new trait."},
+  {"id": "area-rocket-motel", "name": "Rocket Sign Motel", "system": "world", "layer": 9, "description": "A motel with a rocket-shaped neon sign, a kidney-shaped pool and a souvenir shop full of astronaut ice cream. A new place to scout, home of the Science Fair family."},
+  {"id": "triple-fusion", "name": "Triple Fusion", "system": "fusion", "layer": 7, "description": "Three particular monsters fuse into one: a legendary, or a rank X mythic no chart can make. Recipes stay secret until made; the Field Guide has clues."},
+  {"id": "mythic-gear", "name": "Mythic Gear", "system": "gear", "layer": 6, "description": "A third gear slot for one piece of mythic gear, crafted at the Workshop. Each piece changes how a fight goes. One of each piece per tourney team."},
+  {"id": "league-10", "name": "League 10", "system": "tourney", "layer": 10, "description": "The next circuit. Coming soon."}
 ]

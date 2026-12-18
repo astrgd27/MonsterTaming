@@ -103,7 +103,7 @@ describe("League 7 content", () => {
     }
     expect(t("big-apple-3").grants).toContain("league-7");
     expect(content.unlocks.get("league-7")!.description).not.toMatch(/coming soon/i);
-    expect(content.unlocks.get("league-9")!.description).toMatch(/coming soon/i);
+    expect(content.unlocks.get("league-10")!.description).toMatch(/coming soon/i);
   });
 
   it("has the Storm Chaser Stakes side cup (seven side cups in all)", () => {

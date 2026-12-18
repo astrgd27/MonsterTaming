@@ -1,6 +1,6 @@
 import type { ContentIndex } from "./data/load";
 import { careUnlocked } from "./care";
-import { setBonus } from "./gear";
+import { mythicGearUnlocked, setBonus } from "./gear";
 import { relicMemberMods, relicsUnlocked } from "./relics";
 import { BATTLE_SKILLS, toMember, type GameState, type MonsterInstance } from "./state";
 import { bingoMultipliers, traitGridUnlocked } from "./traitgrid";
@@ -20,6 +20,8 @@ export function ownedMember(state: GameState, content: ContentIndex, m: MonsterI
     traitGridUnlocked(state) ? bingoMultipliers(content, m.traits) : undefined,
     skills,
   );
+  // Mythic gear only counts once its slot is open.
+  if (!mythicGearUnlocked(state)) delete member.mythicGear;
   const set = setBonus(state, content, m);
   const effects = [...(set?.effects ?? [])];
   if (set && Object.keys(set.stats).length) member.extraStats = { ...set.stats };

@@ -1,5 +1,6 @@
 import type { ContentIndex } from "./data/load";
 import type { Condition } from "./data/schema";
+import { mutatedElements } from "./mutation";
 import { placeTrait } from "./traitgrid";
 import { addFeed, displayName, findMonster, type GameState, type MonsterInstance } from "./state";
 
@@ -97,6 +98,11 @@ export function tryEvolve(s: GameState, content: ContentIndex, m: MonsterInstanc
   const before = displayName(content, m);
   const from = m.species;
   m.species = to.id;
+  // A mutation's elements follow the new form: the catalyst's element on top of its own.
+  if (m.mutation) {
+    const cat = content.items.get(m.mutation.catalyst)?.catalyst;
+    if (cat) m.mutation.elements = mutatedElements(to.elements, cat.element);
+  }
   // New innate traits take the first empty grid slots; a full grid keeps what it has.
   for (const t of to.innateTraits) placeTrait(m.traits, t);
   for (const l of to.learnset) if (l.level <= m.level && !m.skills.includes(l.skill)) m.skills.push(l.skill);

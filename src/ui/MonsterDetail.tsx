@@ -11,7 +11,7 @@ import { TraitGridPanel } from "./TraitGridPanel";
 import { setBonus } from "../engine/gear";
 import { weatherUnlocked } from "../engine/weather";
 import { GOLD_STAR, MAX_STARS, rankUp, rankUpCost, rankUpProblem, starRanksUnlocked } from "../engine/stars";
-import { setBonusText } from "./gearText";
+import { gearName, pieceText, setBonusText } from "./gearText";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
 
@@ -48,7 +48,7 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
         <div className="detail-head">
           <div className="portrait" style={{ background: sp.art.color + "33" }}>{sp.art.emoji}</div>
           <div>
-            <h2>{displayName(content, m)}{m.stars ? <span className="stars"> {"★".repeat(m.stars)}</span> : null} <span className="rank">{sp.rank}</span></h2>
+            <h2>{displayName(content, m)}{m.stars ? <span className="stars"> {"★".repeat(m.stars)}</span> : null} <span className="rank">{sp.rank}</span>{m.mutation ? <span className="mutation-badge" title="Mutated"> 🧬</span> : null}</h2>
             <p className="meta">{sp.name} · Lv {m.level}{m.plus ? ` +${m.plus}` : ""} · {m.temperament} · {m.battlesWon} wins</p>
           </div>
           <button className="close" onClick={onClose} aria-label="Close">✕</button>
@@ -57,7 +57,16 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
         <p className="stats">HP {stats.hp} · MP {stats.mp} · ATK {stats.atk} · DEF {stats.def} · WIS {stats.wis} · AGI {stats.agi}</p>
         {!gridOn && <p className="meta">Traits: {m.traits.filter((t): t is string => !!t).map((t) => content.traits.get(t)?.name ?? t).join(", ") || "none"}</p>}
         <p className="flavor">{sp.flavor}</p>
-        {sp.legendary && <p className="meta">👑 Legendary: it can't be fused or re-summoned.</p>}
+        {sp.legendary && <p className="meta">👑 Legendary: it can't go into a two-parent fusion or be re-summoned (triple recipes can use it).</p>}
+        {sp.mythic && <p className="meta">🌌 Mythic: made by triple fusion. It can't be fused again.</p>}
+        {m.mutation && (
+          <p className="meta">
+            🧬 Mutated by {content.items.get(m.mutation.catalyst)?.name ?? m.mutation.catalyst}: fights as{" "}
+            {m.mutation.elements.map((e) => content.elements.get(e)?.name ?? e).join("/")}, +10% to every stat,{" "}
+            {content.traits.get(m.mutation.trait)?.name ?? m.mutation.trait} ({content.traits.get(m.mutation.trait)?.description}).
+          </p>
+        )}
+        {m.mythicGear && <p className="meta">🌌 Mythic gear: {gearName(m.mythicGear)} · {pieceText(m.mythicGear)}</p>}
         {starRanksUnlocked(state) && (() => {
           const cost = rankUpCost(m.stars);
           const problem = rankUpProblem(state, content, m.uid);

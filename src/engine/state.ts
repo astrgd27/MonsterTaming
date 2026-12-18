@@ -44,6 +44,20 @@ export function equippedGear(m: Pick<MonsterInstance, "gear">): GearInstance[] {
 export const ORIGINS = ["starter", "tamed", "hatched", "fused", "summoned", "legendary", "unknown"] as const;
 export type MonsterOrigin = (typeof ORIGINS)[number];
 
+/**
+ * A mutation (save v10; mutation fusion, Space Coast Grand Prix tier 1): made by fusing with a
+ * catalyst. The monster fights with these elements, +10% to every stat and this trait (applied
+ * on top of its grid, never inherited). See mutation.ts.
+ */
+export interface Mutation {
+  /** The catalyst item used. */
+  catalyst: string;
+  /** Battle elements after the catalyst's element rule. */
+  elements: string[];
+  /** One trait from the catalyst's pool. */
+  trait: string;
+}
+
 /** One monster the player owns. Species data is looked up from content by id. */
 export interface MonsterInstance {
   uid: string;
@@ -72,6 +86,10 @@ export interface MonsterInstance {
    * Big Apple Invitational final. Always two entries; null = empty.
    */
   gear: GearSlots;
+  /** The mythic gear slot (save v10; opens with the Space Coast Grand Prix final): one mythic piece or null. */
+  mythicGear: GearInstance | null;
+  /** Mutation from a catalyst fusion (save v10), or null. */
+  mutation: Mutation | null;
   locked: boolean;
   bornAt: number;
   /** Battles won (idle and tourney), for "wins" evolution conditions. */
@@ -267,6 +285,8 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
     skills,
     traits: Array.from({ length: gridSlotsFor(state.unlocks) }, (_, i) => sp.innateTraits[i] ?? null),
     gear: [null, null],
+    mythicGear: null,
+    mutation: null,
     locked: false,
     bornAt: now,
     battlesWon: 0,
@@ -278,7 +298,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
 export function createNewGame(content: ContentIndex, seed: string | number, now: number): GameState {
   const rng = Rng.fromSeed(seed);
   const state: GameState = {
-    version: 9,
+    version: 10,
     createdAt: now,
     lastSeenAt: now,
     rng: rng.state(),
@@ -381,5 +401,7 @@ export function toMember(m: MonsterInstance, careOn = false, statBonus?: Partial
     gearLevel: g1?.level ? g1.level : undefined,
     charms: g1?.charms.some((c) => c) ? g1.charms.filter((c): c is string => !!c) : undefined,
     gear2: g2 ? { item: g2.item, level: g2.level || undefined, charms: g2.charms.some((c) => c) ? g2.charms.filter((c): c is string => !!c) : undefined } : undefined,
+    mythicGear: m.mythicGear?.item,
+    mutation: m.mutation ? { elements: m.mutation.elements, trait: m.mutation.trait } : undefined,
   };
 }
