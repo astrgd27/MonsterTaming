@@ -430,6 +430,15 @@ describe("Seasons", () => {
     expect(cup.run.levelUps.length).toBeGreaterThan(0);
   });
 
+  it("can't be closed again until this Season's Showdown final is won", () => {
+    const out = closeSeason(seasoned(), content, T0).state;
+    expect(closeSeasonProblem(out)).toMatch(/Hollywood Showdown final this Season/);
+    expect(() => closeSeason(out, content, T0)).toThrow(/this Season/);
+    const unearned = seasoned();
+    unearned.clearedTourneys = unearned.clearedTourneys.filter((id) => id !== "hollywood-3");
+    expect(closeSeasonProblem(unearned)).toMatch(/this Season/);
+  });
+
   it("idle catch-up still works right after closing", () => {
     const out = closeSeason(seasoned(), content, T0).state;
     const next = advance(out, content, T0 + 3 * HOUR).state;
@@ -466,6 +475,7 @@ describe("Seasons", () => {
     // Producer's Advance raises the next stipend.
     s.unlocks = ALL;
     s = buyPerk(s, "stipend", T0);
+    s.clearedTourneys.push("hollywood-3");
     expect(closeSeason(s, content, T0).state.gold).toBe(SEASON_STIPEND + 15_000);
   });
 });

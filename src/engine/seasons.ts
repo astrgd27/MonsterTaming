@@ -59,12 +59,20 @@ export function seasonStipend(state: GameState): number {
   return SEASON_STIPEND + STIPEND_PER_RANK * perkRank(state, "stipend");
 }
 
+/** The tourney a Season must clear before it can close (so every Season is earned, once). */
+export const SEASON_FINAL = "hollywood-3";
+
 export function closeSeasonProblem(state: GameState): string | null {
   if (!seasonsUnlocked(state)) return "Seasons unlock with the Hollywood Showdown final.";
+  if (!state.clearedTourneys.includes(SEASON_FINAL)) return "Win the Hollywood Showdown final this Season to close it.";
   return null;
 }
 
-/** Closes the Season: resets what's listed above, keeps everything else, and pays tokens. */
+/**
+ * Closes the Season: resets what's listed above, keeps everything else, and pays tokens.
+ * Only after this Season's Showdown final, so a Season can't be closed again straight away for
+ * free tokens or stipend gold.
+ */
 export function closeSeason(state: GameState, content: ContentIndex, now: number): { state: GameState; tokens: number } {
   const problem = closeSeasonProblem(state);
   if (problem) throw new Error(problem);
