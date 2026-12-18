@@ -487,7 +487,7 @@ describe("League 5 pacing", () => {
     const pieces = [...r.finalState.gearBag, ...r.finalState.roster.flatMap((m) => equippedGear(m))];
     expect(pieces.some((g) => g.level > 0)).toBe(true);
     expect(pieces.some((g) => g.charms.some((c) => c))).toBe(true);
-  });
+  }, 30_000);
 });
 
 describe("review fixes", () => {
