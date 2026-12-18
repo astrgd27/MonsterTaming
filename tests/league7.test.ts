@@ -277,9 +277,11 @@ describe("4x4 trait grid", () => {
     expect(createMonster(s, content, "fizzlet", 5, Rng.fromSeed(1), T0).traits).toHaveLength(16);
   });
 
-  it("scores lines of four (rows, columns, diagonals), and three in a row no longer counts", () => {
+  it("scores lines of four (rows, columns, diagonals) and keeps runs of three from the 3x3 grid", () => {
     const four = expandGrid(grid3);
-    expect(findBingos(content, four)).toEqual([]);
+    // The 3x3 bingo survives the expansion at its normal bonus.
+    expect(findBingos(content, grid3).map((b) => [b.tag, b.bonus])).toEqual(findBingos(content, four).map((b) => [b.tag, b.bonus]));
+    expect(findBingos(content, four)).toHaveLength(1);
     four[3] = "grain-fed";
     four[4] = null;
     const bingos = findBingos(content, four);
@@ -287,8 +289,16 @@ describe("4x4 trait grid", () => {
     expect(bingos[0]).toMatchObject({ tag: "plains", line: [0, 1, 2, 3], bonus: 0.08 * FOUR_LINE_MULT });
     const diag: (string | null)[] = Array.from({ length: 16 }, () => null);
     [0, 5, 10, 15].forEach((i, k) => (diag[i] = ["gravel-road", "sun-up-to-sundown", "windbreak", "mile-marker"][k]!));
-    expect(findBingos(content, diag)[0]!.line).toEqual([0, 5, 10, 15]);
-    expect(findBingos(content, autoArrange(content, expandGrid(grid3)))).toHaveLength(1);
+    // A line of four replaces the runs of three inside it rather than adding to them.
+    expect(findBingos(content, diag).map((b) => b.line)).toEqual([[0, 5, 10, 15]]);
+    const total = (g: readonly (string | null)[]) => findBingos(content, g).reduce((n, b) => n + b.bonus, 0);
+    expect(total(autoArrange(content, expandGrid(grid3)))).toBeGreaterThanOrEqual(0.08 * FOUR_LINE_MULT);
+    expect(total(autoArrange(content, expandGrid(grid3)))).toBeGreaterThanOrEqual(total(expandGrid(grid3)));
+    // An anti-diagonal of three in the old 3x3 corner (slots 2, 4, 6 become 2, 5, 8) still scores.
+    const anti: (string | null)[] = Array.from({ length: 9 }, () => null);
+    [2, 4, 6].forEach((i, k) => (anti[i] = ["gravel-road", "sun-up-to-sundown", "windbreak"][k]!));
+    expect(findBingos(content, anti)).toHaveLength(1);
+    expect(findBingos(content, expandGrid(anti)).map((b) => b.line)).toEqual([[2, 5, 8]]);
     const s = game(T2, [["mailpup", 50]]);
     expect(s.roster[1]!.traits).toHaveLength(16);
     expect(() => swapTraitSlots(s, s.roster[1]!.uid, 0, 15)).not.toThrow();
