@@ -18,7 +18,7 @@ export function DenPanel({ game, area, now }: { game: Game; area: string; now: n
     <>
       {dens.map((den) => {
         const boss = content.species.get(den.species)!;
-        const tamed = state.dens.tamed.includes(den.id);
+        const tamed = state.roster.some((m) => m.species === den.species);
         const wins = state.dens.wins[den.id] ?? 0;
         const problem = denProblem(state, content, den.id, team, now);
         const seen = state.discovered.includes(boss.id);
@@ -30,7 +30,7 @@ export function DenPanel({ game, area, now }: { game: Game; area: string; now: n
               Lv {den.level} boss with {den.hpMult}x HP
               {den.escorts.length > 0 && `, with ${den.escorts.map((e) => `${content.species.get(e.species)?.name ?? e.species}${e.stars ? ` ${"★".repeat(e.stars)}` : ""}`).join(" and ")}`}
               {" "}· team of {den.teamSize} · {wins} win{wins === 1 ? "" : "s"} here
-              {tamed ? " · tamed ✔" : ` · ${Math.round(DEN_TAME_CHANCE * 100)}% tame chance per win, sure on win ${DEN_GUARANTEED_WIN}`}
+              {tamed ? " · on your ranch ✔" : ` · ${Math.round(DEN_TAME_CHANCE * 100)}% tame chance per win, sure on win ${DEN_GUARANTEED_WIN}`}
             </p>
             {denWonToday(state, den.id, now) ? (
               <p className="hint">Won today. The den is quiet until tomorrow.</p>

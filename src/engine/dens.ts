@@ -23,7 +23,7 @@ import { isAreaOpen } from "./world";
  * never rolls back (a clock set backward can't reopen a den already won).
  */
 export const DENS_UNLOCK = "legendary-dens";
-/** Chance to tame the legendary on a win (until tamed). */
+/** Chance to tame the legendary on a win, while the player owns none. */
 export const DEN_TAME_CHANCE = 0.25;
 /** The win that always tames it, if it hasn't joined yet. */
 export const DEN_GUARANTEED_WIN = 4;
@@ -121,7 +121,9 @@ export function challengeDen(state: GameState, content: ContentIndex, denId: str
     run.gold = Math.round(DEN_GOLD * perkGoldMult(s));
     s.gold += run.gold;
     run.barnFull = s.roster.length >= rosterLimit(s);
-    if (!s.dens.tamed.includes(denId) && !run.barnFull) {
+    // Only while the player doesn't own one (a released legendary can be won back).
+    const owned = s.roster.some((m) => m.species === den.species);
+    if (!owned && !run.barnFull) {
       // Roll first so the RNG stream is the same whether or not the guarantee kicks in.
       const lucky = rng.chance(DEN_TAME_CHANCE);
       if (lucky || run.wins >= DEN_GUARANTEED_WIN) {
@@ -129,11 +131,11 @@ export function challengeDen(state: GameState, content: ContentIndex, denId: str
         m.origin = "legendary";
         s.roster.push(m);
         if (!s.discovered.includes(den.species)) s.discovered.push(den.species);
-        s.dens.tamed.push(denId);
+        if (!s.dens.tamed.includes(denId)) s.dens.tamed.push(denId);
         run.tamed = m.uid;
       }
     }
-    const note = run.tamed ? ` ${name} joined your ranch!` : run.barnFull && !s.dens.tamed.includes(denId) ? ` ${name} looked your way, but the barn is full.` : "";
+    const note = run.tamed ? ` ${name} joined your ranch!` : run.barnFull && !owned ? ` ${name} looked your way, but the barn is full.` : "";
     addFeed(s, now, `Your team beat ${name} in ${den.name}! +${run.goldStars} Gold Stars.${note}`);
   } else {
     addFeed(s, now, `${name} held its ground in ${den.name}.`);

@@ -331,7 +331,13 @@ describe("legendary dens", () => {
     expect(legend).toMatchObject({ species: "great-twine", level: 99, origin: "legendary", stars: 0 });
     expect(r.state.discovered).toContain("great-twine");
     expect(r.state.dens.tamed).toEqual(["twine-gazebo"]);
-    // Once tamed there are no more rolls; a full barn skips the roll too.
+    // While one is on the ranch there are no more rolls, even on later wins.
+    const after = structuredClone(r.state);
+    after.dens.lastWin = {};
+    const again = challengeDen(after, content, "twine-gazebo", team(fourth), at);
+    expect(again.run.won).toBe(true);
+    expect(again.run.tamed).toBeUndefined();
+    // A full barn skips the roll too.
     const full = structuredClone(fourth);
     while (full.roster.length < rosterLimit(full)) full.roster.push(createMonster(full, content, "fizzlet", 5, new Rng(full.rng), T0));
     const f = challengeDen(full, content, "twine-gazebo", team(fourth), at);

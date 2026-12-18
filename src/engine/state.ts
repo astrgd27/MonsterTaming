@@ -128,7 +128,7 @@ export interface DenState {
   wins: Record<string, number>;
   /** Local day number of each den's last win: one win per den per day, and it never rolls back. */
   lastWin: Record<string, number>;
-  /** Dens whose legendary has been tamed. */
+  /** Dens whose legendary has ever been tamed (a new tame roll needs none owned right now). */
   tamed: string[];
 }
 
