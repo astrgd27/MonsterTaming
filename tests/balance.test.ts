@@ -46,4 +46,10 @@ describe("roster balance", () => {
     expect(r.byRank.A!.length).toBeGreaterThanOrEqual(3);
     expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
   });
+  // League 6 (Big Apple Invitational) is fought around level 75-80 with the city families' B and A ranks.
+  it("keeps every A, B and C rank species' same-rank team win rate under 70% at level 75", () => {
+    const r = runBalance(content, { level: 75, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["A", "B", "C"] });
+    expect(r.byRank.A!.length).toBeGreaterThanOrEqual(6);
+    expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
+  });
 });
