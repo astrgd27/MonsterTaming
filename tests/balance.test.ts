@@ -34,4 +34,10 @@ describe("roster balance", () => {
     expect(r.byRank.B!.length).toBeGreaterThanOrEqual(5);
     expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
   });
+  // League 4 (Bayou Bash) is fought around level 45, where B rank leads.
+  it("keeps every B rank species' same-rank team win rate under 70% at level 45", () => {
+    const r = runBalance(content, { level: 45, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["B"] });
+    expect(r.byRank.B!.length).toBeGreaterThanOrEqual(7);
+    expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
+  });
 });
