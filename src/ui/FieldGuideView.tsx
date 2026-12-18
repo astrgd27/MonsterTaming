@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { content } from "../content";
 import { computeStats } from "../engine/stats";
 import { describeCondition } from "../engine/evolution";
-import { specialRecipesUnlocked } from "../engine/fusion";
+import { specialRecipesUnlocked, tripleFusionUnlocked } from "../engine/fusion";
 import { resummon, resummonCost, resummonProblem, resummonUnlocked } from "../engine/resummon";
 import { rosterLimit } from "../engine/buildings";
 import { GUIDE_MILESTONES, claimGuideReward, familyProgress, guideRewardGold, guideRewardKey, guideRewardProblem, guideTotals } from "../engine/fieldguide";
@@ -35,6 +35,8 @@ export function FieldGuideView({ game }: { game: Game }) {
   const b = content.bundle;
   const recipesOn = specialRecipesUnlocked(state);
   const resummonOn = resummonUnlocked(state);
+  const tripleOn = tripleFusionUnlocked(state);
+  const found = (ids: { id: string }[]) => ids.filter((r) => state.recipesFound.includes(r.id)).length;
 
   return (
     <section>
@@ -43,7 +45,7 @@ export function FieldGuideView({ game }: { game: Game }) {
         const totals = guideTotals(state, content);
         return (
           <p className="message">
-            Discovered {totals.found} of {totals.species} monsters and {totals.recipesFound} of {totals.recipes} special recipes ({totals.percent}% complete).
+            Discovered {totals.found} of {totals.species} monsters and {totals.recipesFound} of {totals.recipes} special and triple recipes ({totals.percent}% complete).
           </p>
         );
       })()}
@@ -73,12 +75,12 @@ export function FieldGuideView({ game }: { game: Game }) {
       </div>
       <p className="hint">
         {b.species.length} species · {b.families.length} families · {b.skills.length} skills · {b.areas.length} areas ·{" "}
-        {b.tourneys.length} tourneys · {b.recipes.length + b.specialRecipes.length} recipes
+        {b.tourneys.length} tourneys · {b.recipes.length + b.specialRecipes.length + b.tripleRecipes.length} recipes
       </p>
 
       {recipesOn && (
         <>
-          <h3>Special recipes ({state.recipesFound.length}/{b.specialRecipes.length})</h3>
+          <h3>Special recipes ({found(b.specialRecipes)}/{b.specialRecipes.length})</h3>
           <p className="hint">These pairs fuse into one specific monster, whatever the chart says. Order doesn't matter. Each is written down the first time you fuse it.</p>
           <ul className="finder recipes">
             {b.specialRecipes.map((r) => {
@@ -88,6 +90,26 @@ export function FieldGuideView({ game }: { game: Game }) {
                 <li key={r.id}>
                   <strong>{r.name}</strong>
                   <span>{parentName(r.parents[0])} + {parentName(r.parents[1])} → {child.art.emoji} {child.name} ({child.rank})</span>
+                </li>
+              ) : (
+                <li key={r.id} className="hint">❔ {r.hint}</li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+
+      {tripleOn && (
+        <>
+          <h3>Triple recipes ({found(b.tripleRecipes)}/{b.tripleRecipes.length})</h3>
+          <p className="hint">Three monsters, in any order, fuse into a legendary or a rank X mythic. These are secret until you make them; here are the clues.</p>
+          <ul className="finder recipes">
+            {b.tripleRecipes.map((r) => {
+              const child = content.species.get(r.child)!;
+              return state.recipesFound.includes(r.id) ? (
+                <li key={r.id}>
+                  <strong>{r.name}</strong>
+                  <span>{r.parents.map(parentName).join(" + ")} → {child.art.emoji} {child.name} ({child.rank})</span>
                 </li>
               ) : (
                 <li key={r.id} className="hint">❔ {r.hint}</li>
@@ -129,7 +151,8 @@ export function FieldGuideView({ game }: { game: Game }) {
                     .join(" or ")}
                 </p>
               )}
-              {sp.legendary && <p className="meta">👑 Legendary: only found in its den. It can't be fused or re-summoned.</p>}
+              {sp.legendary && <p className="meta">👑 Legendary: found in its den (or made by a triple recipe). It can't go into a two-parent fusion or be re-summoned.</p>}
+              {sp.mythic && <p className="meta">🌌 Mythic: only made by triple fusion, and never fused again. Re-summon opens once you've made one.</p>}
               {resummonOn && discovered.includes(sp.id) && !sp.legendary && (
                 <div className="row small">
                   <button
