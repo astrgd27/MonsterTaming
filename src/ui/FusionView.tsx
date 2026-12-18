@@ -12,7 +12,10 @@ import {
   fusionFinder,
   fusionProblem,
   fusionUnlocked,
+  childPlus,
   inheritSlots,
+  isDuplicateFusion,
+  plusLevelsUnlocked,
   skillInheritanceUnlocked,
 } from "../engine/fusion";
 import { displayName, type MonsterInstance } from "../engine/state";
@@ -22,7 +25,7 @@ const familyName = (id: string | undefined) => (id ? (content.families.get(id)?.
 
 function label(m: MonsterInstance) {
   const sp = content.species.get(m.species)!;
-  return `${sp.art.emoji} ${displayName(content, m)} ${sp.rank} Lv ${m.level}${m.plus ? ` +${m.plus}` : ""}`;
+  return `${sp.art.emoji} ${displayName(content, m)} ${sp.rank}${m.plus ? ` +${m.plus}` : ""} Lv ${m.level}`;
 }
 
 export function FusionView({ game }: { game: Game }) {
@@ -52,7 +55,15 @@ export function FusionView({ game }: { game: Game }) {
   const problem = ma && mb ? fusionProblem(state, content, ma, mb) : null;
   const candidates = ma && mb && ma.uid !== mb.uid ? fusionCandidates(content, ma, mb, state.unlocks) : [];
   const parentSkills = ma && mb ? [...new Set([...ma.skills, ...mb.skills])] : [];
-  const slots = ma && mb ? inheritSlots(ma, mb) : 0;
+  const plusOn = plusLevelsUnlocked(state);
+  const slots = ma && mb ? inheritSlots(ma, mb, plusOn) : 0;
+  const duplicate = !!ma && !!mb && ma.uid !== mb.uid && isDuplicateFusion(state.unlocks, ma, mb);
+  // Same-species pairs on the ranch, for the duplicate fusion hint.
+  const dupSpecies = plusOn
+    ? [...new Set(state.roster.filter((m) => m.level >= FUSION_MIN_LEVEL && !m.locked).map((m) => m.species))].filter(
+        (id) => state.roster.filter((m) => m.species === id && m.level >= FUSION_MIN_LEVEL && !m.locked).length >= 2,
+      )
+    : [];
   const pickFor = (childId: string) => {
     const own = new Set(content.species.get(childId)!.learnset.filter((l) => l.level <= 1).map((l) => l.skill));
     return picked.filter((sk) => parentSkills.includes(sk) && !own.has(sk));
@@ -83,6 +94,15 @@ export function FusionView({ game }: { game: Game }) {
           ? "Monsters from different families follow the family chart: the child is one rank above the higher parent, as far as that family goes."
           : "Cross-family fusion unlocks with the Route 66 Rally; until then both parents must share a family."}
       </p>
+      {plusOn && (
+        <p className="dup-hint">
+          ✨ <strong>Duplicate fusion:</strong> fuse two of the same species to keep it and add <strong>+2 plus</strong> (on top of the higher parent).
+          Each plus is +2% to every stat, and every 4 plus carries one more skill (up to 8).
+          {dupSpecies.length > 0
+            ? ` Pairs on your ranch: ${dupSpecies.slice(0, 6).map((id) => content.species.get(id)?.name ?? id).join(", ")}${dupSpecies.length > 6 ? "…" : ""}.`
+            : " No same-species pairs (level 10+) on your ranch right now."}
+        </p>
+      )}
       <div className="row fusion-pick">{select(a, setA, "First parent")} <span>+</span> {select(b, setB, "Second parent")}</div>
       {sa && sb && (
         <p className="meta">
@@ -98,7 +118,12 @@ export function FusionView({ game }: { game: Game }) {
             <button type="button" onClick={() => setPicked(autoPickSkills(content, parentSkills, slots))}>Suggest</button>{" "}
             <button type="button" onClick={() => setPicked([])}>Clear</button>
           </legend>
-          <p className="hint">More plus levels on the parents carry more skills (2 + half their average plus, up to 6). Skills the child already knows are skipped.</p>
+          <p className="hint">
+            {plusOn
+              ? "More plus levels carry more skills: 2 + half the parents' average plus, plus 1 for every 4 plus on the higher parent, up to 8."
+              : "More plus levels on the parents carry more skills (2 + half their average plus, up to 6)."}{" "}
+            Skills the child already knows are skipped.
+          </p>
           <div className="skill-options">
             {parentSkills.map((sk) => {
               const def = content.skills.get(sk)!;
@@ -117,12 +142,16 @@ export function FusionView({ game }: { game: Game }) {
         <div className="grid">
           {candidates.map((c) => {
             const seen = state.discovered.includes(c.id);
+            const plus = childPlus(state.unlocks, ma!, mb!, c.id);
+            const keeps = duplicate && c.id === ma!.species;
             return (
               <article key={c.id} className="card" style={{ borderColor: c.art.color }}>
                 <div className="portrait" style={{ background: c.art.color + "33" }}>{seen ? c.art.emoji : "❔"}</div>
                 <div className="card-body">
-                  <h3>{seen ? c.name : "???"} <span className="rank">{c.rank}</span></h3>
-                  <p className="meta">{familyName(c.family)}</p>
+                  <h3>
+                    {seen ? c.name : "???"} <span className="rank">{c.rank}</span> <span className="plus-badge">+{plus}</span>
+                  </h3>
+                  <p className="meta">{familyName(c.family)}{keeps ? " · duplicate fusion: keeps the species, +2 plus" : ""}</p>
                   <p className="flavor">{seen ? c.flavor : "A monster you haven't met yet."}</p>
                   <button
                     className="active"

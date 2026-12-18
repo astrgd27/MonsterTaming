@@ -3,6 +3,7 @@ import { content } from "../content";
 import { TACTICS, type Tactic } from "../engine/battle/types";
 import { entryProblem, runTourney, teamProblem, tourneyStatus, type TourneyRun } from "../engine/tourney";
 import { busyUids } from "../engine/world";
+import { awayUids } from "../engine/expeditions";
 import { BattleReplay } from "./BattleReplay";
 import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
@@ -15,6 +16,7 @@ export function TourneyView({ game }: { game: Game }) {
   const [run, setRun] = useState<TourneyRun | null>(null);
   const [watching, setWatching] = useState(0);
   const busy = busyUids(state);
+  const away = awayUids(state);
   const t = chosen ? content.tourneys.get(chosen) : undefined;
   const problem = t ? teamProblem(state, content, t, team) : null;
 
@@ -54,7 +56,7 @@ export function TourneyView({ game }: { game: Game }) {
       {t && !run && (
         <div className="panel">
           <h3>Enter {t.name}</h3>
-          <MonsterPicker monsters={state.roster.filter((m) => entryProblem(content, t, m.species) === null)} selected={team} max={t.teamSize} onChange={setTeam} />
+          <MonsterPicker monsters={state.roster.filter((m) => entryProblem(content, t, m.species) === null && !away.has(m.uid))} selected={team} max={t.teamSize} onChange={setTeam} />
           {busy.size > 0 && <p className="hint">Monsters out with a party can enter too. They head back to their area afterward.</p>}
           <div className="row">
             <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)}>

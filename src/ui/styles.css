@@ -128,3 +128,19 @@ select { max-width: 100%; }
 .card-body { min-width: 0; }
 .card-body select { max-width: 100%; text-overflow: ellipsis; }
 .grid > * { min-width: 0; }
+.plus-badge { font-size: 0.8rem; font-weight: 700; background: linear-gradient(135deg, #f9ca24, #f0932b); color: #3d2a00; padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; box-shadow: 0 0 0 1px #d9a400; }
+.dup-hint { background: #fff8e1; border: 1px dashed #f0932b; border-radius: 8px; padding: 6px 10px; font-size: 0.9rem; }
+.gear-piece .sockets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.gear-piece .sockets select { max-width: 100%; }
+.enh-pips { letter-spacing: 1px; color: #f0932b; font-size: 0.8rem; }
+.expedition { background: #fff; border: 1px solid #c9b98f; border-radius: 10px; padding: 10px; margin: 8px 0; }
+.expedition .bar > div { background: #00b894; }
+.dest-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.dest { background: #fff; border: 1px solid #c9b98f; border-radius: 10px; padding: 10px; }
+.dest.locked { opacity: 0.55; }
+.dest.selected { box-shadow: 0 0 0 3px #00b894; }
+.dest h4 { margin: 0 0 4px; }
+@media (max-width: 420px) {
+  .dest-list { grid-template-columns: 1fr; }
+  .gear-piece .sockets select { width: 100%; }
+}

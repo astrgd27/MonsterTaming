@@ -24,7 +24,7 @@ export function MonsterPicker({ monsters, selected, max, onChange }: {
               disabled={full}
               onChange={() => onChange(checked ? selected.filter((u) => u !== m.uid) : [...selected, m.uid])}
             />
-            {sp?.art.emoji} {displayName(content, m)} <span className="hint">Lv {m.level}{m.plus ? ` +${m.plus}` : ""}</span>
+            {sp?.art.emoji} {displayName(content, m)} <span className="hint">Lv {m.level}</span>{m.plus ? <span className="plus-badge">+{m.plus}</span> : null}
           </label>
         );
       })}

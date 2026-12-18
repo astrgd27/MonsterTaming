@@ -2,7 +2,7 @@
 
 A browser idle monster-taming game. You scout, tame, raise, fuse and gear monsters drawn from small everyday American life (soda pop, junk drawers, backyards, corner stores), then enter tourney gauntlets by hand where your team fights on its own with no healing between battles.
 
-Status: **Phase 4b (League 4 playable)**. Station parties in areas to train and recruit (online and offline), level up, fuse same-family monsters, equip gear and clear the Backyard Brawl. The County Fair Cup then unlocks raising (care, feeding, branched evolution), eggs and the incubator, and ranch upgrades. Its final opens League 3, the Route 66 Rally, with Road Trip and Weather monsters (the first rank B), cross-family fusion, the 3x3 trait grid, the area rotation board, and new gold sinks. The Route 66 final opens League 4, the Bayou Bash, with Folklore monsters and swamp critters, skill inheritance picking, gear crafting at the Workshop with an offline craft queue, and a daily side quest board.
+Status: **Phase 4c (League 5 playable)**. Station parties in areas to train and recruit (online and offline), level up, fuse same-family monsters, equip gear and clear the Backyard Brawl. The County Fair Cup then unlocks raising (care, feeding, branched evolution), eggs and the incubator, and ranch upgrades. Its final opens League 3, the Route 66 Rally, with Road Trip and Weather monsters (the first rank B), cross-family fusion, the 3x3 trait grid, the area rotation board, and new gold sinks. The Route 66 final opens League 4, the Bayou Bash, with Folklore monsters and swamp critters, skill inheritance picking, gear crafting at the Workshop with an offline craft queue, and a daily side quest board. The Bayou Bash final opens League 5, the Gold Rush Open, with the Garage family, mine monsters and the first rank A, duplicate fusion and plus levels, gear enhancement with charm sockets, and expeditions that run for hours while you're away.
 
 ## Running it
 
@@ -37,7 +37,10 @@ npm run pacing     # bot playthroughs: minutes to clear each main tourney
 | `src/engine/traitgrid.ts` | 3x3 trait grid, bingo detection, swap and auto-arrange |
 | `src/engine/rotation.ts` | Area rotation board: daily featured area and weekly event spawns |
 | `src/engine/member.ts` | Battle entry for an owned monster with care and bingo bonuses |
-| `src/engine/gear.ts` | Gear slot |
+| `src/engine/gear.ts` | Gear pieces (instances), equipping, enhancement +1..+10, charm sockets, `gainItem` for every reward path |
+| `src/engine/gearMath.ts` | Enhancement math shared by the battle simulator and the gear screens |
+| `src/content/expeditions.json` | Expedition destinations: power, gold/XP/finds per hour, loot table, optional unlock |
+| `src/engine/expeditions.ts` | Expeditions: start, recall, power and duration scaling, return in the idle loop |
 | `src/content/crafting.json` | Gear crafting recipes (materials + gold, tier, `hidden` flag) |
 | `src/content/quests.json` | Side quest templates the daily board draws from |
 | `src/engine/crafting.ts` | Gear crafting, Workshop tiers and discount, craft queue |
@@ -51,7 +54,7 @@ npm run pacing     # bot playthroughs: minutes to clear each main tourney
 | `src/engine/sim/playthrough.ts` | Pacing bot used by `npm run pacing` and tests |
 | `src/engine/save/` | Save versioning, migrations, export/import strings |
 | `src/platform/storage.ts` | IndexedDB save store with localStorage fallback |
-| `src/ui/` | React screens: Ranch (with care panel and incubator), Areas, Fusion, Shop and Upgrades, Tourneys, Field Guide, Battle Lab (dev), Save, check-in summary |
+| `src/ui/` | React screens: Ranch (with care panel and incubator), Areas, Fusion, Shop and Upgrades, Workshop, Gear, Expeditions, Quests, Tourneys, Field Guide, Battle Lab (dev), Save, check-in summary |
 | `tests/` | Vitest suites |
 
 The engine never imports UI code, so the same logic can run in tests and in a headless balance simulator later.
@@ -92,6 +95,15 @@ The engine never imports UI code, so the same logic can run in tests and in a he
 - **Gear crafting** (tier 2). Recipes turn materials + gold into gear instantly. The Workshop (3 levels: 6,000 / 15,000 / 30,000 gold) opens tier 2 at level 1 and tier 3 at level 2, and takes 15% off crafting gold per level. Materials come from area drops and, once crafting is unlocked, from defeated wild monsters by family: each family in `families.json` has `drops: [{ item, chance }]`, rolled per defeated wild monster after a won idle battle (doubled in the featured area). Gear can carry passives in `gear.effects`, using the trait effect shapes (stat-mult, regen, element-resist, status-immune). The **craft queue** auto-crafts one chosen recipe from the idle loop (offline too) whenever materials and gold allow, until 5 are in the bag.
 - **Side quest board** (tier 3). Each local day the board draws 3-5 requests (one per kind: deliver, area wins, hatch, fuse a family, craft) from `quests.json`, seeded by the save's `questSeed` and the day number. Progress counts idle wins, hatches, fusions and crafts; deliver quests only inspect the roster. Rewards are gold, materials, rare eggs, and some reveal `hidden` crafting recipes. Claim by hand or turn on auto-claim (claims from the idle loop, and before the board turns over at midnight).
 - Save version 5 adds `buildings.workshop`, `crafting`, `quests` and `questSeed` (from `createdAt` for migrated saves).
+
+## League 5 systems
+
+- **Region Mountain West.** Prospector's Creek opens with `league-5`; the Old Mine Shaft with Gold Rush Open tier 1. The Garage family (12 species F-B plus rank A Grand Torque) is locked behind `league-5`. Five mine monsters join the Junk Drawer family with a per-species `unlock: "league-5"` (Pickaxolotl, Glowhat, Gold Panda, Bonanza Cart and rank A Mother Lode), and rank A Blizzardon (Weather) and Cloverleaf Colossus (Road Trip) do the same, so earlier fusions are unchanged. Rank A budgets: base 275, growth 21. Cross-family fusion of a B parent into a family that has an A child now makes rank A.
+- **Gold Rush Open** (League 5, tiers 1-3, teams of five, five fights each, opponents level 52-66). Side cup: **Panning Contest**, Metal or Dirt monsters only.
+- **Plus levels** (tier 1, `plus-levels`). Fusing two of the same species offers that species first (rank-up children stay possible): the child keeps the species with plus = max(parent plus) + 2. Other fusions stay at floor(average) + 1. Plus caps at 99 and adds 2% to every stat. Inherited skill slots get +1 per 4 plus on the higher parent, up to 8, and owned monsters bring up to 8 skills into battle (6 before).
+- **Gear pieces, enhancement and sockets** (tier 2, `gear-enhancement`). Since save v6 every piece of gear is its own instance (`gearBag` for unequipped pieces, `monster.gear` for worn ones), so it can carry a level and charms; before the unlock pieces behave exactly like the old item gear. Enhancing costs gold (100 x level² x (1 + gear value / 10)) plus Scrap Bolts (+1..+5) and Gold Nuggets (+6..+10); each level adds 8% of the gear's stats. Some gear has 1-2 sockets; **charms** (new item kind) add a flat stat, a stat multiplier, an element resist or a status immunity. Charms drop in the Old Mine Shaft (only once enhancement unlocks) and are crafted at the Workshop (recipes with `unlock: "gear-enhancement"`).
+- **Expeditions** (tier 3, `expeditions`). Send 1-3 monsters not in a scouting party to a destination in `expeditions.json` for 2, 8 or 24 hours. Rewards (gold, XP, finds rolled from the loot table: materials, charms, eggs) scale with (team power / destination power)^1.5, capped at 1.25 ratio and zero below 0.25, and with trip length (longer trips pay a little more per hour). The return is an idle-loop event in `advance`, so it lands offline too, regardless of the 8-hour offline cap. Away monsters can't scout, fuse, be released or enter tourneys. One slot; the Pop-up Camper (60,000 gold) adds a second. Two destinations wait for `league-6`.
+- Save version 6 turns equipped and bag gear into pieces (a frozen list of v5 gear ids, since migrations never read live content), and adds `gearBag`, `nextGearId`, `expeditions` and `buildings.camper`.
 
 ## Adding a monster
 

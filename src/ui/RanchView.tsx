@@ -20,6 +20,7 @@ export function RanchView({ game }: { game: Game }) {
   const gearOn = gearUnlocked(state);
   const choices = bagChoices(state);
   const partyOf = (uid: string) => state.parties.find((p) => p.members.includes(uid));
+  const expeditionOf = (uid: string) => state.expeditions.active.find((x) => x.members.includes(uid));
   const [detail, setDetail] = useState<string | null>(null);
   const careOn = careUnlocked(state);
   const evoOn = evolutionUnlocked(state);
@@ -36,10 +37,11 @@ export function RanchView({ game }: { game: Game }) {
               if (!sp) return <p key={m.uid} className="error">Unknown species {m.species}</p>;
               const party = partyOf(m.uid);
               return (
-                <MonsterCard key={m.uid} species={sp} title={m.nickname} subtitle={`Lv ${m.level}${m.plus ? ` +${m.plus}` : ""} · ${m.temperament}`} stats={computeStats(sp, m)}>
+                <MonsterCard key={m.uid} species={sp} title={m.nickname} plus={m.plus} subtitle={`Lv ${m.level} · ${m.temperament}`} stats={computeStats(sp, m)}>
                   <div className="bar xp" title={`${m.xp}/${xpToNext(m.level)} XP`}><div style={{ width: `${(m.xp / xpToNext(m.level)) * 100}%` }} /></div>
                   <p className="meta">Skills: {m.skills.map((s) => content.skills.get(s)?.name ?? s).join(", ")}</p>
                   {party && <p className="meta">📍 Out at {content.areas.get(party.area)?.name}</p>}
+                  {expeditionOf(m.uid) && <p className="meta">🧭 Away at {content.expeditions.get(expeditionOf(m.uid)!.destination)?.name}</p>}
                   {careOn && (
                     <p className="meta care-chips">
                       <span title="Food">🍽️ {m.care.food}</span> <span title="Mood">😊 {m.care.mood}</span>{" "}
@@ -81,10 +83,13 @@ export function RanchView({ game }: { game: Game }) {
             <p className="hint">Ranch care average: {Math.round(state.roster.reduce((sum, m) => sum + careAverage(m.care), 0) / state.roster.length)}</p>
           )}
           <h3>Bag</h3>
-          {Object.keys(state.inventory).length === 0 && <p className="hint">Empty.</p>}
+          {Object.keys(state.inventory).length === 0 && choices.length === 0 && <p className="hint">Empty.</p>}
           <ul className="bag">
             {Object.entries(state.inventory).map(([id, n]) => (
               <li key={id} title={content.items.get(id)?.description}>{content.items.get(id)?.name ?? id} × {n}</li>
+            ))}
+            {choices.map(({ gear, count }) => (
+              <li key={gear.id} title={pieceText(gear)}>🛡️ {gearName(gear)} × {count}</li>
             ))}
           </ul>
           <h3>Ranch news</h3>
