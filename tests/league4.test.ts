@@ -5,7 +5,7 @@ import { buildingAvailable, upgradeBuilding } from "../src/engine/buildings";
 import { QUEUE_KEEP, craftCost, craftGear, craftProblem, recipeVisible, runCraftQueue, setCraftQueue, visibleRecipes } from "../src/engine/crafting";
 import { hatchSlot } from "../src/engine/eggs";
 import { autoPickSkills, candidatesForSpecies, fuse, fusionCandidates, inheritableSkills, inheritSlots } from "../src/engine/fusion";
-import { equipGear } from "../src/engine/gear";
+import { equipGearItem, gainItem, ownedCount } from "../src/engine/gear";
 import { ownedMember } from "../src/engine/member";
 import { autoClaim, claimQuest, deliverable, drawBoard, questDone, questEvent, questProgress, setAutoClaim, syncQuestDay } from "../src/engine/quests";
 import { dayNumber } from "../src/engine/rotation";
@@ -86,7 +86,7 @@ describe("League 4 content", () => {
     expect(() => loadContent(bad)).toThrow(/hidden but no quest reveals it/);
     const notGear = structuredClone(rawContent);
     notGear.crafting[0]!.output = "kibble";
-    expect(() => loadContent(notGear)).toThrow(/isn't gear/);
+    expect(() => loadContent(notGear)).toThrow(/isn't gear or a charm/);
     const dropNotMaterial = structuredClone(rawContent);
     (dropNotMaterial.families[0] as { drops?: unknown[] }).drops = [{ item: "kibble", chance: 0.1 }];
     expect(() => loadContent(dropNotMaterial)).toThrow(/must be a material/);
@@ -95,7 +95,7 @@ describe("League 4 content", () => {
   it("has about 15 craftable gear pieces across three tiers, some with passives", () => {
     expect(content.bundle.crafting.length).toBeGreaterThanOrEqual(15);
     expect(new Set(content.bundle.crafting.map((r) => r.tier))).toEqual(new Set([1, 2, 3]));
-    expect(content.bundle.crafting.filter((r) => content.items.get(r.output)!.gear!.effects.length > 0).length).toBeGreaterThanOrEqual(5);
+    expect(content.bundle.crafting.filter((r) => (content.items.get(r.output)!.gear?.effects.length ?? 0) > 0).length).toBeGreaterThanOrEqual(5);
     expect(content.bundle.crafting.some((r) => r.hidden)).toBe(true);
   });
 });
@@ -238,7 +238,7 @@ describe("gear crafting", () => {
   it("turns materials and gold into gear instantly", () => {
     const s = crafter();
     const out = craftGear(s, content, "rubber-band-ball", T0);
-    expect(out.inventory["rubber-band-ball"]).toBe(1);
+    expect(ownedCount(out, content, "rubber-band-ball")).toBe(1);
     expect(out.inventory["rubber-band"]).toBe(12);
     expect(out.inventory["bottle-cap"]).toBe(17);
     expect(out.gold).toBe(100_000 - 400);
@@ -273,7 +273,7 @@ describe("gear crafting", () => {
     s = setCraftQueue(s, content, "rubber-band-ball");
     s = assignParty(s, content, "cul-de-sac", [s.roster[1]!.uid], T0);
     const { state, summary } = advance(s, content, T0 + 5 * HOUR);
-    expect(state.inventory["rubber-band-ball"]).toBe(QUEUE_KEEP);
+    expect(ownedCount(state, content, "rubber-band-ball")).toBe(QUEUE_KEEP);
     expect(summary.crafted["rubber-band-ball"]).toBe(QUEUE_KEEP);
     expect(state.gold).toBeLessThan(100_000 + summary.gold);
   });
@@ -304,8 +304,8 @@ describe("gear crafting", () => {
     expect(regen.log.some((e) => e.t === "regen" && e.target === "0-0")).toBe(true);
     // The equipped piece reaches battle through the owned monster's entry.
     let s = game([...L4, "gear-crafting"], [["haboomer", 40]]);
-    s.inventory = { "mosquito-net-veil": 1 };
-    s = equipGear(s, content, s.roster[1]!.uid, "mosquito-net-veil");
+    gainItem(s, content, "mosquito-net-veil");
+    s = equipGearItem(s, content, s.roster[1]!.uid, "mosquito-net-veil");
     expect(ownedMember(s, content, s.roster[1]!).gear).toBe("mosquito-net-veil");
   });
 });
@@ -442,13 +442,14 @@ describe("save version 5", () => {
     expect(v4.version).toBe(4);
     const out = deserialize(JSON.stringify(v4));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(CURRENT_SAVE_VERSION).toBe(5);
-    expect(out.buildings).toEqual({ ...v4.buildings, workshop: 0 });
+    expect(CURRENT_SAVE_VERSION).toBeGreaterThanOrEqual(5);
+    expect(out.buildings).toEqual({ ...v4.buildings, workshop: 0, camper: 0 });
     expect(out.crafting).toEqual({ queue: null, known: [] });
     expect(out.quests).toEqual({ day: 0, board: [], autoClaim: false });
     expect(typeof out.questSeed).toBe("number");
     expect(deserialize(JSON.stringify(v4)).questSeed).toBe(out.questSeed);
-    expect(out.roster).toEqual(v4.roster);
+    // Gear became instances in v6; everything else on the roster is untouched.
+    expect(out.roster.map((m) => ({ ...m, gear: m.gear?.item ?? null }))).toEqual(v4.roster);
     // The migrated save plays on.
     const next = advance(out, content, out.lastSeenAt + HOUR).state;
     expect(next.parties[0]!.battles).toBeGreaterThan(10);

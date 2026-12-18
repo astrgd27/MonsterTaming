@@ -648,5 +648,315 @@
       "color": "#fff59d"
     },
     "flavor": "Circles the porch light all summer night. Swears it is about to figure the light out."
+  },
+  {
+    "id": "pickaxolotl",
+    "name": "Pickaxolotl",
+    "family": "junk-drawer",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 65,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "pickaxe-swing",
+        "level": 26
+      },
+      {
+        "skill": "cave-in",
+        "level": 32
+      }
+    ],
+    "innateTraits": [
+      "prospector"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "⛏️",
+      "color": "#f48fb1"
+    },
+    "flavor": "A pink salamander that found a pickaxe in the back of the drawer and decided this was its life now. Smiles the whole shift.",
+    "unlock": "league-5"
+  },
+  {
+    "id": "glowhat",
+    "name": "Glowhat",
+    "family": "junk-drawer",
+    "elements": [
+      "glow"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 56,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 26
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "lucky-break",
+        "level": 24
+      },
+      {
+        "skill": "fools-gold",
+        "level": 32
+      }
+    ],
+    "innateTraits": [
+      "hard-hat",
+      "stretchy"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "⛑️",
+      "color": "#ffd54f"
+    },
+    "flavor": "A glowworm living in an old hard hat, lighting the tunnel just ahead of you. Gets shy when you point a flashlight back at it.",
+    "unlock": "league-5"
+  },
+  {
+    "id": "gold-panda",
+    "name": "Gold Panda",
+    "family": "junk-drawer",
+    "elements": [
+      "splash",
+      "glow"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "creek-rinse",
+        "level": 1
+      },
+      {
+        "skill": "dunk",
+        "level": 24
+      },
+      {
+        "skill": "fools-gold",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "prospector"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐼",
+      "color": "#fff176"
+    },
+    "flavor": "Sits in the creek all day swirling a pan, very patient. Mostly finds bottle caps. Keeps every single one.",
+    "unlock": "league-5"
+  },
+  {
+    "id": "bonanza-cart",
+    "name": "Bonanza Cart",
+    "family": "junk-drawer",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 81,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 1
+      },
+      {
+        "skill": "cave-in",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 40
+      }
+    ],
+    "innateTraits": [
+      "stretchy",
+      "hard-hat"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🛤️",
+      "color": "#8d6e63"
+    },
+    "flavor": "An ore cart that rolled out of the mine on its own. Rattles down any slope it finds and always brings back a full load.",
+    "unlock": "league-5"
+  },
+  {
+    "id": "mother-lode",
+    "name": "Mother Lode",
+    "family": "junk-drawer",
+    "elements": [
+      "dirt",
+      "glow"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 86,
+      "mp": 41,
+      "atk": 20,
+      "def": 27,
+      "wis": 61,
+      "agi": 40
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 5,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "fools-gold",
+        "level": 1
+      },
+      {
+        "skill": "lucky-break",
+        "level": 1
+      },
+      {
+        "skill": "cave-in",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "prospector",
+      "stretchy"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "💎",
+      "color": "#ffb300"
+    },
+    "flavor": "The vein every old timer swore was down there. Hums like a fridge at night and smells faintly of pennies.",
+    "unlock": "league-5"
   }
 ]

@@ -72,7 +72,8 @@ describe("content checks for League 3", () => {
   });
 
   it("fills the Road Trip family F through B and adds Weather monsters", () => {
-    const road = content.bundle.species.filter((s) => s.family === "road-trip");
+    // Rank A (League 5) joins later behind its own unlock.
+    const road = content.bundle.species.filter((s) => s.family === "road-trip" && s.unlock !== "league-5");
     const weather = content.bundle.species.filter((s) => s.family === "weather");
     expect(road.length).toBeGreaterThanOrEqual(10);
     expect(new Set(road.map((s) => s.rank))).toEqual(new Set(["F", "E", "D", "C", "B"]));
@@ -357,7 +358,7 @@ describe("save version 4", () => {
     expect(v3.version).toBe(3);
     const out = deserialize(JSON.stringify(v3));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(out.buildings).toEqual({ ...(v3.buildings as object), permit: 0, workshop: 0 });
+    expect(out.buildings).toEqual({ ...(v3.buildings as object), permit: 0, workshop: 0, camper: 0 });
     out.roster.forEach((m, i) => {
       expect(m.traits).toHaveLength(9);
       const old = [...new Set(v3.roster[i]!.traits)];

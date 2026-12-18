@@ -3,7 +3,7 @@
  * a migration from the previous version. Migrations must be pure and never throw
  * on valid old saves. Every version gets a fixture test in tests/save.test.ts.
  */
-export const CURRENT_SAVE_VERSION = 5;
+export const CURRENT_SAVE_VERSION = 6;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySave = Record<string, any>;
@@ -56,7 +56,42 @@ export const MIGRATIONS: Record<number, Migration> = {
     crafting: { queue: null, known: [], ...(s.crafting ?? {}) },
     quests: { day: 0, board: [], autoClaim: false, ...(s.quests ?? {}) },
   }),
+  // Phase 4c: gear gets identity. Every equipped piece and every gear item in the bag becomes
+  // its own instance (+0, empty sockets); gear leaves the inventory counts. Also the Pop-up
+  // Camper building and the expedition board.
+  5: (s) => {
+    let next = typeof s.nextGearId === "number" ? s.nextGearId : 1;
+    const make = (item: string) => ({ id: `g${next++}`, item, level: 0, charms: [] as (string | null)[] });
+    const roster = (s.roster ?? []).map((m: AnySave) => ({
+      ...m,
+      gear: typeof m.gear === "string" && m.gear ? make(m.gear) : m.gear && typeof m.gear === "object" ? m.gear : null,
+    }));
+    const inventory: Record<string, number> = {};
+    const gearBag: AnySave[] = Array.isArray(s.gearBag) ? [...s.gearBag] : [];
+    for (const [item, n] of Object.entries((s.inventory ?? {}) as Record<string, number>)) {
+      if (V5_GEAR.has(item)) for (let i = 0; i < n; i++) gearBag.push(make(item));
+      else inventory[item] = n;
+    }
+    return {
+      ...s,
+      version: 6,
+      roster,
+      inventory,
+      gearBag,
+      nextGearId: next,
+      buildings: { barn: 0, incubator: 0, kitchen: 0, permit: 0, workshop: 0, ...(s.buildings ?? {}), camper: s.buildings?.camper ?? 0 },
+      expeditions: { active: [], log: [], ...(s.expeditions ?? {}) },
+    };
+  },
 };
+
+/** Every gear item that existed at save version 5 (frozen: migrations never read live content). */
+const V5_GEAR = new Set([
+  "bendy-straw", "foil-cape", "fuzzy-dice", "beaded-seat-cover", "rubber-band-ball", "bottle-cap-vest", "picnic-blanket-cape",
+  "pressed-penny-pendant", "garden-gloves", "mosquito-net-veil", "cypress-walking-stick", "yellow-rain-slicker", "prize-rosette",
+  "crawdad-claw-mitts", "screen-door-shield", "lucky-tackle-box", "campfire-lantern", "four-leaf-locket", "gator-tooth-necklace",
+  "porch-swing-cushion",
+]);
 
 /** A 32-bit seed from a timestamp (FNV-1a over its digits). */
 function seedFromTime(t: unknown): number {

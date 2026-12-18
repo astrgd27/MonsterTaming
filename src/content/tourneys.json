@@ -1317,5 +1317,515 @@
         "count": 8
       }
     ]
+  },
+  {
+    "id": "gold-rush-1",
+    "name": "Gold Rush Open: Creekside Qualifier",
+    "track": "main",
+    "league": 5,
+    "tier": 1,
+    "requires": "league-5",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five"
+    ],
+    "fights": [
+      {
+        "name": "Creek Panner",
+        "team": [
+          {
+            "species": "gold-panda",
+            "level": 52
+          },
+          {
+            "species": "holsterhound",
+            "level": 52
+          },
+          {
+            "species": "wrenchwren",
+            "level": 52
+          },
+          {
+            "species": "extensnake",
+            "level": 52
+          }
+        ]
+      },
+      {
+        "name": "Hardware Store Clerk",
+        "team": [
+          {
+            "species": "peghog",
+            "level": 53
+          },
+          {
+            "species": "holsterhound",
+            "level": 53
+          },
+          {
+            "species": "vac-yak",
+            "level": 53
+          },
+          {
+            "species": "jumper-cable",
+            "level": 53
+          }
+        ]
+      },
+      {
+        "name": "Weekend Mechanic",
+        "team": [
+          {
+            "species": "garagantuan",
+            "level": 54
+          },
+          {
+            "species": "measurepede",
+            "level": 54
+          },
+          {
+            "species": "mowhawk",
+            "level": 54
+          },
+          {
+            "species": "extensnake",
+            "level": 54
+          }
+        ]
+      },
+      {
+        "name": "Ski Lift Operator",
+        "team": [
+          {
+            "species": "gullywasher",
+            "level": 55
+          },
+          {
+            "species": "rumblechill",
+            "level": 55
+          },
+          {
+            "species": "vac-yak",
+            "level": 55
+          },
+          {
+            "species": "haboomer",
+            "level": 55
+          }
+        ]
+      },
+      {
+        "name": "Claim Jumper",
+        "team": [
+          {
+            "species": "weedwhacken",
+            "level": 56
+          },
+          {
+            "species": "vise-grizzly",
+            "level": 56
+          },
+          {
+            "species": "gold-panda",
+            "level": 56
+          },
+          {
+            "species": "mowhawk",
+            "level": 56
+          },
+          {
+            "species": "thunderhead",
+            "level": 56
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "plus-levels",
+      "area-old-mine"
+    ],
+    "items": [
+      {
+        "item": "toolbox-egg",
+        "count": 1
+      },
+      {
+        "item": "scrap-bolt",
+        "count": 10
+      }
+    ]
+  },
+  {
+    "id": "gold-rush-2",
+    "name": "Gold Rush Open: Lantern Light Round",
+    "track": "main",
+    "league": 5,
+    "tier": 2,
+    "requires": "area-old-mine",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five"
+    ],
+    "fights": [
+      {
+        "name": "Mine Tour Guide",
+        "team": [
+          {
+            "species": "glowhat",
+            "level": 57
+          },
+          {
+            "species": "pickaxolotl",
+            "level": 57
+          },
+          {
+            "species": "peghog",
+            "level": 57
+          },
+          {
+            "species": "porch-light-moth",
+            "level": 57
+          }
+        ]
+      },
+      {
+        "name": "Assay Office Clerk",
+        "team": [
+          {
+            "species": "gold-panda",
+            "level": 58
+          },
+          {
+            "species": "vise-grizzly",
+            "level": 58
+          },
+          {
+            "species": "glowhat",
+            "level": 58
+          },
+          {
+            "species": "drawerlord",
+            "level": 58
+          }
+        ]
+      },
+      {
+        "name": "Hot Springs Lifeguard",
+        "team": [
+          {
+            "species": "gullywasher",
+            "level": 59
+          },
+          {
+            "species": "whiskerdeep",
+            "level": 59
+          },
+          {
+            "species": "gold-panda",
+            "level": 59
+          },
+          {
+            "species": "thunderhead",
+            "level": 59
+          }
+        ]
+      },
+      {
+        "name": "Fire Lookout Ranger",
+        "team": [
+          {
+            "species": "weedwhacken",
+            "level": 60
+          },
+          {
+            "species": "haboomer",
+            "level": 60
+          },
+          {
+            "species": "mowhawk",
+            "level": 60
+          },
+          {
+            "species": "garagantuan",
+            "level": 60
+          }
+        ]
+      },
+      {
+        "name": "Boomtown Blacksmith",
+        "team": [
+          {
+            "species": "bonanza-cart",
+            "level": 61
+          },
+          {
+            "species": "vise-grizzly",
+            "level": 61
+          },
+          {
+            "species": "pickaxolotl",
+            "level": 61
+          },
+          {
+            "species": "garagantuan",
+            "level": 61
+          },
+          {
+            "species": "weedwhacken",
+            "level": 61
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "gear-enhancement"
+    ],
+    "items": [
+      {
+        "item": "geode-egg",
+        "count": 1
+      },
+      {
+        "item": "gold-nugget",
+        "count": 6
+      },
+      {
+        "item": "heads-up-penny",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "gold-rush-3",
+    "name": "Gold Rush Open: Mother Lode Final",
+    "track": "main",
+    "league": 5,
+    "tier": 3,
+    "requires": "gear-enhancement",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five"
+    ],
+    "fights": [
+      {
+        "name": "Rodeo Announcer",
+        "team": [
+          {
+            "species": "bonanza-cart",
+            "level": 62
+          },
+          {
+            "species": "roadside-rex",
+            "level": 62
+          },
+          {
+            "species": "pickaxolotl",
+            "level": 62
+          },
+          {
+            "species": "glowhat",
+            "level": 62
+          },
+          {
+            "species": "stiltwader",
+            "level": 62
+          }
+        ]
+      },
+      {
+        "name": "Snowplow Driver",
+        "team": [
+          {
+            "species": "blizzardon",
+            "level": 63
+          },
+          {
+            "species": "rumblechill",
+            "level": 63
+          },
+          {
+            "species": "gullywasher",
+            "level": 63
+          },
+          {
+            "species": "vise-grizzly",
+            "level": 63
+          }
+        ]
+      },
+      {
+        "name": "Drive-Thru Espresso Hut",
+        "team": [
+          {
+            "species": "thunderhead",
+            "level": 64
+          },
+          {
+            "species": "garagantuan",
+            "level": 64
+          },
+          {
+            "species": "vac-yak",
+            "level": 64
+          },
+          {
+            "species": "glowhat",
+            "level": 64
+          },
+          {
+            "species": "hollerhorn",
+            "level": 64
+          }
+        ]
+      },
+      {
+        "name": "Swap Meet King",
+        "team": [
+          {
+            "species": "grand-torque",
+            "level": 65
+          },
+          {
+            "species": "weedwhacken",
+            "level": 65
+          },
+          {
+            "species": "bonanza-cart",
+            "level": 65
+          },
+          {
+            "species": "gold-panda",
+            "level": 65
+          }
+        ]
+      },
+      {
+        "name": "Keeper of the Mother Lode",
+        "team": [
+          {
+            "species": "mother-lode",
+            "level": 66
+          },
+          {
+            "species": "grand-torque",
+            "level": 66
+          },
+          {
+            "species": "cloverleaf",
+            "level": 66
+          },
+          {
+            "species": "blizzardon",
+            "level": 66
+          },
+          {
+            "species": "bonanza-cart",
+            "level": 66
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "expeditions",
+      "league-6"
+    ],
+    "items": [
+      {
+        "item": "geode-egg",
+        "count": 2
+      },
+      {
+        "item": "gold-nugget",
+        "count": 10
+      },
+      {
+        "item": "nugget-charm",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "panning-contest",
+    "name": "Panning Contest",
+    "track": "side",
+    "league": 5,
+    "tier": 1,
+    "requires": "league-5",
+    "teamSize": 3,
+    "rules": [
+      "Metal or Dirt monsters only"
+    ],
+    "restrict": {
+      "elements": [
+        "metal",
+        "dirt"
+      ]
+    },
+    "fights": [
+      {
+        "name": "Sluice Box Twins",
+        "team": [
+          {
+            "species": "lugnut",
+            "level": 51
+          },
+          {
+            "species": "duct-tapir",
+            "level": 51
+          }
+        ]
+      },
+      {
+        "name": "Old Timer with a Mule",
+        "team": [
+          {
+            "species": "peghog",
+            "level": 53
+          },
+          {
+            "species": "toll-troll",
+            "level": 53
+          },
+          {
+            "species": "gold-panda",
+            "level": 53
+          }
+        ]
+      },
+      {
+        "name": "Pan-Off Champion",
+        "team": [
+          {
+            "species": "gold-panda",
+            "level": 55
+          },
+          {
+            "species": "pickaxolotl",
+            "level": 55
+          },
+          {
+            "species": "bonanza-cart",
+            "level": 54
+          }
+        ]
+      }
+    ],
+    "items": [
+      {
+        "item": "geode-egg",
+        "count": 1
+      },
+      {
+        "item": "gold-nugget",
+        "count": 6
+      },
+      {
+        "item": "bottle-opener",
+        "count": 1
+      }
+    ]
   }
 ]

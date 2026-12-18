@@ -40,4 +40,10 @@ describe("roster balance", () => {
     expect(r.byRank.B!.length).toBeGreaterThanOrEqual(7);
     expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
   });
+  // League 5 (Gold Rush Open) is fought around level 60, where rank A first shows up.
+  it("keeps every A, B and C rank species' same-rank team win rate under 70% at level 60", () => {
+    const r = runBalance(content, { level: 60, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["A", "B", "C"] });
+    expect(r.byRank.A!.length).toBeGreaterThanOrEqual(3);
+    expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
+  });
 });

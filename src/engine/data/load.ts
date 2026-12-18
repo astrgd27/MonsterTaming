@@ -21,6 +21,7 @@ export interface ContentIndex {
   bingo: Map<string, Bundle["bingo"][number]>;
   crafting: Map<string, Bundle["crafting"][number]>;
   quests: Map<string, Bundle["quests"][number]>;
+  expeditions: Map<string, Bundle["expeditions"][number]>;
 }
 
 /** Key for an unordered family pair in the fusion chart. */
@@ -71,6 +72,7 @@ export function loadContent(raw: unknown): ContentIndex {
     bingo: new Map(),
     crafting: indexById("crafting recipe", b.crafting, problems),
     quests: indexById("quest", b.quests, problems),
+    expeditions: indexById("expedition destination", b.expeditions, problems),
   };
 
   const ref = (map: Map<string, unknown>, kind: string, value: string | undefined, where: string) => {
@@ -134,8 +136,11 @@ export function loadContent(raw: unknown): ContentIndex {
     if (it.kind !== "egg" && it.egg) problems.push(`${w}: only egg items can have an egg pool`);
     if (it.kind === "food" && !it.food) problems.push(`${w}: food items need care effects`);
     if (it.kind === "gear" && !it.gear) problems.push(`${w}: gear items need stats`);
+    if (it.kind !== "gear" && it.gear) problems.push(`${w}: only gear items can have gear stats`);
+    if (it.kind === "charm" && !it.charm) problems.push(`${w}: charm items need a charm bonus`);
+    if (it.kind !== "charm" && it.charm) problems.push(`${w}: only charm items can have a charm bonus`);
     it.egg?.pool.forEach((p) => ref(idx.species, "species", p.species, w));
-    for (const eff of it.gear?.effects ?? []) {
+    for (const eff of [...(it.gear?.effects ?? []), ...(it.charm?.effects ?? [])]) {
       if (eff.type === "element-resist") ref(idx.elements, "element", eff.element, w);
       if (eff.type === "status-immune") ref(idx.statuses, "status", eff.status, w);
     }
@@ -143,7 +148,9 @@ export function loadContent(raw: unknown): ContentIndex {
   for (const r of b.crafting) {
     const w = `crafting recipe ${r.id}`;
     ref(idx.items, "item", r.output, w);
-    if (idx.items.get(r.output) && !idx.items.get(r.output)!.gear) problems.push(`${w}: output "${r.output}" isn't gear`);
+    const out = idx.items.get(r.output);
+    if (out && !out.gear && !out.charm) problems.push(`${w}: output "${r.output}" isn't gear or a charm`);
+    ref(idx.unlocks, "unlock", r.unlock, w);
     for (const m of r.materials) {
       ref(idx.items, "item", m.item, w);
       if (idx.items.get(m.item) && idx.items.get(m.item)!.kind !== "material") problems.push(`${w}: "${m.item}" isn't a material`);
@@ -162,6 +169,11 @@ export function loadContent(raw: unknown): ContentIndex {
   // Every hidden recipe must be revealable by some quest.
   for (const r of b.crafting) {
     if (r.hidden && !b.quests.some((q) => q.reward.recipe === r.id)) problems.push(`crafting recipe ${r.id}: hidden but no quest reveals it`);
+  }
+  for (const d of b.expeditions) {
+    const w = `expedition ${d.id}`;
+    ref(idx.unlocks, "unlock", d.unlock, w);
+    d.loot.forEach((l) => ref(idx.items, "item", l.item, w));
   }
   for (const t of b.tourneys) {
     const w = `tourney ${t.id}`;

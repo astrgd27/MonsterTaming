@@ -371,5 +371,70 @@
       "color": "#8d6e63"
     },
     "flavor": "A mile-high wall of dust that rolls across the desert. Turns noon into dusk and every windshield brown."
+  },
+  {
+    "id": "blizzardon",
+    "name": "Blizzardon",
+    "family": "weather",
+    "elements": [
+      "frost",
+      "dirt"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 75,
+      "mp": 24,
+      "atk": 44,
+      "def": 44,
+      "wis": 44,
+      "agi": 44
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 2,
+      "atk": 3,
+      "def": 3,
+      "wis": 3,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "ice-dump",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "whiteout",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 1
+      },
+      {
+        "skill": "sandblast",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "weatherstripped",
+      "dust-coat"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🌨️",
+      "color": "#b3e5fc"
+    },
+    "flavor": "A snow day with legs. When it rolls over the pass, the radio reads out the school closings one by one, and every kid cheers.",
+    "unlock": "league-5"
   }
 ]

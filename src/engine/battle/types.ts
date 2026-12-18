@@ -19,6 +19,10 @@ export interface MemberInput {
   skills?: string[];
   traits?: string[];
   gear?: string | null;
+  /** Gear enhancement level: each level adds ENHANCE_STEP of the gear's stats. */
+  gearLevel?: number;
+  /** Charm items slotted into the gear's sockets. */
+  charms?: string[];
   /** Multiplies every stat (care bonus or hunger penalty). Defaults to 1. */
   statMult?: number;
   /** Per-stat multipliers applied after traits (trait grid bingos). */

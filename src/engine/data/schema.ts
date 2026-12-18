@@ -104,12 +104,21 @@ export type CareKey = (typeof CARE_KEYS)[number];
 export const Item = z.object({
   id,
   name: z.string(),
-  kind: z.enum(["bait", "food", "material", "gear", "key", "catalyst", "egg"]),
+  kind: z.enum(["bait", "food", "material", "gear", "key", "catalyst", "egg", "charm"]),
   description: z.string(),
   gear: z
     .object({
       stats: Stats.partial(),
       /** Passive effects, in the same shapes as trait effects. */
+      effects: z.array(TraitEffect).default([]),
+      /** Charm sockets (used once gear enhancement unlocks). */
+      sockets: z.number().int().min(0).max(2).default(0),
+    })
+    .optional(),
+  /** What a charm adds when slotted into a gear socket (charm items). */
+  charm: z
+    .object({
+      stats: Stats.partial().default({}),
       effects: z.array(TraitEffect).default([]),
     })
     .optional(),
@@ -245,10 +254,10 @@ export const BingoBonus = z.object({
   bonus: z.number().positive().max(0.5),
 });
 
-/** Gear crafting recipe: materials and gold make one piece of gear, instantly, at the Workshop. */
+/** Gear crafting recipe: materials and gold make one piece of gear (or a charm), instantly, at the Workshop. */
 export const CraftRecipe = z.object({
   id,
-  /** The gear item made. */
+  /** The gear or charm item made. */
   output: id,
   /** 1-3: tier t needs Workshop level t - 1. */
   tier: z.number().int().min(1).max(3),
@@ -256,6 +265,26 @@ export const CraftRecipe = z.object({
   materials: z.array(z.object({ item: id, count: z.number().int().positive() })).min(1),
   /** Hidden recipes stay off the list until a side quest reveals them. */
   hidden: z.boolean().default(false),
+  /** Unlock key needed before the recipe shows up at all (charm recipes need gear enhancement). */
+  unlock: id.optional(),
+});
+
+/** An expedition destination: a far-off place a small party visits for hours (see expeditions.ts). */
+export const Destination = z.object({
+  id,
+  name: z.string(),
+  description: z.string(),
+  /** Unlock key needed before the destination can be picked; omit for always open. */
+  unlock: id.optional(),
+  /** Team power (sum of members' stat totals) that earns full rewards. */
+  power: z.number().positive(),
+  /** Gold per hour at full power. */
+  gold: z.number().nonnegative(),
+  /** XP per hour at full power, shared by the party. */
+  xp: z.number().nonnegative(),
+  /** Item finds per hour at full power, each a weighted pick from loot. */
+  finds: z.number().nonnegative(),
+  loot: z.array(z.object({ item: id, weight: z.number().positive() })).min(1),
 });
 
 /** Side quest board templates. The board draws a few each day; see quests.ts. */
@@ -300,6 +329,7 @@ export const ContentBundle = z.object({
   bingo: z.array(BingoBonus),
   crafting: z.array(CraftRecipe),
   quests: z.array(QuestTemplate),
+  expeditions: z.array(Destination),
 });
 
 export type Element = z.infer<typeof Element>;
@@ -319,6 +349,7 @@ export type FusionChartEntry = z.infer<typeof FusionChartEntry>;
 export type BingoBonus = z.infer<typeof BingoBonus>;
 export type CraftRecipe = z.infer<typeof CraftRecipe>;
 export type QuestTemplate = z.infer<typeof QuestTemplate>;
+export type Destination = z.infer<typeof Destination>;
 export type TraitEffect = z.infer<typeof TraitEffect>;
 export type Stats = z.infer<typeof Stats>;
 export type Rank = z.infer<typeof Rank>;

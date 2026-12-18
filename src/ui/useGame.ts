@@ -43,7 +43,7 @@ export function useGame() {
         const { state: caughtUp, summary } = advance(loaded, content, now);
         if (cancelled) return;
         commit(caughtUp);
-        if (away >= CHECK_IN_MIN_MS && (summary.battles > 0 || summary.hatched.length > 0 || summary.evolutions.length > 0)) setCheckIn(summary);
+        if (away >= CHECK_IN_MIN_MS && (summary.battles > 0 || summary.hatched.length > 0 || summary.evolutions.length > 0 || summary.expeditions.length > 0)) setCheckIn(summary);
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : String(e));
       }

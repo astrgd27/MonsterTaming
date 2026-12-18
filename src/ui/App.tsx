@@ -15,8 +15,12 @@ import { craftingUnlocked } from "../engine/crafting";
 import { questsUnlocked } from "../engine/quests";
 import { WorkshopView } from "./WorkshopView";
 import { QuestView } from "./QuestView";
+import { GearView } from "./GearView";
+import { ExpeditionsView } from "./ExpeditionsView";
+import { enhanceUnlocked } from "../engine/gear";
+import { expeditionsUnlocked } from "../engine/expeditions";
 
-type Tab = "ranch" | "areas" | "fusion" | "shop" | "workshop" | "quests" | "tourneys" | "guide" | "lab" | "save";
+type Tab = "ranch" | "areas" | "fusion" | "shop" | "workshop" | "gear" | "expeditions" | "quests" | "tourneys" | "guide" | "lab" | "save";
 
 export function App() {
   const game = useGame();
@@ -31,6 +35,8 @@ export function App() {
     ["fusion", fusionUnlocked(game.state) ? "Fusion" : "Fusion 🔒"],
     ["shop", shopOpen(game.state) ? "Shop & Upgrades" : "Shop 🔒"],
     ["workshop", craftingUnlocked(game.state) ? "Workshop" : "Workshop 🔒"],
+    ["gear", enhanceUnlocked(game.state) ? "Gear" : "Gear 🔒"],
+    ["expeditions", expeditionsUnlocked(game.state) ? "Expeditions" : "Expeditions 🔒"],
     ["quests", questsUnlocked(game.state) ? "Quests" : "Quests 🔒"],
     ["tourneys", "Tourneys"],
     ["guide", "Field Guide"],
@@ -55,6 +61,8 @@ export function App() {
       {tab === "fusion" && <FusionView game={game} />}
       {tab === "shop" && <ShopView game={game} />}
       {tab === "workshop" && <WorkshopView game={game} />}
+      {tab === "gear" && <GearView game={game} />}
+      {tab === "expeditions" && <ExpeditionsView game={game} />}
       {tab === "quests" && <QuestView game={game} />}
       {tab === "tourneys" && <TourneyView game={game} />}
       {tab === "guide" && <FieldGuideView discovered={game.state.discovered} />}

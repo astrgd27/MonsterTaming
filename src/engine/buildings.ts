@@ -7,6 +7,8 @@ export const BASE_INCUBATOR_SLOTS = 1;
 export const PERMIT_UNLOCK = "league-3";
 /** The Workshop is built once gear crafting unlocks (Bayou Bash tier 2). */
 export const WORKSHOP_UNLOCK = "gear-crafting";
+/** The Pop-up Camper (second expedition slot) is for sale once expeditions unlock. */
+export const CAMPER_UNLOCK = "expeditions";
 
 export type BuildingId = keyof Buildings;
 
@@ -56,6 +58,13 @@ export const BUILDINGS: BuildingDef[] = [
       lv === 0
         ? "Tier 1 crafting recipes at full gold cost."
         : `Tier ${Math.min(3, lv + 1)} recipes open; crafting costs ${Math.round(workshopDiscount(lv) * 100)}% less gold.`,
+  },
+  {
+    id: "camper",
+    name: "Pop-up Camper",
+    costs: [60000],
+    requires: CAMPER_UNLOCK,
+    describe: (lv) => (lv === 0 ? "One expedition at a time." : "Two expeditions at once."),
   },
 ];
 

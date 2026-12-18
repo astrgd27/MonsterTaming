@@ -2,6 +2,7 @@ import { NEUTRAL_ELEMENT, type ContentIndex } from "../data/load";
 import type { Skill, StatKey, Stats, TraitEffect } from "../data/schema";
 import { Rng } from "../rng";
 import { computeStats } from "../stats";
+import { enhancedStat } from "../gearMath";
 import { chooseAction } from "./ai";
 import type { BattleEvent, BattleInput, BattleResult, Combatant, MemberInput, MemberResult, Side } from "./types";
 
@@ -48,8 +49,15 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
   if (m.gear) {
     const gear = content.items.get(m.gear)?.gear;
     if (!gear) throw new Error(`Battle: ${m.gear} is not gear`);
-    for (const [k, v] of Object.entries(gear.stats)) stats[k as StatKey] += v ?? 0;
-    gearEffects = gear.effects ?? [];
+    for (const [k, v] of Object.entries(gear.stats)) stats[k as StatKey] += enhancedStat(v ?? 0, m.gearLevel ?? 0);
+    gearEffects = [...(gear.effects ?? [])];
+    // Charms in the gear's sockets: flat stats plus trait-shaped effects.
+    for (const cid of (m.charms ?? []).slice(0, gear.sockets ?? 0)) {
+      const charm = content.items.get(cid)?.charm;
+      if (!charm) throw new Error(`Battle: ${cid} is not a charm`);
+      for (const [k, v] of Object.entries(charm.stats)) stats[k as StatKey] += v ?? 0;
+      gearEffects.push(...charm.effects);
+    }
   }
 
   const regen = { hp: 0, mp: 0 };

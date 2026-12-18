@@ -1,3 +1,4 @@
+import { awayUids } from "../engine/expeditions";
 import { useState } from "react";
 import { content } from "../content";
 import { careUnlocked, toggleAutoFeed } from "../engine/care";
@@ -6,7 +7,7 @@ import { careAverage, careMultiplier } from "../engine/state";
 import { IncubatorPanel } from "./IncubatorPanel";
 import { MonsterDetail } from "./MonsterDetail";
 import { gearUnlocked, equipGear } from "../engine/gear";
-import { gearText } from "./WorkshopView";
+import { bagChoices, gearName, pieceText } from "./gearText";
 import { xpToNext } from "../engine/leveling";
 import { rosterLimit } from "../engine/buildings";
 import { computeStats } from "../engine/stats";
@@ -18,8 +19,9 @@ export function RanchView({ game }: { game: Game }) {
   const state = game.state!;
   const busy = busyUids(state);
   const gearOn = gearUnlocked(state);
-  const gearItems = Object.entries(state.inventory).filter(([id]) => content.items.get(id)?.gear);
+  const choices = bagChoices(state);
   const partyOf = (uid: string) => state.parties.find((p) => p.members.includes(uid));
+  const expeditionOf = (uid: string) => state.expeditions.active.find((x) => x.members.includes(uid));
   const [detail, setDetail] = useState<string | null>(null);
   const careOn = careUnlocked(state);
   const evoOn = evolutionUnlocked(state);
@@ -36,10 +38,11 @@ export function RanchView({ game }: { game: Game }) {
               if (!sp) return <p key={m.uid} className="error">Unknown species {m.species}</p>;
               const party = partyOf(m.uid);
               return (
-                <MonsterCard key={m.uid} species={sp} title={m.nickname} subtitle={`Lv ${m.level}${m.plus ? ` +${m.plus}` : ""} · ${m.temperament}`} stats={computeStats(sp, m)}>
+                <MonsterCard key={m.uid} species={sp} title={m.nickname} plus={m.plus} subtitle={`Lv ${m.level} · ${m.temperament}`} stats={computeStats(sp, m)}>
                   <div className="bar xp" title={`${m.xp}/${xpToNext(m.level)} XP`}><div style={{ width: `${(m.xp / xpToNext(m.level)) * 100}%` }} /></div>
                   <p className="meta">Skills: {m.skills.map((s) => content.skills.get(s)?.name ?? s).join(", ")}</p>
                   {party && <p className="meta">📍 Out at {content.areas.get(party.area)?.name}</p>}
+                  {expeditionOf(m.uid) && <p className="meta">🧭 Away at {content.expeditions.get(expeditionOf(m.uid)!.destination)?.name}</p>}
                   {careOn && (
                     <p className="meta care-chips">
                       <span title="Food">🍽️ {m.care.food}</span> <span title="Mood">😊 {m.care.mood}</span>{" "}
@@ -55,10 +58,10 @@ export function RanchView({ game }: { game: Game }) {
                     <button onClick={() => setDetail(m.uid)}>{careOn ? "Care" : "Details"}</button>
                     <button onClick={() => game.act((s) => toggleLock(s, m.uid))}>{m.locked ? "🔒 Locked" : "🔓 Lock"}</button>
                     {gearOn && (
-                      <select value={m.gear ?? ""} onChange={(e) => game.act((s) => equipGear(s, content, m.uid, e.target.value || null))}>
+                      <select disabled={awayUids(state).has(m.uid)} value={m.gear?.id ?? ""} onChange={(e) => game.act((s) => equipGear(s, content, m.uid, e.target.value || null))} aria-label="Gear">
                         <option value="">No gear</option>
-                        {m.gear && <option value={m.gear}>{content.items.get(m.gear)?.name} · {gearText(content.items.get(m.gear))}</option>}
-                        {gearItems.filter(([id]) => id !== m.gear).map(([id, n]) => <option key={id} value={id}>{content.items.get(id)?.name} ({n}) · {gearText(content.items.get(id))}</option>)}
+                        {m.gear && <option value={m.gear.id}>{gearName(m.gear)} · {pieceText(m.gear)}</option>}
+                        {choices.map(({ gear, count }) => <option key={gear.id} value={gear.id}>{gearName(gear)}{count > 1 ? ` (${count})` : ""} · {pieceText(gear)}</option>)}
                       </select>
                     )}
                     {!m.locked && !busy.has(m.uid) && (
@@ -81,10 +84,13 @@ export function RanchView({ game }: { game: Game }) {
             <p className="hint">Ranch care average: {Math.round(state.roster.reduce((sum, m) => sum + careAverage(m.care), 0) / state.roster.length)}</p>
           )}
           <h3>Bag</h3>
-          {Object.keys(state.inventory).length === 0 && <p className="hint">Empty.</p>}
+          {Object.keys(state.inventory).length === 0 && choices.length === 0 && <p className="hint">Empty.</p>}
           <ul className="bag">
             {Object.entries(state.inventory).map(([id, n]) => (
               <li key={id} title={content.items.get(id)?.description}>{content.items.get(id)?.name ?? id} × {n}</li>
+            ))}
+            {choices.map(({ gear, count }) => (
+              <li key={gear.id} title={pieceText(gear)}>🛡️ {gearName(gear)} × {count}</li>
             ))}
           </ul>
           <h3>Ranch news</h3>

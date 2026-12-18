@@ -1,7 +1,8 @@
 import { chartKey, type ContentIndex } from "./data/load";
 import { RANKS, STAT_KEYS, type Species, type StatKey } from "./data/schema";
 import { Rng } from "./rng";
-import { addFeed, addItem, createMonster, displayName, findMonster, type GameState, type MonsterInstance } from "./state";
+import { stowGear } from "./gear";
+import { addFeed, createMonster, displayName, findMonster, type GameState, type MonsterInstance } from "./state";
 import { busyUids } from "./world";
 import { questEvent } from "./quests";
 import { gridTraits, placeTrait, traitGridUnlocked } from "./traitgrid";
@@ -12,14 +13,47 @@ export const FUSION_MIN_LEVEL = 10;
 export const INHERITED_SKILLS = 2;
 export const SKILL_INHERITANCE_UNLOCK = "skill-inheritance";
 export const MAX_PICKED_SKILLS = 6;
+/** Fusion layer 4 (Gold Rush Open tier 1): duplicate fusion and more inherited skills. */
+export const PLUS_UNLOCK = "plus-levels";
+export const MAX_PLUS = 99;
+/** With plus levels, the inherited skill cap rises to this. */
+export const MAX_PICKED_SKILLS_PLUS = 8;
+/** With plus levels, one more inherited skill slot per this many plus (the higher parent's). */
+export const PLUS_PER_SLOT = 4;
+/** Plus gained by a duplicate fusion (two of the same species, plus levels unlocked). */
+export const DUPLICATE_PLUS_GAIN = 2;
 
 export function skillInheritanceUnlocked(state: GameState) {
   return state.unlocks.includes(SKILL_INHERITANCE_UNLOCK);
 }
 
-/** With skill inheritance: how many parent skills the player may carry over. 2 + floor(average parent plus / 2), max 6. */
-export function inheritSlots(a: Pick<MonsterInstance, "plus">, b: Pick<MonsterInstance, "plus">): number {
-  return Math.min(MAX_PICKED_SKILLS, INHERITED_SKILLS + Math.floor((a.plus + b.plus) / 2 / 2));
+export function plusLevelsUnlocked(state: GameState | { unlocks: readonly string[] }) {
+  return state.unlocks.includes(PLUS_UNLOCK);
+}
+
+/**
+ * With skill inheritance: how many parent skills the player may carry over.
+ * 2 + floor(average parent plus / 2), max 6. With plus levels: +1 per 4 plus on the higher
+ * parent, max 8.
+ */
+export function inheritSlots(a: Pick<MonsterInstance, "plus">, b: Pick<MonsterInstance, "plus">, plusLevels = false): number {
+  const base = INHERITED_SKILLS + Math.floor((a.plus + b.plus) / 2 / 2);
+  if (!plusLevels) return Math.min(MAX_PICKED_SKILLS, base);
+  return Math.min(MAX_PICKED_SKILLS_PLUS, base + Math.floor(Math.max(a.plus, b.plus) / PLUS_PER_SLOT));
+}
+
+/** True when two monsters are the same species and plus levels are unlocked: a duplicate fusion. */
+export function isDuplicateFusion(unlocks: readonly string[], a: Pick<MonsterInstance, "species">, b: Pick<MonsterInstance, "species">): boolean {
+  return a.species === b.species && unlocks.includes(PLUS_UNLOCK);
+}
+
+/**
+ * The child's plus level. A duplicate fusion that keeps the species: max(parent plus) + 2.
+ * Any other fusion: floor(average parent plus) + 1. Capped at 99.
+ */
+export function childPlus(unlocks: readonly string[], a: Pick<MonsterInstance, "species" | "plus">, b: Pick<MonsterInstance, "species" | "plus">, childSpecies: string): number {
+  const dup = isDuplicateFusion(unlocks, a, b) && childSpecies === a.species;
+  return Math.min(MAX_PLUS, dup ? Math.max(a.plus, b.plus) + DUPLICATE_PLUS_GAIN : Math.floor((a.plus + b.plus) / 2) + 1);
 }
 
 /** Parent skills a child of this species would not already know at level 1, in parent order. */
@@ -64,7 +98,7 @@ export function fusionProblem(state: GameState, content: ContentIndex, a: Monste
   if (a.uid === b.uid) return "Pick two different monsters.";
   if (a.locked || b.locked) return "Locked monsters can't be fused.";
   const busy = busyUids(state);
-  if (busy.has(a.uid) || busy.has(b.uid)) return "Recall monsters from their party first.";
+  if (busy.has(a.uid) || busy.has(b.uid)) return "Recall monsters from their party or expedition first.";
   if (a.level < FUSION_MIN_LEVEL || b.level < FUSION_MIN_LEVEL) return `Both parents must be level ${FUSION_MIN_LEVEL} or higher.`;
   const fa = content.species.get(a.species)!.family;
   const fb = content.species.get(b.species)!.family;
@@ -99,6 +133,13 @@ const matchesParent = (pattern: string, sp: Species) =>
  * Recipes written with "family:" parents add their child as an extra choice on top of 2 or 3.
  */
 export function candidatesForSpecies(content: ContentIndex, sa: Species, sb: Species, unlocks: readonly string[] = []): Species[] {
+  const list = baseCandidates(content, sa, sb, unlocks);
+  // Duplicate fusion (plus levels): the same species is offered first; rank-up children stay possible.
+  if (sa.id === sb.id && unlocks.includes(PLUS_UNLOCK)) return [sa, ...list.filter((c) => c.id !== sa.id)];
+  return list;
+}
+
+function baseCandidates(content: ContentIndex, sa: Species, sb: Species, unlocks: readonly string[]): Species[] {
   const exact = content.bundle.recipes.find(
     (r) =>
       r.parents.length === 2 &&
@@ -201,7 +242,7 @@ export function fuse(
   const picking = skillInheritanceUnlocked(s);
   if (pickedSkills && !picking) throw new Error("Choosing inherited skills unlocks with the Bayou Bash.");
   const inheritable = inheritableSkills(content, a, b, childSpecies);
-  const slots = inheritSlots(a, b);
+  const slots = inheritSlots(a, b, plusLevelsUnlocked(s));
   if (pickedSkills) {
     if (new Set(pickedSkills).size !== pickedSkills.length) throw new Error("Pick each skill once.");
     if (pickedSkills.length > slots) throw new Error(`This pair can pass down ${slots} skills.`);
@@ -210,7 +251,7 @@ export function fuse(
 
   const rng = new Rng(s.rng);
   const child = createMonster(s, content, childSpecies, 1, rng, now);
-  child.plus = Math.floor((a.plus + b.plus) / 2) + 1;
+  child.plus = childPlus(s.unlocks, a, b, childSpecies);
   // Potentials lean toward the better parent, with a small random boost.
   child.potentials = Object.fromEntries(
     STAT_KEYS.map((k) => [k, Math.min(31, Math.round((Math.max(a.potentials[k], b.potentials[k]) * 2 + Math.min(a.potentials[k], b.potentials[k])) / 3) + rng.int(0, 3))]),
@@ -233,7 +274,7 @@ export function fuse(
       placeTrait(child.traits, traitPool.splice(rng.int(0, traitPool.length - 1), 1)[0]!);
     }
   }
-  for (const p of [a, b]) if (p.gear) addItem(s, p.gear);
+  for (const p of [a, b]) stowGear(s, p);
   s.roster = s.roster.filter((m) => m.uid !== a.uid && m.uid !== b.uid);
   s.roster.push(child);
   if (!s.discovered.includes(childSpecies)) s.discovered.push(childSpecies);

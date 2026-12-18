@@ -913,5 +913,70 @@
       "color": "#bcaaa4"
     },
     "flavor": "The second-largest ball of twine in the state, and very sore about it. Unrolls a little when it's upset."
+  },
+  {
+    "id": "cloverleaf",
+    "name": "Cloverleaf Colossus",
+    "family": "road-trip",
+    "elements": [
+      "metal",
+      "splash"
+    ],
+    "rank": "A",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 110,
+      "mp": 22,
+      "atk": 35,
+      "def": 61,
+      "wis": 22,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 9,
+      "mp": 1,
+      "atk": 3,
+      "def": 5,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "rush-hour",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "cruise-control",
+      "souvenir-hoarder"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🛣️",
+      "color": "#9e9e9e"
+    },
+    "flavor": "A highway interchange that stood up, still dripping from the last rainstorm. You will take the wrong ramp at least twice, and it will feel bad about it every time.",
+    "unlock": "league-5"
   }
 ]

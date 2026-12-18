@@ -1,0 +1,819 @@
+{
+  "version": 5,
+  "createdAt": 1799074800000,
+  "lastSeenAt": 1799152800000,
+  "rng": [
+    -37134216,
+    -539219119,
+    -416158056,
+    1736509422
+  ],
+  "nextUid": 85,
+  "gold": 25951,
+  "unlocks": [
+    "area-corner-store",
+    "scout-party-2",
+    "fusion-same-family",
+    "gear-slot-1",
+    "area-fairgrounds",
+    "family-hometown",
+    "raising-care",
+    "eggs",
+    "ranch-buildings",
+    "league-3",
+    "fusion-cross-family",
+    "area-rest-stop",
+    "trait-grid",
+    "area-rotation",
+    "league-4",
+    "skill-inheritance",
+    "area-porch-pier",
+    "gear-crafting"
+  ],
+  "clearedTourneys": [
+    "backyard-brawl-1",
+    "backyard-brawl-2",
+    "county-fair-1",
+    "county-fair-2",
+    "county-fair-3",
+    "route-66-1",
+    "route-66-2",
+    "route-66-3",
+    "bayou-bash-1",
+    "bayou-bash-2"
+  ],
+  "roster": [
+    {
+      "uid": "m1",
+      "species": "root-bear",
+      "level": 66,
+      "xp": 3921,
+      "plus": 0,
+      "potentials": {
+        "hp": 24,
+        "mp": 23,
+        "atk": 5,
+        "def": 29,
+        "wis": 23,
+        "agi": 30
+      },
+      "temperament": "lazy",
+      "care": {
+        "food": 46,
+        "mood": 100,
+        "discipline": 100,
+        "fitness": 100
+      },
+      "skills": [
+        "tackle",
+        "bottle-rocket",
+        "sugar-rush",
+        "fizz-burst",
+        "crunch",
+        "cheddar-charge"
+      ],
+      "traits": [
+        "carbonated",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": "lucky-tackle-box",
+      "locked": true,
+      "bornAt": 1799074800000,
+      "battlesWon": 1658,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 1799153400000,
+        "train": 1799153400000
+      }
+    },
+    {
+      "uid": "m2",
+      "species": "bread-clipper",
+      "level": 64,
+      "xp": 935,
+      "plus": 0,
+      "potentials": {
+        "hp": 26,
+        "mp": 16,
+        "atk": 27,
+        "def": 25,
+        "wis": 8,
+        "agi": 26
+      },
+      "temperament": "jittery",
+      "care": {
+        "food": 50,
+        "mood": 96,
+        "discipline": 100,
+        "fitness": 100
+      },
+      "skills": [
+        "snap-back",
+        "tackle",
+        "duct-tape-wrap",
+        "ring-toss",
+        "key-jangle"
+      ],
+      "traits": [
+        "stretchy",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": "screen-door-shield",
+      "locked": false,
+      "bornAt": 1799074980000,
+      "battlesWon": 1600,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 1799147400000,
+        "train": 1799147400000
+      }
+    },
+    {
+      "uid": "m13",
+      "species": "float-hound",
+      "level": 67,
+      "xp": 4479,
+      "plus": 0,
+      "potentials": {
+        "hp": 22,
+        "mp": 15,
+        "atk": 11,
+        "def": 11,
+        "wis": 10,
+        "agi": 15
+      },
+      "temperament": "speedy",
+      "care": {
+        "food": 61,
+        "mood": 96,
+        "discipline": 100,
+        "fitness": 100
+      },
+      "skills": [
+        "tackle",
+        "fizz-burst",
+        "think-cap",
+        "soda-geyser",
+        "slushie-blast"
+      ],
+      "traits": [
+        "carbonated",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": "campfire-lantern",
+      "locked": false,
+      "bornAt": 1799079420000,
+      "battlesWon": 1569,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 1799146800000,
+        "train": 1799146800000
+      }
+    },
+    {
+      "uid": "m35",
+      "species": "ferrisaurus",
+      "level": 54,
+      "xp": 3291,
+      "plus": 0,
+      "potentials": {
+        "hp": 3,
+        "mp": 18,
+        "atk": 0,
+        "def": 18,
+        "wis": 13,
+        "agi": 4
+      },
+      "temperament": "speedy",
+      "care": {
+        "food": 46,
+        "mood": 23,
+        "discipline": 57,
+        "fitness": 74
+      },
+      "skills": [
+        "ring-toss",
+        "power-surge",
+        "midway-lights",
+        "leaf-blower",
+        "junk-avalanche"
+      ],
+      "traits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": null,
+      "locked": false,
+      "bornAt": 1799091120000,
+      "battlesWon": 1019,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 0,
+        "train": 0
+      }
+    },
+    {
+      "uid": "m47",
+      "species": "shimmerage",
+      "level": 39,
+      "xp": 1837,
+      "plus": 0,
+      "potentials": {
+        "hp": 20,
+        "mp": 19,
+        "atk": 15,
+        "def": 12,
+        "wis": 19,
+        "agi": 26
+      },
+      "temperament": "hardy",
+      "care": {
+        "food": 31,
+        "mood": 22,
+        "discipline": 54,
+        "fitness": 46
+      },
+      "skills": [
+        "tackle",
+        "crunch",
+        "wind-chime",
+        "sandblast",
+        "grill-flare",
+        "night-light",
+        "heat-mirage",
+        "fryer-pop",
+        "midway-lights"
+      ],
+      "traits": [
+        "dust-coat",
+        "sun-baked",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": null,
+      "locked": false,
+      "bornAt": 1799097480000,
+      "battlesWon": 246,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 0,
+        "train": 0
+      }
+    },
+    {
+      "uid": "m49",
+      "species": "toll-troll",
+      "level": 67,
+      "xp": 5461,
+      "plus": 0,
+      "potentials": {
+        "hp": 15,
+        "mp": 0,
+        "atk": 21,
+        "def": 4,
+        "wis": 23,
+        "agi": 5
+      },
+      "temperament": "speedy",
+      "care": {
+        "food": 59,
+        "mood": 100,
+        "discipline": 100,
+        "fitness": 100
+      },
+      "skills": [
+        "snap-back",
+        "crunch",
+        "exact-change",
+        "duct-tape-wrap",
+        "rumble-strip"
+      ],
+      "traits": [
+        "full-tank",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": "lucky-tackle-box",
+      "locked": false,
+      "bornAt": 1799097840000,
+      "battlesWon": 1189,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 1799153400000,
+        "train": 1799153400000
+      }
+    },
+    {
+      "uid": "m50",
+      "species": "you-are-hare",
+      "level": 40,
+      "xp": 1597,
+      "plus": 0,
+      "potentials": {
+        "hp": 11,
+        "mp": 23,
+        "atk": 3,
+        "def": 6,
+        "wis": 24,
+        "agi": 14
+      },
+      "temperament": "speedy",
+      "care": {
+        "food": 31,
+        "mood": 22,
+        "discipline": 54,
+        "fitness": 46
+      },
+      "skills": [
+        "tackle",
+        "crunch",
+        "wind-chime",
+        "rumble-strip"
+      ],
+      "traits": [
+        "souvenir-hoarder",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": null,
+      "locked": false,
+      "bornAt": 1799097960000,
+      "battlesWon": 276,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 0,
+        "train": 0
+      }
+    },
+    {
+      "uid": "m67",
+      "species": "stiltwader",
+      "level": 58,
+      "xp": 73,
+      "plus": 0,
+      "potentials": {
+        "hp": 13,
+        "mp": 26,
+        "atk": 20,
+        "def": 12,
+        "wis": 4,
+        "agi": 2
+      },
+      "temperament": "brave",
+      "care": {
+        "food": 50,
+        "mood": 100,
+        "discipline": 100,
+        "fitness": 100
+      },
+      "skills": [
+        "wind-chime",
+        "dunk",
+        "sugar-rush",
+        "leaf-blower"
+      ],
+      "traits": [
+        "cold-blooded",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": "screen-door-shield",
+      "locked": false,
+      "bornAt": 1799132460000,
+      "battlesWon": 353,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 1799153400000,
+        "train": 1799153400000
+      }
+    },
+    {
+      "uid": "m69",
+      "species": "fishtale",
+      "level": 61,
+      "xp": 3031,
+      "plus": 1,
+      "potentials": {
+        "hp": 24,
+        "mp": 23,
+        "atk": 23,
+        "def": 14,
+        "wis": 17,
+        "agi": 17
+      },
+      "temperament": "brave",
+      "care": {
+        "food": 61,
+        "mood": 100,
+        "discipline": 100,
+        "fitness": 100
+      },
+      "skills": [
+        "slushie-blast",
+        "porch-scare",
+        "ghost-story",
+        "exact-change",
+        "sugar-rush",
+        "tall-tale",
+        "kiddie-wave"
+      ],
+      "traits": [
+        "mossy",
+        "campfire-teller",
+        "night-owl",
+        "carbonated",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": "screen-door-shield",
+      "locked": false,
+      "bornAt": 1799133000000,
+      "battlesWon": 354,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 1799153400000,
+        "train": 1799153400000
+      }
+    },
+    {
+      "uid": "m72",
+      "species": "porch-possum",
+      "level": 37,
+      "xp": 0,
+      "plus": 0,
+      "potentials": {
+        "hp": 17,
+        "mp": 21,
+        "atk": 29,
+        "def": 27,
+        "wis": 5,
+        "agi": 3
+      },
+      "temperament": "sturdy",
+      "care": {
+        "food": 79,
+        "mood": 42,
+        "discipline": 54,
+        "fitness": 48
+      },
+      "skills": [
+        "tackle",
+        "porch-scare",
+        "lullaby-hum",
+        "cheese-dust"
+      ],
+      "traits": [
+        "unflappable",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": null,
+      "locked": false,
+      "bornAt": 1799133600000,
+      "battlesWon": 0,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 0,
+        "train": 0
+      }
+    },
+    {
+      "uid": "m78",
+      "species": "hushpuppy-haint",
+      "level": 37,
+      "xp": 0,
+      "plus": 0,
+      "potentials": {
+        "hp": 14,
+        "mp": 12,
+        "atk": 3,
+        "def": 6,
+        "wis": 6,
+        "agi": 7
+      },
+      "temperament": "steady",
+      "care": {
+        "food": 38,
+        "mood": 44,
+        "discipline": 50,
+        "fitness": 47
+      },
+      "skills": [
+        "tackle",
+        "porch-scare",
+        "sizzle-slam",
+        "fryer-pop",
+        "tall-tale"
+      ],
+      "traits": [
+        "mossy",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": null,
+      "locked": false,
+      "bornAt": 1799143980000,
+      "battlesWon": 0,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 0,
+        "train": 0
+      }
+    },
+    {
+      "uid": "m80",
+      "species": "antlerope",
+      "level": 44,
+      "xp": 1628,
+      "plus": 0,
+      "potentials": {
+        "hp": 13,
+        "mp": 4,
+        "atk": 8,
+        "def": 27,
+        "wis": 30,
+        "agi": 7
+      },
+      "temperament": "clever",
+      "care": {
+        "food": 34,
+        "mood": 44,
+        "discipline": 50,
+        "fitness": 51
+      },
+      "skills": [
+        "tackle",
+        "crunch",
+        "wind-chime",
+        "rumble-strip",
+        "tall-tale"
+      ],
+      "traits": [
+        "lucky-streak",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gear": null,
+      "locked": false,
+      "bornAt": 1799143980000,
+      "battlesWon": 90,
+      "holdEvolution": false,
+      "cooldowns": {
+        "play": 0,
+        "train": 0
+      }
+    }
+  ],
+  "inventory": {
+    "rubber-band": 4,
+    "crumbs": 97,
+    "bottle-cap": 284,
+    "corn-dog": 19,
+    "bendy-straw": 6,
+    "foil-cape": 2,
+    "gas-station-burrito": 38,
+    "pressed-penny": 299,
+    "fuzzy-dice": 8,
+    "beaded-seat-cover": 7,
+    "kibble": 21,
+    "glovebox-egg": 3,
+    "cypress-knot": 148,
+    "spanish-moss": 227,
+    "bayou-egg": 7,
+    "fishing-lure": 77,
+    "screen-door-spring": 54,
+    "lucky-charm-egg": 3,
+    "fairground-egg": 1,
+    "canteen-egg": 3,
+    "crawdad-shell": 7,
+    "pressed-penny-pendant": 2,
+    "mosquito-net-veil": 3,
+    "storm-glass": 2,
+    "bottle-cap-vest": 2,
+    "lucky-clover": 8,
+    "crawdad-claw-mitts": 2,
+    "half-a-sandwich": 1,
+    "campfire-lantern": 1,
+    "ribbon-scrap": 2
+  },
+  "parties": [
+    {
+      "id": "p-cypress-bayou",
+      "area": "cypress-bayou",
+      "members": [
+        "m1",
+        "m67",
+        "m49"
+      ],
+      "nextAt": 1799152860000,
+      "battles": 0,
+      "wins": 0
+    },
+    {
+      "id": "p-rest-stop",
+      "area": "rest-stop",
+      "members": [
+        "m13",
+        "m2",
+        "m35"
+      ],
+      "nextAt": 1799152860000,
+      "battles": 0,
+      "wins": 0
+    },
+    {
+      "id": "p-porch-pier",
+      "area": "porch-pier",
+      "members": [
+        "m80",
+        "m47",
+        "m69"
+      ],
+      "nextAt": 1799152860000,
+      "battles": 0,
+      "wins": 0
+    }
+  ],
+  "discovered": [
+    "fizzlet",
+    "twisttie",
+    "gnomelet",
+    "wishpuff",
+    "puffball",
+    "capsule",
+    "cream-sodapup",
+    "batt-ree",
+    "root-bear",
+    "twist-off",
+    "crumbsy",
+    "bread-clipper",
+    "pretzel-knot",
+    "ribbonette",
+    "funnelfluff",
+    "float-hound",
+    "corndoggle",
+    "you-are-hare",
+    "ice-pip",
+    "ferrisaurus",
+    "plateling",
+    "freshling",
+    "toadstool-tenant",
+    "spoonie",
+    "tumblewisp",
+    "toll-troll",
+    "stale-puff",
+    "new-car-smell",
+    "shimmerage",
+    "dust-devilkin",
+    "creaky-rocker",
+    "skeeterling",
+    "wisplet",
+    "stiltwader",
+    "fishtale",
+    "horseshoo",
+    "porch-possum",
+    "foldzilla",
+    "hushpuppy-haint",
+    "antlerope",
+    "hollerhorn",
+    "jackalump"
+  ],
+  "feed": [
+    {
+      "at": 1799152800000,
+      "text": "Your team fell in Bayou Bash: Grand Gumbo Final after 3 wins."
+    },
+    {
+      "at": 1799152800000,
+      "text": "A wild Crawdaddle wanted to join, but the barn is full. It left a thank-you tip."
+    },
+    {
+      "at": 1799152740000,
+      "text": "Stiltwader reached level 58."
+    },
+    {
+      "at": 1799152380000,
+      "text": "Hollerhorn reached level 15."
+    },
+    {
+      "at": 1799152200000,
+      "text": "Your team fell in Bayou Bash: Grand Gumbo Final after 2 wins."
+    }
+  ],
+  "settings": {
+    "battleSpeed": 1,
+    "autoFeed": true
+  },
+  "careTickAt": 1799155800000,
+  "buildings": {
+    "barn": 5,
+    "incubator": 3,
+    "kitchen": 3,
+    "permit": 1,
+    "workshop": 2
+  },
+  "incubator": [
+    {
+      "egg": "glovebox-egg",
+      "placedAt": 1799144400000,
+      "hatchAt": 1799151600000
+    },
+    {
+      "egg": "glovebox-egg",
+      "placedAt": 1799144400000,
+      "hatchAt": 1799151600000
+    },
+    {
+      "egg": "glovebox-egg",
+      "placedAt": 1799144400000,
+      "hatchAt": 1799151600000
+    },
+    {
+      "egg": "glovebox-egg",
+      "placedAt": 1799144400000,
+      "hatchAt": 1799151600000
+    }
+  ],
+  "questSeed": 250758985,
+  "crafting": {
+    "queue": "yellow-rain-slicker",
+    "known": []
+  },
+  "quests": {
+    "day": 0,
+    "board": [],
+    "autoClaim": false
+  }
+}

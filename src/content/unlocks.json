@@ -5,7 +5,6 @@
   {"id": "gear-slot-1", "name": "Gear Slot", "system": "gear", "layer": 1, "description": "Each monster can hold one piece of gear."},
   {"id": "family-laundromat", "name": "Laundromat family", "system": "side", "layer": 1, "description": "Laundromat and Chores monsters start appearing."},
   {"id": "family-school-days", "name": "School Days family", "system": "side", "layer": 1, "description": "School Days monsters start appearing."},
-  {"id": "family-garage", "name": "Garage family", "system": "side", "layer": 1, "description": "Garage and Workbench monsters start appearing."},
   {"id": "family-kitchen-drawer", "name": "Kitchen Drawer family", "system": "side", "layer": 1, "description": "Kitchen Drawer monsters start appearing."},
   {"id": "family-mall-arcade", "name": "Mall and Arcade family", "system": "side", "layer": 1, "description": "Mall and Arcade monsters start appearing."},
   {"id": "family-yard-sale", "name": "Yard Sale family", "system": "side", "layer": 1, "description": "Yard Sale and Thrift monsters start appearing."},
@@ -26,5 +25,11 @@
   {"id": "area-porch-pier", "name": "Porch & Pier", "system": "world", "layer": 4, "description": "A screened porch and a fishing pier on the bayou. A new place to scout."},
   {"id": "gear-crafting", "name": "Gear Crafting", "system": "gear", "layer": 4, "description": "Build a Workshop and craft gear from materials. Set a craft queue to keep making it while you're away."},
   {"id": "side-quests", "name": "Side Quest Board", "system": "side", "layer": 4, "description": "Neighbors post a few requests each day for gold, materials, rare eggs and secret recipes."},
-  {"id": "league-5", "name": "League 5", "system": "tourney", "layer": 5, "description": "The next circuit. Coming soon."}
+  {"id": "league-5", "name": "League 5", "system": "tourney", "layer": 5, "description": "The Gold Rush Open circuit opens, with Prospector's Creek to scout, the Garage family to meet and the first rank A monsters."},
+  {"id": "plus-levels", "name": "Plus Levels", "system": "fusion", "layer": 5, "description": "Fuse two of the same species to keep it and add +2 plus. Higher plus carries more skills."},
+  {"id": "area-old-mine", "name": "Old Mine Shaft", "system": "world", "layer": 5, "description": "A played-out gold mine above the creek. A new place to scout, with charms in the tailings."},
+  {"id": "gear-enhancement", "name": "Gear Enhancement and Sockets", "system": "gear", "layer": 5, "description": "Polish gear up to +10 and slot charms into its sockets."},
+  {"id": "expeditions", "name": "Expeditions", "system": "automation", "layer": 5, "description": "Send a small party far away for hours. They come home with rare finds, even while you're offline."},
+  {"id": "expeditions-far", "name": "Far Expeditions", "system": "world", "layer": 2, "description": "Two far-off expedition destinations. Granted by League 6."},
+  {"id": "league-6", "name": "League 6", "system": "tourney", "layer": 6, "description": "The next circuit. Coming soon."}
 ]

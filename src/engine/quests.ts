@@ -2,7 +2,8 @@ import type { ContentIndex } from "./data/load";
 import type { QuestTemplate } from "./data/schema";
 import { Rng } from "./rng";
 import { dayNumber } from "./rotation";
-import { addFeed, addItem, type GameState, type QuestInstance } from "./state";
+import { gainItem } from "./gear";
+import { addFeed, type GameState, type QuestInstance } from "./state";
 
 /**
  * Side quest board (Bayou Bash tier 3). Each local calendar day the board draws 3-5 requests
@@ -130,7 +131,7 @@ function payOut(s: GameState, content: ContentIndex, index: number, at: number) 
   const reward = questReward(s, content, q);
   q.claimed = true;
   s.gold += reward.gold;
-  for (const i of reward.items) addItem(s, i.item, i.count);
+  for (const i of reward.items) gainItem(s, content, i.item, i.count);
   if (reward.recipe) s.crafting.known.push(reward.recipe);
   const parts = [
     reward.gold ? `${reward.gold} gold` : "",
