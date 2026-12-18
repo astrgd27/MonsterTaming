@@ -134,7 +134,8 @@ describe("League 8 content", () => {
     }
     expect(t("tornado-alley-3").grants).toContain("league-8");
     expect(content.unlocks.get("league-8")!.description).not.toMatch(/coming soon/i);
-    expect(content.unlocks.get("league-10")!.description).toMatch(/coming soon/i);
+    // League 10 is the last league: nothing is left "coming soon".
+    expect(content.bundle.unlocks.some((u) => /coming soon/i.test(u.description))).toBe(false);
   });
 
   it("adds two League 8 areas with weekly event spawns, special recipes and a Gold Star expedition", () => {

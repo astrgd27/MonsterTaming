@@ -103,7 +103,8 @@ describe("League 7 content", () => {
     }
     expect(t("big-apple-3").grants).toContain("league-7");
     expect(content.unlocks.get("league-7")!.description).not.toMatch(/coming soon/i);
-    expect(content.unlocks.get("league-10")!.description).toMatch(/coming soon/i);
+    // League 10 is the last league: nothing is left "coming soon".
+    expect(content.bundle.unlocks.some((u) => /coming soon/i.test(u.description))).toBe(false);
   });
 
   it("has the Storm Chaser Stakes side cup (seven side cups in all)", () => {

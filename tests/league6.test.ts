@@ -76,7 +76,8 @@ describe("League 6 content", () => {
     expect(t("gold-rush-3").grants).toContain("league-6");
     expect(content.unlocks.get("league-6")!.description).not.toMatch(/coming soon/i);
     // League 7 became real in Phase 5b and League 8 in Phase 6a; the placeholder moved on to League 9.
-    expect(content.unlocks.get("league-10")!.description).toMatch(/coming soon/i);
+    // League 10 is the last league: nothing is left "coming soon".
+    expect(content.bundle.unlocks.some((u) => /coming soon/i.test(u.description))).toBe(false);
   });
 
   it("has the Subway Series side cup for Subway or Spark monsters", () => {
