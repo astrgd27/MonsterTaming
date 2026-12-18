@@ -52,4 +52,11 @@ describe("roster balance", () => {
     expect(r.byRank.A!.length).toBeGreaterThanOrEqual(6);
     expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
   });
+  // League 7 (Tornado Alley Classic) is fought around level 85-97 with the plains families' B and A ranks.
+  // Balance runs in clear weather with no terrain.
+  it("keeps every A, B and C rank species' same-rank team win rate under 70% at level 85", () => {
+    const r = runBalance(content, { level: 85, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["A", "B", "C"] });
+    expect(r.byRank.A!.length).toBeGreaterThanOrEqual(8);
+    expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
+  });
 });
