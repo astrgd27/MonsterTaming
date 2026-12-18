@@ -1,0 +1,18 @@
+[
+  {"id": "rubber-band-ball", "output": "rubber-band-ball", "tier": 1, "gold": 400, "materials": [{"item": "rubber-band", "count": 8}, {"item": "bottle-cap", "count": 3}]},
+  {"id": "bottle-cap-vest", "output": "bottle-cap-vest", "tier": 1, "gold": 400, "materials": [{"item": "bottle-cap", "count": 8}, {"item": "rubber-band", "count": 3}]},
+  {"id": "picnic-blanket-cape", "output": "picnic-blanket-cape", "tier": 1, "gold": 500, "materials": [{"item": "crumbs", "count": 8}, {"item": "garden-twine", "count": 3}]},
+  {"id": "pressed-penny-pendant", "output": "pressed-penny-pendant", "tier": 1, "gold": 500, "materials": [{"item": "pressed-penny", "count": 8}]},
+  {"id": "garden-gloves", "output": "garden-gloves", "tier": 1, "gold": 450, "materials": [{"item": "garden-twine", "count": 5}, {"item": "crumbs", "count": 5}]},
+  {"id": "porch-swing-cushion", "output": "porch-swing-cushion", "tier": 1, "gold": 600, "materials": [{"item": "spanish-moss", "count": 5}, {"item": "garden-twine", "count": 4}], "hidden": true},
+  {"id": "mosquito-net-veil", "output": "mosquito-net-veil", "tier": 2, "gold": 1200, "materials": [{"item": "spanish-moss", "count": 8}, {"item": "rubber-band", "count": 4}]},
+  {"id": "cypress-walking-stick", "output": "cypress-walking-stick", "tier": 2, "gold": 1200, "materials": [{"item": "cypress-knot", "count": 6}, {"item": "garden-twine", "count": 3}]},
+  {"id": "yellow-rain-slicker", "output": "yellow-rain-slicker", "tier": 2, "gold": 1400, "materials": [{"item": "storm-glass", "count": 4}, {"item": "spanish-moss", "count": 5}]},
+  {"id": "prize-rosette", "output": "prize-rosette", "tier": 2, "gold": 1400, "materials": [{"item": "ribbon-scrap", "count": 6}, {"item": "pressed-penny", "count": 4}]},
+  {"id": "crawdad-claw-mitts", "output": "crawdad-claw-mitts", "tier": 2, "gold": 1500, "materials": [{"item": "crawdad-shell", "count": 6}, {"item": "cypress-knot", "count": 3}]},
+  {"id": "four-leaf-locket", "output": "four-leaf-locket", "tier": 2, "gold": 1600, "materials": [{"item": "lucky-clover", "count": 3}, {"item": "ribbon-scrap", "count": 3}], "hidden": true},
+  {"id": "screen-door-shield", "output": "screen-door-shield", "tier": 3, "gold": 3000, "materials": [{"item": "screen-door-spring", "count": 6}, {"item": "cypress-knot", "count": 4}]},
+  {"id": "lucky-tackle-box", "output": "lucky-tackle-box", "tier": 3, "gold": 3200, "materials": [{"item": "fishing-lure", "count": 6}, {"item": "lucky-clover", "count": 3}]},
+  {"id": "campfire-lantern", "output": "campfire-lantern", "tier": 3, "gold": 3200, "materials": [{"item": "lucky-clover", "count": 4}, {"item": "spanish-moss", "count": 6}]},
+  {"id": "gator-tooth-necklace", "output": "gator-tooth-necklace", "tier": 3, "gold": 3600, "materials": [{"item": "crawdad-shell", "count": 6}, {"item": "fishing-lure", "count": 4}], "hidden": true}
+]

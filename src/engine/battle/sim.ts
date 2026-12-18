@@ -1,5 +1,5 @@
 import { NEUTRAL_ELEMENT, type ContentIndex } from "../data/load";
-import type { Skill, StatKey, Stats } from "../data/schema";
+import type { Skill, StatKey, Stats, TraitEffect } from "../data/schema";
 import { Rng } from "../rng";
 import { computeStats } from "../stats";
 import { chooseAction } from "./ai";
@@ -44,26 +44,31 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
     for (const k of Object.keys(stats) as StatKey[]) stats[k] = Math.max(k === "hp" ? 1 : 0, Math.round(stats[k] * m.statMult));
   }
 
+  let gearEffects: TraitEffect[] = [];
   if (m.gear) {
     const gear = content.items.get(m.gear)?.gear;
     if (!gear) throw new Error(`Battle: ${m.gear} is not gear`);
     for (const [k, v] of Object.entries(gear.stats)) stats[k as StatKey] += v ?? 0;
+    gearEffects = gear.effects ?? [];
   }
 
   const regen = { hp: 0, mp: 0 };
   const resist: Record<string, number> = {};
   const immune = new Set<string>();
+  const applyEffect = (eff: TraitEffect) => {
+    if (eff.type === "stat-mult") stats[eff.stat] = Math.round(stats[eff.stat] * eff.mult);
+    else if (eff.type === "regen") regen[eff.resource] += eff.percentPerTurn / 100;
+    else if (eff.type === "element-resist") resist[eff.element] = (resist[eff.element] ?? 1) * eff.mult;
+    else if (eff.type === "status-immune") immune.add(eff.status);
+  };
   const traitIds = m.traits ?? species.innateTraits;
   for (const tid of traitIds) {
     const trait = content.traits.get(tid);
     if (!trait) throw new Error(`Battle: unknown trait ${tid}`);
-    for (const eff of trait.effects) {
-      if (eff.type === "stat-mult") stats[eff.stat] = Math.round(stats[eff.stat] * eff.mult);
-      else if (eff.type === "regen") regen[eff.resource] += eff.percentPerTurn / 100;
-      else if (eff.type === "element-resist") resist[eff.element] = (resist[eff.element] ?? 1) * eff.mult;
-      else if (eff.type === "status-immune") immune.add(eff.status);
-    }
+    trait.effects.forEach(applyEffect);
   }
+  // Gear passives use the same effect shapes as traits.
+  gearEffects.forEach(applyEffect);
 
   if (m.statBonus) {
     for (const [k, mult] of Object.entries(m.statBonus)) stats[k as StatKey] = Math.round(stats[k as StatKey] * (mult ?? 1));

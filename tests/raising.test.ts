@@ -351,6 +351,8 @@ describe("shop and buildings", () => {
     s.unlocks.push("ranch-buildings");
     expect(() => upgradeBuilding(s, "permit", T0)).toThrow(/for sale/);
     s.unlocks.push("league-3");
+    expect(() => upgradeBuilding(s, "workshop", T0)).toThrow(/for sale/);
+    s.unlocks.push("gear-crafting");
     for (const b of BUILDINGS) {
       const costs: number[] = [];
       let cost = buildingCost(s, b.id);
@@ -363,7 +365,7 @@ describe("shop and buildings", () => {
       expect(costs).toHaveLength(b.costs.length);
       expect(() => upgradeBuilding(s, b.id, T0)).toThrow(/fully/);
     }
-    expect(s.buildings).toEqual({ barn: 5, incubator: 3, kitchen: 3, permit: 1 });
+    expect(s.buildings).toEqual({ barn: 5, incubator: 3, kitchen: 3, permit: 1, workshop: 3 });
     expect(s.gold).toBe(200_000 - BUILDINGS.flatMap((b) => b.costs).reduce((a, c) => a + c, 0));
     expect(() => upgradeBuilding({ ...game(["ranch-buildings"]), gold: 0 }, "barn", T0)).toThrow(/need/);
   });
@@ -372,7 +374,7 @@ describe("shop and buildings", () => {
     const s = game(["raising-care", "ranch-buildings"]);
     expect(rosterLimit(s)).toBe(30);
     expect(incubatorSlots(s)).toBe(1);
-    const built = { ...s, buildings: { barn: 3, incubator: 2, kitchen: 2, permit: 0 } };
+    const built = { ...s, buildings: { barn: 3, incubator: 2, kitchen: 2, permit: 0, workshop: 0 } };
     expect(rosterLimit(built)).toBe(60);
     expect(incubatorSlots(built)).toBe(3);
     const kibble = content.items.get("kibble")!;
@@ -407,7 +409,7 @@ describe("save version 3", () => {
     expect(v2.version).toBe(2);
     const out = deserialize(JSON.stringify(v2));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(out.buildings).toEqual({ barn: 0, incubator: 0, kitchen: 0, permit: 0 });
+    expect(out.buildings).toEqual({ barn: 0, incubator: 0, kitchen: 0, permit: 0, workshop: 0 });
     expect(out.incubator).toEqual([]);
     expect(out.settings.autoFeed).toBe(true);
     expect(out.careTickAt).toBe((v2.lastSeenAt as number) + HOUR);

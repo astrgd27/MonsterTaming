@@ -595,5 +595,81 @@
     "power": 80,
     "mpCost": 8,
     "description": "A forty-foot step. Rattles the gift shop windows."
+  },
+  {
+    "id": "bog-belch",
+    "name": "Bog Belch",
+    "element": "grime",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 28,
+    "mpCost": 6,
+    "status": {
+      "id": "swamp-gas",
+      "chance": 0.35
+    },
+    "description": "A long, low burp of marsh gas that hangs over the whole field."
+  },
+  {
+    "id": "gator-roll",
+    "name": "Gator Roll",
+    "element": "splash",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 70,
+    "mpCost": 5,
+    "description": "Grabs on and spins. Everyone gets very wet."
+  },
+  {
+    "id": "skeeter-sip",
+    "name": "Skeeter Sip",
+    "element": "grime",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 2,
+    "status": {
+      "id": "swamp-gas",
+      "chance": 0.3
+    },
+    "description": "A quick, itchy bite that leaves a welt of swamp gas."
+  },
+  {
+    "id": "tall-tale",
+    "name": "Tall Tale",
+    "element": "spook",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "pumped",
+      "chance": 1
+    },
+    "description": "A story so good the whole team believes they wrestled a bear."
+  },
+  {
+    "id": "ghost-story",
+    "name": "Ghost Story",
+    "element": "spook",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 32,
+    "mpCost": 6,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "Told with a flashlight under the chin. Nobody sleeps tonight."
+  },
+  {
+    "id": "lucky-break",
+    "name": "Lucky Break",
+    "element": "glow",
+    "kind": "heal",
+    "target": "ally",
+    "power": 40,
+    "mpCost": 5,
+    "description": "Finds a four-leaf clover at just the right moment."
   }
 ]

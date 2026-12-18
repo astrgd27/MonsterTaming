@@ -851,5 +851,471 @@
         "count": 1
       }
     ]
+  },
+  {
+    "id": "bayou-bash-1",
+    "name": "Bayou Bash: Cypress Landing",
+    "track": "main",
+    "league": 4,
+    "tier": 1,
+    "requires": "league-4",
+    "teamSize": 4,
+    "rules": [
+      "No healing between fights",
+      "Watch out for Swamp Gas"
+    ],
+    "fights": [
+      {
+        "name": "Bait Shop Owner",
+        "team": [
+          {
+            "species": "skeeterling",
+            "level": 36
+          },
+          {
+            "species": "crawdaddle",
+            "level": 36
+          },
+          {
+            "species": "trashbandit",
+            "level": 37
+          }
+        ]
+      },
+      {
+        "name": "Airboat Captain",
+        "team": [
+          {
+            "species": "bellowfrog",
+            "level": 37
+          },
+          {
+            "species": "stiltwader",
+            "level": 37
+          },
+          {
+            "species": "bin-diver",
+            "level": 37
+          }
+        ]
+      },
+      {
+        "name": "Mosquito Fogger Driver",
+        "team": [
+          {
+            "species": "skeeterling",
+            "level": 38
+          },
+          {
+            "species": "cheese-cloud",
+            "level": 38
+          },
+          {
+            "species": "roller-grill-wyrm",
+            "level": 37
+          },
+          {
+            "species": "bellowfrog",
+            "level": 37
+          }
+        ]
+      },
+      {
+        "name": "Night Fisherman",
+        "team": [
+          {
+            "species": "lanternwick",
+            "level": 38
+          },
+          {
+            "species": "whiskerdeep",
+            "level": 38
+          },
+          {
+            "species": "dumpster-duke",
+            "level": 38
+          }
+        ]
+      },
+      {
+        "name": "Swamp Tour Guide",
+        "team": [
+          {
+            "species": "hushpuppy-haint",
+            "level": 39
+          },
+          {
+            "species": "antlerope",
+            "level": 39
+          },
+          {
+            "species": "stiltwader",
+            "level": 39
+          },
+          {
+            "species": "swampjaw",
+            "level": 40
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "skill-inheritance",
+      "area-porch-pier"
+    ],
+    "items": [
+      {
+        "item": "bayou-egg",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "bayou-bash-2",
+    "name": "Bayou Bash: Porch Light Social",
+    "track": "main",
+    "league": 4,
+    "tier": 2,
+    "requires": "area-porch-pier",
+    "teamSize": 4,
+    "rules": [
+      "No healing between fights",
+      "Watch out for Swamp Gas"
+    ],
+    "fights": [
+      {
+        "name": "Screen Porch Storyteller",
+        "team": [
+          {
+            "species": "lanternwick",
+            "level": 42
+          },
+          {
+            "species": "creaky-rocker",
+            "level": 42
+          },
+          {
+            "species": "yarnspinner",
+            "level": 42
+          }
+        ]
+      },
+      {
+        "name": "Fish Fry Host",
+        "team": [
+          {
+            "species": "whiskerdeep",
+            "level": 43
+          },
+          {
+            "species": "roller-grill-wyrm",
+            "level": 43
+          },
+          {
+            "species": "bellowfrog",
+            "level": 43
+          }
+        ]
+      },
+      {
+        "name": "Ferry Pilot",
+        "team": [
+          {
+            "species": "stiltwader",
+            "level": 44
+          },
+          {
+            "species": "gullywasher",
+            "level": 44
+          },
+          {
+            "species": "wishbone",
+            "level": 44
+          },
+          {
+            "species": "skeeterling",
+            "level": 44
+          }
+        ]
+      },
+      {
+        "name": "Fiddle Contest Champ",
+        "team": [
+          {
+            "species": "horseshoo",
+            "level": 44
+          },
+          {
+            "species": "ferrisaurus",
+            "level": 45
+          },
+          {
+            "species": "antlerope",
+            "level": 45
+          },
+          {
+            "species": "porch-light-moth",
+            "level": 44
+          }
+        ]
+      },
+      {
+        "name": "Lighthouse Keeper",
+        "team": [
+          {
+            "species": "yarnspinner",
+            "level": 46
+          },
+          {
+            "species": "fishtale",
+            "level": 45
+          },
+          {
+            "species": "swampjaw",
+            "level": 46
+          },
+          {
+            "species": "lanternwick",
+            "level": 45
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "gear-crafting"
+    ],
+    "items": [
+      {
+        "item": "lucky-charm-egg",
+        "count": 1
+      },
+      {
+        "item": "spanish-moss",
+        "count": 10
+      },
+      {
+        "item": "cypress-knot",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": "bayou-bash-3",
+    "name": "Bayou Bash: Grand Gumbo Final",
+    "track": "main",
+    "league": 4,
+    "tier": 3,
+    "requires": "gear-crafting",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five",
+      "Watch out for Swamp Gas"
+    ],
+    "fights": [
+      {
+        "name": "Hurricane Party Host",
+        "team": [
+          {
+            "species": "thunderhead",
+            "level": 48
+          },
+          {
+            "species": "gullywasher",
+            "level": 48
+          },
+          {
+            "species": "bellowfrog",
+            "level": 48
+          },
+          {
+            "species": "skeeterling",
+            "level": 48
+          }
+        ]
+      },
+      {
+        "name": "Mail Boat Carrier",
+        "team": [
+          {
+            "species": "fishtale",
+            "level": 49
+          },
+          {
+            "species": "horseshoo",
+            "level": 49
+          },
+          {
+            "species": "stiltwader",
+            "level": 49
+          },
+          {
+            "species": "bin-diver",
+            "level": 49
+          }
+        ]
+      },
+      {
+        "name": "Bog Lantern Society",
+        "team": [
+          {
+            "species": "yarnspinner",
+            "level": 50
+          },
+          {
+            "species": "creaky-rocker",
+            "level": 50
+          },
+          {
+            "species": "lanternwick",
+            "level": 50
+          },
+          {
+            "species": "roller-grill-wyrm",
+            "level": 50
+          }
+        ]
+      },
+      {
+        "name": "Old Timer on the Pier",
+        "team": [
+          {
+            "species": "swampjaw",
+            "level": 51
+          },
+          {
+            "species": "whiskerdeep",
+            "level": 50
+          },
+          {
+            "species": "fishtale",
+            "level": 51
+          },
+          {
+            "species": "cheese-cloud",
+            "level": 50
+          }
+        ]
+      },
+      {
+        "name": "Keeper of Tall Tales",
+        "team": [
+          {
+            "species": "hollerhorn",
+            "level": 52
+          },
+          {
+            "species": "swampjaw",
+            "level": 51
+          },
+          {
+            "species": "yarnspinner",
+            "level": 51
+          },
+          {
+            "species": "fishtale",
+            "level": 51
+          },
+          {
+            "species": "whiskerdeep",
+            "level": 51
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "side-quests",
+      "league-5"
+    ],
+    "items": [
+      {
+        "item": "lucky-charm-egg",
+        "count": 2
+      },
+      {
+        "item": "fishing-lure",
+        "count": 8
+      }
+    ]
+  },
+  {
+    "id": "crawdad-boil",
+    "name": "Crawdad Boil Invitational",
+    "track": "side",
+    "league": 4,
+    "tier": 1,
+    "requires": "league-4",
+    "teamSize": 3,
+    "rules": [
+      "Critters or Splash monsters only"
+    ],
+    "restrict": {
+      "families": [
+        "critters"
+      ],
+      "elements": [
+        "splash"
+      ],
+      "match": "any"
+    },
+    "fights": [
+      {
+        "name": "Corn and Potato Crew",
+        "team": [
+          {
+            "species": "crawdaddle",
+            "level": 36
+          },
+          {
+            "species": "bellowfrog",
+            "level": 36
+          }
+        ]
+      },
+      {
+        "name": "Boil Pot Stirrer",
+        "team": [
+          {
+            "species": "skeeterling",
+            "level": 37
+          },
+          {
+            "species": "crawdaddle",
+            "level": 38
+          },
+          {
+            "species": "bellowfrog",
+            "level": 37
+          }
+        ]
+      },
+      {
+        "name": "Head Cook",
+        "team": [
+          {
+            "species": "whiskerdeep",
+            "level": 39
+          },
+          {
+            "species": "stiltwader",
+            "level": 39
+          },
+          {
+            "species": "trashbandit",
+            "level": 39
+          }
+        ]
+      }
+    ],
+    "items": [
+      {
+        "item": "bayou-egg",
+        "count": 2
+      },
+      {
+        "item": "crawdad-shell",
+        "count": 8
+      }
+    ]
   }
 ]

@@ -19,6 +19,8 @@ export interface ContentIndex {
   /** Cross-family fusion chart keyed by chartKey(a, b). */
   fusionChart: Map<string, string>;
   bingo: Map<string, Bundle["bingo"][number]>;
+  crafting: Map<string, Bundle["crafting"][number]>;
+  quests: Map<string, Bundle["quests"][number]>;
 }
 
 /** Key for an unordered family pair in the fusion chart. */
@@ -67,6 +69,8 @@ export function loadContent(raw: unknown): ContentIndex {
     unlocks: indexById("unlock", b.unlocks, problems),
     fusionChart: new Map(),
     bingo: new Map(),
+    crafting: indexById("crafting recipe", b.crafting, problems),
+    quests: indexById("quest", b.quests, problems),
   };
 
   const ref = (map: Map<string, unknown>, kind: string, value: string | undefined, where: string) => {
@@ -82,7 +86,13 @@ export function loadContent(raw: unknown): ContentIndex {
   for (const e of b.elements) {
     for (const t of [...e.strongAgainst, ...e.noEffectOn]) ref(idx.elements, "element", t, `element ${e.id}`);
   }
-  for (const f of b.families) ref(idx.unlocks, "unlock", f.unlock, `family ${f.id}`);
+  for (const f of b.families) {
+    ref(idx.unlocks, "unlock", f.unlock, `family ${f.id}`);
+    for (const d of f.drops) {
+      ref(idx.items, "item", d.item, `family ${f.id}`);
+      if (idx.items.get(d.item) && idx.items.get(d.item)!.kind !== "material") problems.push(`family ${f.id}: drop "${d.item}" must be a material`);
+    }
+  }
   for (const s of b.skills) {
     // "none" is the neutral element: no strengths, no weaknesses.
     if (s.element !== NEUTRAL_ELEMENT) ref(idx.elements, "element", s.element, `skill ${s.id}`);
@@ -100,6 +110,7 @@ export function loadContent(raw: unknown): ContentIndex {
     sp.elements.forEach((e) => ref(idx.elements, "element", e, w));
     sp.learnset.forEach((l) => ref(idx.skills, "skill", l.skill, w));
     sp.innateTraits.forEach((t) => ref(idx.traits, "trait", t, w));
+    ref(idx.unlocks, "unlock", sp.unlock, w);
     for (const evo of sp.evolutions) {
       ref(idx.species, "species", evo.to, w);
       if (evo.to === sp.id) problems.push(`${w}: evolves into itself`);
@@ -124,6 +135,33 @@ export function loadContent(raw: unknown): ContentIndex {
     if (it.kind === "food" && !it.food) problems.push(`${w}: food items need care effects`);
     if (it.kind === "gear" && !it.gear) problems.push(`${w}: gear items need stats`);
     it.egg?.pool.forEach((p) => ref(idx.species, "species", p.species, w));
+    for (const eff of it.gear?.effects ?? []) {
+      if (eff.type === "element-resist") ref(idx.elements, "element", eff.element, w);
+      if (eff.type === "status-immune") ref(idx.statuses, "status", eff.status, w);
+    }
+  }
+  for (const r of b.crafting) {
+    const w = `crafting recipe ${r.id}`;
+    ref(idx.items, "item", r.output, w);
+    if (idx.items.get(r.output) && !idx.items.get(r.output)!.gear) problems.push(`${w}: output "${r.output}" isn't gear`);
+    for (const m of r.materials) {
+      ref(idx.items, "item", m.item, w);
+      if (idx.items.get(m.item) && idx.items.get(m.item)!.kind !== "material") problems.push(`${w}: "${m.item}" isn't a material`);
+    }
+  }
+  for (const q of b.quests) {
+    const w = `quest ${q.id}`;
+    ref(idx.elements, "element", q.element, w);
+    ref(idx.families, "family", q.family, w);
+    q.reward.items.forEach((i) => ref(idx.items, "item", i.item, w));
+    ref(idx.crafting, "crafting recipe", q.reward.recipe, w);
+    if (q.reward.recipe && !idx.crafting.get(q.reward.recipe)?.hidden) problems.push(`${w}: reward recipe "${q.reward.recipe}" isn't hidden`);
+    if (q.kind === "deliver" && !q.element && !q.family) problems.push(`${w}: deliver quests need an element or family`);
+    if (q.kind === "fuse-family" && !q.family) problems.push(`${w}: fuse-family quests need a family`);
+  }
+  // Every hidden recipe must be revealable by some quest.
+  for (const r of b.crafting) {
+    if (r.hidden && !b.quests.some((q) => q.reward.recipe === r.id)) problems.push(`crafting recipe ${r.id}: hidden but no quest reveals it`);
   }
   for (const t of b.tourneys) {
     const w = `tourney ${t.id}`;

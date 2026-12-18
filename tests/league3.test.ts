@@ -66,7 +66,7 @@ describe("content checks for League 3", () => {
     expect(() => loadContent(badElement)).toThrow(/unknown element "plaid"/);
 
     const unscheduled = structuredClone(rawContent);
-    const ev = unscheduled.areas.flatMap((a) => a.encounters).find((e) => "event" in e && e.event)!;
+    const ev = (unscheduled.areas as { encounters: { event?: string; schedule?: unknown }[] }[]).flatMap((a) => a.encounters).find((e) => e.event)!;
     delete (ev as { schedule?: unknown }).schedule;
     expect(() => loadContent(unscheduled)).toThrow(/needs a schedule/);
   });
@@ -357,7 +357,7 @@ describe("save version 4", () => {
     expect(v3.version).toBe(3);
     const out = deserialize(JSON.stringify(v3));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(out.buildings).toEqual({ ...(v3.buildings as object), permit: 0 });
+    expect(out.buildings).toEqual({ ...(v3.buildings as object), permit: 0, workshop: 0 });
     out.roster.forEach((m, i) => {
       expect(m.traits).toHaveLength(9);
       const old = [...new Set(v3.roster[i]!.traits)];

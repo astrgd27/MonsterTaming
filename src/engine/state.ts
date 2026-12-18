@@ -45,6 +45,33 @@ export interface Buildings {
   kitchen: number;
   /** Expansion permit: 1 adds a third party slot. */
   permit: number;
+  /** Workshop (gear crafting): cheaper recipes and higher recipe tiers. */
+  workshop: number;
+}
+
+/** Gear crafting state (see crafting.ts). */
+export interface CraftingState {
+  /** Recipe the craft queue keeps making whenever materials and gold allow, or null when off. */
+  queue: string | null;
+  /** Hidden recipes revealed by side quests. */
+  known: string[];
+}
+
+/** One request on the side quest board (see quests.ts). */
+export interface QuestInstance {
+  /** Quest template id. */
+  template: string;
+  /** For area-wins quests: the area to win in. */
+  area?: string;
+  progress: number;
+  claimed: boolean;
+}
+
+export interface QuestBoard {
+  /** Local calendar day number the board was drawn for (0 before the first draw). */
+  day: number;
+  board: QuestInstance[];
+  autoClaim: boolean;
 }
 
 /** An egg warming in the incubator. */
@@ -92,6 +119,10 @@ export interface GameState {
   careTickAt: number;
   buildings: Buildings;
   incubator: IncubatorSlot[];
+  /** Fixed per save; seeds the daily quest board together with the date. */
+  questSeed: number;
+  crafting: CraftingState;
+  quests: QuestBoard;
 }
 
 export const STARTER_SPECIES = "fizzlet";
@@ -126,7 +157,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
 export function createNewGame(content: ContentIndex, seed: string | number, now: number): GameState {
   const rng = Rng.fromSeed(seed);
   const state: GameState = {
-    version: 4,
+    version: 5,
     createdAt: now,
     lastSeenAt: now,
     rng: rng.state(),
@@ -141,8 +172,12 @@ export function createNewGame(content: ContentIndex, seed: string | number, now:
     feed: [],
     settings: { battleSpeed: 1, autoFeed: true },
     careTickAt: now + 60 * 60 * 1000,
-    buildings: { barn: 0, incubator: 0, kitchen: 0, permit: 0 },
+    buildings: { barn: 0, incubator: 0, kitchen: 0, permit: 0, workshop: 0 },
     incubator: [],
+    // A separate stream so the main RNG (and every earlier roll) is unchanged.
+    questSeed: Rng.fromSeed(`${seed}:quests`).nextUint32(),
+    crafting: { queue: null, known: [] },
+    quests: { day: 0, board: [], autoClaim: false },
   };
   const starter = createMonster(state, content, STARTER_SPECIES, STARTER_LEVEL, rng, now);
   starter.locked = true;

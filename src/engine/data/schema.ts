@@ -39,6 +39,11 @@ export const Family = z.object({
   description: z.string(),
   /** Unlock key needed before this family shows up anywhere; omit for always available. */
   unlock: id.optional(),
+  /**
+   * Crafting materials dropped by defeated wild monsters of this family, rolled per monster
+   * after each won idle battle once gear crafting is unlocked. Table shape: [{ item, chance }].
+   */
+  drops: z.array(z.object({ item: id, chance: z.number().min(0).max(1) })).default([]),
 });
 
 export const StatusMod = z.discriminatedUnion("type", [
@@ -101,7 +106,13 @@ export const Item = z.object({
   name: z.string(),
   kind: z.enum(["bait", "food", "material", "gear", "key", "catalyst", "egg"]),
   description: z.string(),
-  gear: z.object({ stats: Stats.partial() }).optional(),
+  gear: z
+    .object({
+      stats: Stats.partial(),
+      /** Passive effects, in the same shapes as trait effects. */
+      effects: z.array(TraitEffect).default([]),
+    })
+    .optional(),
   /** Gold price in the Shop; omit for items the Shop doesn't sell. */
   price: z.number().int().positive().optional(),
   /** Care change when fed to a monster (food items). */
@@ -141,6 +152,8 @@ export const Species = z.object({
   evolutions: z.array(z.object({ to: id, conditions: z.array(Condition).min(1) })).default([]),
   art: z.object({ emoji: z.string(), color: z.string().regex(/^#[0-9a-f]{6}$/i) }),
   flavor: z.string(),
+  /** Unlock key needed before this species shows up in the wild or as a fusion child (on top of its family's). */
+  unlock: id.optional(),
 });
 
 export const Schedule = z.object({
@@ -191,6 +204,8 @@ export const Tourney = z.object({
       families: z.array(id).optional(),
       /** The monster must have at least one of these elements. */
       elements: z.array(id).optional(),
+      /** "all" (default): every listed limit must pass. "any": passing one listed limit is enough. */
+      match: z.enum(["all", "any"]).default("all"),
     })
     .optional(),
   fights: z
@@ -230,6 +245,37 @@ export const BingoBonus = z.object({
   bonus: z.number().positive().max(0.5),
 });
 
+/** Gear crafting recipe: materials and gold make one piece of gear, instantly, at the Workshop. */
+export const CraftRecipe = z.object({
+  id,
+  /** The gear item made. */
+  output: id,
+  /** 1-3: tier t needs Workshop level t - 1. */
+  tier: z.number().int().min(1).max(3),
+  gold: z.number().int().nonnegative(),
+  materials: z.array(z.object({ item: id, count: z.number().int().positive() })).min(1),
+  /** Hidden recipes stay off the list until a side quest reveals them. */
+  hidden: z.boolean().default(false),
+});
+
+/** Side quest board templates. The board draws a few each day; see quests.ts. */
+export const QuestTemplate = z.object({
+  id,
+  kind: z.enum(["deliver", "area-wins", "hatch", "fuse-family", "craft"]),
+  /** deliver: monster must have this element (and level). */
+  element: id.optional(),
+  family: id.optional(),
+  minLevel: z.number().int().positive().optional(),
+  /** How many (wins, hatches, fusions, crafts). Deliver quests use 1. */
+  count: z.number().int().positive().default(1),
+  reward: z.object({
+    gold: z.number().int().nonnegative().default(0),
+    items: z.array(z.object({ item: id, count: z.number().int().positive() })).default([]),
+    /** A hidden crafting recipe this quest reveals (only offered while it is still hidden). */
+    recipe: id.optional(),
+  }),
+});
+
 export const Unlock = z.object({
   id,
   name: z.string(),
@@ -252,6 +298,8 @@ export const ContentBundle = z.object({
   unlocks: z.array(Unlock),
   fusionChart: z.array(FusionChartEntry),
   bingo: z.array(BingoBonus),
+  crafting: z.array(CraftRecipe),
+  quests: z.array(QuestTemplate),
 });
 
 export type Element = z.infer<typeof Element>;
@@ -269,6 +317,9 @@ export type Recipe = z.infer<typeof Recipe>;
 export type Unlock = z.infer<typeof Unlock>;
 export type FusionChartEntry = z.infer<typeof FusionChartEntry>;
 export type BingoBonus = z.infer<typeof BingoBonus>;
+export type CraftRecipe = z.infer<typeof CraftRecipe>;
+export type QuestTemplate = z.infer<typeof QuestTemplate>;
+export type TraitEffect = z.infer<typeof TraitEffect>;
 export type Stats = z.infer<typeof Stats>;
 export type Rank = z.infer<typeof Rank>;
 export type ContentBundle = z.infer<typeof ContentBundle>;

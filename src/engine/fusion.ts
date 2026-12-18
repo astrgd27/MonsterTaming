@@ -3,11 +3,50 @@ import { RANKS, STAT_KEYS, type Species, type StatKey } from "./data/schema";
 import { Rng } from "./rng";
 import { addFeed, addItem, createMonster, displayName, findMonster, type GameState, type MonsterInstance } from "./state";
 import { busyUids } from "./world";
+import { questEvent } from "./quests";
 import { gridTraits, placeTrait, traitGridUnlocked } from "./traitgrid";
 
 export const FUSION_UNLOCK = "fusion-same-family";
 export const FUSION_MIN_LEVEL = 10;
-const INHERITED_SKILLS = 2;
+/** Parent skills a child inherits at random before skill inheritance unlocks. */
+export const INHERITED_SKILLS = 2;
+export const SKILL_INHERITANCE_UNLOCK = "skill-inheritance";
+export const MAX_PICKED_SKILLS = 6;
+
+export function skillInheritanceUnlocked(state: GameState) {
+  return state.unlocks.includes(SKILL_INHERITANCE_UNLOCK);
+}
+
+/** With skill inheritance: how many parent skills the player may carry over. 2 + floor(average parent plus / 2), max 6. */
+export function inheritSlots(a: Pick<MonsterInstance, "plus">, b: Pick<MonsterInstance, "plus">): number {
+  return Math.min(MAX_PICKED_SKILLS, INHERITED_SKILLS + Math.floor((a.plus + b.plus) / 2 / 2));
+}
+
+/** Parent skills a child of this species would not already know at level 1, in parent order. */
+export function inheritableSkills(content: ContentIndex, a: MonsterInstance, b: MonsterInstance, childSpecies: string): string[] {
+  const sp = content.species.get(childSpecies);
+  const own = new Set(sp ? sp.learnset.filter((l) => l.level <= 1).map((l) => l.skill) : []);
+  return [...new Set([...a.skills, ...b.skills])].filter((sk) => !own.has(sk));
+}
+
+/**
+ * The pick the pacing bot (and the UI's "suggest" button) makes: the strongest damaging skills,
+ * plus one heal or buff if there is one, up to `slots`.
+ */
+export function autoPickSkills(content: ContentIndex, skills: string[], slots: number): string[] {
+  const defs = skills.map((id) => content.skills.get(id)!).filter((x) => x);
+  const damaging = defs
+    .filter((d) => d.kind === "attack" || d.kind === "magic")
+    .sort((x, y) => y.power * (y.target === "all-enemies" ? 1.5 : 1) - x.power * (x.target === "all-enemies" ? 1.5 : 1) || x.id.localeCompare(y.id));
+  const support = defs.filter((d) => d.kind === "heal" || d.kind === "buff").sort((x, y) => y.power - x.power || x.id.localeCompare(y.id))[0];
+  const out: string[] = [];
+  const room = support && slots > 1 ? slots - 1 : slots;
+  for (const d of damaging.slice(0, room)) out.push(d.id);
+  if (support) out.push(support.id);
+  // Fill any space left with whatever remains.
+  for (const d of defs) if (out.length < slots && !out.includes(d.id)) out.push(d.id);
+  return out.slice(0, slots);
+}
 
 export function fusionUnlocked(state: GameState) {
   return state.unlocks.includes(FUSION_UNLOCK);
@@ -38,6 +77,15 @@ export function childFamily(content: ContentIndex, familyA: string, familyB: str
   return familyA === familyB ? familyA : content.fusionChart.get(chartKey(familyA, familyB));
 }
 
+/**
+ * A species with its own unlock key (like the League 4 swamp critters joining an older family)
+ * can't be a fusion child until that key is owned. Family locks need no check here: a locked
+ * family's monsters can't be owned, so they can't be parents.
+ */
+export function speciesAvailable(sp: Species, unlocks: readonly string[]): boolean {
+  return !sp.unlock || unlocks.includes(sp.unlock);
+}
+
 const matchesParent = (pattern: string, sp: Species) =>
   pattern.startsWith("family:") ? sp.family === pattern.slice("family:".length) : pattern === sp.id;
 
@@ -50,16 +98,19 @@ const matchesParent = (pattern: string, sp: Species) =>
  *    nearest rank below it).
  * Recipes written with "family:" parents add their child as an extra choice on top of 2 or 3.
  */
-export function candidatesForSpecies(content: ContentIndex, sa: Species, sb: Species): Species[] {
+export function candidatesForSpecies(content: ContentIndex, sa: Species, sb: Species, unlocks: readonly string[] = []): Species[] {
   const exact = content.bundle.recipes.find(
-    (r) => r.parents.length === 2 && ((r.parents[0] === sa.id && r.parents[1] === sb.id) || (r.parents[0] === sb.id && r.parents[1] === sa.id)),
+    (r) =>
+      r.parents.length === 2 &&
+      ((r.parents[0] === sa.id && r.parents[1] === sb.id) || (r.parents[0] === sb.id && r.parents[1] === sa.id)) &&
+      speciesAvailable(content.species.get(r.child)!, unlocks),
   );
   if (exact) return [content.species.get(exact.child)!];
 
   const out: Species[] = [];
   const family = childFamily(content, sa.family, sb.family);
   if (family) {
-    const members = content.bundle.species.filter((s) => s.family === family);
+    const members = content.bundle.species.filter((s) => s.family === family && speciesAvailable(s, unlocks));
     const parentRank = Math.max(RANKS.indexOf(sa.rank), RANKS.indexOf(sb.rank));
     const familyRanks = [...new Set(members.map((s) => RANKS.indexOf(s.rank)))].sort((x, y) => x - y);
     let target: number;
@@ -76,14 +127,14 @@ export function candidatesForSpecies(content: ContentIndex, sa: Species, sb: Spe
     const [p, q] = r.parents as [string, string];
     const hit = (matchesParent(p, sa) && matchesParent(q, sb)) || (matchesParent(p, sb) && matchesParent(q, sa));
     const child = content.species.get(r.child)!;
-    if (hit && !out.includes(child)) out.push(child);
+    if (hit && !out.includes(child) && speciesAvailable(child, unlocks)) out.push(child);
   }
   return out;
 }
 
 /** Possible children of two owned monsters (see candidatesForSpecies). */
-export function fusionCandidates(content: ContentIndex, a: MonsterInstance, b: MonsterInstance): Species[] {
-  return candidatesForSpecies(content, content.species.get(a.species)!, content.species.get(b.species)!);
+export function fusionCandidates(content: ContentIndex, a: MonsterInstance, b: MonsterInstance, unlocks: readonly string[] = []): Species[] {
+  return candidatesForSpecies(content, content.species.get(a.species)!, content.species.get(b.species)!, unlocks);
 }
 
 export interface FinderPair {
@@ -104,7 +155,7 @@ export function fusionFinder(state: GameState, content: ContentIndex, target: st
     const key = x < y ? `${x}|${y}` : `${y}|${x}`;
     let hit = cache.get(key);
     if (hit === undefined) {
-      hit = candidatesForSpecies(content, content.species.get(x)!, content.species.get(y)!).some((c) => c.id === target);
+      hit = candidatesForSpecies(content, content.species.get(x)!, content.species.get(y)!, state.unlocks).some((c) => c.id === target);
       cache.set(key, hit);
     }
     return hit;
@@ -126,14 +177,36 @@ export function fusionFinder(state: GameState, content: ContentIndex, target: st
 /** Traits a fused child picks up from its parents, on top of its own innate traits. */
 export const INHERITED_TRAITS = 4;
 
-/** Fuses two monsters into a chosen candidate. Parents are consumed; gear returns to the bag. */
-export function fuse(state: GameState, content: ContentIndex, uidA: string, uidB: string, childSpecies: string, now: number): { state: GameState; child: MonsterInstance } {
+/**
+ * Fuses two monsters into a chosen candidate. Parents are consumed; gear returns to the bag.
+ * With skill inheritance unlocked, `pickedSkills` chooses which parent skills carry over (up to
+ * inheritSlots); left out, the bot's pick is used. Before the unlock, two are chosen at random
+ * and passing a pick is an error.
+ */
+export function fuse(
+  state: GameState,
+  content: ContentIndex,
+  uidA: string,
+  uidB: string,
+  childSpecies: string,
+  now: number,
+  pickedSkills?: string[],
+): { state: GameState; child: MonsterInstance } {
   const s = structuredClone(state);
   const a = findMonster(s, uidA);
   const b = findMonster(s, uidB);
   const problem = fusionProblem(s, content, a, b);
   if (problem) throw new Error(problem);
-  if (!fusionCandidates(content, a, b).some((c) => c.id === childSpecies)) throw new Error("That child isn't possible from these parents.");
+  if (!fusionCandidates(content, a, b, s.unlocks).some((c) => c.id === childSpecies)) throw new Error("That child isn't possible from these parents.");
+  const picking = skillInheritanceUnlocked(s);
+  if (pickedSkills && !picking) throw new Error("Choosing inherited skills unlocks with the Bayou Bash.");
+  const inheritable = inheritableSkills(content, a, b, childSpecies);
+  const slots = inheritSlots(a, b);
+  if (pickedSkills) {
+    if (new Set(pickedSkills).size !== pickedSkills.length) throw new Error("Pick each skill once.");
+    if (pickedSkills.length > slots) throw new Error(`This pair can pass down ${slots} skills.`);
+    if (pickedSkills.some((sk) => !inheritable.includes(sk))) throw new Error("The child can only inherit its parents' skills.");
+  }
 
   const rng = new Rng(s.rng);
   const child = createMonster(s, content, childSpecies, 1, rng, now);
@@ -142,10 +215,15 @@ export function fuse(state: GameState, content: ContentIndex, uidA: string, uidB
   child.potentials = Object.fromEntries(
     STAT_KEYS.map((k) => [k, Math.min(31, Math.round((Math.max(a.potentials[k], b.potentials[k]) * 2 + Math.min(a.potentials[k], b.potentials[k])) / 3) + rng.int(0, 3))]),
   ) as Record<StatKey, number>;
-  // Inherit a couple of parent skills the child wouldn't know yet.
-  const inheritable = [...new Set([...a.skills, ...b.skills])].filter((sk) => !child.skills.includes(sk));
-  for (let i = 0; i < INHERITED_SKILLS && inheritable.length; i++) {
-    child.skills.push(inheritable.splice(rng.int(0, inheritable.length - 1), 1)[0]!);
+  if (picking) {
+    // Skill inheritance: the player's pick (or the bot's) carries over.
+    for (const sk of pickedSkills ?? autoPickSkills(content, inheritable, slots)) if (!child.skills.includes(sk)) child.skills.push(sk);
+  } else {
+    // Inherit a couple of parent skills the child wouldn't know yet, at random.
+    const pool = inheritable.filter((sk) => !child.skills.includes(sk));
+    for (let i = 0; i < INHERITED_SKILLS && pool.length; i++) {
+      child.skills.push(pool.splice(rng.int(0, pool.length - 1), 1)[0]!);
+    }
   }
   // Traits: once the trait grid is unlocked, the child keeps its innate traits and picks up to
   // INHERITED_TRAITS of its parents' traits at random to fill empty grid slots.
@@ -160,6 +238,7 @@ export function fuse(state: GameState, content: ContentIndex, uidA: string, uidB
   s.roster.push(child);
   if (!s.discovered.includes(childSpecies)) s.discovered.push(childSpecies);
   s.rng = rng.state();
+  questEvent(s, content, { type: "fuse", family: content.species.get(childSpecies)!.family });
   addFeed(s, now, `${displayName(content, a)} and ${displayName(content, b)} fused into ${displayName(content, child)} +${child.plus}!`);
   return { state: s, child };
 }

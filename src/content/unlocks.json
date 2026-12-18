@@ -21,5 +21,10 @@
   {"id": "area-rest-stop", "name": "Desert Rest Stop", "system": "world", "layer": 3, "description": "A shady rest stop out in the desert. A new place to scout."},
   {"id": "trait-grid", "name": "Trait Grid", "system": "traits", "layer": 3, "description": "Arrange each monster's traits on a 3x3 grid. Three matching tags in a line score a bingo bonus."},
   {"id": "area-rotation", "name": "Area Rotation Board", "system": "world", "layer": 3, "description": "Each day one area is featured with rarer spawns, more XP and more drops. Event spawns appear on a weekly schedule."},
-  {"id": "league-4", "name": "League 4", "system": "tourney", "layer": 4, "description": "The next circuit. Coming soon."}
+  {"id": "league-4", "name": "League 4", "system": "tourney", "layer": 4, "description": "The Bayou Bash circuit opens, with Cypress Bayou to scout and Folklore monsters and swamp critters to meet."},
+  {"id": "skill-inheritance", "name": "Skill Inheritance", "system": "fusion", "layer": 4, "description": "Choose which parent skills a fused child keeps. Higher plus levels carry more."},
+  {"id": "area-porch-pier", "name": "Porch & Pier", "system": "world", "layer": 4, "description": "A screened porch and a fishing pier on the bayou. A new place to scout."},
+  {"id": "gear-crafting", "name": "Gear Crafting", "system": "gear", "layer": 4, "description": "Build a Workshop and craft gear from materials. Set a craft queue to keep making it while you're away."},
+  {"id": "side-quests", "name": "Side Quest Board", "system": "side", "layer": 4, "description": "Neighbors post a few requests each day for gold, materials, rare eggs and secret recipes."},
+  {"id": "league-5", "name": "League 5", "system": "tourney", "layer": 5, "description": "The next circuit. Coming soon."}
 ]

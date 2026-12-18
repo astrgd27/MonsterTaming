@@ -26,5 +26,13 @@
   {"families": ["critters", "weather"], "result": "weather"},
   {"families": ["hometown", "road-trip"], "result": "hometown"},
   {"families": ["hometown", "weather"], "result": "weather"},
-  {"families": ["road-trip", "weather"], "result": "weather"}
+  {"families": ["road-trip", "weather"], "result": "weather"},
+  {"families": ["soda-pop", "folklore"], "result": "folklore"},
+  {"families": ["snack-aisle", "folklore"], "result": "folklore"},
+  {"families": ["junk-drawer", "folklore"], "result": "folklore"},
+  {"families": ["backyard", "folklore"], "result": "folklore"},
+  {"families": ["critters", "folklore"], "result": "critters"},
+  {"families": ["hometown", "folklore"], "result": "folklore"},
+  {"families": ["road-trip", "folklore"], "result": "folklore"},
+  {"families": ["weather", "folklore"], "result": "weather"}
 ]

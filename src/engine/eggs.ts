@@ -2,6 +2,7 @@ import type { ContentIndex } from "./data/load";
 import { STAT_KEYS, type StatKey } from "./data/schema";
 import { incubatorSlots, rosterLimit } from "./buildings";
 import { Rng } from "./rng";
+import { questEvent } from "./quests";
 import { addFeed, addItem, createMonster, type GameState, type MonsterInstance } from "./state";
 
 export const EGGS_UNLOCK = "eggs";
@@ -44,6 +45,7 @@ export function hatchSlot(s: GameState, content: ContentIndex, index: number, at
   m.care = { food: 70, mood: 70, discipline: 50, fitness: 50 };
   s.roster.push(m);
   s.incubator.splice(index, 1);
+  questEvent(s, content, { type: "hatch" });
   const isNew = !s.discovered.includes(species);
   if (isNew) s.discovered.push(species);
   const name = content.species.get(species)?.name ?? species;

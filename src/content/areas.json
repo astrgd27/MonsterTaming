@@ -922,5 +922,337 @@
         "chance": 0.005
       }
     ]
+  },
+  {
+    "id": "cypress-bayou",
+    "name": "Cypress Bayou",
+    "region": "South",
+    "unlock": "league-4",
+    "description": "Black water, cypress knees and Spanish moss. Little lights drift over the marsh after sundown.",
+    "encounters": [
+      {
+        "species": "skeeterling",
+        "weight": 25,
+        "levels": [
+          34,
+          38
+        ]
+      },
+      {
+        "species": "crawdaddle",
+        "weight": 22,
+        "levels": [
+          34,
+          38
+        ]
+      },
+      {
+        "species": "wisplet",
+        "weight": 20,
+        "levels": [
+          34,
+          38
+        ]
+      },
+      {
+        "species": "jackalump",
+        "weight": 16,
+        "levels": [
+          34,
+          38
+        ]
+      },
+      {
+        "species": "charmlet",
+        "weight": 14,
+        "levels": [
+          35,
+          39
+        ]
+      },
+      {
+        "species": "bellowfrog",
+        "weight": 14,
+        "levels": [
+          36,
+          40
+        ]
+      },
+      {
+        "species": "porch-possum",
+        "weight": 8,
+        "levels": [
+          34,
+          38
+        ]
+      },
+      {
+        "species": "lanternwick",
+        "weight": 8,
+        "levels": [
+          36,
+          40
+        ]
+      },
+      {
+        "species": "hushpuppy-haint",
+        "weight": 8,
+        "levels": [
+          36,
+          40
+        ]
+      },
+      {
+        "species": "antlerope",
+        "weight": 6,
+        "levels": [
+          37,
+          41
+        ]
+      },
+      {
+        "species": "stiltwader",
+        "weight": 4,
+        "levels": [
+          38,
+          42
+        ]
+      },
+      {
+        "species": "whiskerdeep",
+        "weight": 2,
+        "levels": [
+          40,
+          43
+        ]
+      },
+      {
+        "species": "yarnspinner",
+        "weight": 8,
+        "levels": [
+          40,
+          44
+        ],
+        "event": "Swamp Lights",
+        "schedule": {
+          "hours": [
+            20,
+            5
+          ]
+        }
+      },
+      {
+        "species": "swampjaw",
+        "weight": 3,
+        "levels": [
+          42,
+          45
+        ],
+        "event": "Sunning on the Boat Ramp",
+        "schedule": {
+          "days": [
+            0,
+            6
+          ],
+          "hours": [
+            11,
+            16
+          ]
+        }
+      }
+    ],
+    "drops": [
+      {
+        "item": "spanish-moss",
+        "chance": 0.2
+      },
+      {
+        "item": "cypress-knot",
+        "chance": 0.15
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      },
+      {
+        "item": "mosquito-net-veil",
+        "chance": 0.004
+      }
+    ],
+    "den": [
+      {
+        "item": "bayou-egg",
+        "chance": 0.005
+      }
+    ]
+  },
+  {
+    "id": "porch-pier",
+    "name": "Porch & Pier",
+    "region": "South",
+    "unlock": "area-porch-pier",
+    "description": "A screened porch with a creaky swing, a bait fridge and a fishing pier out back. Somebody's always telling a story.",
+    "encounters": [
+      {
+        "species": "bellowfrog",
+        "weight": 20,
+        "levels": [
+          40,
+          44
+        ]
+      },
+      {
+        "species": "wishbone",
+        "weight": 18,
+        "levels": [
+          40,
+          44
+        ]
+      },
+      {
+        "species": "antlerope",
+        "weight": 16,
+        "levels": [
+          40,
+          44
+        ]
+      },
+      {
+        "species": "lanternwick",
+        "weight": 14,
+        "levels": [
+          40,
+          44
+        ]
+      },
+      {
+        "species": "hushpuppy-haint",
+        "weight": 14,
+        "levels": [
+          40,
+          44
+        ]
+      },
+      {
+        "species": "stiltwader",
+        "weight": 10,
+        "levels": [
+          42,
+          46
+        ]
+      },
+      {
+        "species": "creaky-rocker",
+        "weight": 8,
+        "levels": [
+          42,
+          46
+        ]
+      },
+      {
+        "species": "horseshoo",
+        "weight": 8,
+        "levels": [
+          42,
+          46
+        ]
+      },
+      {
+        "species": "yarnspinner",
+        "weight": 6,
+        "levels": [
+          42,
+          46
+        ]
+      },
+      {
+        "species": "whiskerdeep",
+        "weight": 4,
+        "levels": [
+          44,
+          48
+        ]
+      },
+      {
+        "species": "fishtale",
+        "weight": 2,
+        "levels": [
+          45,
+          48
+        ]
+      },
+      {
+        "species": "swampjaw",
+        "weight": 1,
+        "levels": [
+          46,
+          49
+        ]
+      },
+      {
+        "species": "hollerhorn",
+        "weight": 3,
+        "levels": [
+          46,
+          50
+        ],
+        "event": "Tall Tale Night",
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            19,
+            24
+          ]
+        }
+      },
+      {
+        "species": "fishtale",
+        "weight": 6,
+        "levels": [
+          45,
+          49
+        ],
+        "event": "Saturday Morning Fishing",
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            5,
+            11
+          ]
+        }
+      }
+    ],
+    "drops": [
+      {
+        "item": "fishing-lure",
+        "chance": 0.2
+      },
+      {
+        "item": "screen-door-spring",
+        "chance": 0.15
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      },
+      {
+        "item": "yellow-rain-slicker",
+        "chance": 0.004
+      }
+    ],
+    "den": [
+      {
+        "item": "bayou-egg",
+        "chance": 0.004
+      },
+      {
+        "item": "lucky-charm-egg",
+        "chance": 0.003
+      }
+    ]
   }
 ]
