@@ -377,7 +377,7 @@ describe("expeditions", () => {
     expect(expeditionProblem(s, content, "ghost-town", [...uids, s.roster[4]!.uid], 2)).toMatch(/1 to 3/);
     expect(expeditionProblem(s, content, "bowling-alley", uids, 2)).toMatch(/League 6/);
     s = startExpedition(s, content, "ghost-town", uids, 8, T0);
-    expect(s.expeditions.active[0]).toMatchObject({ destination: "ghost-town", hours: 8, startedAt: T0, returnAt: T0 + 8 * HOUR });
+    expect(s.expeditions.active[0]).toMatchObject({ destination: "ghost-town", hours: 8, startedAt: T0, returnAt: T0 + 8 * HOUR, power: expeditionPreview(team(), content, "ghost-town", uids, 8).power });
     expect(awayUids(s)).toEqual(new Set(uids));
     expect(() => assignParty(s, content, "prospectors-creek", [uids[0]!], T0)).toThrow(/expedition/);
     expect(teamProblem(s, content, content.tourneys.get("gold-rush-1")!, [uids[0]!])).toMatch(/expedition/);

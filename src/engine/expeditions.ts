@@ -98,7 +98,7 @@ export function startExpedition(state: GameState, content: ContentIndex, destina
   if (problem) throw new Error(problem);
   const s = structuredClone(state);
   const d = content.expeditions.get(destinationId)!;
-  s.expeditions.active.push({ id: `x${now}-${s.expeditions.active.length + s.expeditions.log.length}-${destinationId}`, destination: destinationId, members: [...uids], hours, startedAt: now, returnAt: now + hours * HOUR });
+  s.expeditions.active.push({ id: `x${now}-${s.expeditions.active.length + s.expeditions.log.length}-${destinationId}`, destination: destinationId, members: [...uids], hours, startedAt: now, returnAt: now + hours * HOUR, power: teamPower(s, content, uids) });
   addFeed(s, now, `${uids.map((u) => displayName(content, findMonster(s, u))).join(", ")} set out for ${d.name} (${hours} h).`);
   return s;
 }
@@ -133,7 +133,7 @@ export function completeExpedition(s: GameState, content: ContentIndex, index: n
   const evolutions: Evolution[] = [];
   if (!d || members.length === 0) return { report, levelUps, evolutions };
 
-  const scale = powerScale(teamPower(s, content, members), d.power) * durationScale(run.hours);
+  const scale = powerScale(run.power ?? teamPower(s, content, members), d.power) * durationScale(run.hours);
   report.gold = Math.round(d.gold * scale);
   s.gold += report.gold;
   report.xp = Math.round(d.xp * scale);

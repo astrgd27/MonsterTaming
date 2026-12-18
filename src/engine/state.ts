@@ -73,6 +73,8 @@ export interface ExpeditionRun {
   hours: number;
   startedAt: number;
   returnAt: number;
+  /** Team power when the party set out; rewards use this, so gear swaps mid-trip don't count. */
+  power: number;
 }
 
 /** What an expedition brought home. */
