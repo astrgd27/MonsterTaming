@@ -8,6 +8,7 @@ import { awayUids } from "../engine/expeditions";
 import { mythicGearUnlocked } from "../engine/gear";
 import { relicsUnlocked, usableRelics } from "../engine/relics";
 import { conditionsLabel, fightConditions, weatherUnlocked } from "../engine/weather";
+import { CHAMPION_TITLE, isChampion, usedInEarlierRounds } from "../engine/liberty";
 import { BattleReplay } from "./BattleReplay";
 import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
@@ -25,6 +26,9 @@ export function TourneyView({ game }: { game: Game }) {
   const away = awayUids(state);
   const t = chosen ? content.tourneys.get(chosen) : undefined;
   const problem = t ? teamProblem(state, content, t, team) : null;
+  /** League 10: monsters that won an earlier Liberty round sit out (greyed out in the picker). */
+  const played = t ? usedInEarlierRounds(state, content, t) : new Set<string>();
+  const unavailable = Object.fromEntries([...played].map((uid) => [uid, "No repeats: this monster won an earlier round of the finals."]));
 
   return (
     <section>
@@ -33,7 +37,13 @@ export function TourneyView({ game }: { game: Game }) {
       {state.unlocks.includes("league-9") && !state.unlocks.includes("league-10") && (
         <p className="dup-hint">🚀 League 9: the Space Coast Grand Prix. Teams of six, level 99 opponents with star tiers, and some of them mutated (🧬).</p>
       )}
-      {state.unlocks.includes("league-10") && <p className="dup-hint">🚀 You won the Space Coast Grand Prix. League 10 is coming soon.</p>}
+      {state.unlocks.includes("league-10") && !isChampion(state) && (
+        <p className="dup-hint">
+          🎆 League 10: the Liberty League Finals. Teams of six against level 99 opponents with 4-5 stars, mutations (🧬) and mythic gear (🌌). No repeats: a monster that wins a
+          round can't play a later round, so all three take 18 strong monsters. The record is kept for good (Seasons don't reset League 10).
+        </p>
+      )}
+      {isChampion(state) && <p className="dup-hint">🏆 {CHAMPION_TITLE}! Weekly cups and Marathon mode wait in the Post-game tab; Ascension is in each monster's detail.</p>}
       {seasonsUnlocked(state) && state.season.number > 1 && <p className="hint">Season {state.season.number}: a tourney first cleared this Season pays its full gold and XP again (unlocks and prizes only come once).</p>}
       <div className="grid wide">
         {content.bundle.tourneys.map((tt) => {
@@ -81,6 +91,11 @@ export function TourneyView({ game }: { game: Game }) {
                     const hi = Math.max(...st);
                     return hi > 0 ? <span className="stars" title="Opponent star tiers: +5% stats per star"> · ★{lo === hi ? lo : `${lo}-${hi}`}</span> : null;
                   })()}
+                  {f.team.some((m) => m.mythicGear) && (
+                    <span className="hint" title={f.team.filter((m) => m.mythicGear).map((m) => `${content.species.get(m.species)?.name}: ${content.items.get(m.mythicGear!)?.name}`).join(", ")}>
+                      {" "}· 🌌 {f.team.filter((m) => m.mythicGear).length} with mythic gear
+                    </span>
+                  )}
                   {f.team.some((m) => m.mutation) && (
                     <span className="hint" title={f.team.filter((m) => m.mutation).map((m) => `${content.species.get(m.species)?.name}: ${content.items.get(m.mutation!.catalyst)?.name}`).join(", ")}>
                       {" "}· 🧬 {f.team.filter((m) => m.mutation).length} mutated
@@ -91,7 +106,20 @@ export function TourneyView({ game }: { game: Game }) {
               );
             })}
           </ol>
-          <MonsterPicker monsters={state.roster.filter((m) => entryProblem(content, t, m.species) === null && originProblem(t, m) === null && !away.has(m.uid))} selected={team} max={t.teamSize} onChange={setTeam} />
+          {t.restrict?.noRepeats && (
+            <p className="hint">
+              🎗️ No repeats from earlier rounds.{" "}
+              {played.size ? `${played.size} monster${played.size === 1 ? "" : "s"} already played an earlier round and sit${played.size === 1 ? "s" : ""} this one out (greyed out).` : "Nobody has played an earlier round yet."}
+              {" "}Whoever wins this round can't play a later one.
+            </p>
+          )}
+          <MonsterPicker
+            monsters={state.roster.filter((m) => entryProblem(content, t, m.species) === null && originProblem(t, m) === null && !away.has(m.uid))}
+            selected={team}
+            max={t.teamSize}
+            onChange={setTeam}
+            unavailable={unavailable}
+          />
           {mythicGearUnlocked(state) && <p className="hint">🌌 Mythic gear: each piece once per team.</p>}
           {busy.size > 0 && <p className="hint">Monsters out with a party can enter too. They head back to their area afterward.</p>}
           <div className="row">

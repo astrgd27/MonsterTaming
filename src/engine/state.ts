@@ -69,6 +69,11 @@ export interface MonsterInstance {
   plus: number;
   /** Star tier 0-5 (save v9; star ranks, Hollywood Showdown tier 1): +5% to every stat per star. */
   stars: number;
+  /**
+   * Ascended stars 0-5 past the fifth star (save v11; Ascension, post-game): stars 6-10, +4% to every
+   * stat each. See ascension.ts.
+   */
+  ascended: number;
   /** How it joined the ranch (save v9). */
   origin: MonsterOrigin;
   /** Hidden 0..31 per stat. */
@@ -164,6 +169,32 @@ export interface SeasonState {
   pastClears: string[];
 }
 
+/** Liberty League Finals (save v11, see liberty.ts). League 10 is never reset by Seasons. */
+export interface LibertyState {
+  /** The team that won each no-repeats tier on its first clear, by tourney id (uids, kept for good). */
+  teams: Record<string, string[]>;
+  /** When the National Championship was first won (the champion title), or null. */
+  championAt: number | null;
+}
+
+/** Post-game (save v11): the weekly cup and Marathon mode. Week and day numbers never roll backward. */
+export interface PostGameState {
+  cup: {
+    /** Highest cup week entered (see cups.ts); a clock set backward still counts as this week. */
+    week: number;
+    /** The last cup week whose rewards were paid (-1 before the first). */
+    wonWeek: number;
+  };
+  marathon: {
+    /** Local day number of the last scored run (0 before the first); never rolls back. */
+    day: number;
+    /** Fights won in that day's scored run. */
+    best: number;
+    /** Most fights won in any scored run. */
+    personalBest: number;
+  };
+}
+
 /** Gear crafting state (see crafting.ts). */
 export interface CraftingState {
   /** Recipe the craft queue keeps making whenever materials and gold allow, or null when off. */
@@ -252,6 +283,10 @@ export interface GameState {
   dens: DenState;
   /** Seasons (save v9). */
   season: SeasonState;
+  /** Liberty League Finals (save v11). */
+  liberty: LibertyState;
+  /** Weekly cups and Marathon mode (save v11). */
+  postGame: PostGameState;
 }
 
 /** Trait grid layer 2 (Tornado Alley Classic tier 2): grids grow from 3x3 to 4x4. */
@@ -278,6 +313,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
     xp: 0,
     plus: 0,
     stars: 0,
+    ascended: 0,
     origin: "tamed",
     potentials,
     temperament: rng.pick(TEMPERAMENTS),
@@ -298,7 +334,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
 export function createNewGame(content: ContentIndex, seed: string | number, now: number): GameState {
   const rng = Rng.fromSeed(seed);
   const state: GameState = {
-    version: 10,
+    version: 11,
     createdAt: now,
     lastSeenAt: now,
     rng: rng.state(),
@@ -327,6 +363,8 @@ export function createNewGame(content: ContentIndex, seed: string | number, now:
     guideRewards: [],
     dens: { wins: {}, lastWin: {}, tamed: [] },
     season: { number: 1, tokens: 0, perks: {}, densBeaten: [], pastClears: [] },
+    liberty: { teams: {}, championAt: null },
+    postGame: { cup: { week: 0, wonWeek: -1 }, marathon: { day: 0, best: 0, personalBest: 0 } },
   };
   const starter = createMonster(state, content, STARTER_SPECIES, STARTER_LEVEL, rng, now);
   starter.locked = true;
@@ -393,6 +431,7 @@ export function toMember(m: MonsterInstance, careOn = false, statBonus?: Partial
     name: m.nickname,
     plus: m.plus,
     stars: m.stars ? m.stars : undefined,
+    ascended: m.ascended ? m.ascended : undefined,
     potentials: m.potentials,
     temperament: m.temperament,
     skills: m.skills.slice(-maxSkills),

@@ -53,5 +53,8 @@
   {"id": "area-rocket-motel", "name": "Rocket Sign Motel", "system": "world", "layer": 9, "description": "A motel with a rocket-shaped neon sign, a kidney-shaped pool and a souvenir shop full of astronaut ice cream. A new place to scout, home of the Science Fair family."},
   {"id": "triple-fusion", "name": "Triple Fusion", "system": "fusion", "layer": 7, "description": "Three particular monsters fuse into one: a legendary, or a rank X mythic no chart can make. Recipes stay secret until made; the Field Guide has clues."},
   {"id": "mythic-gear", "name": "Mythic Gear", "system": "gear", "layer": 6, "description": "A third gear slot for one piece of mythic gear, crafted at the Workshop. Each piece changes how a fight goes. One of each piece per tourney team."},
-  {"id": "league-10", "name": "League 10", "system": "tourney", "layer": 10, "description": "The next circuit. Coming soon."}
+  {"id": "league-10", "name": "League 10", "system": "tourney", "layer": 10, "description": "The Liberty League Finals open: a national championship by the town reservoir, with Lake Lantern Camp to scout and the Summer Camp family to meet. Teams of six, and no monster plays two rounds."},
+  {"id": "liberty-semifinals", "name": "Liberty Semifinals", "system": "tourney", "layer": 10, "description": "The semifinal bracket of the Liberty League Finals opens. No repeats: your first-round winners sit this one out."},
+  {"id": "liberty-championship", "name": "Liberty Championship", "system": "tourney", "layer": 10, "description": "The championship round of the Liberty League Finals opens. No monster from an earlier round may enter."},
+  {"id": "post-game", "name": "Post-Game", "system": "side", "layer": 10, "description": "Champion of the Liberty League Finals. Weekly cups, Ascension past five stars and Marathon mode open."}
 ]

@@ -24,8 +24,12 @@ import { activeEvents } from "../engine/events";
 import { useNow } from "./useNow";
 import { SeasonsView } from "./SeasonsView";
 import { seasonsUnlocked } from "../engine/seasons";
+import { PostGameView } from "./PostGameView";
+import { CalendarView } from "./CalendarView";
+import { CHAMPION_TITLE, isChampion, postGameUnlocked } from "../engine/liberty";
+import { calendarUnlocked } from "../engine/calendar";
 
-type Tab = "ranch" | "areas" | "fusion" | "shop" | "workshop" | "gear" | "expeditions" | "quests" | "tourneys" | "seasons" | "guide" | "lab" | "save";
+type Tab = "ranch" | "areas" | "fusion" | "shop" | "workshop" | "gear" | "expeditions" | "quests" | "tourneys" | "postgame" | "seasons" | "calendar" | "guide" | "lab" | "save";
 
 export function App() {
   const game = useGame();
@@ -45,7 +49,9 @@ export function App() {
     ["expeditions", expeditionsUnlocked(game.state) ? "Expeditions" : "Expeditions 🔒"],
     ["quests", questsUnlocked(game.state) ? "Quests" : "Quests 🔒"],
     ["tourneys", "Tourneys"],
+    ["postgame", postGameUnlocked(game.state) ? "Post-game" : "Post-game 🔒"],
     ["seasons", seasonsUnlocked(game.state) ? "Seasons" : "Seasons 🔒"],
+    ["calendar", calendarUnlocked(game.state) ? "Calendar" : "Calendar 🔒"],
     ["guide", "Field Guide"],
     ["lab", "Battle Lab (dev)"],
     ["save", "Save"],
@@ -55,6 +61,7 @@ export function App() {
     <main className="app">
       <header className="topbar">
         <h1>MonsterTaming</h1>
+        {isChampion(game.state) && <span className="champion" title={`Won the Liberty League Finals: National Championship on ${new Date(game.state.liberty.championAt!).toLocaleDateString()}`}>🏆 {CHAMPION_TITLE}</span>}
         {seasonsUnlocked(game.state) && <span className="season" title="Current Season">🎬 Season {game.state.season.number}</span>}
         <span className="gold">💰 {game.state.gold}</span>
       </header>
@@ -76,7 +83,9 @@ export function App() {
       {tab === "expeditions" && <ExpeditionsView game={game} />}
       {tab === "quests" && <QuestView game={game} />}
       {tab === "tourneys" && <TourneyView game={game} />}
+      {tab === "postgame" && <PostGameView game={game} />}
       {tab === "seasons" && <SeasonsView game={game} />}
+      {tab === "calendar" && <CalendarView game={game} />}
       {tab === "guide" && <FieldGuideView game={game} />}
       {tab === "lab" && <BattleLabView />}
       {tab === "save" && <SaveView game={game} />}

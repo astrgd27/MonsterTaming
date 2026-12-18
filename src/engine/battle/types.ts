@@ -15,6 +15,8 @@ export interface MemberInput {
   plus?: number;
   /** Star tier 0-5 (star ranks): +5% to every stat per star. */
   stars?: number;
+  /** Ascended stars 0-5 past the fifth (Ascension): +4% to every stat each. */
+  ascended?: number;
   /** Multiplies max HP only (legendary den bosses). Defaults to 1. */
   hpMult?: number;
   potentials?: Partial<Record<StatKey, number>>;

@@ -4039,5 +4039,349 @@
       }
     ],
     "terrain": "indoors"
+  },
+  {
+    "id": "lakeside-camp",
+    "name": "Lake Lantern Camp & Bandstand",
+    "region": "Liberty League Finals",
+    "description": "A summer camp on the town reservoir: screen-door cabins, a mess hall, a canoe dock and a campfire ring. Across the cove the bandstand is hung with bunting, the potluck tables are out, and on Saturday nights the fireworks go up over the water.",
+    "unlock": "league-10",
+    "encounters": [
+      {
+        "species": "smorelet",
+        "weight": 20,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "skeeto",
+        "weight": 20,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            6
+          ]
+        }
+      },
+      {
+        "species": "bugjuicey",
+        "weight": 18,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "lanyardling",
+        "weight": 16,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "hours": [
+            8,
+            18
+          ]
+        }
+      },
+      {
+        "species": "toastmallow",
+        "weight": 12,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "netwing",
+        "weight": 12,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "braceletail",
+        "weight": 12,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "buglet",
+        "weight": 10,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            12
+          ]
+        }
+      },
+      {
+        "species": "trayceratops",
+        "weight": 8,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "canoodle",
+        "weight": 8,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "fibberghost",
+        "weight": 6,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            5
+          ]
+        }
+      },
+      {
+        "species": "reveillion",
+        "weight": 6,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "lakeloon",
+        "weight": 5,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "counselowl",
+        "weight": 4,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            6
+          ]
+        }
+      },
+      {
+        "species": "tetherbrawl",
+        "weight": 4,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "ghostorian",
+        "weight": 2,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "hours": [
+            21,
+            4
+          ]
+        }
+      },
+      {
+        "species": "messhall-mammoth",
+        "weight": 2,
+        "levels": [
+          98,
+          99
+        ]
+      },
+      {
+        "species": "bonfiremaw",
+        "weight": 3,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            20,
+            24
+          ]
+        },
+        "event": "Fireworks over the Reservoir"
+      },
+      {
+        "species": "ghostorian",
+        "weight": 6,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            20,
+            24
+          ]
+        },
+        "event": "Fireworks over the Reservoir"
+      },
+      {
+        "species": "messhall-mammoth",
+        "weight": 5,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            11,
+            18
+          ]
+        },
+        "event": "Bandstand Potluck"
+      },
+      {
+        "species": "trayceratops",
+        "weight": 8,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            11,
+            18
+          ]
+        },
+        "event": "Bandstand Potluck"
+      },
+      {
+        "species": "reveillion",
+        "weight": 8,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            15,
+            20
+          ]
+        },
+        "event": "Marching Band Practice"
+      },
+      {
+        "species": "buglet",
+        "weight": 8,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            15,
+            20
+          ]
+        },
+        "event": "Marching Band Practice"
+      }
+    ],
+    "drops": [
+      {
+        "item": "camp-lanyard",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "moon-rock",
+        "chance": 0.02
+      },
+      {
+        "item": "gold-star",
+        "chance": 0.006
+      },
+      {
+        "item": "glow-stick-goo",
+        "chance": 0.0015
+      },
+      {
+        "item": "meteorite-shard",
+        "chance": 0.0015
+      }
+    ],
+    "den": [
+      {
+        "item": "summer-camp-egg",
+        "chance": 0.005
+      }
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "storm",
+        "weight": 1
+      },
+      {
+        "weather": "wind",
+        "weight": 1
+      }
+    ],
+    "terrain": "water"
   }
 ]

@@ -4,6 +4,7 @@ import { mythicGearUnlocked, setBonus } from "./gear";
 import { relicMemberMods, relicsUnlocked } from "./relics";
 import { BATTLE_SKILLS, toMember, type GameState, type MonsterInstance } from "./state";
 import { bingoMultipliers, traitGridUnlocked } from "./traitgrid";
+import { POST_GAME_UNLOCK } from "./liberty";
 
 /** With plus levels, owned monsters bring this many skills into battle (up from BATTLE_SKILLS). */
 export const PLUS_BATTLE_SKILLS = 8;
@@ -20,8 +21,9 @@ export function ownedMember(state: GameState, content: ContentIndex, m: MonsterI
     traitGridUnlocked(state) ? bingoMultipliers(content, m.traits) : undefined,
     skills,
   );
-  // Mythic gear only counts once its slot is open.
+  // Mythic gear only counts once its slot is open; ascended stars only once Ascension is.
   if (!mythicGearUnlocked(state)) delete member.mythicGear;
+  if (!state.unlocks.includes(POST_GAME_UNLOCK)) delete member.ascended;
   const set = setBonus(state, content, m);
   const effects = [...(set?.effects ?? [])];
   if (set && Object.keys(set.stats).length) member.extraStats = { ...set.stats };

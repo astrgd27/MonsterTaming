@@ -4848,5 +4848,714 @@
         "count": 8
       }
     ]
+  },
+  {
+    "id": "liberty-1",
+    "name": "Liberty League Finals: County Qualifier",
+    "track": "main",
+    "league": 10,
+    "tier": 1,
+    "requires": "league-10",
+    "teamSize": 6,
+    "rules": [
+      "No healing between fights",
+      "Teams of six",
+      "No repeats from earlier rounds",
+      "Opponents bring star tiers, mutations and mythic gear"
+    ],
+    "restrict": {
+      "noRepeats": true
+    },
+    "fights": [
+      {
+        "name": "Bunting on the Bandstand",
+        "team": [
+          {
+            "species": "lakeloon",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "tetherbrawl",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "counselowl",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Pie Table Judges",
+        "team": [
+          {
+            "species": "boilerbeast",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "roadside-rex",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "fizz-crystal",
+              "trait": "sugar-coated"
+            }
+          },
+          {
+            "species": "fiberglass-fella",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Marching Band Warm-Up",
+        "team": [
+          {
+            "species": "expresstodon",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "allclear",
+            "level": 99,
+            "stars": 4,
+            "mythicGear": "countdown-clock"
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "wind",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Canoe Relay",
+        "team": [
+          {
+            "species": "lakeloon",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "swampjaw",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "thunderhead",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "static-balloon",
+              "trait": "grounded"
+            }
+          }
+        ],
+        "weather": "rain",
+        "terrain": "water"
+      },
+      {
+        "name": "Ribbon Row",
+        "team": [
+          {
+            "species": "hollerhorn",
+            "level": 99,
+            "stars": 4,
+            "mythicGear": "bubble-helmet"
+          },
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "skyline-tom",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Potluck Line",
+        "team": [
+          {
+            "species": "manhole-monarch",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "glow-stick-goo",
+              "trait": "neon-veins"
+            }
+          },
+          {
+            "species": "messhall-mammoth",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "marqueen",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "County Champions",
+        "team": [
+          {
+            "species": "bonfiremaw",
+            "level": 99,
+            "stars": 5,
+            "mythicGear": "freeze-dried-pouch"
+          },
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "creaturama",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "meteorite-shard",
+              "trait": "impact-crater"
+            }
+          },
+          {
+            "species": "candle-keeper",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "water"
+      }
+    ],
+    "grants": [
+      "liberty-semifinals"
+    ],
+    "items": [
+      {
+        "item": "summer-camp-egg",
+        "count": 1
+      },
+      {
+        "item": "camp-lanyard",
+        "count": 10
+      },
+      {
+        "item": "gold-star",
+        "count": 30
+      },
+      {
+        "item": "liberty-medal",
+        "count": 2
+      },
+      {
+        "item": "fizz-crystal",
+        "count": 1
+      },
+      {
+        "item": "static-balloon",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "liberty-2",
+    "name": "Liberty League Finals: State Semifinal",
+    "track": "main",
+    "league": 10,
+    "tier": 2,
+    "requires": "liberty-semifinals",
+    "teamSize": 6,
+    "rules": [
+      "No healing between fights",
+      "Teams of six",
+      "No repeats from earlier rounds",
+      "Opponents bring star tiers, mutations and mythic gear"
+    ],
+    "restrict": {
+      "noRepeats": true
+    },
+    "fights": [
+      {
+        "name": "High School Stadium",
+        "team": [
+          {
+            "species": "tetherbrawl",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "lakeloon",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "bodega-sphinx",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "tinfoil-hat-scrap",
+              "trait": "antenna-ears"
+            }
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Halftime Show",
+        "team": [
+          {
+            "species": "ghostorian",
+            "level": 99,
+            "stars": 4,
+            "mythicGear": "rooftop-antenna"
+          },
+          {
+            "species": "trackwraith",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "nebulynx",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "storm",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Tractor Pull",
+        "team": [
+          {
+            "species": "midnight-harvester",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "haboomer",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "roadside-rex",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "meteorite-shard",
+              "trait": "space-iron"
+            }
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "field"
+      },
+      {
+        "name": "Swim Dock Showdown",
+        "team": [
+          {
+            "species": "lakeloon",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "cloverleaf",
+            "level": 99,
+            "stars": 4,
+            "mythicGear": "gold-foil-visor"
+          },
+          {
+            "species": "thunderhead",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "rain",
+        "terrain": "water"
+      },
+      {
+        "name": "Blue Ribbon Barn",
+        "team": [
+          {
+            "species": "hollerhorn",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "static-balloon",
+              "trait": "hair-raiser"
+            }
+          },
+          {
+            "species": "coilossus",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "expresstodon",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Fire Hall Fish Fry",
+        "team": [
+          {
+            "species": "bonfiremaw",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "grand-torque",
+            "level": 99,
+            "stars": 4,
+            "mythicGear": "countdown-clock"
+          },
+          {
+            "species": "manhole-monarch",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "fizz-crystal",
+              "trait": "popping-crystals"
+            }
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "pavement"
+      },
+      {
+        "name": "State Champions",
+        "team": [
+          {
+            "species": "perseidragon",
+            "level": 99,
+            "stars": 5,
+            "mutation": {
+              "catalyst": "meteorite-shard",
+              "trait": "impact-crater"
+            }
+          },
+          {
+            "species": "screen-phantom",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "rewyrm",
+            "level": 99,
+            "stars": 4,
+            "mythicGear": "bubble-helmet"
+          },
+          {
+            "species": "creaturama",
+            "level": 99,
+            "stars": 5
+          }
+        ],
+        "weather": "clear",
+        "terrain": "water"
+      }
+    ],
+    "grants": [
+      "liberty-championship"
+    ],
+    "items": [
+      {
+        "item": "summer-camp-egg",
+        "count": 1
+      },
+      {
+        "item": "camp-lanyard",
+        "count": 10
+      },
+      {
+        "item": "gold-star",
+        "count": 35
+      },
+      {
+        "item": "liberty-medal",
+        "count": 3
+      },
+      {
+        "item": "tinfoil-hat-scrap",
+        "count": 1
+      },
+      {
+        "item": "glow-stick-goo",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "liberty-3",
+    "name": "Liberty League Finals: National Championship",
+    "track": "main",
+    "league": 10,
+    "tier": 3,
+    "requires": "liberty-championship",
+    "teamSize": 6,
+    "rules": [
+      "No healing between fights",
+      "Teams of six",
+      "No repeats from earlier rounds",
+      "Opponents bring star tiers, mutations and mythic gear"
+    ],
+    "restrict": {
+      "noRepeats": true
+    },
+    "fights": [
+      {
+        "name": "Parade Down Main Street",
+        "team": [
+          {
+            "species": "tetherbrawl",
+            "level": 99,
+            "stars": 5
+          },
+          {
+            "species": "marqueen",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "allclear",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "glow-stick-goo",
+              "trait": "snap-and-shake"
+            }
+          }
+        ],
+        "weather": "clear",
+        "terrain": "pavement"
+      },
+      {
+        "name": "County Fair Midway",
+        "team": [
+          {
+            "species": "hollerhorn",
+            "level": 99,
+            "stars": 5
+          },
+          {
+            "species": "mother-lode",
+            "level": 99,
+            "stars": 4,
+            "mythicGear": "space-blanket"
+          },
+          {
+            "species": "roadside-rex",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "field"
+      },
+      {
+        "name": "Potluck at the Pavilion",
+        "team": [
+          {
+            "species": "bonfiremaw",
+            "level": 99,
+            "stars": 5,
+            "mutation": {
+              "catalyst": "tinfoil-hat-scrap",
+              "trait": "tinfoil-lined"
+            }
+          },
+          {
+            "species": "manhole-monarch",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "counselowl",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Lakeside Night Swim",
+        "team": [
+          {
+            "species": "lakeloon",
+            "level": 99,
+            "stars": 5,
+            "mythicGear": "gold-foil-visor"
+          },
+          {
+            "species": "thunderhead",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "static-balloon",
+              "trait": "static-cling"
+            }
+          },
+          {
+            "species": "canoodle",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "storm",
+        "terrain": "water"
+      },
+      {
+        "name": "Campfire Story Hour",
+        "team": [
+          {
+            "species": "ghostorian",
+            "level": 99,
+            "stars": 5,
+            "mutation": {
+              "catalyst": "glow-stick-goo",
+              "trait": "glow-in-the-dark"
+            }
+          },
+          {
+            "species": "counselowl",
+            "level": 99,
+            "stars": 4,
+            "mythicGear": "freeze-dried-pouch"
+          },
+          {
+            "species": "fiberglass-fella",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Bandstand Encore",
+        "team": [
+          {
+            "species": "jackalope-king",
+            "level": 99,
+            "stars": 5
+          },
+          {
+            "species": "rewyrm",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "fizz-crystal",
+              "trait": "effervescent"
+            }
+          },
+          {
+            "species": "midnight-harvester",
+            "level": 99,
+            "stars": 4,
+            "mythicGear": "countdown-clock"
+          }
+        ],
+        "weather": "wind",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Fireworks over the Reservoir",
+        "team": [
+          {
+            "species": "jubileon",
+            "level": 99,
+            "stars": 5,
+            "mythicGear": "bubble-helmet"
+          },
+          {
+            "species": "bonfiremaw",
+            "level": 99,
+            "stars": 5,
+            "mutation": {
+              "catalyst": "meteorite-shard",
+              "trait": "impact-crater"
+            }
+          },
+          {
+            "species": "countdown-colossus",
+            "level": 99,
+            "stars": 4,
+            "mythicGear": "countdown-clock"
+          },
+          {
+            "species": "saucerwing",
+            "level": 99,
+            "stars": 4,
+            "mutation": {
+              "catalyst": "static-balloon",
+              "trait": "grounded"
+            }
+          }
+        ],
+        "weather": "clear",
+        "terrain": "water"
+      }
+    ],
+    "grants": [
+      "post-game"
+    ],
+    "items": [
+      {
+        "item": "summer-camp-egg",
+        "count": 2
+      },
+      {
+        "item": "gold-star",
+        "count": 40
+      },
+      {
+        "item": "liberty-medal",
+        "count": 5
+      },
+      {
+        "item": "meteorite-shard",
+        "count": 1
+      },
+      {
+        "item": "glow-stick-goo",
+        "count": 1
+      },
+      {
+        "item": "static-balloon",
+        "count": 1
+      },
+      {
+        "item": "fizz-crystal",
+        "count": 1
+      },
+      {
+        "item": "tinfoil-hat-scrap",
+        "count": 1
+      }
+    ]
   }
 ]

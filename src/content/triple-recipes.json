@@ -86,5 +86,16 @@
     ],
     "child": "rocket-sentinel",
     "hint": "A lounge chair by the pool, an arm full of colored water and anything from the drive-in..."
+  },
+  {
+    "id": "hometown-jubilee",
+    "name": "Hometown Jubilee",
+    "parents": [
+      "bonfiremaw",
+      "ferrisaurus",
+      "reveillion"
+    ],
+    "child": "jubileon",
+    "hint": "The last-night bonfire, the wheel that lights up the fairgrounds and the band that leads the morning parade..."
   }
 ]

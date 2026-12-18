@@ -16,5 +16,6 @@
   {"tag": "rental", "name": "Friday Night In", "stat": "def", "bonus": 0.08},
   {"tag": "legend", "name": "Local Legend", "stat": "hp", "bonus": 0.08},
   {"tag": "stargazer", "name": "Clear Night", "stat": "agi", "bonus": 0.08},
-  {"tag": "sciencefair", "name": "First Place", "stat": "wis", "bonus": 0.08}
+  {"tag": "sciencefair", "name": "First Place", "stat": "wis", "bonus": 0.08},
+  {"tag": "camp", "name": "Camp Spirit Week", "stat": "hp", "bonus": 0.08}
 ]

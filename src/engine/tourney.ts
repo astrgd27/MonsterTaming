@@ -15,6 +15,7 @@ import { relicFightHeal, relicProblem } from "./relics";
 import { syncGridSize } from "./traitgrid";
 import { fightConditions } from "./weather";
 import { perkGoldMult, perkXpMult } from "./perks";
+import { recordLibertyClear, repeatProblem } from "./liberty";
 
 export type TourneyStatus = "locked" | "open" | "cleared";
 
@@ -80,7 +81,7 @@ export function teamProblem(state: GameState, content: ContentIndex, t: Tourney,
     const m = state.roster.find((r) => r.uid === uid);
     if (!m) return "Unknown monster.";
     if (away.has(uid)) return "That monster is away on an expedition.";
-    const problem = entryProblem(content, t, m.species) ?? originProblem(t, m);
+    const problem = entryProblem(content, t, m.species) ?? originProblem(t, m) ?? repeatProblem(state, content, t, uid);
     if (problem) return problem;
   }
   return oneFamilyProblem(content, t, uids.map((uid) => state.roster.find((r) => r.uid === uid)!.species)) ?? mythicTeamProblem(state, content, uids);
@@ -155,7 +156,13 @@ export function runTourney(
         { name: "You", tactic, members: entering.map((m) => ({ ...ownedMember(s, content, m, relic), hp: health.get(m.uid)!.hp, mp: health.get(m.uid)!.mp })) },
         {
           name: fight.name,
-          members: fight.team.map((f) => ({ species: f.species, level: f.level, stars: f.stars, mutation: f.mutation ? opponentMutation(content, f.species, f.mutation) : undefined })),
+          members: fight.team.map((f) => ({
+            species: f.species,
+            level: f.level,
+            stars: f.stars,
+            mutation: f.mutation ? opponentMutation(content, f.species, f.mutation) : undefined,
+            mythicGear: f.mythicGear,
+          })),
         },
       ],
     });
@@ -220,5 +227,7 @@ export function runTourney(
         }`
       : `Your team fell in ${t.name} after ${fightsWon} win${fightsWon === 1 ? "" : "s"}.`,
   );
+  // League 10: the winning team sits out later rounds, and the final crowns the champion.
+  if (firstClear) recordLibertyClear(s, t, uids, now);
   return { state: s, run: { tourney: t.id, won, firstClear, fights, gold, granted, items, levelUps, evolutions, ...(relic ? { relic } : {}) } };
 }

@@ -76,7 +76,7 @@ describe("roster balance", { timeout: 30_000 }, () => {
   // Rank X mythics (triple fusion only) also only face each other in the same-rank check.
   it("keeps every rank X mythic's win rate under 70% against the other mythics at level 99", () => {
     const r = runBalance(content, { level: 99, seedsPerPair: 40, outlierThreshold: 0.7, ranks: ["X"] });
-    expect(r.byRank.X!.length).toBe(6);
+    expect(r.byRank.X!.length).toBe(7);
     expect(r.outliers.map((o) => `${o.species} ${(o.winRate * 100).toFixed(0)}%`)).toEqual([]);
   });
   // Mythics should clearly beat legendaries, but not run them over: random 3v3 teams, plain monsters

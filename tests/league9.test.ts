@@ -57,7 +57,7 @@ function game(unlocks: string[] = L9, specs: [string, number][] = []): GameState
 const sp = (id: string) => content.species.get(id)!;
 const t = (id: string) => content.tourneys.get(id)!;
 const NEW = content.bundle.species.filter((s) => s.family === "stargazing" || s.family === "science-fair");
-const MYTHICS = content.bundle.species.filter((s) => s.mythic);
+const MYTHICS = content.bundle.species.filter((s) => s.mythic && s.family === "space-age-mythics");
 const CATALYSTS = content.bundle.items.filter((i) => i.catalyst);
 const MYTHIC_GEAR = content.bundle.items.filter((i) => i.gear?.mythic);
 /** Six maxed mythics: clears every Space Coast tier. */
@@ -99,7 +99,8 @@ describe("League 9 content", () => {
     expect(content.bundle.fusionChart.some((r) => r.result === "space-age-mythics" || r.families.includes("space-age-mythics"))).toBe(false);
     // Two triple recipes make rank S legendaries; the rest make the mythics.
     expect(content.bundle.tripleRecipes.filter((r) => sp(r.child).legendary)).toHaveLength(2);
-    expect(content.bundle.tripleRecipes).toHaveLength(8);
+    // League 10 adds one more (the Jubilee mythic); see league10.test.ts.
+    expect(content.bundle.tripleRecipes.filter((r) => sp(r.child).family !== "jubilee-mythics")).toHaveLength(8);
   });
 
   it("brings the game to at least 280 species", () => {
@@ -120,7 +121,7 @@ describe("League 9 content", () => {
       }
       expect(x.fights.flatMap((f) => f.team).filter((m) => m.mutation).length).toBeGreaterThanOrEqual(3);
     }
-    expect(content.unlocks.get("league-10")!.description).toMatch(/coming soon/i);
+    expect(content.bundle.unlocks.some((u) => /coming soon/i.test(u.description))).toBe(false);
     expect(content.unlocks.get("league-9")!.description).not.toMatch(/coming soon/i);
   });
 
@@ -461,7 +462,7 @@ describe("save version 10", () => {
     expect(v9.version).toBe(9);
     const out = deserialize(JSON.stringify(v9));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(CURRENT_SAVE_VERSION).toBe(10);
+    expect(CURRENT_SAVE_VERSION).toBeGreaterThanOrEqual(10);
     expect(out.roster.every((m) => m.mythicGear === null && m.mutation === null)).toBe(true);
     expect(out.roster.map((m) => m.stars)).toEqual(v9.roster.map((m) => m.stars));
     expect(out.roster.map((m) => m.gear)).toEqual(v9.roster.map((m) => m.gear));

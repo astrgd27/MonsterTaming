@@ -29,6 +29,7 @@ export interface ContentIndex {
   gearSets: Map<string, Bundle["gearSets"][number]>;
   events: Map<string, Bundle["events"][number]>;
   dens: Map<string, Bundle["dens"][number]>;
+  cups: Map<string, Bundle["cups"][number]>;
 }
 
 /** Key for an unordered family pair in the fusion chart. */
@@ -87,6 +88,7 @@ export function loadContent(raw: unknown): ContentIndex {
     gearSets: indexById("gear set", b.gearSets, problems),
     events: indexById("event", b.events, problems),
     dens: indexById("den", b.dens, problems),
+    cups: indexById("weekly cup", b.cups, problems),
   };
 
   const ref = (map: Map<string, unknown>, kind: string, value: string | undefined, where: string) => {
@@ -227,24 +229,34 @@ export function loadContent(raw: unknown): ContentIndex {
     ref(idx.unlocks, "unlock", d.unlock, w);
     d.loot.forEach((l) => ref(idx.items, "item", l.item, w));
   }
-  for (const t of b.tourneys) {
-    const w = `tourney ${t.id}`;
-    ref(idx.unlocks, "unlock", t.requires, w);
-    t.grants.forEach((g) => ref(idx.unlocks, "unlock", g, w));
-    t.fights.forEach((f) => f.team.forEach((m) => ref(idx.species, "species", m.species, `${w} / ${f.name}`)));
-    t.items.forEach((i) => ref(idx.items, "item", i.item, w));
-    t.restrict?.families?.forEach((f) => ref(idx.families, "family", f, w));
-    t.restrict?.elements?.forEach((e) => ref(idx.elements, "element", e, w));
-    for (const f of t.fights) {
+  /** Gauntlet fights (tourneys and weekly cups): species, conditions, mutations and mythic gear. */
+  const checkFights = (fights: Bundle["tourneys"][number]["fights"], w: string) => {
+    for (const f of fights) {
       ref(idx.weather, "weather", f.weather, `${w} / ${f.name}`);
       ref(idx.terrains, "terrain", f.terrain, `${w} / ${f.name}`);
       for (const m of f.team) {
+        ref(idx.species, "species", m.species, `${w} / ${f.name}`);
+        if (m.mythicGear && !idx.items.get(m.mythicGear)?.gear?.mythic) problems.push(`${w} / ${f.name}: "${m.mythicGear}" isn't mythic gear`);
         if (!m.mutation) continue;
         const cat = idx.items.get(m.mutation.catalyst)?.catalyst;
         if (!cat) problems.push(`${w} / ${f.name}: "${m.mutation.catalyst}" isn't a catalyst`);
         else if (!cat.traits.includes(m.mutation.trait)) problems.push(`${w} / ${f.name}: trait "${m.mutation.trait}" isn't in the ${m.mutation.catalyst} pool`);
       }
     }
+  };
+  for (const t of b.tourneys) {
+    const w = `tourney ${t.id}`;
+    ref(idx.unlocks, "unlock", t.requires, w);
+    t.grants.forEach((g) => ref(idx.unlocks, "unlock", g, w));
+    t.items.forEach((i) => ref(idx.items, "item", i.item, w));
+    t.restrict?.families?.forEach((f) => ref(idx.families, "family", f, w));
+    t.restrict?.elements?.forEach((e) => ref(idx.elements, "element", e, w));
+    checkFights(t.fights, w);
+  }
+  for (const c of b.cups) {
+    const w = `weekly cup ${c.id}`;
+    if (!Object.values(c.restrict).some((v) => v !== undefined && v !== false)) problems.push(`${w}: needs at least one rule`);
+    checkFights(c.fights, w);
   }
   for (const wx of b.weather) {
     for (const e of [...wx.boost, ...wx.dampen]) ref(idx.elements, "element", e, `weather ${wx.id}`);

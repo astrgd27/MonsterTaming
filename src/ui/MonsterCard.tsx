@@ -2,12 +2,14 @@ import type { Species, Stats } from "../engine/data/schema";
 import type { Mutation } from "../engine/state";
 import { content } from "../content";
 
-export function MonsterCard({ species, title, subtitle, stats, plus, stars, mutation, children }: {
+export function MonsterCard({ species, title, subtitle, stats, plus, stars, ascended, mutation, children }: {
   species: Species;
   /** Plus level from fusion, shown as a badge next to the rank. */
   plus?: number;
   /** Star tier (star ranks), shown next to the name. */
   stars?: number;
+  /** Ascended stars past the fifth (Ascension), shown after the stars. */
+  ascended?: number;
   /** Mutation (mutation fusion): shown as a badge, and its elements replace the species' in the element chips. */
   mutation?: Mutation | null;
   title?: string;
@@ -21,7 +23,7 @@ export function MonsterCard({ species, title, subtitle, stats, plus, stars, muta
       <div className="portrait" style={{ background: species.art.color + "33" }}>{species.art.emoji}</div>
       <div className="card-body">
         <h3>
-          {title ?? species.name}{stars ? <span className="stars" title={`${stars} star${stars > 1 ? "s" : ""}: +${stars * 5}% stats`}> {"★".repeat(stars)}</span> : null} <span className="rank">{species.rank}</span>
+          {title ?? species.name}{stars ? <span className="stars" title={`${stars} star${stars > 1 ? "s" : ""}: +${stars * 5}% stats`}> {"★".repeat(stars)}</span> : null}{ascended ? <span className="stars ascended" title={`${ascended} ascended star${ascended > 1 ? "s" : ""}: +${ascended * 4}% stats`}>{"✪".repeat(ascended)}</span> : null} <span className="rank">{species.rank}</span>
           {mutation ? (
             <span className="mutation-badge" title={`Mutated by ${content.items.get(mutation.catalyst)?.name ?? mutation.catalyst}: +10% stats, ${content.traits.get(mutation.trait)?.name ?? mutation.trait}`}>
               🧬

@@ -87,5 +87,10 @@
   {"id": "sugar-coated", "name": "Sugar Coated", "tags": ["snack"], "effects": [{"type": "status-immune", "status": "fizzed"}], "description": "Mutation: a hard candy shell stops the fizz."},
   {"id": "signal-blocker", "name": "Signal Blocker", "tags": ["mind"], "effects": [{"type": "element-resist", "element": "spook", "mult": 0.5}], "description": "Mutation: nothing gets through the foil."},
   {"id": "antenna-ears", "name": "Antenna Ears", "tags": ["night"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.08}], "description": "Mutation: picks up three stations and one that isn't on any dial."},
-  {"id": "tinfoil-lined", "name": "Tinfoil Lined", "tags": ["junk"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.08}], "description": "Mutation: wrapped up snug in a double layer."}
+  {"id": "tinfoil-lined", "name": "Tinfoil Lined", "tags": ["junk"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.08}], "description": "Mutation: wrapped up snug in a double layer."},
+  {"id": "camp-spirit", "name": "Camp Spirit", "tags": ["camp"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.1}], "description": "Sings the cabin song loudest. +10% HP."},
+  {"id": "bug-juice-break", "name": "Bug Juice Break", "tags": ["camp", "snack"], "effects": [{"type": "regen", "resource": "hp", "percentPerTurn": 2}], "description": "Back from the cooler with a refill. Regains 2% HP each turn."},
+  {"id": "after-lights-out", "name": "After Lights Out", "tags": ["camp", "night"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.06}], "description": "Still whispering stories under the covers. +6% WIS."},
+  {"id": "buddy-system", "name": "Buddy System", "tags": ["camp", "road"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.06}], "description": "Never swims without a buddy, never loses one. +6% AGI."},
+  {"id": "grand-marshal", "name": "Grand Marshal", "tags": ["fair", "camp"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.1}], "description": "Leads the parade from the bandstand to the reservoir. +10% ATK."}
 ]

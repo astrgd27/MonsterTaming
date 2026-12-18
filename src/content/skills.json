@@ -2160,5 +2160,209 @@
       "chance": 0.3
     },
     "description": "Off the high board. Everyone within ten feet gets soaked."
+  },
+  {
+    "id": "marshmallow-roast",
+    "name": "Marshmallow Roast",
+    "element": "heat",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 5,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "Holds a marshmallow over the coals until it catches, then waves it at the foe."
+  },
+  {
+    "id": "smore-squish",
+    "name": "S'more Squish",
+    "element": "heat",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "Two graham crackers, one gooey squish."
+  },
+  {
+    "id": "mosquito-dive",
+    "name": "Mosquito Dive",
+    "element": "gust",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "A high whine, then a sudden dive."
+  },
+  {
+    "id": "bug-juice-splash",
+    "name": "Bug Juice Splash",
+    "element": "splash",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 4,
+    "status": {
+      "id": "sticky",
+      "chance": 0.25
+    },
+    "description": "A cup of sticky red bug juice, tossed with feeling."
+  },
+  {
+    "id": "friendship-band",
+    "name": "Friendship Band",
+    "element": "leaf",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "bundled-up",
+      "chance": 1
+    },
+    "description": "Ties a friendship bracelet on every teammate. Nobody gets left out."
+  },
+  {
+    "id": "paddle-whack",
+    "name": "Paddle Whack",
+    "element": "splash",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "status": {
+      "id": "soggy",
+      "chance": 0.2
+    },
+    "description": "A wide J-stroke that comes up out of the water and into the foe."
+  },
+  {
+    "id": "canoe-capsize",
+    "name": "Canoe Capsize",
+    "element": "splash",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 45,
+    "mpCost": 9,
+    "status": {
+      "id": "soggy",
+      "chance": 0.3
+    },
+    "description": "Rocks the whole canoe until everybody goes over the side."
+  },
+  {
+    "id": "reveille",
+    "name": "Reveille",
+    "element": "metal",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "sugar-high",
+      "chance": 1
+    },
+    "description": "Six a.m. bugle call. The whole team is up and moving."
+  },
+  {
+    "id": "mess-hall-clatter",
+    "name": "Mess Hall Clatter",
+    "element": "metal",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 42,
+    "mpCost": 7,
+    "description": "Drops a whole stack of trays. Everyone in the room flinches."
+  },
+  {
+    "id": "flashlight-tale",
+    "name": "Flashlight Tale",
+    "element": "spook",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Flashlight under the chin, voice low: \"...and the hook was still on the door.\""
+  },
+  {
+    "id": "campfire-singalong",
+    "name": "Campfire Singalong",
+    "element": "glow",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "pumped",
+      "chance": 1
+    },
+    "description": "Everybody knows the words. Spirits rise with every verse."
+  },
+  {
+    "id": "tetherball-wallop",
+    "name": "Tetherball Wallop",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "description": "Wraps the ball around the pole three times and lets it fly."
+  },
+  {
+    "id": "bonfire-roar",
+    "name": "Bonfire Roar",
+    "element": "heat",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 85,
+    "mpCost": 8,
+    "description": "A log settles and the whole bonfire roars up at one foe."
+  },
+  {
+    "id": "bonfire-blaze",
+    "name": "Bonfire Blaze",
+    "element": "heat",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 50,
+    "mpCost": 10,
+    "status": {
+      "id": "toasty",
+      "chance": 0.25
+    },
+    "description": "The last-night bonfire flares higher than the cabins and every foe feels the heat."
+  },
+  {
+    "id": "bandstand-brass",
+    "name": "Bandstand Brass",
+    "element": "gust",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 95,
+    "mpCost": 9,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "The whole brass section hits the last note of the march, right at the foe."
+  },
+  {
+    "id": "grand-jubilee",
+    "name": "Grand Jubilee",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 48,
+    "mpCost": 10,
+    "status": {
+      "id": "dazed",
+      "chance": 0.25
+    },
+    "description": "Fireworks go up over the reservoir. Every foe stops to look up, and that's the end of it."
   }
 ]

@@ -11,6 +11,8 @@ import { TraitGridPanel } from "./TraitGridPanel";
 import { setBonus } from "../engine/gear";
 import { weatherUnlocked } from "../engine/weather";
 import { GOLD_STAR, MAX_STARS, rankUp, rankUpCost, rankUpProblem, starRanksUnlocked } from "../engine/stars";
+import { MAX_ASCENDED, ascend, ascendCost, ascendProblem, ascensionUnlocked } from "../engine/ascension";
+import { LIBERTY_MEDAL } from "../engine/cups";
 import { gearName, pieceText, setBonusText } from "./gearText";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
@@ -48,7 +50,7 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
         <div className="detail-head">
           <div className="portrait" style={{ background: sp.art.color + "33" }}>{sp.art.emoji}</div>
           <div>
-            <h2>{displayName(content, m)}{m.stars ? <span className="stars"> {"★".repeat(m.stars)}</span> : null} <span className="rank">{sp.rank}</span>{m.mutation ? <span className="mutation-badge" title="Mutated"> 🧬</span> : null}</h2>
+            <h2>{displayName(content, m)}{m.stars ? <span className="stars"> {"★".repeat(m.stars)}{"✪".repeat(m.ascended)}</span> : null} <span className="rank">{sp.rank}</span>{m.mutation ? <span className="mutation-badge" title="Mutated"> 🧬</span> : null}</h2>
             <p className="meta">{sp.name} · Lv {m.level}{m.plus ? ` +${m.plus}` : ""} · {m.temperament} · {m.battlesWon} wins</p>
           </div>
           <button className="close" onClick={onClose} aria-label="Close">✕</button>
@@ -81,6 +83,23 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
             </div>
           );
         })()}
+        {ascensionUnlocked(state) && (() => {
+          const cost = ascendCost(m.ascended);
+          const problem = ascendProblem(state, content, m.uid);
+          return (
+            <div className="row small rank-up">
+              <span className="meta">
+                Ascension {"✪".repeat(m.ascended)}{"○".repeat(MAX_ASCENDED - m.ascended)} ({MAX_STARS + m.ascended} stars, +{m.ascended * 4}% stats)
+                {cost
+                  ? ` · Next: ${cost.medals} Liberty Medal${cost.medals > 1 ? "s" : ""} (have ${state.inventory[LIBERTY_MEDAL] ?? 0}) + ${cost.goldStars} Gold Stars (have ${state.inventory[GOLD_STAR] ?? 0})`
+                  : " · Fully ascended."}
+              </span>
+              {cost && <button disabled={!!problem} title={problem ?? undefined} onClick={() => game.act((s, t) => ascend(s, content, m.uid, t))}>Ascend ✪</button>}
+              {cost && problem && <span className="hint">{problem}</span>}
+            </div>
+          );
+        })()}
+        {ascensionUnlocked(state) && m.ascended > 0 && <p className="hint">Ascended stars stay through Seasons, but a fused child starts over at none.</p>}
         {sp.terrain && weatherUnlocked(state) && (
           <p className="meta">Home terrain: {content.terrains.get(sp.terrain)?.emoji} {content.terrains.get(sp.terrain)?.name} (+10% stats when a battle is fought there)</p>
         )}
