@@ -57,8 +57,8 @@ function game(unlocks: string[] = L5, specs: [string, number][] = []): GameState
 const sp = (id: string) => content.species.get(id)!;
 const GARAGE = content.bundle.species.filter((s) => s.family === "garage");
 const MINE = ["pickaxolotl", "glowhat", "gold-panda", "bonanza-cart", "mother-lode"];
-// League 6 families bring their own rank A; this suite checks League 5's.
-const A_RANK = content.bundle.species.filter((s) => s.rank === "A" && content.families.get(s.family)!.unlock !== "league-6");
+// League 6 and 7 families bring their own rank A; this suite checks League 5's.
+const A_RANK = content.bundle.species.filter((s) => s.rank === "A" && !["league-6", "league-7"].includes(content.families.get(s.family)!.unlock ?? ""));
 
 describe("League 5 content", () => {
   it("fills the Garage family F through B with branches and adds mine monsters and the first rank A", () => {

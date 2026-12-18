@@ -23,6 +23,10 @@ export interface ContentIndex {
   crafting: Map<string, Bundle["crafting"][number]>;
   quests: Map<string, Bundle["quests"][number]>;
   expeditions: Map<string, Bundle["expeditions"][number]>;
+  weather: Map<string, Bundle["weather"][number]>;
+  terrains: Map<string, Bundle["terrains"][number]>;
+  gearSets: Map<string, Bundle["gearSets"][number]>;
+  events: Map<string, Bundle["events"][number]>;
 }
 
 /** Key for an unordered family pair in the fusion chart. */
@@ -75,6 +79,10 @@ export function loadContent(raw: unknown): ContentIndex {
     crafting: indexById("crafting recipe", b.crafting, problems),
     quests: indexById("quest", b.quests, problems),
     expeditions: indexById("expedition destination", b.expeditions, problems),
+    weather: indexById("weather", b.weather, problems),
+    terrains: indexById("terrain", b.terrains, problems),
+    gearSets: indexById("gear set", b.gearSets, problems),
+    events: indexById("event", b.events, problems),
   };
 
   const ref = (map: Map<string, unknown>, kind: string, value: string | undefined, where: string) => {
@@ -115,6 +123,8 @@ export function loadContent(raw: unknown): ContentIndex {
     sp.learnset.forEach((l) => ref(idx.skills, "skill", l.skill, w));
     sp.innateTraits.forEach((t) => ref(idx.traits, "trait", t, w));
     ref(idx.unlocks, "unlock", sp.unlock, w);
+    ref(idx.terrains, "terrain", sp.terrain, w);
+    ref(idx.events, "event", sp.event, w);
     for (const evo of sp.evolutions) {
       ref(idx.species, "species", evo.to, w);
       if (evo.to === sp.id) problems.push(`${w}: evolves into itself`);
@@ -131,6 +141,8 @@ export function loadContent(raw: unknown): ContentIndex {
     }
     a.drops.forEach((d) => ref(idx.items, "item", d.item, w));
     a.den.forEach((d) => ref(idx.items, "item", d.item, w));
+    a.weather?.forEach((x) => ref(idx.weather, "weather", x.weather, w));
+    ref(idx.terrains, "terrain", a.terrain, w);
   }
   for (const it of b.items) {
     const w = `item ${it.id}`;
@@ -141,6 +153,16 @@ export function loadContent(raw: unknown): ContentIndex {
     if (it.kind !== "gear" && it.gear) problems.push(`${w}: only gear items can have gear stats`);
     if (it.kind === "charm" && !it.charm) problems.push(`${w}: charm items need a charm bonus`);
     if (it.kind !== "charm" && it.charm) problems.push(`${w}: only charm items can have a charm bonus`);
+    if (it.kind === "relic" && !it.relic) problems.push(`${w}: relic items need relic effects`);
+    if (it.kind !== "relic" && it.relic) problems.push(`${w}: only relic items can have relic effects`);
+    ref(idx.gearSets, "gear set", it.gear?.set, w);
+    for (const eff of it.relic?.effects ?? []) {
+      if (eff.type === "stat-mult") {
+        ref(idx.families, "family", eff.family, w);
+        ref(idx.elements, "element", eff.element, w);
+      }
+      if (eff.type === "element-resist") ref(idx.elements, "element", eff.element, w);
+    }
     it.egg?.pool.forEach((p) => ref(idx.species, "species", p.species, w));
     for (const eff of [...(it.gear?.effects ?? []), ...(it.charm?.effects ?? [])]) {
       if (eff.type === "element-resist") ref(idx.elements, "element", eff.element, w);
@@ -151,7 +173,7 @@ export function loadContent(raw: unknown): ContentIndex {
     const w = `crafting recipe ${r.id}`;
     ref(idx.items, "item", r.output, w);
     const out = idx.items.get(r.output);
-    if (out && !out.gear && !out.charm) problems.push(`${w}: output "${r.output}" isn't gear or a charm`);
+    if (out && !out.gear && !out.charm && !out.relic) problems.push(`${w}: output "${r.output}" isn't gear or a charm (or a relic)`);
     ref(idx.unlocks, "unlock", r.unlock, w);
     for (const m of r.materials) {
       ref(idx.items, "item", m.item, w);
@@ -167,6 +189,8 @@ export function loadContent(raw: unknown): ContentIndex {
     if (q.reward.recipe && !idx.crafting.get(q.reward.recipe)?.hidden) problems.push(`${w}: reward recipe "${q.reward.recipe}" isn't hidden`);
     if (q.kind === "deliver" && !q.element && !q.family) problems.push(`${w}: deliver quests need an element or family`);
     if (q.kind === "fuse-family" && !q.family) problems.push(`${w}: fuse-family quests need a family`);
+    if (q.kind === "fuse-rank" && !q.rank) problems.push(`${w}: fuse-rank quests need a rank`);
+    ref(idx.events, "event", q.event, w);
   }
   // Every hidden recipe must be revealable by some quest.
   for (const r of b.crafting) {
@@ -185,6 +209,39 @@ export function loadContent(raw: unknown): ContentIndex {
     t.items.forEach((i) => ref(idx.items, "item", i.item, w));
     t.restrict?.families?.forEach((f) => ref(idx.families, "family", f, w));
     t.restrict?.elements?.forEach((e) => ref(idx.elements, "element", e, w));
+    for (const f of t.fights) {
+      ref(idx.weather, "weather", f.weather, `${w} / ${f.name}`);
+      ref(idx.terrains, "terrain", f.terrain, `${w} / ${f.name}`);
+    }
+  }
+  for (const wx of b.weather) {
+    for (const e of [...wx.boost, ...wx.dampen]) ref(idx.elements, "element", e, `weather ${wx.id}`);
+    if (wx.boost.some((e) => wx.dampen.includes(e))) problems.push(`weather ${wx.id}: an element can't be both boosted and dampened`);
+  }
+  if (b.weather.length && !idx.weather.has("clear")) problems.push(`weather: needs a "clear" weather`);
+  // Gear sets: every set needs at least two different pieces so its bonus can be worn.
+  for (const set of b.gearSets) {
+    const pieces = b.items.filter((i) => i.gear?.set === set.id).length;
+    if (pieces < 2) problems.push(`gear set ${set.id}: has ${pieces} piece(s); a set bonus needs 2`);
+    for (const eff of set.bonus.effects) {
+      if (eff.type === "element-resist") ref(idx.elements, "element", eff.element, `gear set ${set.id}`);
+      if (eff.type === "status-immune") ref(idx.statuses, "status", eff.status, `gear set ${set.id}`);
+    }
+  }
+  for (const ev of b.events) {
+    const w = `event ${ev.id}`;
+    for (const sp of ev.spawns) {
+      ref(idx.species, "species", sp.species, w);
+      const def = idx.species.get(sp.species);
+      if (def && def.event !== ev.id) problems.push(`${w}: spawn "${sp.species}" isn't marked as this event's species`);
+    }
+    ev.shop.forEach((x) => ref(idx.items, "item", x.item, w));
+    if (ev.window.type === "dates") {
+      for (const [m, d] of [ev.window.from, ev.window.to]) if (d > new Date(2024, m, 0).getDate()) problems.push(`${w}: ${m}/${d} isn't a date`);
+    }
+  }
+  for (const sp of b.species) {
+    if (sp.event && !b.events.some((ev) => ev.spawns.some((x) => x.species === sp.id))) problems.push(`species ${sp.id}: event species never spawns in its event`);
   }
   for (const r of b.recipes) {
     const w = `recipe ${r.id}`;

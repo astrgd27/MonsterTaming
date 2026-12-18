@@ -81,7 +81,8 @@
       "emoji": "🌾",
       "color": "#c8a165"
     },
-    "flavor": "Rolls in on the afternoon breeze. Has a sock, a gum wrapper and a lottery ticket tangled in it somewhere."
+    "flavor": "Rolls in on the afternoon breeze. Has a sock, a gum wrapper and a lottery ticket tangled in it somewhere.",
+    "terrain": "field"
   },
   {
     "id": "dust-devilkin",
@@ -136,7 +137,8 @@
       "emoji": "🌪️",
       "color": "#d7b98e"
     },
-    "flavor": "A little whirlwind that spins across the parking lot and steals napkins off the picnic tables."
+    "flavor": "A little whirlwind that spins across the parking lot and steals napkins off the picnic tables.",
+    "terrain": "field"
   },
   {
     "id": "shimmerage",
@@ -194,7 +196,8 @@
       "emoji": "〰️",
       "color": "#ffb74d"
     },
-    "flavor": "The puddle on the highway that's never there when you get close. Laughs about it every time."
+    "flavor": "The puddle on the highway that's never there when you get close. Laughs about it every time.",
+    "terrain": "water"
   },
   {
     "id": "gullywasher",
@@ -248,7 +251,8 @@
       "emoji": "🌧️",
       "color": "#5c6bc0"
     },
-    "flavor": "Ten minutes of rain all at once. Fills the dry wash, floods the frontage road and is gone by supper."
+    "flavor": "Ten minutes of rain all at once. Fills the dry wash, floods the frontage road and is gone by supper.",
+    "terrain": "water"
   },
   {
     "id": "thunderhead",
@@ -311,7 +315,8 @@
       "emoji": "⛈️",
       "color": "#5e35b1"
     },
-    "flavor": "A summer monsoon cloud that piles up over the mesa every afternoon at four and rumbles until the dogs hide."
+    "flavor": "A summer monsoon cloud that piles up over the mesa every afternoon at four and rumbles until the dogs hide.",
+    "terrain": "water"
   },
   {
     "id": "haboomer",
@@ -370,7 +375,8 @@
       "emoji": "🟫",
       "color": "#8d6e63"
     },
-    "flavor": "A mile-high wall of dust that rolls across the desert. Turns noon into dusk and every windshield brown."
+    "flavor": "A mile-high wall of dust that rolls across the desert. Turns noon into dusk and every windshield brown.",
+    "terrain": "field"
   },
   {
     "id": "blizzardon",
@@ -435,6 +441,7 @@
       "color": "#b3e5fc"
     },
     "flavor": "A snow day with legs. When it rolls over the pass, the radio reads out the school closings one by one, and every kid cheers.",
-    "unlock": "league-5"
+    "unlock": "league-5",
+    "terrain": "field"
   }
 ]

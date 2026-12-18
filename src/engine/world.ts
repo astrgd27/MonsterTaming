@@ -13,6 +13,8 @@ import { autoClaim, questEvent, questsUnlocked, syncQuestDay } from "./quests";
 import { dayNumber } from "./rotation";
 import { awayUids, completeExpedition } from "./expeditions";
 import { enhanceUnlocked, gainItem, stowGear } from "./gear";
+import { activeEvents } from "./events";
+import { areaConditions } from "./weather";
 import { FEATURED_DROP_MULT, FEATURED_RARE_MULT, FEATURED_XP_MULT, RARE_WEIGHT_MAX, featuredArea, rotationUnlocked } from "./rotation";
 import {
   addFeed,
@@ -236,7 +238,7 @@ export function encounterPool(state: GameState, content: ContentIndex, areaId: s
   if (!area) return [];
   const rotationOn = rotationUnlocked(state);
   const { rare } = areaBonuses(state, content, areaId, at);
-  return activeEncounters(area, new Date(at))
+  const pool = activeEncounters(area, new Date(at))
     .filter((e) => {
       if (e.event && !rotationOn) return false;
       const sp = content.species.get(e.species);
@@ -245,6 +247,15 @@ export function encounterPool(state: GameState, content: ContentIndex, areaId: s
       return !fam?.unlock || state.unlocks.includes(fam.unlock);
     })
     .map((e) => ({ ...e, weight: e.weight <= RARE_WEIGHT_MAX ? e.weight * rare : e.weight }));
+  // Seasonal events add their species to every open area, at that area's levels.
+  const events = activeEvents(state, content, at);
+  if (events.length) {
+    const levels: [number, number] = [Math.min(...area.encounters.map((e) => e.levels[0])), Math.max(...area.encounters.map((e) => e.levels[1]))];
+    for (const ev of events) for (const sp of ev.spawns) {
+      pool.push({ species: sp.species, weight: sp.weight <= RARE_WEIGHT_MAX ? sp.weight * rare : sp.weight, levels, event: ev.name } as (typeof pool)[number]);
+    }
+  }
+  return pool;
 }
 
 function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: number, rng: Rng, summary: ProgressSummary) {
@@ -266,6 +277,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   const result = runBattle(content, {
     seed: rng.nextUint32(),
     log: false,
+    ...areaConditions(s, content, area.id, at),
     teams: [
       { name: "Party", members: members.map((m) => ownedMember(s, content, m)) },
       { name: "Wild", members: wild },

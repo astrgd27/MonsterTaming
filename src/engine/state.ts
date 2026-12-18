@@ -51,7 +51,10 @@ export interface MonsterInstance {
   temperament: Temperament;
   care: CareStats;
   skills: string[];
-  /** The 3x3 trait grid, row by row (9 slots, null = empty). See traitgrid.ts. */
+  /**
+   * The trait grid, row by row (null = empty): 3x3 (9 slots), or 4x4 (16 slots) once
+   * trait-grid-4x4 is owned. See traitgrid.ts.
+   */
   traits: (string | null)[];
   /**
    * Gear slots (save v7): slot 1 (index 0) opens with the Backyard Brawl, slot 2 (index 1) with the
@@ -188,6 +191,18 @@ export interface GameState {
   expeditions: ExpeditionState;
   /** Special fusion recipes found so far (ids from special-recipes.json), in discovery order. */
   recipesFound: string[];
+  /** Relics owned (relic item ids, save v8), in the order found. Usable once `relics` is owned. */
+  relics: string[];
+  /** Field Guide family rewards claimed (save v8), as "<family>:50" and "<family>:100". */
+  guideRewards: string[];
+}
+
+/** Trait grid layer 2 (Tornado Alley Classic tier 2): grids grow from 3x3 to 4x4. */
+export const TRAIT_GRID_4X4_UNLOCK = "trait-grid-4x4";
+
+/** Slots in a new monster's trait grid: 9, or 16 once the 4x4 grid is owned. */
+export function gridSlotsFor(unlocks: readonly string[]): number {
+  return unlocks.includes(TRAIT_GRID_4X4_UNLOCK) ? 16 : 9;
 }
 
 export const STARTER_SPECIES = "fizzlet";
@@ -209,7 +224,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
     temperament: rng.pick(TEMPERAMENTS),
     care: { food: 50, mood: 50, discipline: 50, fitness: 50 },
     skills,
-    traits: Array.from({ length: 9 }, (_, i) => sp.innateTraits[i] ?? null),
+    traits: Array.from({ length: gridSlotsFor(state.unlocks) }, (_, i) => sp.innateTraits[i] ?? null),
     gear: [null, null],
     locked: false,
     bornAt: now,
@@ -222,7 +237,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
 export function createNewGame(content: ContentIndex, seed: string | number, now: number): GameState {
   const rng = Rng.fromSeed(seed);
   const state: GameState = {
-    version: 7,
+    version: 8,
     createdAt: now,
     lastSeenAt: now,
     rng: rng.state(),
@@ -247,6 +262,8 @@ export function createNewGame(content: ContentIndex, seed: string | number, now:
     nextGearId: 1,
     expeditions: { active: [], log: [] },
     recipesFound: [],
+    relics: [],
+    guideRewards: [],
   };
   const starter = createMonster(state, content, STARTER_SPECIES, STARTER_LEVEL, rng, now);
   starter.locked = true;

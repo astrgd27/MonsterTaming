@@ -1,0 +1,138 @@
+[
+  {
+    "id": "fourth-of-july",
+    "name": "Fourth of July",
+    "emoji": "🎆",
+    "banner": "Fourth of July week! Sparklers, watermelon and lawn chairs are turning up everywhere, and the event shop is open.",
+    "window": {
+      "type": "dates",
+      "from": [
+        7,
+        1
+      ],
+      "to": [
+        7,
+        7
+      ]
+    },
+    "spawns": [
+      {
+        "species": "sparklerkin",
+        "weight": 5
+      },
+      {
+        "species": "melonchomp",
+        "weight": 3
+      },
+      {
+        "species": "lawnchairlie",
+        "weight": 3
+      },
+      {
+        "species": "grand-finale",
+        "weight": 1
+      }
+    ],
+    "shop": [
+      {
+        "item": "firework-egg",
+        "price": 4000
+      },
+      {
+        "item": "potato-salad",
+        "price": 80
+      }
+    ]
+  },
+  {
+    "id": "thanksgiving",
+    "name": "Thanksgiving Week",
+    "emoji": "🥧",
+    "banner": "Thanksgiving week! Leftovers and parade balloons are drifting through every area, and the event shop is open.",
+    "window": {
+      "type": "nth-weekday",
+      "month": 11,
+      "weekday": 4,
+      "n": 4,
+      "daysBefore": 3,
+      "daysAfter": 3
+    },
+    "spawns": [
+      {
+        "species": "cranjiggle",
+        "weight": 5
+      },
+      {
+        "species": "leftoverture",
+        "weight": 3
+      },
+      {
+        "species": "pielot",
+        "weight": 2
+      },
+      {
+        "species": "floatilla",
+        "weight": 1
+      }
+    ],
+    "shop": [
+      {
+        "item": "parade-egg",
+        "price": 4000
+      },
+      {
+        "item": "slice-of-pie",
+        "price": 80
+      }
+    ]
+  },
+  {
+    "id": "snow-day",
+    "name": "Snow Day",
+    "emoji": "⛄",
+    "banner": "Snow Day! School's out, the plows are running and snow monsters are out in every area. The event shop is open.",
+    "window": {
+      "type": "dates",
+      "from": [
+        12,
+        15
+      ],
+      "to": [
+        1,
+        5
+      ]
+    },
+    "spawns": [
+      {
+        "species": "mittenkit",
+        "weight": 5
+      },
+      {
+        "species": "cocoa-mugsy",
+        "weight": 3
+      },
+      {
+        "species": "sledgehog",
+        "weight": 3
+      },
+      {
+        "species": "plowbeast",
+        "weight": 2
+      },
+      {
+        "species": "snowpal",
+        "weight": 1
+      }
+    ],
+    "shop": [
+      {
+        "item": "snowglobe-egg",
+        "price": 4000
+      },
+      {
+        "item": "hot-cocoa",
+        "price": 80
+      }
+    ]
+  }
+]

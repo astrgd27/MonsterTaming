@@ -9,5 +9,7 @@
   {"tag": "sky", "name": "Big Sky", "stat": "def", "bonus": 0.08},
   {"tag": "bayou", "name": "Bayou Born", "stat": "hp", "bonus": 0.08},
   {"tag": "garage", "name": "Fully Stocked Pegboard", "stat": "def", "bonus": 0.08},
-  {"tag": "city", "name": "Bright Lights", "stat": "atk", "bonus": 0.08}
+  {"tag": "city", "name": "Bright Lights", "stat": "atk", "bonus": 0.08},
+  {"tag": "plains", "name": "Amber Waves", "stat": "hp", "bonus": 0.08},
+  {"tag": "cellar", "name": "Riding Out the Storm", "stat": "def", "bonus": 0.08}
 ]

@@ -48,7 +48,8 @@
       "emoji": "🎀",
       "color": "#1e88e5"
     },
-    "flavor": "A blue prize ribbon that pinned itself to the best pie at the fair and never left."
+    "flavor": "A blue prize ribbon that pinned itself to the best pie at the fair and never left.",
+    "terrain": "field"
   },
   {
     "id": "corndoggle",
@@ -100,7 +101,8 @@
       "emoji": "🌭",
       "color": "#f9a825"
     },
-    "flavor": "Battered, fried and handed over on a stick. Wags the stick."
+    "flavor": "Battered, fried and handed over on a stick. Wags the stick.",
+    "terrain": "field"
   },
   {
     "id": "funnelfluff",
@@ -156,7 +158,8 @@
       "emoji": "🍥",
       "color": "#ffecb3"
     },
-    "flavor": "A swirl of fried dough under a blizzard of powdered sugar. Leaves white pawprints on everything."
+    "flavor": "A swirl of fried dough under a blizzard of powdered sugar. Leaves white pawprints on everything.",
+    "terrain": "field"
   },
   {
     "id": "squealbert",
@@ -209,7 +212,8 @@
       "emoji": "🐖",
       "color": "#f48fb1"
     },
-    "flavor": "Raised by the 4-H kids down the road. Washed, brushed and absolutely certain it will win."
+    "flavor": "Raised by the 4-H kids down the road. Washed, brushed and absolutely certain it will win.",
+    "terrain": "field"
   },
   {
     "id": "plunkton",
@@ -261,7 +265,8 @@
       "emoji": "🎯",
       "color": "#0288d1"
     },
-    "flavor": "Sits on the dunk tank plank and heckles. Hit the target and it laughs louder."
+    "flavor": "Sits on the dunk tank plank and heckles. Hit the target and it laughs louder.",
+    "terrain": "water"
   },
   {
     "id": "gourdgantua",
@@ -315,7 +320,8 @@
       "emoji": "🎃",
       "color": "#ef6c00"
     },
-    "flavor": "Fed and watered all summer for the weigh-in. Needed a flatbed to get to the fair."
+    "flavor": "Fed and watered all summer for the weigh-in. Needed a flatbed to get to the fair.",
+    "terrain": "field"
   },
   {
     "id": "ferrisaurus",
@@ -371,6 +377,832 @@
       "emoji": "🎡",
       "color": "#ab47bc"
     },
-    "flavor": "Turns slow circles over the midway all night. From the top you can see three counties."
+    "flavor": "Turns slow circles over the midway all night. From the top you can see three counties.",
+    "terrain": "field"
+  },
+  {
+    "id": "sparklerkin",
+    "name": "Sparklerkin",
+    "family": "hometown",
+    "elements": [
+      "glow",
+      "heat"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "candle-flicker",
+        "level": 1
+      },
+      {
+        "skill": "sparkler-spin",
+        "level": 10
+      },
+      {
+        "skill": "flash-glow",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "root-beer-float"
+    ],
+    "evolutions": [
+      {
+        "to": "grand-finale",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 2
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎇",
+      "color": "#ffd166"
+    },
+    "flavor": "A backyard sparkler that writes its name in the air. It always runs out of sparkle right before the last letter.",
+    "terrain": "field",
+    "event": "fourth-of-july"
+  },
+  {
+    "id": "melonchomp",
+    "name": "Melonchomp",
+    "family": "hometown",
+    "elements": [
+      "leaf",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "seed-spit",
+        "level": 1
+      },
+      {
+        "skill": "dunk",
+        "level": 20
+      },
+      {
+        "skill": "mower-blade",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "prize-winner",
+      "root-beer-float"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍉",
+      "color": "#ef476f"
+    },
+    "flavor": "A slice of picnic watermelon that spits seeds at anybody who gets near the cooler. It has a surprisingly good arm.",
+    "terrain": "field",
+    "event": "fourth-of-july"
+  },
+  {
+    "id": "lawnchairlie",
+    "name": "Lawnchairlie",
+    "family": "hometown",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "turnstile-spin",
+        "level": 20
+      },
+      {
+        "skill": "tailwind",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "hometown-hero"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🪑",
+      "color": "#06d6a0"
+    },
+    "flavor": "A folding lawn chair with woven straps. It sets itself up for the fireworks two hours early and pinches anyone who tries to fold it.",
+    "terrain": "field",
+    "event": "fourth-of-july"
+  },
+  {
+    "id": "grand-finale",
+    "name": "Grand Finale",
+    "family": "hometown",
+    "elements": [
+      "fizz",
+      "glow"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 70,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 33
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "bottle-rocket",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "sparkler-spin",
+        "level": 1
+      },
+      {
+        "skill": "midway-lights",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "finale-burst",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "root-beer-float",
+      "hometown-hero"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎆",
+      "color": "#118ab2"
+    },
+    "flavor": "The very last firework of the night, the one where everything goes up at once. Car horns honk all over the field after it.",
+    "terrain": "field",
+    "event": "fourth-of-july"
+  },
+  {
+    "id": "cranjiggle",
+    "name": "Cranjiggle",
+    "family": "hometown",
+    "elements": [
+      "splash",
+      "fizz"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "jar-seal",
+        "level": 10
+      },
+      {
+        "skill": "spill",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "prize-winner"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🥫",
+      "color": "#9b2226"
+    },
+    "flavor": "Cranberry sauce that slid out of the can in one piece and kept the ridges. It wobbles with dignity.",
+    "terrain": "indoors",
+    "event": "thanksgiving"
+  },
+  {
+    "id": "leftoverture",
+    "name": "Leftoverture",
+    "family": "hometown",
+    "elements": [
+      "heat",
+      "dirt"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "leftovers",
+        "level": 1
+      },
+      {
+        "skill": "candied-crunch",
+        "level": 20
+      },
+      {
+        "skill": "big-stomp",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "prize-winner",
+      "hometown-hero"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍱",
+      "color": "#bb3e03"
+    },
+    "flavor": "A stack of mismatched leftover containers, none with the right lid. It shows up at lunch for three days straight.",
+    "terrain": "indoors",
+    "event": "thanksgiving"
+  },
+  {
+    "id": "pielot",
+    "name": "Pielot",
+    "family": "hometown",
+    "elements": [
+      "heat",
+      "leaf"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 26
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "candle-flicker",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 24
+      },
+      {
+        "skill": "pine-mist",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "blue-ribbon",
+      "prize-winner"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🥧",
+      "color": "#ca6702"
+    },
+    "flavor": "A lattice-top pie in aviator goggles that cools on the windowsill and takes off the moment nobody is looking.",
+    "terrain": "indoors",
+    "event": "thanksgiving"
+  },
+  {
+    "id": "floatilla",
+    "name": "Floatilla",
+    "family": "hometown",
+    "elements": [
+      "gust",
+      "glow"
+    ],
+    "rank": "B",
+    "tone": "cute",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "walk-signal",
+        "level": 1
+      },
+      {
+        "skill": "wish-breeze",
+        "level": 1
+      },
+      {
+        "skill": "parade-wave",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "hometown-hero",
+      "blue-ribbon"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎈",
+      "color": "#94d2bd"
+    },
+    "flavor": "A giant parade balloon that slipped its ropes and drifts down Main Street waving at everybody. Twelve volunteers chase it, waving back.",
+    "terrain": "pavement",
+    "event": "thanksgiving"
+  },
+  {
+    "id": "mittenkit",
+    "name": "Mittenkit",
+    "family": "hometown",
+    "elements": [
+      "frost"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snowball",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 10
+      },
+      {
+        "skill": "tailwind",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "blue-ribbon"
+    ],
+    "evolutions": [
+      {
+        "to": "sledgehog",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧤",
+      "color": "#90e0ef"
+    },
+    "flavor": "A lost mitten from the school bus stop that grew whiskers. It finds your other mitten, then hides it again.",
+    "terrain": "field",
+    "event": "snow-day"
+  },
+  {
+    "id": "cocoa-mugsy",
+    "name": "Cocoa Mugsy",
+    "family": "hometown",
+    "elements": [
+      "heat",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "candle-flicker",
+        "level": 1
+      },
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "cocoa-warmup",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 20
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "prize-winner"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "☕",
+      "color": "#7f5539"
+    },
+    "flavor": "A mug of hot cocoa with exactly the right number of tiny marshmallows. It warms your hands and tells you school is closed.",
+    "terrain": "indoors",
+    "event": "snow-day"
+  },
+  {
+    "id": "sledgehog",
+    "name": "Sledgehog",
+    "family": "hometown",
+    "elements": [
+      "frost",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "snowball",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "ice-dump",
+        "level": 1
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 22
+      }
+    ],
+    "innateTraits": [
+      "hometown-hero"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🛷",
+      "color": "#48cae4"
+    },
+    "flavor": "A hedgehog curled up on a flying saucer sled. It holds the neighborhood record for the big hill behind the church.",
+    "terrain": "field",
+    "event": "snow-day"
+  },
+  {
+    "id": "plowbeast",
+    "name": "Plowbeast",
+    "family": "hometown",
+    "elements": [
+      "metal",
+      "frost"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 72,
+      "mp": 14,
+      "atk": 23,
+      "def": 40,
+      "wis": 14,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "snowball",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "whiteout",
+        "level": 24
+      },
+      {
+        "skill": "big-stomp",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "hometown-hero",
+      "blue-ribbon"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🚛",
+      "color": "#ffb703"
+    },
+    "flavor": "The county snowplow with its orange light spinning. It clears the roads at 4 a.m. and always leaves a wall of snow across your driveway.",
+    "terrain": "pavement",
+    "event": "snow-day"
+  },
+  {
+    "id": "snowpal",
+    "name": "Snowpal",
+    "family": "hometown",
+    "elements": [
+      "frost",
+      "glow"
+    ],
+    "rank": "B",
+    "tone": "cute",
+    "size": "large",
+    "baseStats": {
+      "hp": 81,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "snowball",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "ice-dump",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "cocoa-warmup",
+        "level": 1
+      },
+      {
+        "skill": "whiteout",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "blue-ribbon",
+      "hometown-hero"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "⛄",
+      "color": "#caf0f8"
+    },
+    "flavor": "The best snowman on the block: coal buttons, a carrot nose and a scarf borrowed from somebody's dad. It melts a little every time you hug it.",
+    "terrain": "field",
+    "event": "snow-day"
   }
 ]

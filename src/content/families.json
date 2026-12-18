@@ -16,5 +16,7 @@
   {"id": "weather", "name": "Weather and Land", "description": "Tumbleweeds, dust devils, heat shimmer and flash floods.", "unlock": "league-3", "drops": [{"item": "storm-glass", "chance": 0.06}]},
   {"id": "hometown", "name": "Holiday and Hometown", "description": "Block parties, county fairs, sparklers and porch lights.", "unlock": "family-hometown", "drops": [{"item": "ribbon-scrap", "chance": 0.08}]},
   {"id": "subway", "name": "Subway and Commute", "description": "Fare cards, turnstiles, steam vents, crosswalk signals, umbrellas in the wind and the last train home.", "unlock": "league-6", "drops": [{"item": "fare-stub", "chance": 0.08}]},
-  {"id": "bodega", "name": "Block and Bodega", "description": "Shop cats, fire escapes, street carts, stoops, box fans, water towers and the corner store that never closes.", "unlock": "league-6", "drops": [{"item": "deli-ticket", "chance": 0.08}]}
+  {"id": "bodega", "name": "Block and Bodega", "description": "Shop cats, fire escapes, street carts, stoops, box fans, water towers and the corner store that never closes.", "unlock": "league-6", "drops": [{"item": "deli-ticket", "chance": 0.08}]},
+  {"id": "county-road", "name": "County Road", "description": "Rural mailboxes, cattle guards, grain elevators, hay bales, windmill pumps, gravel dust and crop dusters.", "unlock": "league-7", "drops": [{"item": "baling-twine", "chance": 0.08}]},
+  {"id": "storm-cellar", "name": "Storm Cellar and Pantry", "description": "Canned peaches, mason jars, flashlights with dead batteries, transistor radios and candlelit board games while the storm passes.", "unlock": "league-7", "drops": [{"item": "canning-lid", "chance": 0.08}]}
 ]

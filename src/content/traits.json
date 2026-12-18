@@ -33,5 +33,16 @@
   {"id": "nine-lives", "name": "Nine Lives", "tags": ["city", "night"], "effects": [{"type": "regen", "resource": "hp", "percentPerTurn": 2}], "description": "Always lands on its feet. Regains 2% HP a round."},
   {"id": "radiator-warm", "name": "Radiator Warm", "tags": ["city", "sky"], "effects": [{"type": "element-resist", "element": "frost", "mult": 0.6}], "description": "Steam heat all winter long. Takes 40% less Frost damage."},
   {"id": "corner-regular", "name": "Corner Regular", "tags": ["city", "snack"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.05}], "description": "They start making its order when it walks in. HP +5%."},
-  {"id": "elbow-room", "name": "Elbow Room", "tags": ["city", "junk"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.05}], "description": "Rush hour taught it to make space. ATK +5%."}
+  {"id": "elbow-room", "name": "Elbow Room", "tags": ["city", "junk"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.05}], "description": "Rush hour taught it to make space. ATK +5%."},
+  {"id": "gravel-road", "name": "Gravel Road", "tags": ["plains", "road"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.06}], "description": "Knows every washboard rut by heart. +6% AGI."},
+  {"id": "sun-up-to-sundown", "name": "Sun Up to Sundown", "tags": ["plains", "fair"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.05}], "description": "Works from first light to last. +5% ATK."},
+  {"id": "windbreak", "name": "Windbreak", "tags": ["plains", "sky"], "effects": [{"type": "element-resist", "element": "gust", "mult": 0.6}], "description": "Stands firm like a row of cottonwoods. Takes less Gust damage."},
+  {"id": "grain-fed", "name": "Grain Fed", "tags": ["plains", "snack"], "effects": [{"type": "regen", "resource": "hp", "percentPerTurn": 2}], "description": "Well fed on good grain. Regains 2% HP each turn."},
+  {"id": "mile-marker", "name": "Mile Marker", "tags": ["plains"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.1}], "description": "Sturdy as a mile marker post. +10% HP."},
+  {"id": "well-stocked", "name": "Well Stocked Shelves", "tags": ["cellar", "snack"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.05}], "description": "Plenty of jars to get through the night. +5% HP."},
+  {"id": "batten-down", "name": "Batten Down", "tags": ["cellar", "sky"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.06}], "description": "Shutters closed, doors latched. +6% DEF."},
+  {"id": "candlelit", "name": "Candlelit", "tags": ["cellar", "night"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.06}], "description": "Thinks clearly by candlelight. +6% WIS."},
+  {"id": "shelf-life", "name": "Shelf Life", "tags": ["cellar", "junk"], "effects": [{"type": "status-immune", "status": "stinky"}], "description": "Sealed tight; nothing spoils it. Can't be made Stinky."},
+  {"id": "riding-it-out", "name": "Riding It Out", "tags": ["cellar", "mind"], "effects": [{"type": "regen", "resource": "mp", "percentPerTurn": 3}], "description": "Calm while the storm passes. Regains 3% MP each turn."},
+  {"id": "root-beer-float", "name": "Root Beer Float", "tags": ["fizz", "fair"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.05}], "description": "A fizzy treat at the summer fair. +5% AGI."}
 ]

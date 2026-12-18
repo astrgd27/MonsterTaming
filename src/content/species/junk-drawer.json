@@ -62,7 +62,8 @@
       "emoji": "🪢",
       "color": "#dfe6e9"
     },
-    "flavor": "Came off a bread bag. Never went back."
+    "flavor": "Came off a bread bag. Never went back.",
+    "terrain": "indoors"
   },
   {
     "id": "snapper",
@@ -127,7 +128,8 @@
       "emoji": "🎯",
       "color": "#e67e22"
     },
-    "flavor": "A rubber band that has been stretched once too often and is angry about it."
+    "flavor": "A rubber band that has been stretched once too often and is angry about it.",
+    "terrain": "indoors"
   },
   {
     "id": "batt-ree",
@@ -194,7 +196,8 @@
       "emoji": "🔋",
       "color": "#f9ca24"
     },
-    "flavor": "Everyone swears it is dead. It is not dead."
+    "flavor": "Everyone swears it is dead. It is not dead.",
+    "terrain": "indoors"
   },
   {
     "id": "menumoth",
@@ -261,7 +264,8 @@
       "emoji": "🦋",
       "color": "#fab1a0"
     },
-    "flavor": "A folded takeout menu that flutters to the door whenever anyone gets hungry."
+    "flavor": "A folded takeout menu that flutters to the door whenever anyone gets hungry.",
+    "terrain": "indoors"
   },
   {
     "id": "keyring-hydra",
@@ -314,7 +318,8 @@
       "emoji": "🗝️",
       "color": "#b7950b"
     },
-    "flavor": "Twelve keys, twelve heads. None of them open anything in this house."
+    "flavor": "Twelve keys, twelve heads. None of them open anything in this house.",
+    "terrain": "indoors"
   },
   {
     "id": "measurepede",
@@ -364,7 +369,8 @@
       "emoji": "📏",
       "color": "#f1c40f"
     },
-    "flavor": "A tape measure that snaps back so fast it whistles."
+    "flavor": "A tape measure that snaps back so fast it whistles.",
+    "terrain": "indoors"
   },
   {
     "id": "drawerlord",
@@ -422,7 +428,8 @@
       "emoji": "🗄️",
       "color": "#576574"
     },
-    "flavor": "The whole junk drawer, risen at last. Its rattle can be heard from every room."
+    "flavor": "The whole junk drawer, risen at last. Its rattle can be heard from every room.",
+    "terrain": "indoors"
   },
   {
     "id": "bread-clipper",
@@ -479,7 +486,8 @@
       "emoji": "📎",
       "color": "#90a4ae"
     },
-    "flavor": "Clamps every bag shut, labels it and dates it. The pantry has never been safer."
+    "flavor": "Clamps every bag shut, labels it and dates it. The pantry has never been safer.",
+    "terrain": "indoors"
   },
   {
     "id": "slingshot",
@@ -533,7 +541,8 @@
       "emoji": "🪃",
       "color": "#a1887f"
     },
-    "flavor": "A rubber band that won enough backyard duels to earn a handle."
+    "flavor": "A rubber band that won enough backyard duels to earn a handle.",
+    "terrain": "indoors"
   },
   {
     "id": "jumper-cable",
@@ -589,7 +598,8 @@
       "emoji": "🔌",
       "color": "#fdd835"
     },
-    "flavor": "Lives in the trunk, waiting for a dead battery and a stranger who needs a hand."
+    "flavor": "Lives in the trunk, waiting for a dead battery and a stranger who needs a hand.",
+    "terrain": "indoors"
   },
   {
     "id": "porch-light-moth",
@@ -647,7 +657,8 @@
       "emoji": "🦋",
       "color": "#fff59d"
     },
-    "flavor": "Circles the porch light all summer night. Swears it is about to figure the light out."
+    "flavor": "Circles the porch light all summer night. Swears it is about to figure the light out.",
+    "terrain": "indoors"
   },
   {
     "id": "pickaxolotl",
@@ -707,7 +718,8 @@
       "color": "#f48fb1"
     },
     "flavor": "A pink salamander that found a pickaxe in the back of the drawer and decided this was its life now. Smiles the whole shift.",
-    "unlock": "league-5"
+    "unlock": "league-5",
+    "terrain": "indoors"
   },
   {
     "id": "glowhat",
@@ -767,7 +779,8 @@
       "color": "#ffd54f"
     },
     "flavor": "A glowworm living in an old hard hat, lighting the tunnel just ahead of you. Gets shy when you point a flashlight back at it.",
-    "unlock": "league-5"
+    "unlock": "league-5",
+    "terrain": "indoors"
   },
   {
     "id": "gold-panda",
@@ -827,7 +840,8 @@
       "color": "#fff176"
     },
     "flavor": "Sits in the creek all day swirling a pan, very patient. Mostly finds bottle caps. Keeps every single one.",
-    "unlock": "league-5"
+    "unlock": "league-5",
+    "terrain": "water"
   },
   {
     "id": "bonanza-cart",
@@ -892,7 +906,8 @@
       "color": "#8d6e63"
     },
     "flavor": "An ore cart that rolled out of the mine on its own. Rattles down any slope it finds and always brings back a full load.",
-    "unlock": "league-5"
+    "unlock": "league-5",
+    "terrain": "indoors"
   },
   {
     "id": "mother-lode",
@@ -957,6 +972,7 @@
       "color": "#ffb300"
     },
     "flavor": "The vein every old timer swore was down there. Hums like a fridge at night and smells faintly of pennies.",
-    "unlock": "league-5"
+    "unlock": "league-5",
+    "terrain": "indoors"
   }
 ]

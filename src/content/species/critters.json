@@ -61,7 +61,8 @@
       "emoji": "🦝",
       "color": "#636e72"
     },
-    "flavor": "Carries a bin lid like a shield and a grudge like a sword."
+    "flavor": "Carries a bin lid like a shield and a grudge like a sword.",
+    "terrain": "field"
   },
   {
     "id": "porch-possum",
@@ -145,7 +146,8 @@
       "emoji": "🐀",
       "color": "#b2bec3"
     },
-    "flavor": "Plays dead under the porch swing until the snacks come out."
+    "flavor": "Plays dead under the porch swing until the snacks come out.",
+    "terrain": "field"
   },
   {
     "id": "hammock-possum",
@@ -203,7 +205,8 @@
       "emoji": "😴",
       "color": "#a1887f"
     },
-    "flavor": "Found the porch hammock and decided this is it. This is the life."
+    "flavor": "Found the porch hammock and decided this is it. This is the life.",
+    "terrain": "field"
   },
   {
     "id": "bin-diver",
@@ -257,7 +260,8 @@
       "emoji": "🗑️",
       "color": "#546e7a"
     },
-    "flavor": "Skipped dinner, so it went looking. Knows every trash night on the block."
+    "flavor": "Skipped dinner, so it went looking. Knows every trash night on the block.",
+    "terrain": "field"
   },
   {
     "id": "dumpster-duke",
@@ -311,7 +315,8 @@
       "emoji": "👑",
       "color": "#607d8b"
     },
-    "flavor": "Rules the alley behind the diner. Accepts tribute in fries."
+    "flavor": "Rules the alley behind the diner. Accepts tribute in fries.",
+    "terrain": "field"
   },
   {
     "id": "skeeterling",
@@ -367,7 +372,8 @@
       "color": "#a4b0be"
     },
     "flavor": "Finds the one gap in the screen door every single time. Whines a little victory song.",
-    "unlock": "league-4"
+    "unlock": "league-4",
+    "terrain": "field"
   },
   {
     "id": "crawdaddle",
@@ -423,7 +429,8 @@
       "color": "#d63031"
     },
     "flavor": "Backs up when it's scared, which is always, claws held high like it's being robbed.",
-    "unlock": "league-4"
+    "unlock": "league-4",
+    "terrain": "water"
   },
   {
     "id": "bellowfrog",
@@ -479,7 +486,8 @@
       "color": "#6ab04c"
     },
     "flavor": "Sounds like somebody blowing across a jug. Keeps the whole bayou up and is very proud of it.",
-    "unlock": "league-4"
+    "unlock": "league-4",
+    "terrain": "water"
   },
   {
     "id": "stiltwader",
@@ -535,7 +543,8 @@
       "color": "#dfe6e9"
     },
     "flavor": "Stands in the shallows on one leg for an hour, then strikes before you finish blinking.",
-    "unlock": "league-4"
+    "unlock": "league-4",
+    "terrain": "water"
   },
   {
     "id": "whiskerdeep",
@@ -596,7 +605,8 @@
       "color": "#636e72"
     },
     "flavor": "The catfish under the pier that ate a lure in 1985 and still wears it like a medal.",
-    "unlock": "league-4"
+    "unlock": "league-4",
+    "terrain": "water"
   },
   {
     "id": "swampjaw",
@@ -661,6 +671,7 @@
       "color": "#2d3436"
     },
     "flavor": "Floats like a log with eyes. Sunbathes on the boat ramp and refuses to move for anyone.",
-    "unlock": "league-4"
+    "unlock": "league-4",
+    "terrain": "water"
   }
 ]

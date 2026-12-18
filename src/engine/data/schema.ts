@@ -101,10 +101,21 @@ export const Trait = z.object({
 export const CARE_KEYS = ["food", "mood", "discipline", "fitness"] as const;
 export type CareKey = (typeof CARE_KEYS)[number];
 
+/** A relic's team-wide passive. Optional family/element filters limit stat-mult to matching monsters. */
+export const RelicEffect = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("stat-mult"), stat: z.enum(STAT_KEYS), mult: z.number().positive(), family: id.optional(), element: id.optional() }),
+  z.object({ type: z.literal("regen"), resource: z.enum(["hp", "mp"]), percentPerTurn: z.number().positive() }),
+  z.object({ type: z.literal("element-resist"), element: id, mult: z.number().nonnegative() }),
+  /** Restores this share of max HP or MP to every standing team member at the start of each tourney fight. */
+  z.object({ type: z.literal("fight-heal"), resource: z.enum(["hp", "mp"]), percent: z.number().positive().max(0.5) }),
+  /** The team's skills ignore weather dampening. */
+  z.object({ type: z.literal("weather-shield") }),
+]);
+
 export const Item = z.object({
   id,
   name: z.string(),
-  kind: z.enum(["bait", "food", "material", "gear", "key", "catalyst", "egg", "charm"]),
+  kind: z.enum(["bait", "food", "material", "gear", "key", "catalyst", "egg", "charm", "relic"]),
   description: z.string(),
   gear: z
     .object({
@@ -113,8 +124,12 @@ export const Item = z.object({
       effects: z.array(TraitEffect).default([]),
       /** Charm sockets (used once gear enhancement unlocks). */
       sockets: z.number().int().min(0).max(2).default(0),
+      /** Gear set this piece belongs to (gear-sets.json); two different pieces of a set worn together give its bonus. */
+      set: id.optional(),
     })
     .optional(),
+  /** A relic's team-wide passives (relic items, Tornado Alley Classic final). */
+  relic: z.object({ effects: z.array(RelicEffect).min(1) }).optional(),
   /** What a charm adds when slotted into a gear socket (charm items). */
   charm: z
     .object({
@@ -163,6 +178,10 @@ export const Species = z.object({
   flavor: z.string(),
   /** Unlock key needed before this species shows up in the wild or as a fusion child (on top of its family's). */
   unlock: id.optional(),
+  /** Home terrain (terrains.json): +10% stats when a battle's terrain matches, once weather-affinities is owned. */
+  terrain: id.optional(),
+  /** Seasonal event species (events.json): only spawns during its event and is never a fusion child. */
+  event: id.optional(),
 });
 
 export const Schedule = z.object({
@@ -193,6 +212,10 @@ export const Area = z.object({
   drops: z.array(z.object({ item: id, chance: z.number().min(0).max(1) })).default([]),
   /** Rolled after each win once eggs are unlocked; for eggs and other den finds. */
   den: z.array(z.object({ item: id, chance: z.number().min(0).max(1) })).default([]),
+  /** Daily weather table (one weighted pick per area per local day, see weather.ts). Omit for always clear. */
+  weather: z.array(z.object({ weather: id, weight: z.number().positive() })).optional(),
+  /** The area's terrain (terrains.json). */
+  terrain: id.optional(),
 });
 
 export const Tourney = z.object({
@@ -222,6 +245,10 @@ export const Tourney = z.object({
       z.object({
         name: z.string(),
         team: z.array(z.object({ species: id, level: z.number().int().positive() })).min(1),
+        /** Declared weather: always applies to this fight (weather.json). */
+        weather: id.optional(),
+        /** Declared terrain: applies once weather-affinities is owned (terrains.json). */
+        terrain: id.optional(),
       }),
     )
     .min(1),
@@ -304,7 +331,11 @@ export const Destination = z.object({
 /** Side quest board templates. The board draws a few each day; see quests.ts. */
 export const QuestTemplate = z.object({
   id,
-  kind: z.enum(["deliver", "area-wins", "hatch", "fuse-family", "craft"]),
+  kind: z.enum(["deliver", "area-wins", "hatch", "fuse-family", "craft", "fuse-rank", "enhance"]),
+  /** fuse-rank: the child must be this rank or higher. */
+  rank: Rank.optional(),
+  /** Seasonal event quest: only goes up on the board while this event runs (events.json). */
+  event: id.optional(),
   /** deliver: monster must have this element (and level). */
   element: id.optional(),
   family: id.optional(),
@@ -317,6 +348,67 @@ export const QuestTemplate = z.object({
     /** A hidden crafting recipe this quest reveals (only offered while it is still hidden). */
     recipe: id.optional(),
   }),
+});
+
+/** Battle weather (weather.json): boosts some elements' damage and dampens others'. */
+export const Weather = z.object({
+  id,
+  name: z.string(),
+  emoji: z.string(),
+  description: z.string(),
+  /** Attack and magic skills of these elements deal WEATHER_BOOST (x1.2) damage. */
+  boost: z.array(id).default([]),
+  /** Attack and magic skills of these elements deal WEATHER_DAMPEN (x0.8) damage. */
+  dampen: z.array(id).default([]),
+});
+
+/** Battle terrain (terrains.json): monsters whose species terrain matches get +10% stats. */
+export const Terrain = z.object({
+  id,
+  name: z.string(),
+  emoji: z.string(),
+  description: z.string(),
+});
+
+/** Gear set (gear-sets.json): two different pieces of the set worn together give the bonus. */
+export const GearSet = z.object({
+  id,
+  name: z.string(),
+  description: z.string(),
+  bonus: z.object({
+    stats: Stats.partial().default({}),
+    effects: z.array(TraitEffect).default([]),
+  }),
+});
+
+const MonthDay = z.tuple([z.number().int().min(1).max(12), z.number().int().min(1).max(31)]);
+
+/** When a seasonal event runs, in the player's local time, every year. */
+export const EventWindow = z.discriminatedUnion("type", [
+  /** From month/day to month/day inclusive; may wrap past New Year (Dec 15 - Jan 5). */
+  z.object({ type: z.literal("dates"), from: MonthDay, to: MonthDay }),
+  /** The nth weekday of a month (0 = Sunday) plus days before and after, e.g. the fourth Thursday of November. */
+  z.object({
+    type: z.literal("nth-weekday"),
+    month: z.number().int().min(1).max(12),
+    weekday: z.number().int().min(0).max(6),
+    n: z.number().int().min(1).max(5),
+    daysBefore: z.number().int().min(0).max(14).default(0),
+    daysAfter: z.number().int().min(0).max(14).default(0),
+  }),
+]);
+
+/** A yearly seasonal event (events.json): banner, bonus spawns, a shop and board quests. */
+export const GameEvent = z.object({
+  id,
+  name: z.string(),
+  emoji: z.string(),
+  banner: z.string(),
+  window: EventWindow,
+  /** Bonus spawns added to every open area while the event runs, at that area's levels. */
+  spawns: z.array(z.object({ species: id, weight: z.number().positive() })).min(1),
+  /** Event shop: items sold for gold only during the event. */
+  shop: z.array(z.object({ item: id, price: z.number().int().positive() })).default([]),
 });
 
 export const Unlock = z.object({
@@ -345,6 +437,10 @@ export const ContentBundle = z.object({
   crafting: z.array(CraftRecipe),
   quests: z.array(QuestTemplate),
   expeditions: z.array(Destination),
+  weather: z.array(Weather),
+  terrains: z.array(Terrain),
+  gearSets: z.array(GearSet),
+  events: z.array(GameEvent),
 });
 
 export type Element = z.infer<typeof Element>;
@@ -367,6 +463,12 @@ export type CraftRecipe = z.infer<typeof CraftRecipe>;
 export type QuestTemplate = z.infer<typeof QuestTemplate>;
 export type Destination = z.infer<typeof Destination>;
 export type TraitEffect = z.infer<typeof TraitEffect>;
+export type Weather = z.infer<typeof Weather>;
+export type Terrain = z.infer<typeof Terrain>;
+export type GearSet = z.infer<typeof GearSet>;
+export type RelicEffect = z.infer<typeof RelicEffect>;
+export type EventWindow = z.infer<typeof EventWindow>;
+export type GameEvent = z.infer<typeof GameEvent>;
 export type Stats = z.infer<typeof Stats>;
 export type Rank = z.infer<typeof Rank>;
 export type ContentBundle = z.infer<typeof ContentBundle>;

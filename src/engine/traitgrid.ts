@@ -1,16 +1,63 @@
 import type { ContentIndex } from "./data/load";
 import type { StatKey } from "./data/schema";
-import { findMonster, type GameState } from "./state";
+import { TRAIT_GRID_4X4_UNLOCK, findMonster, type GameState } from "./state";
+
+export { TRAIT_GRID_4X4_UNLOCK } from "./state";
 
 /**
  * Trait grid: every monster holds its traits on a 3x3 grid (slots 0-8, row by row).
  * Empty slots are null. The same trait can't sit in two slots. Three traits that share a tag
  * in a row, column or diagonal score a "bingo" for that tag's bonus (see src/content/bingo.json).
  * Traits always work in battle; the grid view and bingo bonuses need the trait-grid unlock.
+ *
+ * Trait grid 4x4 (Tornado Alley Classic tier 2): grids grow to 16 slots. Existing traits keep
+ * their row and column in the top-left 3x3. Lines become the 4 rows, 4 columns and 2 diagonals
+ * of 4, each scoring FOUR_LINE_MULT times the tag's bonus. A grid's size is its length, so 3x3
+ * grids behave exactly as before.
  */
 export const TRAIT_GRID_UNLOCK = "trait-grid";
 export const GRID_SIZE = 9;
+export const GRID_SIZE_4X4 = 16;
+/** A line of four scores this many times the tag's bonus (+8% becomes +10%). */
+export const FOUR_LINE_MULT = 1.25;
 export type TraitGrid = (string | null)[];
+
+/** Every line that can score on a 4x4 grid: 4 rows, 4 columns, 2 diagonals. */
+export const GRID_LINES_4X4: readonly (readonly number[])[] = [
+  [0, 1, 2, 3],
+  [4, 5, 6, 7],
+  [8, 9, 10, 11],
+  [12, 13, 14, 15],
+  [0, 4, 8, 12],
+  [1, 5, 9, 13],
+  [2, 6, 10, 14],
+  [3, 7, 11, 15],
+  [0, 5, 10, 15],
+  [3, 6, 9, 12],
+];
+
+/** Lines for a grid of this many slots. */
+export function linesFor(size: number): readonly (readonly number[])[] {
+  return size === GRID_SIZE_4X4 ? GRID_LINES_4X4 : GRID_LINES;
+}
+
+export function grid4x4Unlocked(state: GameState | { unlocks: readonly string[] }) {
+  return state.unlocks.includes(TRAIT_GRID_4X4_UNLOCK);
+}
+
+/** Grows a 3x3 grid to 4x4: slot (row r, column c) moves from r*3+c to r*4+c. Other sizes are returned as a copy. */
+export function expandGrid(grid: readonly (string | null)[]): TraitGrid {
+  if (grid.length !== GRID_SIZE) return [...grid];
+  const out: TraitGrid = Array.from({ length: GRID_SIZE_4X4 }, () => null);
+  grid.forEach((t, i) => (out[Math.floor(i / 3) * 4 + (i % 3)] = t ?? null));
+  return out;
+}
+
+/** Expands every monster's grid once the 4x4 grid is owned (mutates `s`). Does nothing before. */
+export function syncGridSize(s: GameState) {
+  if (!grid4x4Unlocked(s)) return;
+  for (const m of s.roster) if (m.traits.length === GRID_SIZE) m.traits = expandGrid(m.traits);
+}
 
 /** Every line that can score: 3 rows, 3 columns, 2 diagonals. */
 export const GRID_LINES: readonly (readonly [number, number, number])[] = [
@@ -28,13 +75,13 @@ export function traitGridUnlocked(state: GameState) {
   return state.unlocks.includes(TRAIT_GRID_UNLOCK);
 }
 
-export function emptyGrid(): TraitGrid {
-  return Array.from({ length: GRID_SIZE }, () => null);
+export function emptyGrid(size = GRID_SIZE): TraitGrid {
+  return Array.from({ length: size }, () => null);
 }
 
-/** Builds a grid from a trait list: first slots first, duplicates dropped, extras past 9 dropped. */
-export function gridFromTraits(traits: readonly (string | null)[]): TraitGrid {
-  const grid = emptyGrid();
+/** Builds a grid from a trait list: first slots first, duplicates dropped, extras past the grid's size dropped. */
+export function gridFromTraits(traits: readonly (string | null)[], size = GRID_SIZE): TraitGrid {
+  const grid = emptyGrid(size);
   for (const t of traits) if (t) placeTrait(grid, t);
   return grid;
 }
@@ -54,7 +101,7 @@ export function placeTrait(grid: TraitGrid, trait: string): boolean {
 }
 
 export interface Bingo {
-  line: readonly [number, number, number];
+  line: readonly number[];
   tag: string;
   name: string;
   stat: StatKey;
@@ -64,13 +111,14 @@ export interface Bingo {
 /** Every completed line on a grid. A line whose three traits share two tags scores twice. */
 export function findBingos(content: ContentIndex, grid: readonly (string | null)[]): Bingo[] {
   const out: Bingo[] = [];
-  for (const line of GRID_LINES) {
+  const four = grid.length === GRID_SIZE_4X4;
+  for (const line of linesFor(grid.length)) {
     const traits = line.map((i) => (grid[i] ? content.traits.get(grid[i]!) : undefined));
     if (traits.some((t) => !t)) continue;
     for (const tag of traits[0]!.tags) {
       if (!traits.every((t) => t!.tags.includes(tag))) continue;
       const b = content.bingo.get(tag);
-      if (b) out.push({ line, tag, name: b.name, stat: b.stat, bonus: b.bonus });
+      if (b) out.push({ line, tag, name: b.name, stat: b.stat, bonus: four ? Math.round(b.bonus * FOUR_LINE_MULT * 1000) / 1000 : b.bonus });
     }
   }
   return out;
@@ -86,7 +134,8 @@ export function bingoMultipliers(content: ContentIndex, grid: readonly (string |
 /** Swaps two grid slots (either may be empty). */
 export function swapTraitSlots(state: GameState, uid: string, a: number, b: number): GameState {
   if (!traitGridUnlocked(state)) throw new Error("The trait grid unlocks with the Route 66 Rally.");
-  if (![a, b].every((i) => Number.isInteger(i) && i >= 0 && i < GRID_SIZE)) throw new Error("No such grid slot.");
+  const size = findMonster(state, uid).traits.length;
+  if (![a, b].every((i) => Number.isInteger(i) && i >= 0 && i < size)) throw new Error("No such grid slot.");
   if (a === b) return state;
   const s = structuredClone(state);
   const m = findMonster(s, uid);
@@ -107,17 +156,19 @@ export function bingoCount(content: ContentIndex, grid: readonly (string | null)
 export function autoArrange(content: ContentIndex, grid: readonly (string | null)[]): TraitGrid {
   // Start from the best of: the grid as it is, or any tag's first three holders laid on any line.
   const traits = gridTraits(grid);
+  const size = grid.length;
+  const lineLen = size === GRID_SIZE_4X4 ? 4 : 3;
   let g = [...grid];
   let best = bingoCount(content, g);
   const tags = [...new Set(traits.flatMap((t) => content.traits.get(t)?.tags ?? []))];
   for (const tag of tags) {
-    const holders = traits.filter((t) => content.traits.get(t)?.tags.includes(tag)).slice(0, 3);
-    if (holders.length < 3) continue;
-    for (const line of GRID_LINES) {
-      const trial: TraitGrid = emptyGrid();
+    const holders = traits.filter((t) => content.traits.get(t)?.tags.includes(tag)).slice(0, lineLen);
+    if (holders.length < lineLen) continue;
+    for (const line of linesFor(size)) {
+      const trial: TraitGrid = emptyGrid(size);
       line.forEach((slot, i) => (trial[slot] = holders[i]!));
       const rest = traits.filter((t) => !holders.includes(t));
-      for (let i = 0; i < GRID_SIZE && rest.length; i++) if (trial[i] === null) trial[i] = rest.shift()!;
+      for (let i = 0; i < size && rest.length; i++) if (trial[i] === null) trial[i] = rest.shift()!;
       const score = bingoCount(content, trial);
       if (score > best) {
         best = score;
@@ -127,8 +178,8 @@ export function autoArrange(content: ContentIndex, grid: readonly (string | null
   }
   for (let improved = true; improved; ) {
     improved = false;
-    for (let a = 0; a < GRID_SIZE; a++) {
-      for (let b = a + 1; b < GRID_SIZE; b++) {
+    for (let a = 0; a < size; a++) {
+      for (let b = a + 1; b < size; b++) {
         if (g[a] === g[b]) continue;
         [g[a], g[b]] = [g[b] ?? null, g[a] ?? null];
         const score = bingoCount(content, g);

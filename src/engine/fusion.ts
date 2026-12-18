@@ -5,7 +5,7 @@ import { stowGear } from "./gear";
 import { addFeed, createMonster, displayName, findMonster, type GameState, type MonsterInstance } from "./state";
 import { busyUids } from "./world";
 import { questEvent } from "./quests";
-import { gridTraits, placeTrait, traitGridUnlocked } from "./traitgrid";
+import { grid4x4Unlocked, gridTraits, placeTrait, traitGridUnlocked } from "./traitgrid";
 
 export const FUSION_UNLOCK = "fusion-same-family";
 export const FUSION_MIN_LEVEL = 10;
@@ -124,6 +124,8 @@ export function childFamily(content: ContentIndex, familyA: string, familyB: str
  * family's monsters can't be owned, so they can't be parents.
  */
 export function speciesAvailable(sp: Species, unlocks: readonly string[]): boolean {
+  // Seasonal event species only come from their event (spawns, eggs, re-summon), never from fusion.
+  if (sp.event) return false;
   return !sp.unlock || unlocks.includes(sp.unlock);
 }
 
@@ -263,6 +265,8 @@ export function fusionFinder(state: GameState, content: ContentIndex, target: st
 
 /** Traits a fused child picks up from its parents, on top of its own innate traits. */
 export const INHERITED_TRAITS = 4;
+/** With the 4x4 trait grid, a fused child picks up this many instead. */
+export const INHERITED_TRAITS_4X4 = 6;
 
 /**
  * Fuses two monsters into a chosen candidate. Parents are consumed; gear returns to the bag.
@@ -316,7 +320,8 @@ export function fuse(
   // INHERITED_TRAITS of its parents' traits at random to fill empty grid slots.
   if (traitGridUnlocked(s)) {
     const traitPool = [...new Set(gridTraits([...a.traits, ...b.traits]))].filter((t) => !child.traits.includes(t));
-    for (let i = 0; i < INHERITED_TRAITS && traitPool.length && child.traits.includes(null); i++) {
+    const room = grid4x4Unlocked(s) ? INHERITED_TRAITS_4X4 : INHERITED_TRAITS;
+    for (let i = 0; i < room && traitPool.length && child.traits.includes(null); i++) {
       placeTrait(child.traits, traitPool.splice(rng.int(0, traitPool.length - 1), 1)[0]!);
     }
   }
@@ -329,7 +334,7 @@ export function fuse(
   s.roster.push(child);
   if (!s.discovered.includes(childSpecies)) s.discovered.push(childSpecies);
   s.rng = rng.state();
-  questEvent(s, content, { type: "fuse", family: content.species.get(childSpecies)!.family });
+  questEvent(s, content, { type: "fuse", family: content.species.get(childSpecies)!.family, rank: content.species.get(childSpecies)!.rank });
   addFeed(s, now, `${displayName(content, a)} and ${displayName(content, b)} fused into ${displayName(content, child)} +${child.plus}!${found ? " New special recipe for the Field Guide!" : ""}`);
   return { state: s, child, recipe: found };
 }

@@ -1,0 +1,113 @@
+[
+  {
+    "id": "rain-gear",
+    "name": "Rain Gear",
+    "description": "Slicker and umbrella: dry as a bone in any storm.",
+    "bonus": {
+      "stats": {},
+      "effects": [
+        {
+          "type": "element-resist",
+          "element": "splash",
+          "mult": 0.8
+        },
+        {
+          "type": "regen",
+          "resource": "hp",
+          "percentPerTurn": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "miners-kit",
+    "name": "Miner's Kit",
+    "description": "Headlamp, hard hat and pick: ready for the deep shaft.",
+    "bonus": {
+      "stats": {},
+      "effects": [
+        {
+          "type": "stat-mult",
+          "stat": "atk",
+          "mult": 1.05
+        },
+        {
+          "type": "status-immune",
+          "status": "dazed"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bayou-angler",
+    "name": "Bayou Angler",
+    "description": "A tackle box and claw mitts for a long day on the pier.",
+    "bonus": {
+      "stats": {},
+      "effects": [
+        {
+          "type": "stat-mult",
+          "stat": "agi",
+          "mult": 1.06
+        }
+      ]
+    }
+  },
+  {
+    "id": "commuter-kit",
+    "name": "Commuter Kit",
+    "description": "Lanyard and messenger bag: never miss the express.",
+    "bonus": {
+      "stats": {
+        "agi": 12
+      },
+      "effects": [
+        {
+          "type": "regen",
+          "resource": "mp",
+          "percentPerTurn": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "storm-chaser",
+    "name": "Storm Chaser",
+    "description": "Goggles and a barn coat for chasing supercells down county roads.",
+    "bonus": {
+      "stats": {},
+      "effects": [
+        {
+          "type": "stat-mult",
+          "stat": "agi",
+          "mult": 1.05
+        },
+        {
+          "type": "element-resist",
+          "element": "gust",
+          "mult": 0.8
+        }
+      ]
+    }
+  },
+  {
+    "id": "pantry-shelf",
+    "name": "Pantry Shelf",
+    "description": "A mason jar shield and a cellar lantern: stocked for the long night.",
+    "bonus": {
+      "stats": {},
+      "effects": [
+        {
+          "type": "stat-mult",
+          "stat": "def",
+          "mult": 1.05
+        },
+        {
+          "type": "stat-mult",
+          "stat": "wis",
+          "mult": 1.05
+        }
+      ]
+    }
+  }
+]

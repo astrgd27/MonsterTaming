@@ -1,0 +1,1274 @@
+[
+  {
+    "id": "peachling",
+    "name": "Peachling",
+    "family": "storm-cellar",
+    "elements": [
+      "splash",
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "syrup-splash",
+        "level": 3
+      },
+      {
+        "skill": "sprinkle",
+        "level": 8
+      },
+      {
+        "skill": "pine-mist",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "well-stocked"
+    ],
+    "evolutions": [
+      {
+        "to": "candlemouse",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "jamboree",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🍑",
+      "color": "#ffb07c"
+    },
+    "flavor": "A canned peach half floating in its own syrup. It is sweet, a little sticky and absolutely sure everything will be fine.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "jarbit",
+    "name": "Jarbit",
+    "family": "storm-cellar",
+    "elements": [
+      "metal",
+      "splash"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 3
+      },
+      {
+        "skill": "jar-seal",
+        "level": 9
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "shelf-life"
+    ],
+    "evolutions": [
+      {
+        "to": "picklump",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "doorcrab",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "wins",
+            "min": 300
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🫙",
+      "color": "#9ad1d4"
+    },
+    "flavor": "A mason jar with a rabbit's ears where the lid ring goes. It pops its lid when surprised, then spends ten minutes screwing it back on.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "dimlight",
+    "name": "Dimlight",
+    "family": "storm-cellar",
+    "elements": [
+      "glow",
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "flicker",
+        "level": 3
+      },
+      {
+        "skill": "static-slap",
+        "level": 8
+      },
+      {
+        "skill": "recharge",
+        "level": 12
+      },
+      {
+        "skill": "flash-glow",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "candlelit"
+    ],
+    "evolutions": [
+      {
+        "to": "fuseboxer",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "alert-owl",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 18,
+            "toHour": 6
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔦",
+      "color": "#f6e27f"
+    },
+    "flavor": "A flashlight whose batteries are almost dead. Give it a good smack and it shines for exactly four seconds.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "tunelet",
+    "name": "Tunelet",
+    "family": "storm-cellar",
+    "elements": [
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 3
+      },
+      {
+        "skill": "static-crackle",
+        "level": 8
+      },
+      {
+        "skill": "swipe-again",
+        "level": 15
+      }
+    ],
+    "innateTraits": [
+      "riding-it-out"
+    ],
+    "evolutions": [
+      {
+        "to": "snakeyes",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "king-meerkat",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "wins",
+            "min": 300
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📻",
+      "color": "#c0392b"
+    },
+    "flavor": "A pocket transistor radio that only gets one station: the farm report, followed by polka, followed by the farm report.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "candlemouse",
+    "name": "Candlemouse",
+    "family": "storm-cellar",
+    "elements": [
+      "heat",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "candle-flicker",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "flash-glow",
+        "level": 16
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 22
+      }
+    ],
+    "innateTraits": [
+      "candlelit"
+    ],
+    "evolutions": [
+      {
+        "to": "hurricandle",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 32
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 18,
+            "toHour": 6
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🕯️",
+      "color": "#ffd27f"
+    },
+    "flavor": "A mouse that carries a birthday candle stub through the dark cellar so nobody stubs a toe. It holds the flame very, very carefully.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "picklump",
+    "name": "Picklump",
+    "family": "storm-cellar",
+    "elements": [
+      "grime",
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "pickle-brine",
+        "level": 10
+      },
+      {
+        "skill": "jar-seal",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "well-stocked"
+    ],
+    "evolutions": [
+      {
+        "to": "pantryphant",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🥒",
+      "color": "#7fb069"
+    },
+    "flavor": "A big jar of dill pickles with a grumpy face in the brine. Nobody can open it. Many have tried.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "snakeyes",
+    "name": "Snakeyes",
+    "family": "storm-cellar",
+    "elements": [
+      "spook"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "roll-the-dice",
+        "level": 10
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "riding-it-out"
+    ],
+    "evolutions": [
+      {
+        "to": "king-meerkat",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "wins",
+            "min": 500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎲",
+      "color": "#f5f5f5"
+    },
+    "flavor": "A pair of board game dice joined by a long snaky tail. It always rolls a one when you need a six, and it giggles about it.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "fuseboxer",
+    "name": "Fuseboxer",
+    "family": "storm-cellar",
+    "elements": [
+      "spark",
+      "metal"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 38,
+      "mp": 8,
+      "atk": 21,
+      "def": 15,
+      "wis": 8,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "power-surge",
+        "level": 10
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "batten-down"
+    ],
+    "evolutions": [
+      {
+        "to": "crankster",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🥊",
+      "color": "#7d7d7d"
+    },
+    "flavor": "The fuse box in the basement, wearing boxing gloves. When the lights go out, it jabs at the breakers until something comes back on.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "alert-owl",
+    "name": "Alert Owl",
+    "family": "storm-cellar",
+    "elements": [
+      "spark",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "static-crackle",
+        "level": 1
+      },
+      {
+        "skill": "neon-buzz",
+        "level": 20
+      },
+      {
+        "skill": "windmill-whirl",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "riding-it-out",
+      "candlelit"
+    ],
+    "evolutions": [
+      {
+        "to": "allclear",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦉",
+      "color": "#455a64"
+    },
+    "flavor": "A weather radio owl with a red light for an eye. It sleeps until the warning tone, then hoots the whole county list twice.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "doorcrab",
+    "name": "Doorcrab",
+    "family": "storm-cellar",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "jar-seal",
+        "level": 1
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 20
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "batten-down",
+      "shelf-life"
+    ],
+    "evolutions": [
+      {
+        "to": "hunkerdown",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 80
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦀",
+      "color": "#8b5a2b"
+    },
+    "flavor": "The slanted double doors of a storm cellar, walking sideways like a crab. It slams shut the second the sky turns green.",
+    "terrain": "field"
+  },
+  {
+    "id": "jamboree",
+    "name": "Jamboree",
+    "family": "storm-cellar",
+    "elements": [
+      "leaf"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "syrup-splash",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "jar-seal",
+        "level": 1
+      },
+      {
+        "skill": "hay-toss",
+        "level": 20
+      },
+      {
+        "skill": "peach-preserve",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "well-stocked",
+      "candlelit"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍓",
+      "color": "#d1495b"
+    },
+    "flavor": "A whole shelf of homemade jam jars that sing harmony. Strawberry takes the melody. Rhubarb insists on the bass.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "king-meerkat",
+    "name": "King Meerkat",
+    "family": "storm-cellar",
+    "elements": [
+      "spook",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "roll-the-dice",
+        "level": 1
+      },
+      {
+        "skill": "lights-out",
+        "level": 22
+      }
+    ],
+    "innateTraits": [
+      "riding-it-out",
+      "candlelit"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "👑",
+      "color": "#c9a227"
+    },
+    "flavor": "A checkers piece that made it to the far side of the board. It stands on its tiptoes, demands to be crowned and will not stop saying \"king me.\"",
+    "terrain": "indoors"
+  },
+  {
+    "id": "pantryphant",
+    "name": "Pantryphant",
+    "family": "storm-cellar",
+    "elements": [
+      "dirt",
+      "splash"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 72,
+      "mp": 14,
+      "atk": 23,
+      "def": 40,
+      "wis": 14,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "syrup-splash",
+        "level": 1
+      },
+      {
+        "skill": "jar-seal",
+        "level": 1
+      },
+      {
+        "skill": "peach-preserve",
+        "level": 24
+      },
+      {
+        "skill": "big-stomp",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "well-stocked",
+      "shelf-life"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐘",
+      "color": "#a1887f"
+    },
+    "flavor": "An elephant built from pantry shelves: canned peaches, green beans, soup, more soup. It remembers every expiration date.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "hurricandle",
+    "name": "Hurricandle",
+    "family": "storm-cellar",
+    "elements": [
+      "heat",
+      "glow"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 26
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "candle-flicker",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 24
+      },
+      {
+        "skill": "steam-vent",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "candlelit",
+      "batten-down"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏮",
+      "color": "#ff9f1c"
+    },
+    "flavor": "A hurricane lamp with a tall glass chimney. However hard the wind blows outside, its little flame never so much as wobbles.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "crankster",
+    "name": "Crankster",
+    "family": "storm-cellar",
+    "elements": [
+      "spark",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 65,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "power-surge",
+        "level": 1
+      },
+      {
+        "skill": "tornado-siren",
+        "level": 26
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 32
+      }
+    ],
+    "innateTraits": [
+      "riding-it-out",
+      "batten-down"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🔋",
+      "color": "#2e7d32"
+    },
+    "flavor": "A hand-crank emergency radio. Wind it up and it talks a mile a minute about pressure systems until it runs down mid-sentence.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "hunkerdown",
+    "name": "Hunkerdown",
+    "family": "storm-cellar",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 1
+      },
+      {
+        "skill": "jar-seal",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "cave-in",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "batten-down",
+      "shelf-life"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🛖",
+      "color": "#6d4c41"
+    },
+    "flavor": "The storm cellar itself, dug deep into the prairie with a lantern on a nail and a shelf of peaches. Nothing gets in. Everyone gets out.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "allclear",
+    "name": "Allclear",
+    "family": "storm-cellar",
+    "elements": [
+      "spark",
+      "gust"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 70,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 33
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "static-crackle",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "neon-buzz",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "windmill-whirl",
+        "level": 1
+      },
+      {
+        "skill": "tornado-siren",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "riding-it-out",
+      "candlelit"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "📢",
+      "color": "#e53935"
+    },
+    "flavor": "The town siren on its tall pole. It wails when the storm is coming, and once the sky clears it plays one long, happy note.",
+    "terrain": "field"
+  },
+  {
+    "id": "candle-keeper",
+    "name": "Candle Keeper",
+    "family": "storm-cellar",
+    "elements": [
+      "glow",
+      "spook"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 86,
+      "mp": 41,
+      "atk": 20,
+      "def": 27,
+      "wis": 61,
+      "agi": 40
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 5,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "candle-flicker",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "lights-out",
+        "level": 1
+      },
+      {
+        "skill": "peach-preserve",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "all-clear",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "candlelit",
+      "well-stocked"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🕰️",
+      "color": "#ffcc80"
+    },
+    "flavor": "The spirit of a long night in the cellar: one candle, a stack of board games and a jar of peaches passed around until the all clear. It keeps the light until morning.",
+    "terrain": "indoors"
+  }
+]

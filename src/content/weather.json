@@ -1,0 +1,81 @@
+[
+  {
+    "id": "clear",
+    "name": "Clear",
+    "emoji": "☀️",
+    "description": "Blue sky. No element is helped or hindered.",
+    "boost": [],
+    "dampen": []
+  },
+  {
+    "id": "rain",
+    "name": "Rain",
+    "emoji": "🌧️",
+    "description": "A soaking prairie rain. Splash and Leaf skills hit harder; Heat and Dirt skills fizzle.",
+    "boost": [
+      "splash",
+      "leaf"
+    ],
+    "dampen": [
+      "heat",
+      "dirt"
+    ]
+  },
+  {
+    "id": "heat-wave",
+    "name": "Heat Wave",
+    "emoji": "🥵",
+    "description": "The air shimmers over the blacktop. Heat and Dirt skills hit harder; Frost and Splash skills wilt.",
+    "boost": [
+      "heat",
+      "dirt"
+    ],
+    "dampen": [
+      "frost",
+      "splash"
+    ]
+  },
+  {
+    "id": "wind",
+    "name": "Wind",
+    "emoji": "🌬️",
+    "description": "A gusty day with the windmills spinning. Gust and Leaf skills hit harder; Glow and Fizz skills blow away.",
+    "boost": [
+      "gust",
+      "leaf"
+    ],
+    "dampen": [
+      "glow",
+      "fizz"
+    ]
+  },
+  {
+    "id": "snow",
+    "name": "Snow",
+    "emoji": "❄️",
+    "description": "Snow drifting across the road. Frost and Metal skills hit harder; Heat and Leaf skills sputter.",
+    "boost": [
+      "frost",
+      "metal"
+    ],
+    "dampen": [
+      "heat",
+      "leaf"
+    ]
+  },
+  {
+    "id": "storm",
+    "name": "Storm",
+    "emoji": "⛈️",
+    "description": "A green sky and a rumbling supercell. Spark, Gust and Splash skills hit harder; Glow and Fizz skills flicker out.",
+    "boost": [
+      "spark",
+      "gust",
+      "splash"
+    ],
+    "dampen": [
+      "glow",
+      "fizz"
+    ]
+  }
+]

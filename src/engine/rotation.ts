@@ -1,6 +1,7 @@
 import type { ContentIndex } from "./data/load";
 import type { Area } from "./data/schema";
 import type { GameState } from "./state";
+import { areaWeather } from "./weather";
 
 /**
  * Area rotation board. Each calendar day (player's local time) one open area is "featured":
@@ -63,6 +64,8 @@ export interface BoardDay {
   date: number;
   featured: string | null;
   events: EventSpawn[];
+  /** Each open area's weather that day (once weather-affinities is owned; empty before). */
+  weather: Record<string, string>;
 }
 
 /** Today plus the next days (7 in all by default). */
@@ -71,7 +74,9 @@ export function rotationBoard(state: GameState, content: ContentIndex, now: numb
   const out: BoardDay[] = [];
   for (let i = 0; i < days; i++) {
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-    out.push({ date: d.getTime(), featured: featuredArea(state, content, d), events: eventsOn(content, d) });
+    const weather: Record<string, string> = {};
+    if (state.unlocks.includes("weather-affinities")) for (const a of openAreas(state, content)) weather[a.id] = areaWeather(content, a.id, d);
+    out.push({ date: d.getTime(), featured: featuredArea(state, content, d), events: eventsOn(content, d), weather });
   }
   return out;
 }

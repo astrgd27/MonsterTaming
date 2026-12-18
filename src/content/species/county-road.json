@@ -1,0 +1,1278 @@
+[
+  {
+    "id": "mailpup",
+    "name": "Mailpup",
+    "family": "county-road",
+    "elements": [
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "mail-call",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "key-jangle",
+        "level": 13
+      },
+      {
+        "skill": "ring-toss",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "mile-marker"
+    ],
+    "evolutions": [
+      {
+        "to": "fencewren",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "rural-rover",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "wins",
+            "min": 300
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📫",
+      "color": "#5d8aa8"
+    },
+    "flavor": "A rural mailbox on a post with its little red flag up. When you come home it wags the flag so hard the door pops open.",
+    "terrain": "field"
+  },
+  {
+    "id": "gravelette",
+    "name": "Gravelette",
+    "family": "county-road",
+    "elements": [
+      "dirt",
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 3
+      },
+      {
+        "skill": "wind-chime",
+        "level": 7
+      },
+      {
+        "skill": "gravel-spray",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "gravel-road"
+    ],
+    "evolutions": [
+      {
+        "to": "culvertle",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "hopperbale",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 6,
+            "toHour": 18
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "💨",
+      "color": "#c2b280"
+    },
+    "flavor": "The plume of gravel dust that chases every pickup down the county road. It is very proud of how long it can keep up.",
+    "terrain": "field"
+  },
+  {
+    "id": "haybun",
+    "name": "Haybun",
+    "family": "county-road",
+    "elements": [
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 3
+      },
+      {
+        "skill": "hay-toss",
+        "level": 9
+      },
+      {
+        "skill": "pine-mist",
+        "level": 14
+      }
+    ],
+    "innateTraits": [
+      "grain-fed"
+    ],
+    "evolutions": [
+      {
+        "to": "feedcap",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "hopperbale",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐇",
+      "color": "#e1c16e"
+    },
+    "flavor": "A small square hay bale with two floppy ears of baling twine. It sheds. Everywhere. Forever.",
+    "terrain": "field"
+  },
+  {
+    "id": "pumplet",
+    "name": "Pumplet",
+    "family": "county-road",
+    "elements": [
+      "splash",
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 3
+      },
+      {
+        "skill": "sprinkle",
+        "level": 8
+      },
+      {
+        "skill": "pump-gush",
+        "level": 15
+      }
+    ],
+    "innateTraits": [
+      "windbreak"
+    ],
+    "evolutions": [
+      {
+        "to": "culvertle",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "windmiller",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "wins",
+            "min": 300
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🚰",
+      "color": "#4f97a3"
+    },
+    "flavor": "A hand pump by the old stock tank. Work its handle a few times and it gurgles, coughs and then gives you the coldest water in the county.",
+    "terrain": "water"
+  },
+  {
+    "id": "rattlegrate",
+    "name": "Rattlegrate",
+    "family": "county-road",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "cattle-rattle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 10
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 16
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 22
+      }
+    ],
+    "innateTraits": [
+      "mile-marker"
+    ],
+    "evolutions": [
+      {
+        "to": "graderback",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🚧",
+      "color": "#8a8d8f"
+    },
+    "flavor": "A cattle guard set in the road. It rattles every tooth in your head when you drive over it, and it thinks that is hilarious.",
+    "terrain": "field"
+  },
+  {
+    "id": "fencewren",
+    "name": "Fencewren",
+    "family": "county-road",
+    "elements": [
+      "gust",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "windbreak"
+    ],
+    "evolutions": [
+      {
+        "to": "dusterwing",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 32
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 6,
+            "toHour": 12
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐦",
+      "color": "#b07d48"
+    },
+    "flavor": "A little brown bird that sits on every fence post along the section line, one post ahead of your car, all the way to town.",
+    "terrain": "field"
+  },
+  {
+    "id": "feedcap",
+    "name": "Feedcap",
+    "family": "county-road",
+    "elements": [
+      "dirt",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 38,
+      "mp": 8,
+      "atk": 21,
+      "def": 15,
+      "wis": 8,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "hay-toss",
+        "level": 10
+      },
+      {
+        "skill": "crop-dust",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "sun-up-to-sundown"
+    ],
+    "evolutions": [
+      {
+        "to": "silosaurus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧢",
+      "color": "#3f7f3f"
+    },
+    "flavor": "A mesh-back feed store cap that hops off the dashboard to tell you about the weather. It has never been wrong. It has rarely been right.",
+    "terrain": "field"
+  },
+  {
+    "id": "culvertle",
+    "name": "Culvertle",
+    "family": "county-road",
+    "elements": [
+      "splash",
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "dunk",
+        "level": 10
+      },
+      {
+        "skill": "pump-gush",
+        "level": 18
+      }
+    ],
+    "innateTraits": [
+      "grain-fed"
+    ],
+    "evolutions": [
+      {
+        "to": "troughseal",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐢",
+      "color": "#6b8e23"
+    },
+    "flavor": "A turtle that lives in the culvert under the driveway. After a good rain it comes out to sit in the ditch and count passing tractors.",
+    "terrain": "water"
+  },
+  {
+    "id": "windmiller",
+    "name": "Windmiller",
+    "family": "county-road",
+    "elements": [
+      "gust",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "pump-gush",
+        "level": 1
+      },
+      {
+        "skill": "windmill-whirl",
+        "level": 1
+      },
+      {
+        "skill": "inside-out",
+        "level": 20
+      },
+      {
+        "skill": "kiddie-wave",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "windbreak",
+      "gravel-road"
+    ],
+    "evolutions": [
+      {
+        "to": "pivotail",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌬️",
+      "color": "#9fb6cd"
+    },
+    "flavor": "An old farm windmill on a steel tower. It creaks all night, turns to face every storm and pumps water up for the cattle without being asked.",
+    "terrain": "field"
+  },
+  {
+    "id": "troughseal",
+    "name": "Troughseal",
+    "family": "county-road",
+    "elements": [
+      "splash",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "pump-gush",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 20
+      },
+      {
+        "skill": "flash-flood",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "grain-fed",
+      "mile-marker"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦭",
+      "color": "#7a8b8b"
+    },
+    "flavor": "A seal that moved into a galvanized stock tank and refuses to leave. The cows have accepted it. The rancher is still thinking it over.",
+    "terrain": "water"
+  },
+  {
+    "id": "hopperbale",
+    "name": "Hopperbale",
+    "family": "county-road",
+    "elements": [
+      "leaf",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "hay-toss",
+        "level": 1
+      },
+      {
+        "skill": "crop-dust",
+        "level": 20
+      },
+      {
+        "skill": "harvest-sweep",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "sun-up-to-sundown"
+    ],
+    "evolutions": [
+      {
+        "to": "elevatower",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦗",
+      "color": "#d4b04c"
+    },
+    "flavor": "A grasshopper made of a hay bale. It can jump clear over a pickup, and it lands on the far side shedding straw like confetti.",
+    "terrain": "field"
+  },
+  {
+    "id": "rural-rover",
+    "name": "Rural Rover",
+    "family": "county-road",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "mail-call",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 20
+      },
+      {
+        "skill": "express-rush",
+        "level": 28
+      }
+    ],
+    "innateTraits": [
+      "gravel-road",
+      "mile-marker"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🚙",
+      "color": "#f1f1f1"
+    },
+    "flavor": "The little mail truck with the steering wheel on the wrong side. It knows every dog, every pothole and which boxes have cookies at Christmas.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "silosaurus",
+    "name": "Silosaurus",
+    "family": "county-road",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 72,
+      "mp": 14,
+      "atk": 23,
+      "def": 40,
+      "wis": 14,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "grain-chute",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 24
+      },
+      {
+        "skill": "cave-in",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "grain-fed",
+      "sun-up-to-sundown"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦕",
+      "color": "#a9a9a9"
+    },
+    "flavor": "A long-necked grain silo that stomps out at harvest to gather the corn. Its belly rumbles like an auger when it is happy.",
+    "terrain": "field"
+  },
+  {
+    "id": "dusterwing",
+    "name": "Dusterwing",
+    "family": "county-road",
+    "elements": [
+      "gust",
+      "leaf"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 65,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "crop-dust",
+        "level": 1
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 24
+      },
+      {
+        "skill": "harvest-sweep",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "windbreak",
+      "gravel-road"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🛩️",
+      "color": "#e3a857"
+    },
+    "flavor": "A yellow crop-dusting biplane with a hawk's eyes. It flies so low over the wheat you can see its shadow ripple through the rows.",
+    "terrain": "field"
+  },
+  {
+    "id": "graderback",
+    "name": "Graderback",
+    "family": "county-road",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "mail-call",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 26
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 32
+      }
+    ],
+    "innateTraits": [
+      "mile-marker",
+      "gravel-road"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🚜",
+      "color": "#f2c14e"
+    },
+    "flavor": "The county road grader. It smooths every washboard rut in the township and waves its big blade at the kids on the school bus.",
+    "terrain": "field"
+  },
+  {
+    "id": "elevatower",
+    "name": "Elevatower",
+    "family": "county-road",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "grain-chute",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "cave-in",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "grain-fed",
+      "sun-up-to-sundown"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏭",
+      "color": "#e8e4d8"
+    },
+    "flavor": "The white grain elevator at the edge of town, the tallest thing for forty miles. Lost travelers steer by it. So do the geese.",
+    "terrain": "field"
+  },
+  {
+    "id": "pivotail",
+    "name": "Pivotail",
+    "family": "county-road",
+    "elements": [
+      "splash",
+      "leaf"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "pivot-spray",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 1
+      },
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "flash-flood",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "windbreak",
+      "grain-fed"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐍",
+      "color": "#5fa777"
+    },
+    "flavor": "A center-pivot sprinkler that curls around the field like a long silver snake, drawing perfect green circles you can see from airplanes.",
+    "terrain": "field"
+  },
+  {
+    "id": "midnight-harvester",
+    "name": "Midnight Harvester",
+    "family": "county-road",
+    "elements": [
+      "metal",
+      "leaf"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 99,
+      "mp": 22,
+      "atk": 55,
+      "def": 38,
+      "wis": 22,
+      "agi": 39
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 5,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "hay-toss",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "harvest-sweep",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "high-beams",
+        "level": 1
+      },
+      {
+        "skill": "express-rush",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "sun-up-to-sundown",
+      "grain-fed"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🌾",
+      "color": "#ffb347"
+    },
+    "flavor": "A combine harvester running all night with every light blazing. Farmers say if you see it on the horizon, the wheat is ready and the rain can wait.",
+    "terrain": "field"
+  }
+]

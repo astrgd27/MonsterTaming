@@ -1,5 +1,7 @@
 import type { ContentIndex } from "./data/load";
-import { STAT_KEYS, type StatKey } from "./data/schema";
+import { STAT_KEYS, type GearSet, type StatKey, type TraitEffect } from "./data/schema";
+import { gainRelic } from "./relics";
+import { questEvent } from "./quests";
 import { MAX_ENHANCE, enhancedStat } from "./gearMath";
 import { GEAR_SLOT_COUNT, addFeed, addItem, equippedGear, findMonster, type GameState, type GearInstance, type MonsterInstance } from "./state";
 
@@ -40,13 +42,16 @@ export function newGear(s: GameState, item: string): GearInstance {
  * everything else goes into the inventory by count. Every reward path uses this.
  */
 export function gainItem(s: GameState, content: ContentIndex, item: string, n = 1) {
-  if (content.items.get(item)?.gear) {
+  if (content.items.get(item)?.relic) {
+    for (let i = 0; i < n; i++) gainRelic(s, item);
+  } else if (content.items.get(item)?.gear) {
     for (let i = 0; i < n; i++) s.gearBag.push(newGear(s, item));
   } else addItem(s, item, n);
 }
 
 /** How many of an item the player has: gear pieces in the bag (not equipped), or inventory count. */
 export function ownedCount(s: GameState, content: ContentIndex, item: string): number {
+  if (content.items.get(item)?.relic) return (s.relics ?? []).includes(item) ? 1 : 0;
   if (content.items.get(item)?.gear) return s.gearBag.filter((g) => g.item === item).length;
   return s.inventory[item] ?? 0;
 }
@@ -189,6 +194,7 @@ export function enhanceGear(state: GameState, content: ContentIndex, gearId: str
   s.gold -= cost.gold;
   for (const m of cost.materials) addItem(s, m.item, -m.count);
   gear.level++;
+  questEvent(s, content, { type: "enhance" });
   addFeed(s, now, `Polished a ${content.items.get(gear.item)?.name ?? gear.item} to +${gear.level}.`);
   return s;
 }
@@ -219,4 +225,30 @@ export function socketCharm(state: GameState, content: ContentIndex, gearId: str
 export function stowGear(s: GameState, m: MonsterInstance) {
   for (const g of equippedGear(m)) s.gearBag.push(g);
   m.gear = [null, null];
+}
+
+/** Gear layer 5 (Tornado Alley Classic tier 1): two different pieces of one set worn together give its bonus. */
+export const GEAR_SETS_UNLOCK = "gear-sets";
+
+export function gearSetsUnlocked(state: GameState | { unlocks: readonly string[] }) {
+  return state.unlocks.includes(GEAR_SETS_UNLOCK);
+}
+
+/**
+ * The set whose 2-piece bonus a monster's gear makes: both slots hold different items of the same
+ * set. Ignores the unlock (callers check it); null when the pieces don't match.
+ */
+export function wornSet(content: ContentIndex, m: Pick<MonsterInstance, "gear">): GearSet | null {
+  const [a, b] = m.gear;
+  if (!a || !b || a.item === b.item) return null;
+  const sa = content.items.get(a.item)?.gear?.set;
+  const sb = content.items.get(b.item)?.gear?.set;
+  return sa && sa === sb ? (content.gearSets.get(sa) ?? null) : null;
+}
+
+/** The active set bonus for a monster as trait-shaped effects (flat stats become their own list), or null. */
+export function setBonus(state: GameState, content: ContentIndex, m: Pick<MonsterInstance, "gear">): { set: GearSet; stats: Partial<Record<StatKey, number>>; effects: TraitEffect[] } | null {
+  if (!gearSetsUnlocked(state)) return null;
+  const set = wornSet(content, m);
+  return set ? { set, stats: set.bonus.stats, effects: set.bonus.effects } : null;
 }

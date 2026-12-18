@@ -37,5 +37,11 @@
   {"id": "field-guide-resummon", "name": "Field Guide Re-summon", "system": "raising", "layer": 6, "description": "Call back any monster you've ever owned from the Field Guide, at level 1, for gold."},
   {"id": "area-rooftops", "name": "Rooftops & Fire Escapes", "system": "world", "layer": 6, "description": "Water towers, fire escapes and the corner store downstairs. A new place to scout, home of the Block and Bodega family."},
   {"id": "gear-slot-2", "name": "Second Gear Slot", "system": "gear", "layer": 4, "description": "Each monster can wear two pieces of gear."},
-  {"id": "league-7", "name": "League 7", "system": "tourney", "layer": 7, "description": "The next circuit. Coming soon."}
+  {"id": "league-7", "name": "League 7", "system": "tourney", "layer": 7, "description": "The Tornado Alley Classic opens out on the Great Plains, with the Prairie County Road to scout and the County Road and Storm Cellar families to meet."},
+  {"id": "weather-affinities", "name": "Weather and Terrain", "system": "world", "layer": 7, "description": "Areas get daily weather and a terrain. Weather boosts some elements' damage and dampens others; monsters on their home terrain get +10% stats."},
+  {"id": "gear-sets", "name": "Gear Sets", "system": "gear", "layer": 5, "description": "Wear two different pieces of the same set to get its set bonus."},
+  {"id": "area-storm-cellar", "name": "Farmhouse Storm Cellar", "system": "world", "layer": 7, "description": "A farmhouse, a root cellar and a pantry full of peaches. A new place to scout, home of the Storm Cellar family."},
+  {"id": "trait-grid-4x4", "name": "Trait Grid 4x4", "system": "traits", "layer": 7, "description": "Trait grids grow to 4x4. Lines of four score a bigger bingo, and fused children inherit more traits."},
+  {"id": "relics", "name": "Relics", "system": "tourney", "layer": 7, "description": "Bring one relic into each tourney: a team-wide passive found in League 7 prizes, expeditions and the Workshop."},
+  {"id": "league-8", "name": "League 8", "system": "tourney", "layer": 8, "description": "The next circuit. Coming soon."}
 ]
