@@ -45,14 +45,18 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
     for (const k of Object.keys(stats) as StatKey[]) stats[k] = Math.max(k === "hp" ? 1 : 0, Math.round(stats[k] * m.statMult));
   }
 
-  let gearEffects: TraitEffect[] = [];
-  if (m.gear) {
-    const gear = content.items.get(m.gear)?.gear;
-    if (!gear) throw new Error(`Battle: ${m.gear} is not gear`);
-    for (const [k, v] of Object.entries(gear.stats)) stats[k as StatKey] += enhancedStat(v ?? 0, m.gearLevel ?? 0);
-    gearEffects = [...(gear.effects ?? [])];
+  const gearEffects: TraitEffect[] = [];
+  const pieces = [
+    ...(m.gear ? [{ item: m.gear, level: m.gearLevel, charms: m.charms }] : []),
+    ...(m.gear2 ? [m.gear2] : []),
+  ];
+  for (const piece of pieces) {
+    const gear = content.items.get(piece.item)?.gear;
+    if (!gear) throw new Error(`Battle: ${piece.item} is not gear`);
+    for (const [k, v] of Object.entries(gear.stats)) stats[k as StatKey] += enhancedStat(v ?? 0, piece.level ?? 0);
+    gearEffects.push(...(gear.effects ?? []));
     // Charms in the gear's sockets: flat stats plus trait-shaped effects.
-    for (const cid of (m.charms ?? []).slice(0, gear.sockets ?? 0)) {
+    for (const cid of (piece.charms ?? []).slice(0, gear.sockets ?? 0)) {
       const charm = content.items.get(cid)?.charm;
       if (!charm) throw new Error(`Battle: ${cid} is not a charm`);
       for (const [k, v] of Object.entries(charm.stats)) stats[k as StatKey] += v ?? 0;

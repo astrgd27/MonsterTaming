@@ -17,6 +17,8 @@ import {
   isDuplicateFusion,
   plusLevelsUnlocked,
   skillInheritanceUnlocked,
+  specialRecipePreview,
+  specialRecipesUnlocked,
 } from "../engine/fusion";
 import { displayName, type MonsterInstance } from "../engine/state";
 import type { Game } from "./useGame";
@@ -71,6 +73,8 @@ export function FusionView({ game }: { game: Game }) {
   const toggleSkill = (sk: string) =>
     setPicked((cur) => (cur.includes(sk) ? cur.filter((x) => x !== sk) : cur.length < slots ? [...cur, sk] : cur));
   const resultFamily = sa && sb ? childFamily(content, sa.family, sb.family) : undefined;
+  // Special recipes override the chart; an unfound one keeps its result secret.
+  const special = ma && mb && ma.uid !== mb.uid ? specialRecipePreview(state, content, ma, mb) : null;
   const discovered = content.bundle.species.filter((s) => state.discovered.includes(s.id)).sort((x, y) => x.name.localeCompare(y.name));
 
   const select = (value: string, set: (v: string) => void, aria: string) => (
@@ -104,7 +108,21 @@ export function FusionView({ game }: { game: Game }) {
         </p>
       )}
       <div className="row fusion-pick">{select(a, setA, "First parent")} <span>+</span> {select(b, setB, "Second parent")}</div>
-      {sa && sb && (
+      {specialRecipesUnlocked(state) && (
+        <p className="hint">
+          🍎 Special recipes: some named pairs fuse into one specific monster, whatever the chart says. Found {state.recipesFound.length} of{" "}
+          {content.bundle.specialRecipes.length}; the Field Guide has clues for the rest.
+        </p>
+      )}
+      {special && (
+        <p className="dup-hint">
+          ✨ <strong>Special recipe!</strong>{" "}
+          {special.found
+            ? `${special.recipe.name}: this pair makes ${content.species.get(special.recipe.child)!.name}.`
+            : "This pair hits a recipe you haven't found yet. Fuse it to find out what it makes."}
+        </p>
+      )}
+      {sa && sb && !special && (
         <p className="meta">
           {familyName(sa.family)} + {familyName(sb.family)} → {resultFamily ? `${familyName(resultFamily)} family` : "no chart entry"} · {candidates.length} possible
           {candidates.length === 1 ? " child" : " children"}
@@ -141,7 +159,8 @@ export function FusionView({ game }: { game: Game }) {
       {candidates.length > 0 && (
         <div className="grid">
           {candidates.map((c) => {
-            const seen = state.discovered.includes(c.id);
+            const secret = !!special && !special.found;
+            const seen = state.discovered.includes(c.id) && !secret;
             const plus = childPlus(state.unlocks, ma!, mb!, c.id);
             const keeps = duplicate && c.id === ma!.species;
             return (
@@ -149,20 +168,25 @@ export function FusionView({ game }: { game: Game }) {
                 <div className="portrait" style={{ background: c.art.color + "33" }}>{seen ? c.art.emoji : "❔"}</div>
                 <div className="card-body">
                   <h3>
-                    {seen ? c.name : "???"} <span className="rank">{c.rank}</span> <span className="plus-badge">+{plus}</span>
+                    {seen ? c.name : "???"} {!secret && <span className="rank">{c.rank}</span>} <span className="plus-badge">+{plus}</span>
                   </h3>
-                  <p className="meta">{familyName(c.family)}{keeps ? " · duplicate fusion: keeps the species, +2 plus" : ""}</p>
-                  <p className="flavor">{seen ? c.flavor : "A monster you haven't met yet."}</p>
+                  <p className="meta">
+                    {secret ? "??? special result" : familyName(c.family)}
+                    {special?.found ? " · special recipe" : ""}
+                    {keeps ? " · duplicate fusion: keeps the species, +2 plus" : ""}
+                  </p>
+                  <p className="flavor">{secret ? "Something special. Fuse to find out." : seen ? c.flavor : "A monster you haven't met yet."}</p>
                   <button
                     className="active"
                     disabled={!!problem}
                     onClick={() => {
-                      const child = game.act((s, now) => {
-                        const out = fuse(s, content, a, b, c.id, now, picking && pickFor(c.id).length > 0 ? pickFor(c.id) : undefined);
-                        return { state: out.state, result: out.child };
+                      const out = game.act((s, now) => {
+                        const res = fuse(s, content, a, b, c.id, now, picking && pickFor(c.id).length > 0 ? pickFor(c.id) : undefined);
+                        return { state: res.state, result: res };
                       });
-                      if (child) {
-                        setLast(`${displayName(content, child)} +${child.plus} was born!`);
+                      if (out) {
+                        const recipe = out.recipe ? content.specialRecipes.get(out.recipe) : undefined;
+                        setLast(`${displayName(content, out.child)} +${out.child.plus} was born!${recipe ? ` You found a special recipe: ${recipe.name}.` : ""}`);
                         setA("");
                         setB("");
                         setPicked([]);

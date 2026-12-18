@@ -1,7 +1,7 @@
 import type { ContentIndex } from "./data/load";
 import { STAT_KEYS, type StatKey } from "./data/schema";
 import { MAX_ENHANCE, enhancedStat } from "./gearMath";
-import { addFeed, addItem, findMonster, type GameState, type GearInstance, type MonsterInstance } from "./state";
+import { GEAR_SLOT_COUNT, addFeed, addItem, equippedGear, findMonster, type GameState, type GearInstance, type MonsterInstance } from "./state";
 
 export { MAX_ENHANCE, ENHANCE_STEP, enhancedStat } from "./gearMath";
 
@@ -9,8 +9,21 @@ export const GEAR_UNLOCK = "gear-slot-1";
 /** Gear layer 3 (Gold Rush Open tier 2): enhancement +1..+10 and charm sockets. */
 export const ENHANCE_UNLOCK = "gear-enhancement";
 
+/** Gear layer 4 (Big Apple Invitational tier 3): a second gear slot on every monster. */
+export const GEAR_SLOT_2_UNLOCK = "gear-slot-2";
+
 export function gearUnlocked(state: GameState) {
   return state.unlocks.includes(GEAR_UNLOCK);
+}
+
+export function gearSlot2Unlocked(state: GameState | { unlocks: readonly string[] }) {
+  return state.unlocks.includes(GEAR_SLOT_2_UNLOCK);
+}
+
+/** Gear slots open right now: 0 before the Backyard Brawl, 1, then 2 after the Big Apple final. */
+export function openGearSlots(state: GameState): number {
+  if (!gearUnlocked(state)) return 0;
+  return gearSlot2Unlocked(state) ? GEAR_SLOT_COUNT : 1;
 }
 
 export function enhanceUnlocked(state: GameState) {
@@ -47,19 +60,28 @@ export function isPlainGear(g: GearInstance): boolean {
 export function findGear(s: GameState, gearId: string): { gear: GearInstance; owner: MonsterInstance | null } {
   const inBag = s.gearBag.find((g) => g.id === gearId);
   if (inBag) return { gear: inBag, owner: null };
-  const owner = s.roster.find((m) => m.gear?.id === gearId);
-  if (owner) return { gear: owner.gear!, owner };
+  for (const owner of s.roster) {
+    const worn = owner.gear.find((g) => g?.id === gearId);
+    if (worn) return { gear: worn, owner };
+  }
   throw new Error("You don't have that gear.");
 }
 
-/** Equip a piece of gear from the bag (or null to unequip). The old piece goes back to the bag. */
-export function equipGear(state: GameState, content: ContentIndex, uid: string, gearId: string | null): GameState {
+/**
+ * Equip a piece of gear from the bag into a slot (or null to empty the slot). The old piece goes
+ * back to the bag. Slot 1 is index 0; slot 2 (index 1) needs gear-slot-2. A piece can only be in
+ * one place, so it must come from the bag: the same piece can't fill both slots.
+ */
+export function equipGear(state: GameState, content: ContentIndex, uid: string, gearId: string | null, slot = 0): GameState {
   if (!gearUnlocked(state)) throw new Error("Gear unlocks after the Backyard Brawl.");
+  if (!Number.isInteger(slot) || slot < 0 || slot >= GEAR_SLOT_COUNT) throw new Error("Pick gear slot 1 or 2.");
+  if (slot >= openGearSlots(state)) throw new Error("The second gear slot opens with the Big Apple Invitational final.");
   // Expedition power is fixed at departure, so gear can't move on or off an away monster.
   if ((state.expeditions?.active ?? []).some((e) => e.members.includes(uid))) throw new Error("That monster is away on an expedition.");
   const s = structuredClone(state);
   const m = findMonster(s, uid);
-  if (gearId && m.gear?.id === gearId) return s;
+  if (gearId && m.gear[slot]?.id === gearId) return s;
+  if (gearId && m.gear.some((g) => g?.id === gearId)) throw new Error("That piece is already in the other slot.");
   let next: GearInstance | null = null;
   if (gearId) {
     const i = s.gearBag.findIndex((g) => g.id === gearId);
@@ -67,17 +89,27 @@ export function equipGear(state: GameState, content: ContentIndex, uid: string, 
     if (!content.items.get(s.gearBag[i]!.item)?.gear) throw new Error("That isn't gear.");
     next = s.gearBag.splice(i, 1)[0]!;
   }
-  if (m.gear) s.gearBag.push(m.gear);
-  m.gear = next;
+  const old = m.gear[slot];
+  if (old) s.gearBag.push(old);
+  m.gear[slot] = next;
   return s;
 }
 
 /** Equip any plain piece of an item from the bag (convenience for tests, the bot and old call sites). */
-export function equipGearItem(state: GameState, content: ContentIndex, uid: string, itemId: string | null): GameState {
-  if (!itemId) return equipGear(state, content, uid, null);
+export function equipGearItem(state: GameState, content: ContentIndex, uid: string, itemId: string | null, slot = 0): GameState {
+  if (!itemId) return equipGear(state, content, uid, null, slot);
   const g = state.gearBag.find((x) => x.item === itemId && isPlainGear(x)) ?? state.gearBag.find((x) => x.item === itemId);
   if (!g) throw new Error("You don't have that item.");
-  return equipGear(state, content, uid, g.id);
+  return equipGear(state, content, uid, g.id, slot);
+}
+
+/** Total stat bonus from everything a monster wears (enhancement and charm flat stats included). */
+export function wornGearStats(content: ContentIndex, m: Pick<MonsterInstance, "gear">): Partial<Record<StatKey, number>> {
+  const out: Partial<Record<StatKey, number>> = {};
+  for (const g of equippedGear(m)) {
+    for (const [k, v] of Object.entries(gearStats(content, g))) out[k as StatKey] = (out[k as StatKey] ?? 0) + (v ?? 0);
+  }
+  return out;
 }
 
 /** Sockets on a piece of gear (0-2, from its item). */
@@ -185,6 +217,6 @@ export function socketCharm(state: GameState, content: ContentIndex, gearId: str
 
 /** Puts a monster's gear back in the bag (mutates `s`); used when it leaves the ranch or is fused. */
 export function stowGear(s: GameState, m: MonsterInstance) {
-  if (m.gear) s.gearBag.push(m.gear);
-  m.gear = null;
+  for (const g of equippedGear(m)) s.gearBag.push(g);
+  m.gear = [null, null];
 }

@@ -860,5 +860,262 @@
     "mpCost": 8,
     "accuracy": 1,
     "description": "Bumper to bumper, everybody gets bumped."
+  },
+  {
+    "id": "swipe-again",
+    "name": "Swipe Again",
+    "element": "spark",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "accuracy": 1,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "Please swipe again. Please swipe again. Please swipe again."
+  },
+  {
+    "id": "turnstile-spin",
+    "name": "Turnstile Spin",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "accuracy": 1,
+    "description": "Pushes through with a clack and a spin."
+  },
+  {
+    "id": "steam-vent",
+    "name": "Steam Vent",
+    "element": "heat",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 34,
+    "mpCost": 7,
+    "accuracy": 1,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "A sidewalk grate breathes out a hot white cloud."
+  },
+  {
+    "id": "walk-signal",
+    "name": "Walk Signal",
+    "element": "glow",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "accuracy": 1,
+    "status": {
+      "id": "sugar-high",
+      "chance": 1
+    },
+    "description": "The little white walker lights up. Everybody go."
+  },
+  {
+    "id": "dont-walk",
+    "name": "Don't Walk",
+    "element": "glow",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "accuracy": 1,
+    "status": {
+      "id": "dazed",
+      "chance": 0.4
+    },
+    "description": "The red hand flashes. Nobody moves."
+  },
+  {
+    "id": "inside-out",
+    "name": "Inside Out",
+    "element": "gust",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 5,
+    "accuracy": 1,
+    "status": {
+      "id": "soggy",
+      "chance": 0.2
+    },
+    "description": "A gust flips the umbrella and the rain comes in sideways."
+  },
+  {
+    "id": "express-rush",
+    "name": "Express Rush",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 85,
+    "mpCost": 8,
+    "accuracy": 1,
+    "description": "Skips every stop between here and you."
+  },
+  {
+    "id": "third-rail",
+    "name": "Third Rail",
+    "element": "spark",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "accuracy": 1,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "Do not touch. It touches you."
+  },
+  {
+    "id": "stand-clear",
+    "name": "Stand Clear",
+    "element": "metal",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 42,
+    "mpCost": 7,
+    "accuracy": 1,
+    "description": "Stand clear of the closing doors, please."
+  },
+  {
+    "id": "cat-nap",
+    "name": "Cat Nap",
+    "element": "spook",
+    "kind": "heal",
+    "target": "self",
+    "power": 40,
+    "mpCost": 4,
+    "accuracy": 1,
+    "description": "Curls up on the bread shelf for a minute and wakes up new."
+  },
+  {
+    "id": "back-alley-hiss",
+    "name": "Back Alley Hiss",
+    "element": "spook",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "accuracy": 1,
+    "status": {
+      "id": "stinky",
+      "chance": 0.5
+    },
+    "description": "Ears back, tail big. Nobody wants that."
+  },
+  {
+    "id": "radiator-clank",
+    "name": "Radiator Clank",
+    "element": "metal",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 30,
+    "mpCost": 6,
+    "accuracy": 1,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "CLANK. CLANK. Somebody bang on the pipe."
+  },
+  {
+    "id": "window-drip",
+    "name": "Window Drip",
+    "element": "splash",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "accuracy": 1,
+    "status": {
+      "id": "soggy",
+      "chance": 0.3
+    },
+    "description": "A cold drop from the air conditioner six floors up."
+  },
+  {
+    "id": "fire-escape-drop",
+    "name": "Fire Escape Drop",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 72,
+    "mpCost": 5,
+    "accuracy": 1,
+    "description": "Lets the bottom ladder down with a clang. On you."
+  },
+  {
+    "id": "boiler-blast",
+    "name": "Boiler Blast",
+    "element": "heat",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "accuracy": 1,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "The building's boiler wakes up all at once."
+  },
+  {
+    "id": "rooftop-pounce",
+    "name": "Rooftop Pounce",
+    "element": "gust",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 75,
+    "mpCost": 6,
+    "accuracy": 1,
+    "description": "Six stories of running start."
+  },
+  {
+    "id": "candied-crunch",
+    "name": "Candied Crunch",
+    "element": "heat",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "accuracy": 1,
+    "description": "Hot sugar shell, cinnamon smell, very crunchy."
+  },
+  {
+    "id": "extra-extra",
+    "name": "Extra! Extra!",
+    "element": "glow",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 6,
+    "accuracy": 1,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "Read all about it, right in the face."
+  },
+  {
+    "id": "stoop-sit",
+    "name": "Stoop Sit",
+    "element": "dirt",
+    "kind": "buff",
+    "target": "self",
+    "power": 0,
+    "mpCost": 4,
+    "accuracy": 1,
+    "status": {
+      "id": "bundled-up",
+      "chance": 1
+    },
+    "description": "Sits down on the front steps and will not budge."
   }
 ]

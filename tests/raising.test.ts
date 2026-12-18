@@ -159,7 +159,7 @@ describe("evolution", () => {
     const s = game(["raising-care"], [["fizzlet", 12]]);
     const m = s.roster[1]!;
     m.battlesWon = 5;
-    m.gear = { id: "g-test", item: "bendy-straw", level: 0, charms: [] };
+    m.gear = [{ id: "g-test", item: "bendy-straw", level: 0, charms: [] }, null];
     m.care.mood = 20;
     expect(conditionMet(s, m, { type: "level", min: 12 }, T0)).toBe(true);
     expect(conditionMet(s, m, { type: "level", min: 13 }, T0)).toBe(false);
@@ -216,7 +216,7 @@ describe("evolution", () => {
     expect(tryEvolve(s, content, snap!, T0)).toBeNull();
     snap!.battlesWon = 120;
     expect(tryEvolve(s, content, snap!, T0)?.to).toBe("slingshot");
-    flat!.gear = { id: "g-test", item: "bendy-straw", level: 0, charms: [] };
+    flat!.gear = [null, { id: "g-test", item: "bendy-straw", level: 0, charms: [] }];
     expect(tryEvolve(s, content, flat!, T0)?.to).toBe("soda-fountain");
     // Fizzlet with high mood evolves into Root Bear as soon as it reaches level 15 while out training.
     fizz!.care.mood = 90;

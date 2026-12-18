@@ -4,7 +4,7 @@ import { grantXp, type LevelUp } from "./leveling";
 import type { Rng } from "./rng";
 import { computeStats } from "./stats";
 import { tryEvolve, type Evolution } from "./evolution";
-import { gainItem, gearStats } from "./gear";
+import { gainItem, wornGearStats } from "./gear";
 import { addFeed, displayName, findMonster, type ExpeditionReport, type GameState } from "./state";
 
 /**
@@ -41,11 +41,11 @@ export function awayUids(state: GameState): Set<string> {
   return new Set((state.expeditions?.active ?? []).flatMap((e) => e.members));
 }
 
-/** A monster's stat total with its gear, the unit of expedition power. */
+/** A monster's stat total with its gear (both slots), the unit of expedition power. */
 export function monsterPower(state: GameState, content: ContentIndex, uid: string): number {
   const m = findMonster(state, uid);
   const st = computeStats(content.species.get(m.species)!, m);
-  const gear = m.gear ? gearStats(content, m.gear) : {};
+  const gear = wornGearStats(content, m);
   return Object.entries(st).reduce((sum, [k, v]) => sum + v + (gear[k as keyof typeof gear] ?? 0), 0);
 }
 

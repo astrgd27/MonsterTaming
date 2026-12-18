@@ -1827,5 +1827,512 @@
         "count": 1
       }
     ]
+  },
+  {
+    "id": "big-apple-1",
+    "name": "Big Apple Invitational: Uptown Qualifier",
+    "track": "main",
+    "league": 6,
+    "tier": 1,
+    "requires": "league-6",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five"
+    ],
+    "fights": [
+      {
+        "name": "Token Booth Clerk",
+        "team": [
+          {
+            "species": "transferret",
+            "level": 70
+          },
+          {
+            "species": "turnstallion",
+            "level": 70
+          },
+          {
+            "species": "halt-hand",
+            "level": 70
+          },
+          {
+            "species": "straphanger",
+            "level": 70
+          }
+        ]
+      },
+      {
+        "name": "Street Cart Vendor",
+        "team": [
+          {
+            "species": "radiatortoise",
+            "level": 71
+          },
+          {
+            "species": "aisle-boss",
+            "level": 71
+          },
+          {
+            "species": "grate-drake",
+            "level": 71
+          },
+          {
+            "species": "roller-grill-wyrm",
+            "level": 71
+          }
+        ]
+      },
+      {
+        "name": "Bike Messenger",
+        "team": [
+          {
+            "species": "commutipede",
+            "level": 72
+          },
+          {
+            "species": "escape-artist",
+            "level": 72
+          },
+          {
+            "species": "mowhawk",
+            "level": 72
+          },
+          {
+            "species": "garagantuan",
+            "level": 72
+          }
+        ]
+      },
+      {
+        "name": "Late-Night Busker",
+        "team": [
+          {
+            "species": "owl-local",
+            "level": 73
+          },
+          {
+            "species": "glowhat",
+            "level": 73
+          },
+          {
+            "species": "hollerhorn",
+            "level": 73
+          },
+          {
+            "species": "porch-light-moth",
+            "level": 73
+          }
+        ]
+      },
+      {
+        "name": "Express Conductor",
+        "team": [
+          {
+            "species": "expresstodon",
+            "level": 74
+          },
+          {
+            "species": "railgon",
+            "level": 74
+          },
+          {
+            "species": "commutipede",
+            "level": 74
+          },
+          {
+            "species": "turnstallion",
+            "level": 74
+          },
+          {
+            "species": "thunderhead",
+            "level": 74
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "special-recipes",
+      "expeditions-far",
+      "area-subway"
+    ],
+    "items": [
+      {
+        "item": "subway-egg",
+        "count": 1
+      },
+      {
+        "item": "fare-stub",
+        "count": 10
+      }
+    ]
+  },
+  {
+    "id": "big-apple-2",
+    "name": "Big Apple Invitational: Rooftop Round",
+    "track": "main",
+    "league": 6,
+    "tier": 2,
+    "requires": "area-subway",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five"
+    ],
+    "fights": [
+      {
+        "name": "Fire Escape Gardener",
+        "team": [
+          {
+            "species": "roof-gardenia",
+            "level": 74
+          },
+          {
+            "species": "watertowl",
+            "level": 74
+          },
+          {
+            "species": "foldzilla",
+            "level": 74
+          },
+          {
+            "species": "twine-titan",
+            "level": 74
+          }
+        ]
+      },
+      {
+        "name": "Window Washer",
+        "team": [
+          {
+            "species": "newsstander",
+            "level": 75
+          },
+          {
+            "species": "gullywasher",
+            "level": 75
+          },
+          {
+            "species": "thunderhead",
+            "level": 75
+          },
+          {
+            "species": "watertowl",
+            "level": 75
+          }
+        ]
+      },
+      {
+        "name": "Building Super",
+        "team": [
+          {
+            "species": "boilerbeast",
+            "level": 76
+          },
+          {
+            "species": "radiatortoise",
+            "level": 76
+          },
+          {
+            "species": "brownstone-brute",
+            "level": 76
+          },
+          {
+            "species": "vise-grizzly",
+            "level": 76
+          }
+        ]
+      },
+      {
+        "name": "Newsstand Owner",
+        "team": [
+          {
+            "species": "newsstander",
+            "level": 77
+          },
+          {
+            "species": "skyline-tom",
+            "level": 77
+          },
+          {
+            "species": "owl-local",
+            "level": 77
+          },
+          {
+            "species": "glowhat",
+            "level": 77
+          },
+          {
+            "species": "aisle-boss",
+            "level": 77
+          }
+        ]
+      },
+      {
+        "name": "Rooftop Party Host",
+        "team": [
+          {
+            "species": "skyline-tom",
+            "level": 78
+          },
+          {
+            "species": "boilerbeast",
+            "level": 78
+          },
+          {
+            "species": "manhole-monarch",
+            "level": 78
+          },
+          {
+            "species": "watertowl",
+            "level": 78
+          },
+          {
+            "species": "brownstone-brute",
+            "level": 78
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "field-guide-resummon",
+      "area-rooftops"
+    ],
+    "items": [
+      {
+        "item": "rooftop-egg",
+        "count": 1
+      },
+      {
+        "item": "deli-ticket",
+        "count": 10
+      },
+      {
+        "item": "gold-nugget",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": "big-apple-3",
+    "name": "Big Apple Invitational: Skyline Final",
+    "track": "main",
+    "league": 6,
+    "tier": 3,
+    "requires": "area-rooftops",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five"
+    ],
+    "fights": [
+      {
+        "name": "Subway Dispatcher",
+        "team": [
+          {
+            "species": "expresstodon",
+            "level": 78
+          },
+          {
+            "species": "manhole-monarch",
+            "level": 78
+          },
+          {
+            "species": "railgon",
+            "level": 78
+          },
+          {
+            "species": "owl-local",
+            "level": 78
+          }
+        ]
+      },
+      {
+        "name": "Bodega Night Shift",
+        "team": [
+          {
+            "species": "skyline-tom",
+            "level": 79
+          },
+          {
+            "species": "aisle-boss",
+            "level": 79
+          },
+          {
+            "species": "newsstander",
+            "level": 79
+          },
+          {
+            "species": "watertowl",
+            "level": 79
+          }
+        ]
+      },
+      {
+        "name": "Parade Float Captain",
+        "team": [
+          {
+            "species": "twine-titan",
+            "level": 80
+          },
+          {
+            "species": "fiberglass-fella",
+            "level": 80
+          },
+          {
+            "species": "watertowl",
+            "level": 80
+          },
+          {
+            "species": "roadside-rex",
+            "level": 80
+          }
+        ]
+      },
+      {
+        "name": "Marathon Pacer",
+        "team": [
+          {
+            "species": "expresstodon",
+            "level": 81
+          },
+          {
+            "species": "weedwhacken",
+            "level": 81
+          },
+          {
+            "species": "skyline-tom",
+            "level": 81
+          },
+          {
+            "species": "boilerbeast",
+            "level": 81
+          }
+        ]
+      },
+      {
+        "name": "Keeper of the Skyline",
+        "team": [
+          {
+            "species": "concourse-colossus",
+            "level": 82
+          },
+          {
+            "species": "bodega-sphinx",
+            "level": 82
+          },
+          {
+            "species": "expresstodon",
+            "level": 82
+          },
+          {
+            "species": "skyline-tom",
+            "level": 82
+          }
+        ]
+      }
+    ],
+    "grants": [
+      "gear-slot-2",
+      "league-7"
+    ],
+    "items": [
+      {
+        "item": "rooftop-egg",
+        "count": 2
+      },
+      {
+        "item": "gold-nugget",
+        "count": 12
+      },
+      {
+        "item": "shop-door-bell",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "subway-series",
+    "name": "Subway Series",
+    "track": "side",
+    "league": 6,
+    "tier": 1,
+    "requires": "league-6",
+    "teamSize": 3,
+    "rules": [
+      "Subway or Spark monsters only"
+    ],
+    "restrict": {
+      "families": [
+        "subway"
+      ],
+      "elements": [
+        "spark"
+      ],
+      "match": "any"
+    },
+    "fights": [
+      {
+        "name": "Uptown Local",
+        "team": [
+          {
+            "species": "swipelet",
+            "level": 62
+          },
+          {
+            "species": "extensnake",
+            "level": 62
+          }
+        ]
+      },
+      {
+        "name": "Crosstown Shuttle",
+        "team": [
+          {
+            "species": "transferret",
+            "level": 64
+          },
+          {
+            "species": "jumper-cable",
+            "level": 64
+          },
+          {
+            "species": "vacancat",
+            "level": 64
+          }
+        ]
+      },
+      {
+        "name": "Downtown Express",
+        "team": [
+          {
+            "species": "railgon",
+            "level": 66
+          },
+          {
+            "species": "garagantuan",
+            "level": 66
+          },
+          {
+            "species": "thunderhead",
+            "level": 65
+          }
+        ]
+      }
+    ],
+    "items": [
+      {
+        "item": "subway-egg",
+        "count": 2
+      },
+      {
+        "item": "fare-stub",
+        "count": 8
+      },
+      {
+        "item": "subway-token",
+        "count": 1
+      }
+    ]
   }
 ]

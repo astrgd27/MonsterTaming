@@ -1668,5 +1668,496 @@
         "chance": 0.004
       }
     ]
+  },
+  {
+    "id": "subway-platform",
+    "name": "Subway Platform",
+    "region": "Big Apple",
+    "description": "White tile walls, a bucket drummer by the stairs, a rumble under your feet and a train that's always two minutes away.",
+    "unlock": "area-subway",
+    "encounters": [
+      {
+        "species": "swipelet",
+        "weight": 22,
+        "levels": [
+          62,
+          66
+        ]
+      },
+      {
+        "species": "turnstoat",
+        "weight": 22,
+        "levels": [
+          62,
+          66
+        ]
+      },
+      {
+        "species": "ventpuff",
+        "weight": 18,
+        "levels": [
+          62,
+          66
+        ]
+      },
+      {
+        "species": "walklet",
+        "weight": 16,
+        "levels": [
+          62,
+          66
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            22
+          ]
+        }
+      },
+      {
+        "species": "straphanger",
+        "weight": 12,
+        "levels": [
+          64,
+          68
+        ]
+      },
+      {
+        "species": "halt-hand",
+        "weight": 12,
+        "levels": [
+          64,
+          68
+        ]
+      },
+      {
+        "species": "umbrellapse",
+        "weight": 10,
+        "levels": [
+          64,
+          68
+        ],
+        "schedule": {
+          "days": [
+            1,
+            3,
+            5
+          ]
+        }
+      },
+      {
+        "species": "loafkit",
+        "weight": 8,
+        "levels": [
+          62,
+          66
+        ]
+      },
+      {
+        "species": "transferret",
+        "weight": 6,
+        "levels": [
+          66,
+          70
+        ]
+      },
+      {
+        "species": "turnstallion",
+        "weight": 5,
+        "levels": [
+          66,
+          70
+        ]
+      },
+      {
+        "species": "local-sloth",
+        "weight": 5,
+        "levels": [
+          66,
+          70
+        ]
+      },
+      {
+        "species": "grate-drake",
+        "weight": 4,
+        "levels": [
+          66,
+          70
+        ]
+      },
+      {
+        "species": "owl-local",
+        "weight": 4,
+        "levels": [
+          67,
+          71
+        ],
+        "schedule": {
+          "hours": [
+            22,
+            5
+          ]
+        }
+      },
+      {
+        "species": "commutipede",
+        "weight": 3,
+        "levels": [
+          67,
+          71
+        ]
+      },
+      {
+        "species": "railgon",
+        "weight": 2,
+        "levels": [
+          68,
+          72
+        ]
+      },
+      {
+        "species": "expresstodon",
+        "weight": 3,
+        "levels": [
+          70,
+          72
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            17,
+            20
+          ]
+        },
+        "event": "Friday Rush Hour"
+      },
+      {
+        "species": "manhole-monarch",
+        "weight": 2,
+        "levels": [
+          70,
+          72
+        ],
+        "schedule": {
+          "days": [
+            2
+          ],
+          "hours": [
+            0,
+            4
+          ]
+        },
+        "event": "Steam Main Tuesday"
+      },
+      {
+        "species": "concourse-colossus",
+        "weight": 2,
+        "levels": [
+          72,
+          74
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            10,
+            16
+          ]
+        },
+        "event": "Sunday Concourse Concert"
+      }
+    ],
+    "drops": [
+      {
+        "item": "fare-stub",
+        "chance": 0.15
+      },
+      {
+        "item": "scrap-bolt",
+        "chance": 0.1
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.08
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      },
+      {
+        "item": "subway-token",
+        "chance": 0.01
+      },
+      {
+        "item": "commuter-umbrella",
+        "chance": 0.004
+      },
+      {
+        "item": "transit-lanyard",
+        "chance": 0.003
+      }
+    ],
+    "den": [
+      {
+        "item": "subway-egg",
+        "chance": 0.005
+      }
+    ]
+  },
+  {
+    "id": "rooftops",
+    "name": "Rooftops & Fire Escapes",
+    "region": "Big Apple",
+    "description": "Tar roofs, water towers on stilts, tomato plants in buckets and a fire escape for every window. The corner store downstairs never closes.",
+    "unlock": "area-rooftops",
+    "encounters": [
+      {
+        "species": "loafkit",
+        "weight": 20,
+        "levels": [
+          66,
+          70
+        ]
+      },
+      {
+        "species": "roastnut",
+        "weight": 20,
+        "levels": [
+          66,
+          70
+        ]
+      },
+      {
+        "species": "escapadder",
+        "weight": 18,
+        "levels": [
+          66,
+          70
+        ]
+      },
+      {
+        "species": "stooplet",
+        "weight": 16,
+        "levels": [
+          66,
+          70
+        ]
+      },
+      {
+        "species": "box-fanatic",
+        "weight": 12,
+        "levels": [
+          68,
+          72
+        ]
+      },
+      {
+        "species": "drip-unit",
+        "weight": 12,
+        "levels": [
+          68,
+          72
+        ],
+        "schedule": {
+          "hours": [
+            11,
+            19
+          ]
+        }
+      },
+      {
+        "species": "countercat",
+        "weight": 12,
+        "levels": [
+          68,
+          72
+        ]
+      },
+      {
+        "species": "clothesliner",
+        "weight": 10,
+        "levels": [
+          68,
+          72
+        ]
+      },
+      {
+        "species": "ventpuff",
+        "weight": 8,
+        "levels": [
+          66,
+          70
+        ]
+      },
+      {
+        "species": "aisle-boss",
+        "weight": 6,
+        "levels": [
+          70,
+          74
+        ]
+      },
+      {
+        "species": "escape-artist",
+        "weight": 6,
+        "levels": [
+          70,
+          74
+        ]
+      },
+      {
+        "species": "roof-gardenia",
+        "weight": 5,
+        "levels": [
+          70,
+          74
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            12
+          ]
+        }
+      },
+      {
+        "species": "radiatortoise",
+        "weight": 5,
+        "levels": [
+          70,
+          74
+        ]
+      },
+      {
+        "species": "watertowl",
+        "weight": 4,
+        "levels": [
+          71,
+          75
+        ]
+      },
+      {
+        "species": "newsstander",
+        "weight": 4,
+        "levels": [
+          71,
+          75
+        ],
+        "schedule": {
+          "hours": [
+            5,
+            11
+          ]
+        }
+      },
+      {
+        "species": "brownstone-brute",
+        "weight": 3,
+        "levels": [
+          71,
+          75
+        ]
+      },
+      {
+        "species": "boilerbeast",
+        "weight": 2,
+        "levels": [
+          72,
+          76
+        ]
+      },
+      {
+        "species": "skyline-tom",
+        "weight": 4,
+        "levels": [
+          73,
+          76
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            20,
+            24
+          ]
+        },
+        "event": "Saturday Night on the Roof"
+      },
+      {
+        "species": "boilerbeast",
+        "weight": 4,
+        "levels": [
+          73,
+          76
+        ],
+        "schedule": {
+          "days": [
+            4
+          ],
+          "hours": [
+            5,
+            9
+          ]
+        },
+        "event": "Boiler Day"
+      },
+      {
+        "species": "bodega-sphinx",
+        "weight": 2,
+        "levels": [
+          74,
+          76
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            0,
+            4
+          ]
+        },
+        "event": "Midnight Bodega Run"
+      }
+    ],
+    "drops": [
+      {
+        "item": "deli-ticket",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "scrap-bolt",
+        "chance": 0.08
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      },
+      {
+        "item": "shop-door-bell",
+        "chance": 0.008
+      },
+      {
+        "item": "messenger-bag",
+        "chance": 0.004
+      },
+      {
+        "item": "fire-escape-gauntlets",
+        "chance": 0.003
+      }
+    ],
+    "den": [
+      {
+        "item": "rooftop-egg",
+        "chance": 0.005
+      }
+    ]
   }
 ]

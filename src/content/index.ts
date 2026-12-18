@@ -15,9 +15,12 @@ import roadTrip from "./species/road-trip.json";
 import weather from "./species/weather.json";
 import folklore from "./species/folklore.json";
 import garage from "./species/garage.json";
+import subway from "./species/subway.json";
+import bodega from "./species/bodega.json";
 import areas from "./areas.json";
 import tourneys from "./tourneys.json";
 import recipes from "./recipes.json";
+import specialRecipes from "./special-recipes.json";
 import unlocks from "./unlocks.json";
 import fusionChart from "./fusion-chart.json";
 import bingo from "./bingo.json";
@@ -26,9 +29,9 @@ import quests from "./quests.json";
 import expeditions from "./expeditions.json";
 
 /** Species live in one file per family; add new family files here (scripts run under tsx, so no glob imports). */
-const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage];
+const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega];
 
-export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, unlocks, fusionChart, bingo, crafting, quests, expeditions };
+export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, specialRecipes, unlocks, fusionChart, bingo, crafting, quests, expeditions };
 
 /** The validated game content. Importing this throws at startup if any content is broken. */
 export const content = loadContent(rawContent);

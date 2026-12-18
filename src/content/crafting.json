@@ -28,5 +28,11 @@
   {"id": "peppermint", "output": "peppermint", "tier": 2, "gold": 2500, "materials": [{"item": "crumbs", "count": 10}, {"item": "fools-gold", "count": 4}], "unlock": "gear-enhancement"},
   {"id": "rubber-boot", "output": "rubber-boot", "tier": 2, "gold": 2500, "materials": [{"item": "fishing-lure", "count": 4}, {"item": "rubber-band", "count": 6}], "unlock": "gear-enhancement"},
   {"id": "oven-mitt", "output": "oven-mitt", "tier": 2, "gold": 2500, "materials": [{"item": "ribbon-scrap", "count": 6}, {"item": "garden-twine", "count": 4}], "unlock": "gear-enhancement"},
-  {"id": "nugget-charm", "output": "nugget-charm", "tier": 3, "gold": 6000, "materials": [{"item": "gold-nugget", "count": 5}, {"item": "canyon-agate", "count": 2}], "unlock": "gear-enhancement"}
+  {"id": "nugget-charm", "output": "nugget-charm", "tier": 3, "gold": 6000, "materials": [{"item": "gold-nugget", "count": 5}, {"item": "canyon-agate", "count": 2}], "unlock": "gear-enhancement"},
+  {"id": "commuter-umbrella", "output": "commuter-umbrella", "tier": 3, "gold": 8000, "materials": [{"item": "fare-stub", "count": 6}, {"item": "scrap-bolt", "count": 6}], "unlock": "league-6"},
+  {"id": "transit-lanyard", "output": "transit-lanyard", "tier": 3, "gold": 8000, "materials": [{"item": "fare-stub", "count": 8}, {"item": "gold-nugget", "count": 3}], "unlock": "league-6"},
+  {"id": "messenger-bag", "output": "messenger-bag", "tier": 3, "gold": 9000, "materials": [{"item": "deli-ticket", "count": 6}, {"item": "fishing-lure", "count": 4}, {"item": "gold-nugget", "count": 4}], "unlock": "league-6"},
+  {"id": "fire-escape-gauntlets", "output": "fire-escape-gauntlets", "tier": 3, "gold": 10000, "materials": [{"item": "deli-ticket", "count": 6}, {"item": "fare-stub", "count": 6}, {"item": "gold-nugget", "count": 6}], "unlock": "league-6"},
+  {"id": "subway-token", "output": "subway-token", "tier": 1, "gold": 2000, "materials": [{"item": "fare-stub", "count": 6}, {"item": "scrap-bolt", "count": 3}], "unlock": "league-6"},
+  {"id": "shop-door-bell", "output": "shop-door-bell", "tier": 2, "gold": 3000, "materials": [{"item": "deli-ticket", "count": 6}, {"item": "ribbon-scrap", "count": 4}], "unlock": "league-6"}
 ]

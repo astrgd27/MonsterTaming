@@ -1,5 +1,5 @@
 import { chartKey, type ContentIndex } from "./data/load";
-import { RANKS, STAT_KEYS, type Species, type StatKey } from "./data/schema";
+import { RANKS, STAT_KEYS, type SpecialRecipe, type Species, type StatKey } from "./data/schema";
 import { Rng } from "./rng";
 import { stowGear } from "./gear";
 import { addFeed, createMonster, displayName, findMonster, type GameState, type MonsterInstance } from "./state";
@@ -22,6 +22,13 @@ export const MAX_PICKED_SKILLS_PLUS = 8;
 export const PLUS_PER_SLOT = 4;
 /** Plus gained by a duplicate fusion (two of the same species, plus levels unlocked). */
 export const DUPLICATE_PLUS_GAIN = 2;
+
+/** Fusion layer 5 (Big Apple Invitational tier 1): special recipes override the chart (family-parent ones add a choice). */
+export const SPECIAL_RECIPES_UNLOCK = "special-recipes";
+
+export function specialRecipesUnlocked(state: GameState | { unlocks: readonly string[] }) {
+  return state.unlocks.includes(SPECIAL_RECIPES_UNLOCK);
+}
 
 export function skillInheritanceUnlocked(state: GameState) {
   return state.unlocks.includes(SKILL_INHERITANCE_UNLOCK);
@@ -124,7 +131,37 @@ const matchesParent = (pattern: string, sp: Species) =>
   pattern.startsWith("family:") ? sp.family === pattern.slice("family:".length) : pattern === sp.id;
 
 /**
+ * The special recipe two species hit, if special recipes are unlocked: order doesn't matter, and
+ * a recipe naming both species beats one with a family parent. Never for two of the same species
+ * (that's a duplicate fusion), and never for a child that isn't available yet.
+ */
+function isFamilyRecipe(r: SpecialRecipe) {
+  return r.parents.some((x) => x.startsWith("family:"));
+}
+
+export function specialRecipeFor(content: ContentIndex, sa: Species, sb: Species, unlocks: readonly string[] = []): SpecialRecipe | undefined {
+  if (!unlocks.includes(SPECIAL_RECIPES_UNLOCK) || sa.id === sb.id) return undefined;
+  let familyHit: SpecialRecipe | undefined;
+  for (const r of content.bundle.specialRecipes) {
+    const [p, q] = r.parents;
+    const hit = (matchesParent(p, sa) && matchesParent(q, sb)) || (matchesParent(p, sb) && matchesParent(q, sa));
+    if (!hit || !speciesAvailable(content.species.get(r.child)!, unlocks)) continue;
+    if (!r.parents.some((x) => x.startsWith("family:"))) return r;
+    familyHit ??= r;
+  }
+  return familyHit;
+}
+
+/** What the Fusion screen shows for a pair that hits a special recipe: the recipe and whether it's been found. */
+export function specialRecipePreview(state: GameState, content: ContentIndex, a: MonsterInstance, b: MonsterInstance): { recipe: SpecialRecipe; found: boolean } | null {
+  const recipe = specialRecipeFor(content, content.species.get(a.species)!, content.species.get(b.species)!, state.unlocks);
+  return recipe ? { recipe, found: state.recipesFound.includes(recipe.id) } : null;
+}
+
+/**
  * Possible children of two species, best match first:
+ * 0. With special recipes unlocked, a special recipe naming both species overrides everything;
+ *    one with a family parent puts its child first but keeps the normal choices.
  * 1. A named recipe for these exact two species wins outright.
  * 2. Same family: every species of that family one rank above the higher parent (or the top rank).
  * 3. Cross family: the fusion chart picks the family; the child is one rank above the higher
@@ -133,7 +170,10 @@ const matchesParent = (pattern: string, sp: Species) =>
  * Recipes written with "family:" parents add their child as an extra choice on top of 2 or 3.
  */
 export function candidatesForSpecies(content: ContentIndex, sa: Species, sb: Species, unlocks: readonly string[] = []): Species[] {
-  const list = baseCandidates(content, sa, sb, unlocks);
+  const special = specialRecipeFor(content, sa, sb, unlocks);
+  if (special && !isFamilyRecipe(special)) return [content.species.get(special.child)!];
+  let list = baseCandidates(content, sa, sb, unlocks);
+  if (special) list = [content.species.get(special.child)!, ...list.filter((c) => c.id !== special.child)];
   // Duplicate fusion (plus levels): the same species is offered first; rank-up children stay possible.
   if (sa.id === sb.id && unlocks.includes(PLUS_UNLOCK)) return [sa, ...list.filter((c) => c.id !== sa.id)];
   return list;
@@ -196,7 +236,13 @@ export function fusionFinder(state: GameState, content: ContentIndex, target: st
     const key = x < y ? `${x}|${y}` : `${y}|${x}`;
     let hit = cache.get(key);
     if (hit === undefined) {
-      hit = candidatesForSpecies(content, content.species.get(x)!, content.species.get(y)!, state.unlocks).some((c) => c.id === target);
+      const sx = content.species.get(x)!;
+      const sy = content.species.get(y)!;
+      // A special recipe stays secret until it's been fused once.
+      const special = specialRecipeFor(content, sx, sy, state.unlocks);
+      const secret = special && !state.recipesFound.includes(special.id);
+      if (secret && (special.child === target || !isFamilyRecipe(special))) hit = false;
+      else hit = candidatesForSpecies(content, sx, sy, state.unlocks).some((c) => c.id === target);
       cache.set(key, hit);
     }
     return hit;
@@ -232,7 +278,7 @@ export function fuse(
   childSpecies: string,
   now: number,
   pickedSkills?: string[],
-): { state: GameState; child: MonsterInstance } {
+): { state: GameState; child: MonsterInstance; recipe?: string } {
   const s = structuredClone(state);
   const a = findMonster(s, uidA);
   const b = findMonster(s, uidB);
@@ -274,12 +320,16 @@ export function fuse(
       placeTrait(child.traits, traitPool.splice(rng.int(0, traitPool.length - 1), 1)[0]!);
     }
   }
+  // A special recipe is found the first time it's fused.
+  const special = specialRecipeFor(content, content.species.get(a.species)!, content.species.get(b.species)!, s.unlocks);
+  const found = special && special.child === childSpecies && !s.recipesFound.includes(special.id) ? special.id : undefined;
+  if (found) s.recipesFound.push(found);
   for (const p of [a, b]) stowGear(s, p);
   s.roster = s.roster.filter((m) => m.uid !== a.uid && m.uid !== b.uid);
   s.roster.push(child);
   if (!s.discovered.includes(childSpecies)) s.discovered.push(childSpecies);
   s.rng = rng.state();
   questEvent(s, content, { type: "fuse", family: content.species.get(childSpecies)!.family });
-  addFeed(s, now, `${displayName(content, a)} and ${displayName(content, b)} fused into ${displayName(content, child)} +${child.plus}!`);
-  return { state: s, child };
+  addFeed(s, now, `${displayName(content, a)} and ${displayName(content, b)} fused into ${displayName(content, child)} +${child.plus}!${found ? " New special recipe for the Field Guide!" : ""}`);
+  return { state: s, child, recipe: found };
 }

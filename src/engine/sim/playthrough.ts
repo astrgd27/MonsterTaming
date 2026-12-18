@@ -3,9 +3,9 @@ import { BUILDINGS, buildingAvailable, buildingCost, buildingsUnlocked, upgradeB
 import { RANKS } from "../data/schema";
 import { autoPickSkills, candidatesForSpecies, crossFusionUnlocked, fuse, fusionProblem, inheritableSkills, inheritSlots, plusLevelsUnlocked, skillInheritanceUnlocked } from "../fusion";
 import { craftGear, craftProblem, craftingUnlocked, recipeTierOpen, setCraftQueue, visibleRecipes } from "../crafting";
-import { enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, equipGear, gearSockets, gearStats, ownedCount, socketCharm } from "../gear";
+import { enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, equipGear, gearSockets, gearStats, openGearSlots, ownedCount, socketCharm } from "../gear";
 import { EXPEDITION_HOURS, awayUids, expeditionProblem, expeditionSlots, expeditionsUnlocked, destinationOpen, startExpedition, teamPower } from "../expeditions";
-import type { GearInstance } from "../state";
+import { equippedGear, type GearInstance } from "../state";
 import { questsUnlocked, setAutoClaim } from "../quests";
 import { autoArrange, bingoCount, traitGridUnlocked } from "../traitgrid";
 import { careUnlocked, feedMonster, playWith, trainMonster } from "../care";
@@ -158,15 +158,18 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
       .sort((x, y) => itemScore(y.output) - itemScore(x.output));
     const top = byPower().slice(0, 5);
     for (const r of open) {
-      const owned = top.filter((m) => m.gear?.item === r.output).length + ownedCount(s, content, r.output);
-      if (owned < 2 && s.gold >= 2 * (r.gold) && !craftProblem(s, content, r.id)) s = craftGear(s, content, r.id, now);
+      const owned = top.filter((m) => m.gear.some((g) => g?.item === r.output)).length + ownedCount(s, content, r.output);
+      if (owned < 2 * openGearSlots(s) && s.gold >= 2 * (r.gold) && !craftProblem(s, content, r.id)) s = craftGear(s, content, r.id, now);
     }
     const best = open[0];
     if (best && s.crafting.queue !== best.id) s = setCraftQueue(s, content, best.id);
-    for (const m of byPower().slice(0, 5)) {
-      const bag = [...s.gearBag].sort((x, y) => gearScore(y) - gearScore(x))[0];
-      const cur = s.roster.find((r) => r.uid === m.uid)!;
-      if (bag && gearScore(bag) > gearScore(cur.gear)) s = equipGear(s, content, m.uid, bag.id);
+    // Fill every open slot (two once gear-slot-2 is in) with the best piece in the bag.
+    for (let slot = 0; slot < openGearSlots(s); slot++) {
+      for (const m of byPower().slice(0, 5)) {
+        const bag = [...s.gearBag].sort((x, y) => gearScore(y) - gearScore(x))[0];
+        const cur = s.roster.find((r) => r.uid === m.uid)!;
+        if (bag && gearScore(bag) > gearScore(cur.gear[slot] ?? null)) s = equipGear(s, content, m.uid, bag.id, slot);
+      }
     }
     enhance();
   };
@@ -186,23 +189,25 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
       if (ownedCount(s, content, r.output) < 2 && s.gold >= 3 * r.gold && !craftProblem(s, content, r.id)) s = craftGear(s, content, r.id, now);
     }
     for (const m of byPower().slice(0, 5)) {
-      const g = s.roster.find((r) => r.uid === m.uid)!.gear;
-      if (!g) continue;
-      for (let slot = 0; slot < gearSockets(content, g); slot++) {
-        if (g.charms[slot]) continue;
-        const charm = Object.keys(s.inventory).filter((id) => content.items.get(id)?.charm).sort((x, y) => charmScore(y) - charmScore(x))[0];
-        if (charm) s = socketCharm(s, content, g.id, slot, charm);
+      for (const g of equippedGear(s.roster.find((r) => r.uid === m.uid)!)) {
+        for (let slot = 0; slot < gearSockets(content, g); slot++) {
+          if (g.charms[slot]) continue;
+          const charm = Object.keys(s.inventory).filter((id) => content.items.get(id)?.charm).sort((x, y) => charmScore(y) - charmScore(x))[0];
+          if (charm) s = socketCharm(s, content, g.id, slot, charm);
+        }
       }
     }
+    // In League 6 the team is at the level cap, so gold goes into polish with a thinner cushion.
+    const cushion = s.unlocks.includes("league-6") ? 1.25 : 2;
     for (let pass = 0; pass < 10; pass++) {
       let did = false;
       for (const m of byPower().slice(0, 5)) {
-        const g = s.roster.find((r) => r.uid === m.uid)!.gear;
-        if (!g) continue;
-        const cost = enhanceCost(content, g);
-        if (cost && s.gold >= cost.gold * 2 && !enhanceProblem(s, content, g.id)) {
-          s = enhanceGear(s, content, g.id, now);
-          did = true;
+        for (const g of equippedGear(s.roster.find((r) => r.uid === m.uid)!)) {
+          const cost = enhanceCost(content, g);
+          if (cost && s.gold >= cost.gold * cushion && !enhanceProblem(s, content, g.id)) {
+            s = enhanceGear(s, content, g.id, now);
+            did = true;
+          }
         }
       }
       if (!did) break;

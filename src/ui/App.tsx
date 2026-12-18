@@ -65,7 +65,7 @@ export function App() {
       {tab === "expeditions" && <ExpeditionsView game={game} />}
       {tab === "quests" && <QuestView game={game} />}
       {tab === "tourneys" && <TourneyView game={game} />}
-      {tab === "guide" && <FieldGuideView discovered={game.state.discovered} />}
+      {tab === "guide" && <FieldGuideView game={game} />}
       {tab === "lab" && <BattleLabView />}
       {tab === "save" && <SaveView game={game} />}
       {game.checkIn && <CheckInModal summary={game.checkIn} onClose={game.dismissCheckIn} />}

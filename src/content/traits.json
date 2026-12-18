@@ -27,5 +27,11 @@
   {"id": "weatherstripped", "name": "Weatherstripped", "tags": ["garage", "sky"], "effects": [{"type": "element-resist", "element": "frost", "mult": 0.6}], "description": "Sealed up tight for winter. Takes much less Frost damage."},
   {"id": "handy", "name": "Handy", "tags": ["garage", "mind"], "effects": [{"type": "regen", "resource": "mp", "percentPerTurn": 3}], "description": "Can fix anything with what's on hand. Regains 3% MP a round."},
   {"id": "prospector", "name": "Prospector", "tags": ["garage", "road"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.05}], "description": "Spent a lifetime up in the hills. HP +5%."},
-  {"id": "hard-hat", "name": "Hard Hat", "tags": ["garage", "night"], "effects": [{"type": "status-immune", "status": "dazed"}], "description": "Bonk-proof. Can't be Dazed."}
+  {"id": "hard-hat", "name": "Hard Hat", "tags": ["garage", "night"], "effects": [{"type": "status-immune", "status": "dazed"}], "description": "Bonk-proof. Can't be Dazed."},
+  {"id": "street-smart", "name": "Street Smart", "tags": ["city", "mind"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.06}], "description": "Knows which car stops by the exit. AGI +6%."},
+  {"id": "commuter", "name": "Commuter", "tags": ["city", "road"], "effects": [{"type": "regen", "resource": "mp", "percentPerTurn": 3}], "description": "Coffee in one hand, strap in the other. Regains 3% MP a round."},
+  {"id": "nine-lives", "name": "Nine Lives", "tags": ["city", "night"], "effects": [{"type": "regen", "resource": "hp", "percentPerTurn": 2}], "description": "Always lands on its feet. Regains 2% HP a round."},
+  {"id": "radiator-warm", "name": "Radiator Warm", "tags": ["city", "sky"], "effects": [{"type": "element-resist", "element": "frost", "mult": 0.6}], "description": "Steam heat all winter long. Takes 40% less Frost damage."},
+  {"id": "corner-regular", "name": "Corner Regular", "tags": ["city", "snack"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.05}], "description": "They start making its order when it walks in. HP +5%."},
+  {"id": "elbow-room", "name": "Elbow Room", "tags": ["city", "junk"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.05}], "description": "Rush hour taught it to make space. ATK +5%."}
 ]

@@ -30,6 +30,12 @@
   {"id": "area-old-mine", "name": "Old Mine Shaft", "system": "world", "layer": 5, "description": "A played-out gold mine above the creek. A new place to scout, with charms in the tailings."},
   {"id": "gear-enhancement", "name": "Gear Enhancement and Sockets", "system": "gear", "layer": 5, "description": "Polish gear up to +10 and slot charms into its sockets."},
   {"id": "expeditions", "name": "Expeditions", "system": "automation", "layer": 5, "description": "Send a small party far away for hours. They come home with rare finds, even while you're offline."},
-  {"id": "expeditions-far", "name": "Far Expeditions", "system": "world", "layer": 2, "description": "Two far-off expedition destinations. Granted by League 6."},
-  {"id": "league-6", "name": "League 6", "system": "tourney", "layer": 6, "description": "The next circuit. Coming soon."}
+  {"id": "expeditions-far", "name": "Far Expeditions", "system": "world", "layer": 2, "description": "Two far-off expedition destinations. Granted by the Big Apple Invitational qualifier."},
+  {"id": "league-6", "name": "League 6", "system": "tourney", "layer": 6, "description": "The Big Apple Invitational opens, with the Subway and Block and Bodega families waiting in the city."},
+  {"id": "special-recipes", "name": "Special Recipes", "system": "fusion", "layer": 5, "description": "Certain named pairs fuse into a specific monster no chart would give. Find them, and the Field Guide keeps the recipe."},
+  {"id": "area-subway", "name": "Subway Platform", "system": "world", "layer": 6, "description": "Tiles, turnstiles and the rumble of the next train. A new place to scout, home of the Subway family."},
+  {"id": "field-guide-resummon", "name": "Field Guide Re-summon", "system": "raising", "layer": 6, "description": "Call back any monster you've ever owned from the Field Guide, at level 1, for gold."},
+  {"id": "area-rooftops", "name": "Rooftops & Fire Escapes", "system": "world", "layer": 6, "description": "Water towers, fire escapes and the corner store downstairs. A new place to scout, home of the Block and Bodega family."},
+  {"id": "gear-slot-2", "name": "Second Gear Slot", "system": "gear", "layer": 4, "description": "Each monster can wear two pieces of gear."},
+  {"id": "league-7", "name": "League 7", "system": "tourney", "layer": 7, "description": "The next circuit. Coming soon."}
 ]

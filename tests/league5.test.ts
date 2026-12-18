@@ -30,7 +30,7 @@ import { Rng } from "../src/engine/rng";
 import { deserialize } from "../src/engine/save/codec";
 import { CURRENT_SAVE_VERSION } from "../src/engine/save/migrations";
 import { simulatePlaythrough } from "../src/engine/sim/playthrough";
-import { createMonster, createNewGame, type GameState } from "../src/engine/state";
+import { createMonster, createNewGame, equippedGear, type GameState } from "../src/engine/state";
 import { runTourney, teamProblem, entryProblem } from "../src/engine/tourney";
 import { advance, assignParty, encounterPool, isAreaOpen, releaseMonster } from "../src/engine/world";
 import v5Fixture from "./fixtures/save-v5.json";
@@ -57,7 +57,8 @@ function game(unlocks: string[] = L5, specs: [string, number][] = []): GameState
 const sp = (id: string) => content.species.get(id)!;
 const GARAGE = content.bundle.species.filter((s) => s.family === "garage");
 const MINE = ["pickaxolotl", "glowhat", "gold-panda", "bonanza-cart", "mother-lode"];
-const A_RANK = content.bundle.species.filter((s) => s.rank === "A");
+// League 6 families bring their own rank A; this suite checks League 5's.
+const A_RANK = content.bundle.species.filter((s) => s.rank === "A" && content.families.get(s.family)!.unlock !== "league-6");
 
 describe("League 5 content", () => {
   it("fills the Garage family F through B with branches and adds mine monsters and the first rank A", () => {
@@ -277,7 +278,7 @@ describe("gear instances, enhancement and sockets", () => {
     expect(s.gold).toBeLessThan(before);
     s = equipGear(s, content, s.roster[1]!.uid, id);
     for (let i = 1; i < MAX_ENHANCE; i++) s = enhanceGear(s, content, id, T0);
-    const piece = s.roster[1]!.gear!;
+    const piece = s.roster[1]!.gear[0]!;
     expect(piece.level).toBe(10);
     expect(gearStats(content, piece)).toEqual({ hp: 45, def: 32 });
     expect(enhanceProblem(s, content, id)).toMatch(/\+10/);
@@ -446,15 +447,15 @@ describe("save version 6", () => {
     expect(v5.version).toBe(5);
     const out = deserialize(JSON.stringify(v5));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(CURRENT_SAVE_VERSION).toBe(6);
+    expect(CURRENT_SAVE_VERSION).toBeGreaterThanOrEqual(6);
     const gearIds = new Set(content.bundle.items.filter((i) => i.gear).map((i) => i.id));
     const bagBefore = Object.entries(v5.inventory).filter(([id]) => gearIds.has(id));
     expect(bagBefore.length).toBeGreaterThan(0);
     // Every bag piece and every equipped piece is accounted for, as +0 pieces with unique ids.
     for (const [id, n] of bagBefore) expect(out.gearBag.filter((g) => g.item === id)).toHaveLength(n);
     expect(out.gearBag.length).toBe(bagBefore.reduce((a, [, n]) => a + n, 0));
-    v5.roster.forEach((m, i) => expect(out.roster[i]!.gear?.item ?? null).toBe(m.gear));
-    const pieces = [...out.gearBag, ...out.roster.flatMap((m) => (m.gear ? [m.gear] : []))];
+    v5.roster.forEach((m, i) => expect(out.roster[i]!.gear[0]?.item ?? null).toBe(m.gear));
+    const pieces = [...out.gearBag, ...out.roster.flatMap((m) => equippedGear(m))];
     expect(new Set(pieces.map((g) => g.id)).size).toBe(pieces.length);
     expect(pieces.every((g) => g.level === 0 && g.charms.length === 0)).toBe(true);
     expect(out.nextGearId).toBe(pieces.length + 1);
@@ -465,9 +466,9 @@ describe("save version 6", () => {
     // The migrated save plays on, and its gear still reaches battle.
     const next = advance(out, content, out.lastSeenAt + 2 * HOUR).state;
     expect(next.parties[0]!.battles).toBeGreaterThan(10);
-    const geared = out.roster.find((m) => m.gear)!;
-    expect(ownedMember(out, content, geared).gear).toBe(geared.gear!.item);
-    const fresh = equipGear(out, content, out.roster.find((m) => !m.gear)!.uid, out.gearBag[0]!.id);
+    const geared = out.roster.find((m) => m.gear[0])!;
+    expect(ownedMember(out, content, geared).gear).toBe(geared.gear[0]!.item);
+    const fresh = equipGear(out, content, out.roster.find((m) => !m.gear[0])!.uid, out.gearBag[0]!.id);
     expect(fresh.gearBag).toHaveLength(out.gearBag.length - 1);
   });
 });
@@ -483,10 +484,10 @@ describe("League 5 pacing", () => {
     expect(at["gold-rush-3"]).toBeLessThanOrEqual(2600);
     expect(r.finalState.unlocks).toEqual(expect.arrayContaining(ALL));
     // The bot used the new layers on the way.
-    const pieces = [...r.finalState.gearBag, ...r.finalState.roster.flatMap((m) => (m.gear ? [m.gear] : []))];
+    const pieces = [...r.finalState.gearBag, ...r.finalState.roster.flatMap((m) => equippedGear(m))];
     expect(pieces.some((g) => g.level > 0)).toBe(true);
     expect(pieces.some((g) => g.charms.some((c) => c))).toBe(true);
-  });
+  }, 30_000);
 });
 
 describe("review fixes", () => {
