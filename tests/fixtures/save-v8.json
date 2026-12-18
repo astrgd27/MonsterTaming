@@ -1,0 +1,2725 @@
+{
+ "version": 8,
+ "createdAt": 1799679600000,
+ "lastSeenAt": 1800081000000,
+ "rng": [
+  -1116189339,
+  -1382759148,
+  -280895618,
+  1755601540
+ ],
+ "nextUid": 113,
+ "gold": 30909,
+ "unlocks": [
+  "area-corner-store",
+  "scout-party-2",
+  "fusion-same-family",
+  "gear-slot-1",
+  "area-fairgrounds",
+  "family-hometown",
+  "raising-care",
+  "eggs",
+  "ranch-buildings",
+  "league-3",
+  "fusion-cross-family",
+  "area-rest-stop",
+  "trait-grid",
+  "area-rotation",
+  "league-4",
+  "skill-inheritance",
+  "area-porch-pier",
+  "gear-crafting",
+  "side-quests",
+  "league-5",
+  "plus-levels",
+  "area-old-mine",
+  "gear-enhancement",
+  "expeditions",
+  "league-6",
+  "special-recipes",
+  "expeditions-far",
+  "area-subway",
+  "field-guide-resummon",
+  "area-rooftops",
+  "gear-slot-2",
+  "league-7",
+  "weather-affinities",
+  "gear-sets",
+  "area-storm-cellar",
+  "trait-grid-4x4",
+  "relics",
+  "league-8"
+ ],
+ "clearedTourneys": [
+  "backyard-brawl-1",
+  "backyard-brawl-2",
+  "county-fair-1",
+  "county-fair-2",
+  "county-fair-3",
+  "route-66-1",
+  "route-66-2",
+  "route-66-3",
+  "bayou-bash-1",
+  "bayou-bash-2",
+  "bayou-bash-3",
+  "gold-rush-1",
+  "gold-rush-2",
+  "gold-rush-3",
+  "big-apple-1",
+  "big-apple-2",
+  "big-apple-3",
+  "tornado-alley-1",
+  "tornado-alley-2",
+  "tornado-alley-3"
+ ],
+ "roster": [
+  {
+   "uid": "m1",
+   "species": "root-bear",
+   "level": 99,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 7,
+    "mp": 28,
+    "atk": 13,
+    "def": 26,
+    "wis": 30,
+    "agi": 8
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 50,
+    "mood": 0,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "tackle",
+    "bottle-rocket",
+    "sugar-rush",
+    "fizz-burst",
+    "crunch",
+    "cheddar-charge"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g29",
+     "item": "duct-tape-bracer",
+     "level": 4,
+     "charms": [
+      "fools-gold-charm"
+     ]
+    },
+    null
+   ],
+   "locked": true,
+   "bornAt": 1799679600000,
+   "battlesWon": 6918,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799746800000,
+    "train": 1799746800000
+   }
+  },
+  {
+   "uid": "m2",
+   "species": "twisttie",
+   "level": 9,
+   "xp": 235,
+   "plus": 0,
+   "potentials": {
+    "hp": 22,
+    "mp": 4,
+    "atk": 24,
+    "def": 31,
+    "wis": 20,
+    "agi": 29
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 83,
+    "mood": 4,
+    "discipline": 85,
+    "fitness": 4
+   },
+   "skills": [
+    "snap-back",
+    "tackle"
+   ],
+   "traits": [
+    "stretchy",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799681580000,
+   "battlesWon": 85,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m4",
+   "species": "wishpuff",
+   "level": 3,
+   "xp": 48,
+   "plus": 0,
+   "potentials": {
+    "hp": 18,
+    "mp": 12,
+    "atk": 30,
+    "def": 16,
+    "wis": 9,
+    "agi": 6
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 83,
+    "mood": 4,
+    "discipline": 85,
+    "fitness": 4
+   },
+   "skills": [
+    "tackle",
+    "wind-chime"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799682480000,
+   "battlesWon": 10,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m5",
+   "species": "fizzlet",
+   "level": 7,
+   "xp": 70,
+   "plus": 0,
+   "potentials": {
+    "hp": 29,
+    "mp": 5,
+    "atk": 17,
+    "def": 21,
+    "wis": 13,
+    "agi": 10
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 83,
+    "mood": 4,
+    "discipline": 85,
+    "fitness": 4
+   },
+   "skills": [
+    "tackle",
+    "bottle-rocket"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799683500000,
+   "battlesWon": 40,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m7",
+   "species": "capsule",
+   "level": 3,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 2,
+    "mp": 21,
+    "atk": 8,
+    "def": 12,
+    "wis": 20,
+    "agi": 20
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 83,
+    "mood": 4,
+    "discipline": 85,
+    "fitness": 4
+   },
+   "skills": [
+    "tackle",
+    "snap-back"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799684040000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m8",
+   "species": "crumbsy",
+   "level": 6,
+   "xp": 98,
+   "plus": 0,
+   "potentials": {
+    "hp": 10,
+    "mp": 8,
+    "atk": 21,
+    "def": 27,
+    "wis": 28,
+    "agi": 15
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 83,
+    "mood": 4,
+    "discipline": 85,
+    "fitness": 4
+   },
+   "skills": [
+    "tackle",
+    "sprinkle"
+   ],
+   "traits": [
+    "shelf-stable",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799684040000,
+   "battlesWon": 10,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m9",
+   "species": "wishpuff",
+   "level": 3,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 1,
+    "mp": 19,
+    "atk": 25,
+    "def": 18,
+    "wis": 9,
+    "agi": 14
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 83,
+    "mood": 4,
+    "discipline": 85,
+    "fitness": 4
+   },
+   "skills": [
+    "tackle",
+    "wind-chime"
+   ],
+   "traits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799684520000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m82",
+   "species": "watertowl",
+   "level": 74,
+   "xp": 375,
+   "plus": 0,
+   "potentials": {
+    "hp": 10,
+    "mp": 26,
+    "atk": 8,
+    "def": 9,
+    "wis": 23,
+    "agi": 8
+   },
+   "temperament": "steady",
+   "care": {
+    "food": 83,
+    "mood": 4,
+    "discipline": 70,
+    "fitness": 12
+   },
+   "skills": [
+    "tackle",
+    "wind-chime",
+    "grass-clipping",
+    "tailwind",
+    "puddle-stomp",
+    "creek-rinse",
+    "dunk",
+    "flash-flood"
+   ],
+   "traits": [
+    "dust-coat",
+    "rust-proof",
+    "street-smart",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799871360000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m84",
+   "species": "radiatortoise",
+   "level": 74,
+   "xp": 375,
+   "plus": 0,
+   "potentials": {
+    "hp": 27,
+    "mp": 4,
+    "atk": 15,
+    "def": 26,
+    "wis": 11,
+    "agi": 10
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 83,
+    "mood": 4,
+    "discipline": 70,
+    "fitness": 12
+   },
+   "skills": [
+    "tackle",
+    "crunch",
+    "candied-crunch",
+    "grill-flare",
+    "sizzle-slam",
+    "snap-back",
+    "radiator-clank",
+    "duct-tape-wrap",
+    "fryer-pop"
+   ],
+   "traits": [
+    "corner-regular",
+    "radiator-warm",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799871540000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m86",
+   "species": "snakeyes",
+   "level": 85,
+   "xp": 7766,
+   "plus": 0,
+   "potentials": {
+    "hp": 26,
+    "mp": 17,
+    "atk": 15,
+    "def": 3,
+    "wis": 2,
+    "agi": 15
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 81,
+    "mood": 4,
+    "discipline": 70,
+    "fitness": 14
+   },
+   "skills": [
+    "porch-scare",
+    "tackle",
+    "roll-the-dice",
+    "lullaby-hum"
+   ],
+   "traits": [
+    "riding-it-out",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799871840000,
+   "battlesWon": 50,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m87",
+   "species": "elevatower",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "potentials": {
+    "hp": 25,
+    "mp": 19,
+    "atk": 27,
+    "def": 25,
+    "wis": 27,
+    "agi": 31
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 80,
+    "mood": 98,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "crunch",
+    "snap-back",
+    "grain-chute",
+    "duct-tape-wrap",
+    "elbow-grease",
+    "soda-geyser",
+    "sprinkle",
+    "cave-in"
+   ],
+   "traits": [
+    "grain-fed",
+    "sun-up-to-sundown",
+    "mile-marker",
+    null,
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g65",
+     "item": "barn-coat",
+     "level": 8,
+     "charms": [
+      "heads-up-penny",
+      "bottle-opener"
+     ]
+    },
+    {
+     "id": "g67",
+     "item": "barn-coat",
+     "level": 7,
+     "charms": [
+      "bottle-opener",
+      "peppermint"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799878200000,
+   "battlesWon": 4068,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800071400000,
+    "train": 1800071400000
+   }
+  },
+  {
+   "uid": "m89",
+   "species": "hunkerdown",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "potentials": {
+    "hp": 22,
+    "mp": 7,
+    "atk": 17,
+    "def": 27,
+    "wis": 27,
+    "agi": 25
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 77,
+    "mood": 86,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "crunch",
+    "snap-back",
+    "cellar-slam",
+    "jar-seal",
+    "elbow-grease",
+    "kiddie-wave",
+    "pine-mist",
+    "cave-in"
+   ],
+   "traits": [
+    "batten-down",
+    "shelf-life",
+    "mossy",
+    null,
+    "night-owl",
+    "campfire-teller",
+    "pine-fresh",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g61",
+     "item": "barn-coat",
+     "level": 7,
+     "charms": [
+      "bottle-opener",
+      "bottle-opener"
+     ]
+    },
+    {
+     "id": "g58",
+     "item": "barn-coat",
+     "level": 7,
+     "charms": [
+      "railroad-spike",
+      "subway-token"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799903400000,
+   "battlesWon": 3469,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800048000000,
+    "train": 1800048000000
+   }
+  },
+  {
+   "uid": "m93",
+   "species": "hollerhorn",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "potentials": {
+    "hp": 31,
+    "mp": 23,
+    "atk": 24,
+    "def": 13,
+    "wis": 23,
+    "agi": 23
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 89,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "crunch",
+    "porch-scare",
+    "mud-wallow",
+    "tall-tale",
+    "ghost-story",
+    "kiddie-wave",
+    "lucky-break",
+    "big-stomp"
+   ],
+   "traits": [
+    "campfire-teller",
+    "lucky-streak",
+    "mossy",
+    null,
+    "full-tank",
+    "souvenir-hoarder",
+    "cruise-control",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g70",
+     "item": "barn-coat",
+     "level": 8,
+     "charms": [
+      "subway-token",
+      "bottle-opener"
+     ]
+    },
+    {
+     "id": "g68",
+     "item": "barn-coat",
+     "level": 8,
+     "charms": [
+      "railroad-spike",
+      "railroad-spike"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799950200000,
+   "battlesWon": 2603,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800081600000,
+    "train": 1800081600000
+   }
+  },
+  {
+   "uid": "m95",
+   "species": "roadside-rex",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "potentials": {
+    "hp": 26,
+    "mp": 18,
+    "atk": 21,
+    "def": 30,
+    "wis": 17,
+    "agi": 16
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 47,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "crunch",
+    "sizzle-slam",
+    "rumble-strip",
+    "big-stomp",
+    "neon-buzz",
+    "duct-tape-wrap",
+    "cheddar-charge"
+   ],
+   "traits": [
+    "sun-baked",
+    "souvenir-hoarder",
+    "neon-glow",
+    null,
+    "night-owl",
+    "cruise-control",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g45",
+     "item": "barn-coat",
+     "level": 8,
+     "charms": [
+      "railroad-spike",
+      "railroad-spike"
+     ]
+    },
+    {
+     "id": "g63",
+     "item": "barn-coat",
+     "level": 8,
+     "charms": [
+      "bottle-opener",
+      "peppermint"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799975400000,
+   "battlesWon": 2065,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800081600000,
+    "train": 1800081600000
+   }
+  },
+  {
+   "uid": "m106",
+   "species": "watertowl",
+   "level": 91,
+   "xp": 5598,
+   "plus": 0,
+   "potentials": {
+    "hp": 2,
+    "mp": 16,
+    "atk": 11,
+    "def": 29,
+    "wis": 2,
+    "agi": 24
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 76,
+    "mood": 26,
+    "discipline": 58,
+    "fitness": 58
+   },
+   "skills": [
+    "puddle-stomp",
+    "wind-chime",
+    "creek-rinse",
+    "dunk",
+    "flash-flood"
+   ],
+   "traits": [
+    "rust-proof",
+    "street-smart",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1800024240000,
+   "battlesWon": 500,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m107",
+   "species": "candle-keeper",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "potentials": {
+    "hp": 25,
+    "mp": 15,
+    "atk": 14,
+    "def": 28,
+    "wis": 14,
+    "agi": 25
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 81,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "candle-flicker",
+    "night-light",
+    "lights-out",
+    "peach-preserve",
+    "lantern-flare",
+    "big-stomp",
+    "elbow-grease",
+    "all-clear"
+   ],
+   "traits": [
+    "candlelit",
+    "well-stocked",
+    "shelf-life",
+    null,
+    "lucky-streak",
+    "bog-dweller",
+    "batten-down",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g59",
+     "item": "barn-coat",
+     "level": 8,
+     "charms": [
+      "subway-token",
+      "heads-up-penny"
+     ]
+    },
+    {
+     "id": "g64",
+     "item": "barn-coat",
+     "level": 8,
+     "charms": [
+      "bottle-opener",
+      "bottle-opener"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1800025800000,
+   "battlesWon": 1076,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800081600000,
+    "train": 1800081600000
+   }
+  },
+  {
+   "uid": "m109",
+   "species": "candle-keeper",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "potentials": {
+    "hp": 21,
+    "mp": 21,
+    "atk": 31,
+    "def": 20,
+    "wis": 23,
+    "agi": 19
+   },
+   "temperament": "lazy",
+   "care": {
+    "food": 78,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "candle-flicker",
+    "night-light",
+    "lights-out",
+    "peach-preserve",
+    "lantern-flare",
+    "flash-flood",
+    "jar-seal",
+    "all-clear"
+   ],
+   "traits": [
+    "candlelit",
+    "well-stocked",
+    "static-charged",
+    null,
+    "rust-proof",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g47",
+     "item": "barn-coat",
+     "level": 8,
+     "charms": [
+      "fools-gold-charm",
+      "fools-gold-charm"
+     ]
+    },
+    {
+     "id": "g60",
+     "item": "barn-coat",
+     "level": 7,
+     "charms": [
+      "heads-up-penny",
+      "heads-up-penny"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1800051000000,
+   "battlesWon": 542,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1800081600000,
+    "train": 1800081600000
+   }
+  },
+  {
+   "uid": "m111",
+   "species": "candle-keeper",
+   "level": 27,
+   "xp": 497,
+   "plus": 1,
+   "potentials": {
+    "hp": 10,
+    "mp": 22,
+    "atk": 17,
+    "def": 17,
+    "wis": 30,
+    "agi": 26
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 38,
+    "mood": 46,
+    "discipline": 50,
+    "fitness": 52
+   },
+   "skills": [
+    "candle-flicker",
+    "night-light",
+    "lights-out",
+    "peach-preserve",
+    "lantern-flare",
+    "big-stomp",
+    "lucky-break"
+   ],
+   "traits": [
+    "candlelit",
+    "well-stocked",
+    "riding-it-out",
+    "souvenir-hoarder",
+    "campfire-teller",
+    null,
+    "mossy",
+    "lucky-streak",
+    null,
+    null,
+    null,
+    "full-tank",
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1800072600000,
+   "battlesWon": 140,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  }
+ ],
+ "inventory": {
+  "crumbs": 327,
+  "bottle-cap": 574,
+  "corn-dog": 38,
+  "pressed-penny": 352,
+  "gas-station-burrito": 48,
+  "fishing-lure": 149,
+  "screen-door-spring": 103,
+  "cypress-knot": 74,
+  "lucky-charm-egg": 3,
+  "lucky-clover": 54,
+  "toolbox-egg": 2,
+  "gold-nugget": 1337,
+  "prospector-egg": 3,
+  "geode-egg": 7,
+  "rubber-boot": 2,
+  "dust-bandana": 3,
+  "nugget-charm": 1,
+  "subway-egg": 1,
+  "half-a-sandwich": 12,
+  "rooftop-egg": 16,
+  "deli-ticket": 710,
+  "shop-door-bell": 20,
+  "baling-twine": 1395,
+  "county-road-egg": 29,
+  "storm-glass": 538,
+  "canning-lid": 1591,
+  "crawdad-shell": 41,
+  "canary-feather": 2,
+  "storm-cellar-egg": 29,
+  "foam-earplugs": 1,
+  "bottle-opener": 2,
+  "ribbon-scrap": 35,
+  "heads-up-penny": 3,
+  "blue-ribbon-egg": 4,
+  "garden-twine": 1,
+  "peppermint": 5,
+  "spanish-moss": 14,
+  "scrap-bolt": 617,
+  "railroad-spike": 4,
+  "kibble": 21,
+  "cooler-egg": 1,
+  "bayou-egg": 1,
+  "glovebox-egg": 2,
+  "rubber-band": 6,
+  "fare-stub": 5,
+  "fools-gold": 7,
+  "fairground-egg": 3,
+  "canteen-egg": 1
+ },
+ "parties": [
+  {
+   "id": "p-storm-cellar",
+   "area": "storm-cellar",
+   "members": [
+    "m109",
+    "m107",
+    "m93"
+   ],
+   "nextAt": 1800081060000,
+   "battles": 10,
+   "wins": 10
+  },
+  {
+   "id": "p-county-road",
+   "area": "county-road",
+   "members": [
+    "m95",
+    "m87",
+    "m89"
+   ],
+   "nextAt": 1800081060000,
+   "battles": 10,
+   "wins": 10
+  },
+  {
+   "id": "p-rest-stop",
+   "area": "rest-stop",
+   "members": [
+    "m106",
+    "m1",
+    "m111"
+   ],
+   "nextAt": 1800081060000,
+   "battles": 10,
+   "wins": 10
+  }
+ ],
+ "discovered": [
+  "fizzlet",
+  "twisttie",
+  "gnomelet",
+  "wishpuff",
+  "batt-ree",
+  "capsule",
+  "crumbsy",
+  "pretzel-knot",
+  "puffball",
+  "ribbonette",
+  "cream-sodapup",
+  "root-bear",
+  "gnome-guard",
+  "jumper-cable",
+  "corndoggle",
+  "funnelfluff",
+  "float-hound",
+  "ice-pip",
+  "freshling",
+  "vacancat",
+  "ferrisaurus",
+  "you-are-hare",
+  "plateling",
+  "spoonie",
+  "tumblewisp",
+  "squealbert",
+  "vanity-plate",
+  "toll-troll",
+  "new-car-smell",
+  "thunderhead",
+  "rumblechill",
+  "crawdaddle",
+  "lanternwick",
+  "skeeterling",
+  "horseshoo",
+  "kiddie-pool-kraken",
+  "hushpuppy-haint",
+  "creaky-rocker",
+  "fishtale",
+  "shimmerage",
+  "capstack",
+  "foldzilla",
+  "hollerhorn",
+  "gravelette",
+  "clothesliner",
+  "rattlegrate",
+  "roastnut",
+  "fuseboxer",
+  "snakeyes",
+  "elevatower",
+  "radiatortoise",
+  "hunkerdown",
+  "dust-devilkin",
+  "hopperbale",
+  "watertowl",
+  "wisplet",
+  "jackalump",
+  "roadside-rex",
+  "flat-fizzlet",
+  "fencewren",
+  "jamboree",
+  "tunelet",
+  "candle-keeper",
+  "plunkton",
+  "dusterwing"
+ ],
+ "feed": [
+  {
+   "at": 1800080940000,
+   "text": "Candle Keeper reached level 27."
+  },
+  {
+   "at": 1800080880000,
+   "text": "A wild Tumblewisp wanted to join, but the barn is full. It left a thank-you tip."
+  },
+  {
+   "at": 1800080760000,
+   "text": "A wild King Meerkat wanted to join, but the barn is full. It left a thank-you tip."
+  },
+  {
+   "at": 1800080700000,
+   "text": "A wild Tumblewisp wanted to join, but the barn is full. It left a thank-you tip."
+  }
+ ],
+ "settings": {
+  "battleSpeed": 1,
+  "autoFeed": true
+ },
+ "careTickAt": 1800082800000,
+ "buildings": {
+  "barn": 5,
+  "incubator": 3,
+  "kitchen": 3,
+  "permit": 1,
+  "workshop": 3,
+  "camper": 0
+ },
+ "incubator": [
+  {
+   "egg": "lucky-charm-egg",
+   "placedAt": 1800024000000,
+   "hatchAt": 1800038400000
+  },
+  {
+   "egg": "lucky-charm-egg",
+   "placedAt": 1800024000000,
+   "hatchAt": 1800038400000
+  },
+  {
+   "egg": "lucky-charm-egg",
+   "placedAt": 1800051600000,
+   "hatchAt": 1800066000000
+  },
+  {
+   "egg": "lucky-charm-egg",
+   "placedAt": 1800073200000,
+   "hatchAt": 1800087600000
+  }
+ ],
+ "questSeed": 754138011,
+ "crafting": {
+  "queue": "barn-coat",
+  "known": [
+   "porch-swing-cushion"
+  ]
+ },
+ "quests": {
+  "day": 20834,
+  "board": [
+   {
+    "template": "deliver-heat",
+    "progress": 0,
+    "claimed": true
+   },
+   {
+    "template": "fuse-storm-cellar",
+    "progress": 1,
+    "claimed": true
+   },
+   {
+    "template": "craft-2",
+    "progress": 0,
+    "claimed": false
+   },
+   {
+    "template": "enhance-5",
+    "progress": 4,
+    "claimed": false
+   },
+   {
+    "template": "fuse-rank-c",
+    "progress": 1,
+    "claimed": true
+   }
+  ],
+  "autoClaim": true
+ },
+ "gearBag": [
+  {
+   "id": "g1",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g2",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g3",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g4",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g5",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g6",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g7",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g8",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g9",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g10",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g12",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g13",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g14",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g15",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g16",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g20",
+   "item": "pressed-penny-pendant",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g11",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g22",
+   "item": "pressed-penny-pendant",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g23",
+   "item": "crawdad-claw-mitts",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g27",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g19",
+   "item": "mosquito-net-veil",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g25",
+   "item": "bottle-cap-vest",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g30",
+   "item": "mosquito-net-veil",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g18",
+   "item": "bottle-cap-vest",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g21",
+   "item": "bottle-cap-vest",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g37",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g39",
+   "item": "crawdad-claw-mitts",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g40",
+   "item": "pressed-penny-pendant",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g41",
+   "item": "socket-wrench",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g42",
+   "item": "pressed-penny-pendant",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g31",
+   "item": "prize-rosette",
+   "level": 5,
+   "charms": []
+  },
+  {
+   "id": "g44",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g46",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g38",
+   "item": "socket-wrench",
+   "level": 2,
+   "charms": [
+    "fools-gold-charm"
+   ]
+  },
+  {
+   "id": "g48",
+   "item": "crawdad-claw-mitts",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g50",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g51",
+   "item": "bottle-cap-vest",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g52",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g34",
+   "item": "duct-tape-bracer",
+   "level": 3,
+   "charms": [
+    "fools-gold-charm"
+   ]
+  },
+  {
+   "id": "g54",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g56",
+   "item": "screen-door-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g57",
+   "item": "campfire-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g33",
+   "item": "duct-tape-bracer",
+   "level": 3,
+   "charms": [
+    "railroad-spike"
+   ]
+  },
+  {
+   "id": "g17",
+   "item": "yellow-rain-slicker",
+   "level": 4,
+   "charms": []
+  },
+  {
+   "id": "g28",
+   "item": "socket-wrench",
+   "level": 4,
+   "charms": [
+    "railroad-spike"
+   ]
+  },
+  {
+   "id": "g26",
+   "item": "socket-wrench",
+   "level": 5,
+   "charms": [
+    "railroad-spike"
+   ]
+  },
+  {
+   "id": "g62",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g53",
+   "item": "cellar-lantern",
+   "level": 2,
+   "charms": [
+    "fools-gold-charm",
+    "fools-gold-charm"
+   ]
+  },
+  {
+   "id": "g43",
+   "item": "fire-escape-gauntlets",
+   "level": 4,
+   "charms": [
+    "subway-token",
+    "subway-token"
+   ]
+  },
+  {
+   "id": "g66",
+   "item": "screen-door-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g69",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g71",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g72",
+   "item": "screen-door-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g73",
+   "item": "lucky-tackle-box",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g74",
+   "item": "screen-door-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g75",
+   "item": "lucky-tackle-box",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g76",
+   "item": "campfire-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g77",
+   "item": "lucky-tackle-box",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g78",
+   "item": "hard-hat-gear",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g79",
+   "item": "hard-hat-gear",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g24",
+   "item": "crawdad-claw-mitts",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g55",
+   "item": "lucky-tackle-box",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g80",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g81",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g49",
+   "item": "cellar-lantern",
+   "level": 2,
+   "charms": [
+    "subway-token",
+    "subway-token"
+   ]
+  },
+  {
+   "id": "g32",
+   "item": "yellow-rain-slicker",
+   "level": 4,
+   "charms": []
+  },
+  {
+   "id": "g82",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g83",
+   "item": "prize-rosette",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g84",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g85",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g86",
+   "item": "hard-hat-gear",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g87",
+   "item": "hard-hat-gear",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g88",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g89",
+   "item": "tool-belt",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g90",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g91",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g92",
+   "item": "campfire-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g93",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g94",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g95",
+   "item": "miners-headlamp",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g96",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g97",
+   "item": "tool-belt",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g98",
+   "item": "tool-belt",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g101",
+   "item": "tool-belt",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g102",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g104",
+   "item": "prospectors-pick",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g105",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g106",
+   "item": "prospectors-pick",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g108",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g110",
+   "item": "prospectors-pick",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g111",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g99",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g112",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g113",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g114",
+   "item": "prize-rosette",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g115",
+   "item": "prospectors-pick",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g116",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g117",
+   "item": "campfire-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g118",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g119",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g120",
+   "item": "commuter-umbrella",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g121",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g122",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g123",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g124",
+   "item": "duct-tape-bracer",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g125",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g126",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g127",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g128",
+   "item": "prize-rosette",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g129",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g130",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g131",
+   "item": "mosquito-net-veil",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g132",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g133",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g134",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g100",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g135",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g136",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g137",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g138",
+   "item": "duct-tape-bracer",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g139",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g140",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g141",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g142",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g143",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g144",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g145",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g146",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g147",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g148",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g149",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g150",
+   "item": "yellow-rain-slicker",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g151",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g152",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g153",
+   "item": "gold-pan-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g154",
+   "item": "mosquito-net-veil",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g155",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g156",
+   "item": "picnic-blanket-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g157",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g103",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g158",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g159",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g160",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g161",
+   "item": "commuter-umbrella",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g162",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g163",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g164",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g107",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g165",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g166",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g167",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g168",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g169",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g170",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g171",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g172",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g109",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g173",
+   "item": "gold-pan-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g174",
+   "item": "miners-headlamp",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g175",
+   "item": "transit-lanyard",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g176",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g177",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g178",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g179",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g180",
+   "item": "porch-swing-cushion",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g181",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g182",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g183",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g184",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g185",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g186",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g187",
+   "item": "beaded-seat-cover",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g188",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g189",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g190",
+   "item": "duct-tape-bracer",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g191",
+   "item": "gold-pan-shield",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g192",
+   "item": "commuter-umbrella",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g193",
+   "item": "fire-escape-gauntlets",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g194",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g195",
+   "item": "messenger-bag",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g196",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g197",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g198",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g199",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g200",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g201",
+   "item": "cellar-lantern",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g202",
+   "item": "mason-jar-buckler",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g35",
+   "item": "transit-lanyard",
+   "level": 10,
+   "charms": [
+    "railroad-spike"
+   ]
+  },
+  {
+   "id": "g36",
+   "item": "messenger-bag",
+   "level": 9,
+   "charms": [
+    "railroad-spike",
+    "railroad-spike"
+   ]
+  },
+  {
+   "id": "g203",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g204",
+   "item": "barn-coat",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g205",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g206",
+   "item": "storm-chaser-goggles",
+   "level": 0,
+   "charms": []
+  }
+ ],
+ "nextGearId": 207,
+ "expeditions": {
+  "active": [
+   {
+    "id": "x1800007200000-3-grandmas-attic",
+    "destination": "grandmas-attic",
+    "members": [
+     "m82",
+     "m86",
+     "m84"
+    ],
+    "hours": 24,
+    "startedAt": 1800007200000,
+    "returnAt": 1800093600000,
+    "power": 4142
+   }
+  ],
+  "log": [
+   {
+    "destination": "grandmas-attic",
+    "at": 1800007200000,
+    "members": [
+     "m82",
+     "m86",
+     "m84"
+    ],
+    "gold": 13632,
+    "xp": 90879,
+    "items": {
+     "crumbs": 8,
+     "ribbon-scrap": 7,
+     "peppermint": 2,
+     "garden-twine": 3,
+     "blue-ribbon-egg": 3
+    }
+   }
+  ]
+ },
+ "recipesFound": [],
+ "relics": [
+  "weather-vane",
+  "first-aid-tin",
+  "storm-shutters"
+ ],
+ "guideRewards": []
+}

@@ -14,5 +14,8 @@
   {"id": "rush-hour-toll", "name": "Rush Hour Toll", "parents": ["commutipede", "toll-troll"], "child": "expresstodon", "hint": "A crowd with too many legs and someone who collects at the bridge..."},
   {"id": "storm-chase", "name": "Storm Chase", "parents": ["dusterwing", "alert-owl"], "child": "allclear", "hint": "Something that flies low over the wheat and something that hoots when the sky turns green..."},
   {"id": "harvest-moon", "name": "Harvest Moon", "parents": ["elevatower", "pivotail"], "child": "midnight-harvester", "hint": "The tallest thing in town and the thing that draws circles in the corn..."},
-  {"id": "the-long-night", "name": "The Long Night", "parents": ["hurricandle", "hunkerdown"], "child": "candle-keeper", "hint": "Something glowing behind glass and something that never leaves the cellar..."}
+  {"id": "the-long-night", "name": "The Long Night", "parents": ["hurricandle", "hunkerdown"], "child": "candle-keeper", "hint": "Something glowing behind glass and something that never leaves the cellar..."},
+  {"id": "double-feature", "name": "Double Feature", "parents": ["lobbybox", "reelhound"], "child": "marqueen", "hint": "Something that dances at intermission and something that runs laps in the projection booth..."},
+  {"id": "rubber-suit", "name": "Rubber Suit", "parents": ["marqueen", "rutbelly"], "child": "creaturama", "hint": "Something drawn to the marquee and the whole parking lot, stood up on its hind legs..."},
+  {"id": "couch-potato", "name": "Couch Potato", "parents": ["sofathom", "trackwraith"], "child": "rewyrm", "hint": "The couch that eats remotes and the ghost in the static..."}
 ]

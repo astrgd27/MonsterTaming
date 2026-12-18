@@ -2885,5 +2885,535 @@
       }
     ],
     "terrain": "indoors"
+  },
+  {
+    "id": "drive-in",
+    "name": "Starlight Drive-In",
+    "region": "Southern California",
+    "description": "Rows of speaker posts on a gravel lot, a snack bar with a dancing hot dog on the sign and a screen as tall as a barn. On Sunday mornings the lot turns into a swap meet.",
+    "unlock": "league-8",
+    "encounters": [
+      {
+        "species": "speakerlet",
+        "weight": 20,
+        "levels": [
+          88,
+          92
+        ]
+      },
+      {
+        "species": "tirecrunch",
+        "weight": 20,
+        "levels": [
+          88,
+          92
+        ]
+      },
+      {
+        "species": "fogling",
+        "weight": 18,
+        "levels": [
+          88,
+          92
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            6
+          ]
+        }
+      },
+      {
+        "species": "coilsnail",
+        "weight": 16,
+        "levels": [
+          88,
+          92
+        ],
+        "schedule": {
+          "hours": [
+            17,
+            24
+          ]
+        }
+      },
+      {
+        "species": "lobbybox",
+        "weight": 12,
+        "levels": [
+          90,
+          94
+        ]
+      },
+      {
+        "species": "wiperwing",
+        "weight": 12,
+        "levels": [
+          90,
+          94
+        ]
+      },
+      {
+        "species": "crackletone",
+        "weight": 12,
+        "levels": [
+          90,
+          94
+        ]
+      },
+      {
+        "species": "citronelf",
+        "weight": 10,
+        "levels": [
+          90,
+          94
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            24
+          ]
+        }
+      },
+      {
+        "species": "ticketaur",
+        "weight": 6,
+        "levels": [
+          92,
+          96
+        ]
+      },
+      {
+        "species": "reelhound",
+        "weight": 6,
+        "levels": [
+          92,
+          96
+        ]
+      },
+      {
+        "species": "tailgrab",
+        "weight": 6,
+        "levels": [
+          92,
+          96
+        ]
+      },
+      {
+        "species": "condensaur",
+        "weight": 5,
+        "levels": [
+          92,
+          96
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            6
+          ]
+        }
+      },
+      {
+        "species": "lobbyconda",
+        "weight": 4,
+        "levels": [
+          94,
+          97
+        ]
+      },
+      {
+        "species": "beam-owl",
+        "weight": 3,
+        "levels": [
+          94,
+          97
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            24
+          ]
+        }
+      },
+      {
+        "species": "polestack",
+        "weight": 3,
+        "levels": [
+          94,
+          97
+        ]
+      },
+      {
+        "species": "rutbelly",
+        "weight": 2,
+        "levels": [
+          95,
+          97
+        ]
+      },
+      {
+        "species": "marqueen",
+        "weight": 4,
+        "levels": [
+          96,
+          97
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            20,
+            24
+          ]
+        },
+        "event": "Friday Double Feature"
+      },
+      {
+        "species": "kernelkin",
+        "weight": 6,
+        "levels": [
+          90,
+          94
+        ],
+        "schedule": {
+          "days": [
+            2
+          ],
+          "hours": [
+            18,
+            23
+          ]
+        },
+        "event": "Dollar Night Tuesday"
+      },
+      {
+        "species": "creaturama",
+        "weight": 2,
+        "levels": [
+          96,
+          97
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            8,
+            13
+          ]
+        },
+        "event": "Sunday Swap Meet"
+      }
+    ],
+    "drops": [
+      {
+        "item": "ticket-stub",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "canning-lid",
+        "chance": 0.05
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      }
+    ],
+    "den": [
+      {
+        "item": "drive-in-egg",
+        "chance": 0.005
+      }
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 5
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "wind",
+        "weight": 1
+      },
+      {
+        "weather": "rain",
+        "weight": 1
+      }
+    ],
+    "terrain": "pavement"
+  },
+  {
+    "id": "video-store",
+    "name": "Strip Mall Video Store",
+    "region": "Southern California",
+    "description": "New releases on the wall, a horror aisle nobody walks down alone and a drop box out front. At the far end of the strip mall, under a little gazebo, sits a record-setting ball of twine.",
+    "unlock": "area-video-store",
+    "encounters": [
+      {
+        "species": "tapeling",
+        "weight": 20,
+        "levels": [
+          92,
+          95
+        ]
+      },
+      {
+        "species": "kernelkin",
+        "weight": 20,
+        "levels": [
+          92,
+          95
+        ]
+      },
+      {
+        "species": "cushionette",
+        "weight": 18,
+        "levels": [
+          92,
+          95
+        ]
+      },
+      {
+        "species": "trackling",
+        "weight": 16,
+        "levels": [
+          92,
+          95
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            6
+          ]
+        }
+      },
+      {
+        "species": "rewinder",
+        "weight": 12,
+        "levels": [
+          93,
+          96
+        ]
+      },
+      {
+        "species": "casebug",
+        "weight": 12,
+        "levels": [
+          93,
+          96
+        ]
+      },
+      {
+        "species": "bagpopper",
+        "weight": 12,
+        "levels": [
+          93,
+          96
+        ]
+      },
+      {
+        "species": "remotle",
+        "weight": 10,
+        "levels": [
+          93,
+          96
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            2
+          ]
+        }
+      },
+      {
+        "species": "feeline",
+        "weight": 6,
+        "levels": [
+          94,
+          97
+        ]
+      },
+      {
+        "species": "fortnook",
+        "weight": 6,
+        "levels": [
+          94,
+          97
+        ]
+      },
+      {
+        "species": "staticowl",
+        "weight": 5,
+        "levels": [
+          94,
+          97
+        ],
+        "schedule": {
+          "hours": [
+            22,
+            6
+          ]
+        }
+      },
+      {
+        "species": "boxartie",
+        "weight": 6,
+        "levels": [
+          94,
+          97
+        ]
+      },
+      {
+        "species": "dropslot-drake",
+        "weight": 4,
+        "levels": [
+          95,
+          98
+        ]
+      },
+      {
+        "species": "kernelossus",
+        "weight": 3,
+        "levels": [
+          95,
+          98
+        ]
+      },
+      {
+        "species": "spaghettape",
+        "weight": 3,
+        "levels": [
+          95,
+          98
+        ]
+      },
+      {
+        "species": "sofathom",
+        "weight": 2,
+        "levels": [
+          96,
+          99
+        ]
+      },
+      {
+        "species": "trackwraith",
+        "weight": 2,
+        "levels": [
+          96,
+          99
+        ],
+        "schedule": {
+          "hours": [
+            22,
+            6
+          ]
+        }
+      },
+      {
+        "species": "rewyrm",
+        "weight": 3,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "days": [
+            2
+          ],
+          "hours": [
+            10,
+            22
+          ]
+        },
+        "event": "New Release Tuesday"
+      },
+      {
+        "species": "lobbybox",
+        "weight": 6,
+        "levels": [
+          93,
+          96
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            17,
+            23
+          ]
+        },
+        "event": "Friday Night Rentals"
+      },
+      {
+        "species": "trackwraith",
+        "weight": 4,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "days": [
+            1
+          ],
+          "hours": [
+            0,
+            6
+          ]
+        },
+        "event": "Overnight Drop Box"
+      }
+    ],
+    "drops": [
+      {
+        "item": "rental-case",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "ticket-stub",
+        "chance": 0.05
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      }
+    ],
+    "den": [
+      {
+        "item": "rental-egg",
+        "chance": 0.005
+      }
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "rain",
+        "weight": 3
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 1
+      },
+      {
+        "weather": "storm",
+        "weight": 1
+      }
+    ],
+    "terrain": "indoors"
   }
 ]

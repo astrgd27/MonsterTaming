@@ -15,6 +15,7 @@ import { awayUids, completeExpedition } from "./expeditions";
 import { enhanceUnlocked, gainItem, stowGear } from "./gear";
 import { activeEvents } from "./events";
 import { areaConditions } from "./weather";
+import { perkGoldMult, perkOfflineMs, perkRank, perkXpMult } from "./perks";
 import { FEATURED_DROP_MULT, FEATURED_RARE_MULT, FEATURED_XP_MULT, RARE_WEIGHT_MAX, featuredArea, rotationUnlocked } from "./rotation";
 import {
   addFeed,
@@ -37,7 +38,7 @@ const BAIT_BONUS = 2;
 const RELEASE_GOLD = 5;
 
 export function partySlots(state: GameState): number {
-  return 1 + (state.unlocks.includes("scout-party-2") ? 1 : 0) + permitSlots(state);
+  return 1 + (state.unlocks.includes("scout-party-2") ? 1 : 0) + permitSlots(state) + perkRank(state, "scout");
 }
 
 export function isAreaOpen(state: GameState, content: ContentIndex, areaId: string): boolean {
@@ -125,7 +126,7 @@ export function advance(state: GameState, content: ContentIndex, now: number): {
   const s = structuredClone(state);
   const summary = emptySummary(s.lastSeenAt, now);
   const rng = new Rng(s.rng);
-  const earliest = now - OFFLINE_CAP_MS;
+  const earliest = now - offlineCap(s);
 
   for (const party of s.parties) {
     if (party.nextAt < earliest) party.nextAt = earliest;
@@ -213,6 +214,11 @@ export function advance(state: GameState, content: ContentIndex, now: number): {
   return { state: s, summary };
 }
 
+/** The offline cap, raised by the Late Show season perk. */
+export function offlineCap(state: GameState): number {
+  return OFFLINE_CAP_MS + perkOfflineMs(state);
+}
+
 export interface AreaBonuses {
   featured: boolean;
   xp: number;
@@ -295,7 +301,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
   const standing = result.teams[0].filter((r) => !r.fainted).map((r) => r.uid!);
   for (const uid of standing) {
     const m = findMonster(s, uid);
-    const xp = wild.reduce((sum, w) => sum + xpValue(content, w.species, w.level) * xpGapMultiplier(m.level, w.level), 0) * bonus.xp;
+    const xp = wild.reduce((sum, w) => sum + xpValue(content, w.species, w.level) * xpGapMultiplier(m.level, w.level), 0) * bonus.xp * perkXpMult(s);
     const up = grantXp(content, m, xp / standing.length);
     if (up) {
       summary.levelUps.push(up);
@@ -305,7 +311,7 @@ function runEncounter(s: GameState, content: ContentIndex, partyId: string, at: 
     }
   }
 
-  const gold = wild.reduce((sum, w) => sum + 2 + w.level, 0);
+  const gold = Math.round(wild.reduce((sum, w) => sum + 2 + w.level, 0) * perkGoldMult(s));
   s.gold += gold;
   summary.gold += gold;
 

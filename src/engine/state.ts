@@ -37,6 +37,13 @@ export function equippedGear(m: Pick<MonsterInstance, "gear">): GearInstance[] {
   return m.gear.filter((g): g is GearInstance => !!g);
 }
 
+/**
+ * How a monster came to the ranch (save v9). "unknown" marks monsters from older saves that can't
+ * be told apart; the no-fusions side cup lets them in (see tourney.ts).
+ */
+export const ORIGINS = ["starter", "tamed", "hatched", "fused", "summoned", "legendary", "unknown"] as const;
+export type MonsterOrigin = (typeof ORIGINS)[number];
+
 /** One monster the player owns. Species data is looked up from content by id. */
 export interface MonsterInstance {
   uid: string;
@@ -46,6 +53,10 @@ export interface MonsterInstance {
   xp: number;
   /** Plus level from fusion (DQM-style). */
   plus: number;
+  /** Star tier 0-5 (save v9; star ranks, Hollywood Showdown tier 1): +5% to every stat per star. */
+  stars: number;
+  /** How it joined the ranch (save v9). */
+  origin: MonsterOrigin;
   /** Hidden 0..31 per stat. */
   potentials: Record<StatKey, number>;
   temperament: Temperament;
@@ -109,6 +120,30 @@ export interface ExpeditionState {
   active: ExpeditionRun[];
   /** Most recent returns, newest first, capped. */
   log: ExpeditionReport[];
+}
+
+/** Legendary den progress (save v9, see dens.ts). */
+export interface DenState {
+  /** Wins per den, all time (the tame on the 4th win counts these). */
+  wins: Record<string, number>;
+  /** Local day number of each den's last win: one win per den per day, and it never rolls back. */
+  lastWin: Record<string, number>;
+  /** Dens whose legendary has been tamed. */
+  tamed: string[];
+}
+
+/** Seasons (save v9, see seasons.ts). */
+export interface SeasonState {
+  /** The current Season, from 1. */
+  number: number;
+  /** Season Tokens on hand. */
+  tokens: number;
+  /** Perk ranks bought, by perk id. */
+  perks: Record<string, number>;
+  /** Dens won this Season (distinct ids), for the token formula. */
+  densBeaten: string[];
+  /** Every tourney cleared in an earlier Season: re-clears skip their first-clear items. */
+  pastClears: string[];
 }
 
 /** Gear crafting state (see crafting.ts). */
@@ -195,6 +230,10 @@ export interface GameState {
   relics: string[];
   /** Field Guide family rewards claimed (save v8), as "<family>:50" and "<family>:100". */
   guideRewards: string[];
+  /** Legendary den progress (save v9). */
+  dens: DenState;
+  /** Seasons (save v9). */
+  season: SeasonState;
 }
 
 /** Trait grid layer 2 (Tornado Alley Classic tier 2): grids grow from 3x3 to 4x4. */
@@ -220,6 +259,8 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
     level,
     xp: 0,
     plus: 0,
+    stars: 0,
+    origin: "tamed",
     potentials,
     temperament: rng.pick(TEMPERAMENTS),
     care: { food: 50, mood: 50, discipline: 50, fitness: 50 },
@@ -237,7 +278,7 @@ export function createMonster(state: GameState, content: ContentIndex, speciesId
 export function createNewGame(content: ContentIndex, seed: string | number, now: number): GameState {
   const rng = Rng.fromSeed(seed);
   const state: GameState = {
-    version: 8,
+    version: 9,
     createdAt: now,
     lastSeenAt: now,
     rng: rng.state(),
@@ -264,9 +305,12 @@ export function createNewGame(content: ContentIndex, seed: string | number, now:
     recipesFound: [],
     relics: [],
     guideRewards: [],
+    dens: { wins: {}, lastWin: {}, tamed: [] },
+    season: { number: 1, tokens: 0, perks: {}, densBeaten: [], pastClears: [] },
   };
   const starter = createMonster(state, content, STARTER_SPECIES, STARTER_LEVEL, rng, now);
   starter.locked = true;
+  starter.origin = "starter";
   state.roster.push(starter);
   state.discovered.push(starter.species);
   state.rng = rng.state();
@@ -328,6 +372,7 @@ export function toMember(m: MonsterInstance, careOn = false, statBonus?: Partial
     uid: m.uid,
     name: m.nickname,
     plus: m.plus,
+    stars: m.stars ? m.stars : undefined,
     potentials: m.potentials,
     temperament: m.temperament,
     skills: m.skills.slice(-maxSkills),

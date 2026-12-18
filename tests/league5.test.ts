@@ -58,7 +58,7 @@ const sp = (id: string) => content.species.get(id)!;
 const GARAGE = content.bundle.species.filter((s) => s.family === "garage");
 const MINE = ["pickaxolotl", "glowhat", "gold-panda", "bonanza-cart", "mother-lode"];
 // League 6 and 7 families bring their own rank A; this suite checks League 5's.
-const A_RANK = content.bundle.species.filter((s) => s.rank === "A" && !["league-6", "league-7"].includes(content.families.get(s.family)!.unlock ?? ""));
+const A_RANK = content.bundle.species.filter((s) => s.rank === "A" && !["league-6", "league-7", "league-8"].includes(content.families.get(s.family)!.unlock ?? ""));
 
 describe("League 5 content", () => {
   it("fills the Garage family F through B with branches and adds mine monsters and the first rank A", () => {

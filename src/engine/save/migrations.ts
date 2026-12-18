@@ -3,7 +3,7 @@
  * a migration from the previous version. Migrations must be pure and never throw
  * on valid old saves. Every version gets a fixture test in tests/save.test.ts.
  */
-export const CURRENT_SAVE_VERSION = 8;
+export const CURRENT_SAVE_VERSION = 9;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySave = Record<string, any>;
@@ -101,6 +101,21 @@ export const MIGRATIONS: Record<number, Migration> = {
     version: 8,
     relics: Array.isArray(s.relics) ? s.relics : [],
     guideRewards: Array.isArray(s.guideRewards) ? s.guideRewards : [],
+  }),
+  // Phase 6a: star tiers (0 for everyone), monster origins, legendary dens and Seasons. Older saves
+  // never tracked origins, so the best guess is used: plus levels only ever come from fusion, so a
+  // monster with plus > 0 was fused; m1 is the starter; everything else is "unknown", which the
+  // no-fusions side cup lets in.
+  8: (s) => ({
+    ...s,
+    version: 9,
+    roster: (s.roster ?? []).map((m: AnySave) => ({
+      ...m,
+      stars: typeof m.stars === "number" ? m.stars : 0,
+      origin: typeof m.origin === "string" ? m.origin : (m.plus ?? 0) > 0 ? "fused" : m.uid === "m1" ? "starter" : "unknown",
+    })),
+    dens: { wins: {}, lastWin: {}, tamed: [], ...(s.dens ?? {}) },
+    season: { number: 1, tokens: 0, perks: {}, densBeaten: [], pastClears: [], ...(s.season ?? {}) },
   }),
 };
 

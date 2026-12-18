@@ -1,0 +1,172 @@
+[
+  {
+    "id": "twine-gazebo",
+    "name": "The Twine Gazebo",
+    "description": "On Sunday and Wednesday nights the record-setting ball of twine rolls out of its gazebo and into the strip mall lot.",
+    "area": "video-store",
+    "species": "great-twine",
+    "days": [
+      0,
+      3
+    ],
+    "level": 99,
+    "stars": 5,
+    "hpMult": 4,
+    "teamSize": 5,
+    "escorts": [
+      {
+        "species": "twine-titan",
+        "level": 99,
+        "stars": 4
+      },
+      {
+        "species": "fiberglass-fella",
+        "level": 99,
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "id": "champions-stall",
+    "name": "The Champion's Stall",
+    "description": "On Friday and Saturday the fair opens the last stall in the livestock barn, the one with a hundred years of blue ribbons on the door.",
+    "area": "fairgrounds",
+    "species": "ribbonhorn",
+    "days": [
+      5,
+      6
+    ],
+    "level": 99,
+    "stars": 5,
+    "hpMult": 3,
+    "teamSize": 5,
+    "escorts": [
+      {
+        "species": "midnight-harvester",
+        "level": 99,
+        "stars": 3
+      },
+      {
+        "species": "elevatower",
+        "level": 99,
+        "stars": 3
+      }
+    ]
+  },
+  {
+    "id": "last-reel",
+    "name": "The Last Reel",
+    "description": "On clear Friday and Saturday nights a shape steps into the projector light after the final credits.",
+    "area": "drive-in",
+    "species": "screen-phantom",
+    "days": [
+      5,
+      6
+    ],
+    "weather": [
+      "clear"
+    ],
+    "level": 99,
+    "stars": 5,
+    "hpMult": 4,
+    "teamSize": 5,
+    "escorts": [
+      {
+        "species": "creaturama",
+        "level": 99,
+        "stars": 4
+      },
+      {
+        "species": "marqueen",
+        "level": 99,
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "id": "jackalope-burrow",
+    "name": "The Jackalope Burrow",
+    "description": "On windy or blazing Mondays, Tuesdays and Thursdays, antlers as wide as a tailgate rise over the rest stop sagebrush.",
+    "area": "rest-stop",
+    "species": "jackalope-king",
+    "days": [
+      1,
+      2,
+      4
+    ],
+    "weather": [
+      "wind",
+      "heat-wave"
+    ],
+    "level": 99,
+    "stars": 5,
+    "hpMult": 3,
+    "teamSize": 5,
+    "escorts": [
+      {
+        "species": "haboomer",
+        "level": 99,
+        "stars": 3
+      },
+      {
+        "species": "roadside-rex",
+        "level": 99,
+        "stars": 3
+      }
+    ]
+  },
+  {
+    "id": "deepwater-hole",
+    "name": "The Deepwater Hole",
+    "description": "When it rains or storms on the bayou, something long and dark surfaces past the end of the boat ramp.",
+    "area": "cypress-bayou",
+    "species": "old-deepwater",
+    "weather": [
+      "rain",
+      "storm"
+    ],
+    "level": 99,
+    "stars": 5,
+    "hpMult": 3,
+    "teamSize": 5,
+    "escorts": [
+      {
+        "species": "swampjaw",
+        "level": 99,
+        "stars": 3
+      },
+      {
+        "species": "pivotail",
+        "level": 99,
+        "stars": 3
+      }
+    ]
+  },
+  {
+    "id": "lamp-room",
+    "name": "The Lamp Room",
+    "description": "On Tuesday and Thursday nights a light comes on at the end of the pier where no lighthouse has stood for years.",
+    "area": "porch-pier",
+    "species": "lamplight-keeper",
+    "days": [
+      2,
+      4
+    ],
+    "level": 99,
+    "stars": 5,
+    "hpMult": 3,
+    "teamSize": 5,
+    "escorts": [
+      {
+        "species": "candle-keeper",
+        "level": 99,
+        "stars": 3
+      },
+      {
+        "species": "allclear",
+        "level": 99,
+        "stars": 3
+      }
+    ]
+  }
+]

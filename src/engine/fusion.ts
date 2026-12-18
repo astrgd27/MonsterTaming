@@ -63,6 +63,11 @@ export function childPlus(unlocks: readonly string[], a: Pick<MonsterInstance, "
   return Math.min(MAX_PLUS, dup ? Math.max(a.plus, b.plus) + DUPLICATE_PLUS_GAIN : Math.floor((a.plus + b.plus) / 2) + 1);
 }
 
+/** Stars a fused child keeps: floor(average parent stars / 2). */
+export function childStars(a: Pick<MonsterInstance, "stars">, b: Pick<MonsterInstance, "stars">): number {
+  return Math.floor(((a.stars ?? 0) + (b.stars ?? 0)) / 2 / 2);
+}
+
 /** Parent skills a child of this species would not already know at level 1, in parent order. */
 export function inheritableSkills(content: ContentIndex, a: MonsterInstance, b: MonsterInstance, childSpecies: string): string[] {
   const sp = content.species.get(childSpecies);
@@ -106,6 +111,7 @@ export function fusionProblem(state: GameState, content: ContentIndex, a: Monste
   if (a.locked || b.locked) return "Locked monsters can't be fused.";
   const busy = busyUids(state);
   if (busy.has(a.uid) || busy.has(b.uid)) return "Recall monsters from their party or expedition first.";
+  if (content.species.get(a.species)?.legendary || content.species.get(b.species)?.legendary) return "Legendaries can't be fused.";
   if (a.level < FUSION_MIN_LEVEL || b.level < FUSION_MIN_LEVEL) return `Both parents must be level ${FUSION_MIN_LEVEL} or higher.`;
   const fa = content.species.get(a.species)!.family;
   const fb = content.species.get(b.species)!.family;
@@ -126,6 +132,8 @@ export function childFamily(content: ContentIndex, familyA: string, familyB: str
 export function speciesAvailable(sp: Species, unlocks: readonly string[]): boolean {
   // Seasonal event species only come from their event (spawns, eggs, re-summon), never from fusion.
   if (sp.event) return false;
+  // Legendaries only come from their dens.
+  if (sp.legendary) return false;
   return !sp.unlock || unlocks.includes(sp.unlock);
 }
 
@@ -232,7 +240,7 @@ export interface FinderPair {
  * already in the Field Guide. Pairs that could fuse right now come first, then by total level.
  */
 export function fusionFinder(state: GameState, content: ContentIndex, target: string, limit = 40): FinderPair[] {
-  if (!state.discovered.includes(target)) return [];
+  if (!state.discovered.includes(target) || content.species.get(target)?.legendary) return [];
   const cache = new Map<string, boolean>();
   const makes = (x: string, y: string) => {
     const key = x < y ? `${x}|${y}` : `${y}|${x}`;
@@ -301,7 +309,9 @@ export function fuse(
 
   const rng = new Rng(s.rng);
   const child = createMonster(s, content, childSpecies, 1, rng, now);
+  child.origin = "fused";
   child.plus = childPlus(s.unlocks, a, b, childSpecies);
+  child.stars = childStars(a, b);
   // Potentials lean toward the better parent, with a small random boost.
   child.potentials = Object.fromEntries(
     STAT_KEYS.map((k) => [k, Math.min(31, Math.round((Math.max(a.potentials[k], b.potentials[k]) * 2 + Math.min(a.potentials[k], b.potentials[k])) / 3) + rng.int(0, 3))]),

@@ -1460,5 +1460,301 @@
     "power": 40,
     "mpCost": 5,
     "description": "A mug of cocoa with tiny marshmallows warms an ally right up."
+  },
+  {
+    "id": "speaker-crackle",
+    "name": "Speaker Crackle",
+    "element": "spark",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 34,
+    "mpCost": 7,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Cranks the window speaker all the way up until it pops and hisses at everyone."
+  },
+  {
+    "id": "popcorn-pop",
+    "name": "Popcorn Pop",
+    "element": "heat",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "A hot kernel pops right in the foe's face."
+  },
+  {
+    "id": "fog-up",
+    "name": "Fog Up",
+    "element": "splash",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "soggy",
+      "chance": 0.6
+    },
+    "description": "Breathes a damp fog over every foe until their guard goes soft."
+  },
+  {
+    "id": "gravel-peel",
+    "name": "Gravel Peel",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 75,
+    "mpCost": 6,
+    "description": "Spins out in the gravel lot and sprays the foe point-blank."
+  },
+  {
+    "id": "intermission-jingle",
+    "name": "Intermission Jingle",
+    "element": "glow",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "sugar-high",
+      "chance": 1
+    },
+    "description": "Everybody up! A bouncy tune sends the whole team dancing to the lobby."
+  },
+  {
+    "id": "creature-feature",
+    "name": "Creature Feature",
+    "element": "spook",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "A rubber-suit monster lurches out of the dark at the foe."
+  },
+  {
+    "id": "projector-beam",
+    "name": "Projector Beam",
+    "element": "glow",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 85,
+    "mpCost": 8,
+    "description": "A blinding beam of projector light, dust and all, straight at the foe."
+  },
+  {
+    "id": "citronella-smoke",
+    "name": "Citronella Smoke",
+    "element": "heat",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 34,
+    "mpCost": 7,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "Lemony smoke drifts over every foe and stings a little."
+  },
+  {
+    "id": "wiper-swipe",
+    "name": "Wiper Swipe",
+    "element": "gust",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "description": "Two quick swipes, left and right."
+  },
+  {
+    "id": "late-fee",
+    "name": "Late Fee",
+    "element": "grime",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 70,
+    "mpCost": 5,
+    "status": {
+      "id": "stinky",
+      "chance": 0.2
+    },
+    "description": "Slaps the foe with a pink overdue notice. It stings worse than you'd think."
+  },
+  {
+    "id": "tracking-lines",
+    "name": "Tracking Lines",
+    "element": "spark",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 7,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Fuzzy lines roll over every foe until nobody can see straight."
+  },
+  {
+    "id": "tape-tangle",
+    "name": "Tape Tangle",
+    "element": "metal",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "sticky",
+      "chance": 0.6
+    },
+    "description": "Unspools a mess of tape around every foe's feet."
+  },
+  {
+    "id": "microwave-pop",
+    "name": "Microwave Pop",
+    "element": "heat",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 8,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "Pop-pop-pop-POP. Hot kernels hit every foe at once."
+  },
+  {
+    "id": "cushion-fort",
+    "name": "Cushion Fort",
+    "element": "dirt",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "bundled-up",
+      "chance": 1
+    },
+    "description": "Builds a cushion fort around the team. Nothing gets in."
+  },
+  {
+    "id": "fast-forward",
+    "name": "Fast Forward",
+    "element": "gust",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "description": "Zips ahead of the foe in a blur and hits from behind."
+  },
+  {
+    "id": "eject",
+    "name": "Eject",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 85,
+    "mpCost": 8,
+    "description": "The tray flies open with a clunk and launches the foe."
+  },
+  {
+    "id": "be-kind-rewind",
+    "name": "Be Kind, Rewind",
+    "element": "glow",
+    "kind": "heal",
+    "target": "all-allies",
+    "power": 24,
+    "mpCost": 7,
+    "description": "Rewinds the team back a few scenes, before the bruises."
+  },
+  {
+    "id": "static-snow",
+    "name": "Static Snow",
+    "element": "frost",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 8,
+    "status": {
+      "id": "brain-freeze",
+      "chance": 0.2
+    },
+    "description": "A blizzard of TV static that leaves every foe's head buzzing."
+  },
+  {
+    "id": "twine-roll",
+    "name": "Twine Roll",
+    "element": "leaf",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 50,
+    "mpCost": 10,
+    "description": "Forty winters of twine roll over every foe at once."
+  },
+  {
+    "id": "blue-ribbon-charge",
+    "name": "Blue Ribbon Charge",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 100,
+    "mpCost": 10,
+    "description": "A grand champion's charge, a hundred years of ribbons flapping."
+  },
+  {
+    "id": "final-reel",
+    "name": "Final Reel",
+    "element": "spook",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 46,
+    "mpCost": 10,
+    "status": {
+      "id": "dazed",
+      "chance": 0.25
+    },
+    "description": "The last reel flickers and every foe sees something in it they won't forget."
+  },
+  {
+    "id": "antler-crown",
+    "name": "Antler Crown",
+    "element": "gust",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 95,
+    "mpCost": 9,
+    "description": "A leaping strike with antlers as wide as a tailgate."
+  },
+  {
+    "id": "deepwater-wake",
+    "name": "Deepwater Wake",
+    "element": "splash",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 48,
+    "mpCost": 10,
+    "status": {
+      "id": "soggy",
+      "chance": 0.25
+    },
+    "description": "Something huge passes under the surface, and the wake hits every foe."
+  },
+  {
+    "id": "lighthouse-sweep",
+    "name": "Lighthouse Sweep",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 46,
+    "mpCost": 10,
+    "status": {
+      "id": "dazed",
+      "chance": 0.25
+    },
+    "description": "The great lamp turns, and its beam sweeps over every foe."
   }
 ]

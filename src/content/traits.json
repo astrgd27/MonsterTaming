@@ -44,5 +44,19 @@
   {"id": "candlelit", "name": "Candlelit", "tags": ["cellar", "night"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.06}], "description": "Thinks clearly by candlelight. +6% WIS."},
   {"id": "shelf-life", "name": "Shelf Life", "tags": ["cellar", "junk"], "effects": [{"type": "status-immune", "status": "stinky"}], "description": "Sealed tight; nothing spoils it. Can't be made Stinky."},
   {"id": "riding-it-out", "name": "Riding It Out", "tags": ["cellar", "mind"], "effects": [{"type": "regen", "resource": "mp", "percentPerTurn": 3}], "description": "Calm while the storm passes. Regains 3% MP each turn."},
-  {"id": "root-beer-float", "name": "Root Beer Float", "tags": ["fizz", "fair"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.05}], "description": "A fizzy treat at the summer fair. +5% AGI."}
+  {"id": "root-beer-float", "name": "Root Beer Float", "tags": ["fizz", "fair"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.05}], "description": "A fizzy treat at the summer fair. +5% AGI."},
+  {"id": "double-feature", "name": "Double Feature", "tags": ["drivein"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.1}], "description": "Stays for both movies. +10% HP."},
+  {"id": "intermission", "name": "Intermission", "tags": ["drivein", "snack"], "effects": [{"type": "regen", "resource": "hp", "percentPerTurn": 2}], "description": "Back from the snack bar. Regains 2% HP each turn."},
+  {"id": "back-row", "name": "Back Row", "tags": ["drivein", "night"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.06}], "description": "Sees the whole screen from the last row. +6% WIS."},
+  {"id": "car-hop", "name": "Car Hop", "tags": ["drivein", "road"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.06}], "description": "Quick between the parked cars. +6% AGI."},
+  {"id": "staff-favorite", "name": "Staff Favorite", "tags": ["rental"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.1}], "description": "Has its own shelf tag. +10% DEF."},
+  {"id": "be-kind", "name": "Be Kind", "tags": ["rental", "mind"], "effects": [{"type": "regen", "resource": "mp", "percentPerTurn": 3}], "description": "Always rewinds before returning. Regains 3% MP each turn."},
+  {"id": "late-fees", "name": "Late Fees", "tags": ["rental", "junk"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.05}], "description": "Owes the store and is cranky about it. +5% ATK."},
+  {"id": "couch-fort", "name": "Couch Fort", "tags": ["rental", "snack"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.06}], "description": "Safe behind the cushions. +6% DEF."},
+  {"id": "world-record", "name": "World Record", "tags": ["legend", "road"], "effects": [{"type": "stat-mult", "stat": "hp", "mult": 1.06}], "description": "The biggest one anywhere, says the sign. +6% HP."},
+  {"id": "grand-champion", "name": "Grand Champion", "tags": ["legend", "fair"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.06}], "description": "Best in show, every show. +6% ATK."},
+  {"id": "last-reel", "name": "Last Reel", "tags": ["legend", "drivein"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.06}], "description": "Still playing after everyone went home. +6% WIS."},
+  {"id": "antlered-crown", "name": "Antlered Crown", "tags": ["legend", "sky"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.06}], "description": "Rules the open range. +6% AGI."},
+  {"id": "from-the-deep", "name": "From the Deep", "tags": ["legend", "bayou"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.06}], "description": "Hard to reach, harder to hurt. +6% DEF."},
+  {"id": "keeper-of-the-light", "name": "Keeper of the Light", "tags": ["legend", "night"], "effects": [{"type": "regen", "resource": "mp", "percentPerTurn": 3}], "description": "Winds the lamp every night. Regains 3% MP each turn."}
 ]

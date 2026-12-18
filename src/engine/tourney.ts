@@ -7,12 +7,13 @@ import { Rng } from "./rng";
 import { CARE_TICK_MS, CARE_UNLOCK } from "./care";
 import { tryEvolve, type Evolution } from "./evolution";
 import { ownedMember } from "./member";
-import { addFeed, findMonster, type GameState } from "./state";
+import { addFeed, findMonster, type GameState, type MonsterInstance } from "./state";
 import { gainItem } from "./gear";
 import { awayUids } from "./expeditions";
 import { relicFightHeal, relicProblem } from "./relics";
 import { syncGridSize } from "./traitgrid";
 import { fightConditions } from "./weather";
+import { perkGoldMult, perkXpMult } from "./perks";
 
 export type TourneyStatus = "locked" | "open" | "cleared";
 
@@ -78,9 +79,21 @@ export function teamProblem(state: GameState, content: ContentIndex, t: Tourney,
     const m = state.roster.find((r) => r.uid === uid);
     if (!m) return "Unknown monster.";
     if (away.has(uid)) return "That monster is away on an expedition.";
-    const problem = entryProblem(content, t, m.species);
+    const problem = entryProblem(content, t, m.species) ?? originProblem(t, m);
     if (problem) return problem;
   }
+  return null;
+}
+
+/**
+ * The no-fusions rule (restrict.noFused): only monsters that were tamed or hatched may enter.
+ * Fused and re-summoned monsters can't. The starter, tamed legendaries and monsters from saves
+ * older than v9 whose origin is unknown count as allowed.
+ */
+export function originProblem(t: Tourney, m: Pick<MonsterInstance, "origin">): string | null {
+  if (!t.restrict?.noFused) return null;
+  if (m.origin === "fused") return "No fusions allowed: fused monsters can't enter.";
+  if (m.origin === "summoned") return "No fusions allowed: only tamed or hatched monsters may enter, not re-summoned ones.";
   return null;
 }
 
@@ -132,7 +145,7 @@ export function runTourney(
       ...conditions,
       teams: [
         { name: "You", tactic, members: entering.map((m) => ({ ...ownedMember(s, content, m, relic), hp: health.get(m.uid)!.hp, mp: health.get(m.uid)!.mp })) },
-        { name: fight.name, members: fight.team.map((f) => ({ species: f.species, level: f.level })) },
+        { name: fight.name, members: fight.team.map((f) => ({ species: f.species, level: f.level, stars: f.stars })) },
       ],
     });
     fights.push({ name: fight.name, result, ...conditions });
@@ -150,7 +163,7 @@ export function runTourney(
     const standing = result.teams[0].filter((r) => !r.fainted);
     for (const r of standing) {
       const m = findMonster(s, r.uid!);
-      const xp = fight.team.reduce((sum, f) => sum + xpValue(content, f.species, f.level) * xpGapMultiplier(m.level, f.level), 0) * 1.5;
+      const xp = fight.team.reduce((sum, f) => sum + xpValue(content, f.species, f.level) * xpGapMultiplier(m.level, f.level), 0) * 1.5 * perkXpMult(s);
       const up = grantXp(content, m, xp / standing.length);
       if (up) levelUps.push(up);
     }
@@ -160,7 +173,7 @@ export function runTourney(
   const firstClear = won && status !== "cleared";
   const prize = 40 * t.league * t.tier;
   // Re-clears pay a small token so they can't replace idle play as a gold source.
-  const gold = status === "cleared" ? (won ? Math.round(prize * 0.1) : 0) : fightsWon * 10 * t.league + (won ? prize * 2 : 0);
+  const gold = Math.round((status === "cleared" ? (won ? Math.round(prize * 0.1) : 0) : fightsWon * 10 * t.league + (won ? prize * 2 : 0)) * perkGoldMult(s));
   s.gold += gold;
   const granted: string[] = [];
   const items: { item: string; count: number }[] = [];
@@ -176,9 +189,12 @@ export function runTourney(
     }
     // The 4x4 trait grid: every grid grows, keeping traits in their rows and columns.
     syncGridSize(s);
-    for (const i of t.items) {
-      gainItem(s, content, i.item, i.count);
-      items.push({ ...i });
+    // First-clear items come once ever: a re-clear in a later Season (seasons.ts) skips them.
+    if (!s.season.pastClears.includes(t.id)) {
+      for (const i of t.items) {
+        gainItem(s, content, i.item, i.count);
+        items.push({ ...i });
+      }
     }
   }
   // Evolution waits until the gauntlet is over so no form changes mid-tourney.

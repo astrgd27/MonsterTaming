@@ -39,5 +39,7 @@
   {"id": "enhance-5", "kind": "enhance", "count": 5, "reward": {"gold": 3500, "items": [{"item": "gold-nugget", "count": 3}]}},
   {"id": "event-july-wins", "kind": "area-wins", "count": 60, "event": "fourth-of-july", "reward": {"gold": 2000, "items": [{"item": "firework-egg", "count": 1}]}},
   {"id": "event-thanksgiving-wins", "kind": "area-wins", "count": 60, "event": "thanksgiving", "reward": {"gold": 2000, "items": [{"item": "parade-egg", "count": 1}]}},
-  {"id": "event-snow-day-hatch", "kind": "hatch", "count": 2, "event": "snow-day", "reward": {"gold": 1500, "items": [{"item": "snowglobe-egg", "count": 1}]}}
+  {"id": "event-snow-day-hatch", "kind": "hatch", "count": 2, "event": "snow-day", "reward": {"gold": 1500, "items": [{"item": "snowglobe-egg", "count": 1}]}},
+  {"id": "wins-drive-in", "kind": "area-wins", "family": "drive-in", "count": 40, "reward": {"gold": 5000, "items": [{"item": "ticket-stub", "count": 4}]}},
+  {"id": "deliver-video-rental", "kind": "deliver", "family": "video-rental", "minLevel": 90, "reward": {"gold": 6000, "items": [{"item": "rental-case", "count": 4}]}}
 ]

@@ -27,6 +27,7 @@ export interface ContentIndex {
   terrains: Map<string, Bundle["terrains"][number]>;
   gearSets: Map<string, Bundle["gearSets"][number]>;
   events: Map<string, Bundle["events"][number]>;
+  dens: Map<string, Bundle["dens"][number]>;
 }
 
 /** Key for an unordered family pair in the fusion chart. */
@@ -83,6 +84,7 @@ export function loadContent(raw: unknown): ContentIndex {
     terrains: indexById("terrain", b.terrains, problems),
     gearSets: indexById("gear set", b.gearSets, problems),
     events: indexById("event", b.events, problems),
+    dens: indexById("den", b.dens, problems),
   };
 
   const ref = (map: Map<string, unknown>, kind: string, value: string | undefined, where: string) => {
@@ -125,8 +127,13 @@ export function loadContent(raw: unknown): ContentIndex {
     ref(idx.unlocks, "unlock", sp.unlock, w);
     ref(idx.terrains, "terrain", sp.terrain, w);
     ref(idx.events, "event", sp.event, w);
+    const fam = idx.families.get(sp.family);
+    if (sp.legendary && sp.rank !== "S") problems.push(`${w}: legendaries are rank S`);
+    if (fam && sp.legendary !== fam.legendary) problems.push(`${w}: legendary species and legendary families go together`);
+    if (sp.legendary && sp.evolutions.length) problems.push(`${w}: legendaries don't evolve`);
     for (const evo of sp.evolutions) {
       ref(idx.species, "species", evo.to, w);
+      if (idx.species.get(evo.to)?.legendary) problems.push(`${w}: can't evolve into a legendary`);
       if (evo.to === sp.id) problems.push(`${w}: evolves into itself`);
       checkConditions(evo.conditions, w);
     }
@@ -136,6 +143,7 @@ export function loadContent(raw: unknown): ContentIndex {
     ref(idx.unlocks, "unlock", a.unlock, w);
     for (const enc of a.encounters) {
       ref(idx.species, "species", enc.species, w);
+      if (idx.species.get(enc.species)?.legendary) problems.push(`${w}: legendary ${enc.species} can't be a wild encounter (use a den)`);
       if (enc.levels[0] > enc.levels[1]) problems.push(`${w}: ${enc.species} level range is backwards`);
       if (enc.event && !enc.schedule) problems.push(`${w}: event spawn "${enc.event}" needs a schedule`);
     }
@@ -164,6 +172,7 @@ export function loadContent(raw: unknown): ContentIndex {
       if (eff.type === "element-resist") ref(idx.elements, "element", eff.element, w);
     }
     it.egg?.pool.forEach((p) => ref(idx.species, "species", p.species, w));
+    if (it.egg?.pool.some((p) => idx.species.get(p.species)?.legendary)) problems.push(`${w}: legendaries don't hatch from eggs`);
     for (const eff of [...(it.gear?.effects ?? []), ...(it.charm?.effects ?? [])]) {
       if (eff.type === "element-resist") ref(idx.elements, "element", eff.element, w);
       if (eff.type === "status-immune") ref(idx.statuses, "status", eff.status, w);
@@ -243,9 +252,26 @@ export function loadContent(raw: unknown): ContentIndex {
   for (const sp of b.species) {
     if (sp.event && !b.events.some((ev) => ev.spawns.some((x) => x.species === sp.id))) problems.push(`species ${sp.id}: event species never spawns in its event`);
   }
+  for (const d of b.dens) {
+    const w = `den ${d.id}`;
+    ref(idx.areas, "area", d.area, w);
+    ref(idx.species, "species", d.species, w);
+    d.escorts.forEach((e) => {
+      ref(idx.species, "species", e.species, w);
+      if (idx.species.get(e.species)?.legendary) problems.push(`${w}: escort "${e.species}" can't be a legendary`);
+    });
+    if (idx.species.get(d.species) && !idx.species.get(d.species)!.legendary) problems.push(`${w}: boss "${d.species}" isn't a legendary`);
+    d.weather?.forEach((x) => ref(idx.weather, "weather", x, w));
+    if (!d.days?.length && !d.weather?.length) problems.push(`${w}: needs days or weather`);
+    if (b.dens.some((o) => o !== d && o.species === d.species)) problems.push(`${w}: each legendary has one den`);
+  }
+  for (const sp of b.species) {
+    if (sp.legendary && !b.dens.some((d) => d.species === sp.id)) problems.push(`species ${sp.id}: legendary has no den`);
+  }
   for (const r of b.recipes) {
     const w = `recipe ${r.id}`;
     ref(idx.species, "species", r.child, w);
+    if ([r.child, ...r.parents].some((x) => idx.species.get(x)?.legendary)) problems.push(`${w}: legendaries can't be in recipes`);
     for (const p of r.parents) {
       if (p.startsWith("family:")) ref(idx.families, "family", p.slice("family:".length), w);
       else ref(idx.species, "species", p, w);
@@ -264,19 +290,24 @@ export function loadContent(raw: unknown): ContentIndex {
     }
     if (r.parents.every((p) => p.startsWith("family:"))) problems.push(`${w}: at least one parent must be a species`);
     if (r.parents[0] === r.parents[1]) problems.push(`${w}: parents must differ`);
+    if ([r.child, ...r.parents].some((x) => idx.species.get(x)?.legendary || (x.startsWith("family:") && idx.families.get(x.slice(7))?.legendary))) {
+      problems.push(`${w}: legendaries can't be in special recipes`);
+    }
     const key = chartKey(r.parents[0], r.parents[1]);
     if (specialPairs.has(key)) problems.push(`${w}: duplicate parent pair`);
     specialPairs.add(key);
   }
 
-  // Fusion chart: every pair of families that have monsters needs exactly one entry.
-  const withSpecies = new Set(b.species.map((sp) => sp.family));
+  // Fusion chart: every pair of families that have monsters needs exactly one entry. Legendary
+  // families stay off the chart: their monsters never fuse.
+  const withSpecies = new Set(b.species.filter((sp) => !idx.families.get(sp.family)?.legendary).map((sp) => sp.family));
   for (const e of b.fusionChart) {
     const [fa, fb] = e.families;
     const w = `fusion chart ${fa} + ${fb}`;
     ref(idx.families, "family", fa, w);
     ref(idx.families, "family", fb, w);
     ref(idx.families, "family", e.result, w);
+    if ([fa, fb, e.result].some((f) => idx.families.get(f)?.legendary)) problems.push(`${w}: legendary families stay off the chart`);
     if (fa === fb) problems.push(`${w}: same-family fusion doesn't use the chart`);
     if (!withSpecies.has(e.result)) problems.push(`${w}: result family "${e.result}" has no monsters`);
     const key = chartKey(fa, fb);
