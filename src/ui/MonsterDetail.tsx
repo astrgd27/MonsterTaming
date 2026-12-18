@@ -8,6 +8,9 @@ import { careAverage, careMultiplier, displayName } from "../engine/state";
 import { computeStats } from "../engine/stats";
 import { traitGridUnlocked } from "../engine/traitgrid";
 import { TraitGridPanel } from "./TraitGridPanel";
+import { setBonus } from "../engine/gear";
+import { weatherUnlocked } from "../engine/weather";
+import { setBonusText } from "./gearText";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
 
@@ -53,6 +56,13 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
         <p className="stats">HP {stats.hp} · MP {stats.mp} · ATK {stats.atk} · DEF {stats.def} · WIS {stats.wis} · AGI {stats.agi}</p>
         {!gridOn && <p className="meta">Traits: {m.traits.filter((t): t is string => !!t).map((t) => content.traits.get(t)?.name ?? t).join(", ") || "none"}</p>}
         <p className="flavor">{sp.flavor}</p>
+        {sp.terrain && weatherUnlocked(state) && (
+          <p className="meta">Home terrain: {content.terrains.get(sp.terrain)?.emoji} {content.terrains.get(sp.terrain)?.name} (+10% stats when a battle is fought there)</p>
+        )}
+        {(() => {
+          const bonus = setBonus(state, content, m);
+          return bonus ? <p className="meta set-bonus">🧩 {bonus.set.name} set bonus: {setBonusText(bonus.set)}</p> : null;
+        })()}
         {gridOn && <TraitGridPanel game={game} m={m} />}
 
         {careOn ? (

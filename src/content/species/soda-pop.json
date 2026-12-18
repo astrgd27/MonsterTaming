@@ -232,7 +232,8 @@
       "emoji": "🥤",
       "color": "#b2bec3"
     },
-    "flavor": "Left out overnight. Does not care anymore, which is its strength."
+    "flavor": "Left out overnight. Does not care anymore, which is its strength.",
+    "terrain": "water"
   },
   {
     "id": "cream-sodapup",
@@ -637,7 +638,8 @@
       "emoji": "⛲",
       "color": "#81d4fa"
     },
-    "flavor": "Remembers when every drugstore had a counter. Pours a fresh glass for anyone who sits down."
+    "flavor": "Remembers when every drugstore had a counter. Pours a fresh glass for anyone who sits down.",
+    "terrain": "water"
   },
   {
     "id": "float-hound",

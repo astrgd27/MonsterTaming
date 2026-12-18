@@ -1,5 +1,6 @@
 import type { ContentIndex } from "./data/load";
-import type { QuestTemplate } from "./data/schema";
+import { RANKS, type QuestTemplate, type Rank } from "./data/schema";
+import { activeEventIds } from "./events";
 import { Rng } from "./rng";
 import { dayNumber } from "./rotation";
 import { gainItem } from "./gear";
@@ -21,7 +22,7 @@ export function questsUnlocked(state: GameState) {
   return state.unlocks.includes(QUESTS_UNLOCK);
 }
 
-export type QuestEvent = { type: "win"; area: string } | { type: "hatch" } | { type: "fuse"; family: string } | { type: "craft" };
+export type QuestEvent = { type: "win"; area: string } | { type: "hatch" } | { type: "fuse"; family: string; rank?: Rank } | { type: "craft" } | { type: "enhance" };
 
 function openAreaIds(state: GameState, content: ContentIndex): string[] {
   return content.bundle.areas.filter((a) => !a.unlock || state.unlocks.includes(a.unlock)).map((a) => a.id);
@@ -32,7 +33,12 @@ export function drawBoard(state: GameState, content: ContentIndex, date: Date): 
   const day = dayNumber(date);
   const rng = Rng.fromSeed(`quests-${state.questSeed}-${day}`);
   const size = rng.int(BOARD_MIN, BOARD_MAX);
-  const pool = [...content.bundle.quests];
+  // Event quests are drawn separately below; a family that isn't open yet can't be asked for.
+  const familyOpen = (f?: string) => {
+    const fam = f ? content.families.get(f) : undefined;
+    return !fam?.unlock || state.unlocks.includes(fam.unlock);
+  };
+  const pool = content.bundle.quests.filter((t) => !t.event && familyOpen(t.family));
   const areas = openAreaIds(state, content);
   const kinds = new Set<string>();
   const out: QuestInstance[] = [];
@@ -43,6 +49,17 @@ export function drawBoard(state: GameState, content: ContentIndex, date: Date): 
     kinds.add(t.kind);
     const q: QuestInstance = { template: t.id, progress: 0, claimed: false };
     if (t.kind === "area-wins") q.area = rng.pick(areas);
+    out.push(q);
+  }
+  // Seasonal events add their quests on top of the usual draw while they run.
+  const events = activeEventIds(state, content, date.getTime());
+  for (const t of content.bundle.quests) {
+    if (!t.event || !events.includes(t.event)) continue;
+    const q: QuestInstance = { template: t.id, progress: 0, claimed: false };
+    if (t.kind === "area-wins") {
+      if (!areas.length) continue;
+      q.area = rng.pick(areas);
+    }
     out.push(q);
   }
   return out;
@@ -71,7 +88,9 @@ export function questEvent(s: GameState, content: ContentIndex, ev: QuestEvent) 
       (ev.type === "win" && t.kind === "area-wins" && q.area === ev.area) ||
       (ev.type === "hatch" && t.kind === "hatch") ||
       (ev.type === "fuse" && t.kind === "fuse-family" && t.family === ev.family) ||
-      (ev.type === "craft" && t.kind === "craft");
+      (ev.type === "craft" && t.kind === "craft") ||
+      (ev.type === "fuse" && t.kind === "fuse-rank" && !!ev.rank && RANKS.indexOf(ev.rank) >= RANKS.indexOf(t.rank!)) ||
+      (ev.type === "enhance" && t.kind === "enhance");
     if (hit && q.progress < t.count) q.progress++;
   }
 }
@@ -123,6 +142,10 @@ export function describeQuest(content: ContentIndex, q: QuestInstance): string {
       return `Fuse a ${content.families.get(t.family!)?.name ?? t.family} monster.`;
     case "craft":
       return `Craft ${t.count} piece${t.count === 1 ? "" : "s"} of gear.`;
+    case "fuse-rank":
+      return `Fuse ${t.count === 1 ? "a" : t.count} rank ${t.rank}+ monster${t.count === 1 ? "" : "s"}.`;
+    case "enhance":
+      return `Polish gear ${t.count} time${t.count === 1 ? "" : "s"} at the Gear bench.`;
   }
 }
 

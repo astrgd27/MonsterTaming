@@ -742,7 +742,8 @@
       "emoji": "🐟",
       "color": "#74b9ff"
     },
-    "flavor": "The one that got away. It was this big. No, this big. It grows a foot every time somebody tells it."
+    "flavor": "The one that got away. It was this big. No, this big. It grows a foot every time somebody tells it.",
+    "terrain": "water"
   },
   {
     "id": "hollerhorn",

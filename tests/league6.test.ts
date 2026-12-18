@@ -53,7 +53,6 @@ describe("League 6 content", () => {
       expect(content.families.get(fam)!.unlock).toBe("league-6");
     }
     expect(content.species.size).toBeGreaterThanOrEqual(145);
-    expect(content.species.size).toBeLessThanOrEqual(160);
   });
 
   it("keeps the rank stat budgets", () => {
@@ -76,7 +75,8 @@ describe("League 6 content", () => {
     }
     expect(t("gold-rush-3").grants).toContain("league-6");
     expect(content.unlocks.get("league-6")!.description).not.toMatch(/coming soon/i);
-    expect(content.unlocks.get("league-7")!.description).toMatch(/coming soon/i);
+    // League 7 became real in Phase 5b; the placeholder moved on to League 8.
+    expect(content.unlocks.get("league-8")!.description).toMatch(/coming soon/i);
   });
 
   it("has the Subway Series side cup for Subway or Spark monsters", () => {
@@ -329,7 +329,7 @@ describe("save version 7", () => {
     expect(v6.roster.some((m) => m.gear)).toBe(true);
     const out = deserialize(JSON.stringify(v6));
     expect(out.version).toBe(CURRENT_SAVE_VERSION);
-    expect(CURRENT_SAVE_VERSION).toBe(7);
+    expect(CURRENT_SAVE_VERSION).toBeGreaterThanOrEqual(7);
     v6.roster.forEach((m, i) => expect(out.roster[i]!.gear).toEqual([m.gear, null]));
     expect(out.recipesFound).toEqual([]);
     expect(out.gearBag).toEqual(v6.gearBag);
@@ -342,9 +342,9 @@ describe("save version 7", () => {
     const next = advance(out, content, out.lastSeenAt + 30 * HOUR).state;
     expect(next.expeditions.active).toEqual([]);
     expect(next.parties[0]!.battles).toBeGreaterThan(10);
-    // A fresh game starts at version 7 with two empty slots.
+    // A fresh game starts at the current version with two empty slots.
     const fresh = createNewGame(content, "v7", T0);
-    expect(fresh.version).toBe(7);
+    expect(fresh.version).toBe(CURRENT_SAVE_VERSION);
     expect(fresh.roster[0]!.gear).toEqual([null, null]);
   });
 

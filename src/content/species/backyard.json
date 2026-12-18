@@ -75,7 +75,8 @@
       "emoji": "🧙",
       "color": "#27ae60"
     },
-    "flavor": "A garden gnome that only moves when nobody is looking. Someone is always looking."
+    "flavor": "A garden gnome that only moves when nobody is looking. Someone is always looking.",
+    "terrain": "field"
   },
   {
     "id": "wishpuff",
@@ -138,7 +139,8 @@
       "emoji": "🌼",
       "color": "#fdcb6e"
     },
-    "flavor": "A dandelion gone to seed. Every wish blown on it comes true a little bit."
+    "flavor": "A dandelion gone to seed. Every wish blown on it comes true a little bit.",
+    "terrain": "field"
   },
   {
     "id": "sprinkler-squid",
@@ -205,7 +207,8 @@
       "emoji": "🦑",
       "color": "#74b9ff"
     },
-    "flavor": "Comes out at 6 a.m. sharp and soaks the newspaper."
+    "flavor": "Comes out at 6 a.m. sharp and soaks the newspaper.",
+    "terrain": "water"
   },
   {
     "id": "firefly-jar",
@@ -274,7 +277,8 @@
       "emoji": "✨",
       "color": "#fff3b0"
     },
-    "flavor": "Holes poked in the lid, always. It insists."
+    "flavor": "Holes poked in the lid, always. It insists.",
+    "terrain": "field"
   },
   {
     "id": "flamingo-knight",
@@ -326,7 +330,8 @@
       "emoji": "🦩",
       "color": "#fd79a8"
     },
-    "flavor": "A plastic lawn flamingo sworn to protect the yard. Stands on one leg out of discipline."
+    "flavor": "A plastic lawn flamingo sworn to protect the yard. Stands on one leg out of discipline.",
+    "terrain": "field"
   },
   {
     "id": "grillmaster",
@@ -373,7 +378,8 @@
       "emoji": "🍖",
       "color": "#d35400"
     },
-    "flavor": "A charcoal grill that only knows one setting: well done."
+    "flavor": "A charcoal grill that only knows one setting: well done.",
+    "terrain": "field"
   },
   {
     "id": "kiddie-pool-kraken",
@@ -429,7 +435,8 @@
       "emoji": "🐙",
       "color": "#0984e3"
     },
-    "flavor": "Lives in two feet of water and acts like it's the ocean."
+    "flavor": "Lives in two feet of water and acts like it's the ocean.",
+    "terrain": "water"
   },
   {
     "id": "gnome-guard",
@@ -485,7 +492,8 @@
       "emoji": "💂",
       "color": "#43a047"
     },
-    "flavor": "Stands watch over the flower bed with a tiny shovel. Has never once blinked."
+    "flavor": "Stands watch over the flower bed with a tiny shovel. Has never once blinked.",
+    "terrain": "field"
   },
   {
     "id": "toadstool-tenant",
@@ -543,7 +551,8 @@
       "emoji": "🍄",
       "color": "#e53935"
     },
-    "flavor": "Moved into a mushroom ring by the fence. Hums to the crickets until dawn."
+    "flavor": "Moved into a mushroom ring by the fence. Hums to the crickets until dawn.",
+    "terrain": "field"
   },
   {
     "id": "seedstorm",
@@ -595,7 +604,8 @@
       "emoji": "🌬️",
       "color": "#c5e1a5"
     },
-    "flavor": "Every wish ever blown into it came true at once. It is still a little dizzy."
+    "flavor": "Every wish ever blown into it came true at once. It is still a little dizzy.",
+    "terrain": "field"
   },
   {
     "id": "lawn-luge",
@@ -650,7 +660,8 @@
       "emoji": "🛷",
       "color": "#29b6f6"
     },
-    "flavor": "A long wet tarp on a hot July lawn. Whoosh, then the hose, then whoosh again."
+    "flavor": "A long wet tarp on a hot July lawn. Whoosh, then the hose, then whoosh again.",
+    "terrain": "water"
   },
   {
     "id": "mason-jar-lantern",
@@ -708,6 +719,7 @@
       "emoji": "🏮",
       "color": "#ffca28"
     },
-    "flavor": "A jar full of fireflies who agreed to take shifts. Lights the way home from the creek."
+    "flavor": "A jar full of fireflies who agreed to take shifts. Lights the way home from the creek.",
+    "terrain": "field"
   }
 ]

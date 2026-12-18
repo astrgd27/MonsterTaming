@@ -46,6 +46,7 @@ export function craftProblem(state: GameState, content: ContentIndex, recipeId: 
   const r = content.crafting.get(recipeId);
   if (!r || !recipeVisible(state, r)) return "Unknown recipe.";
   if (!recipeTierOpen(state, r)) return `Tier ${r.tier} recipes need a level ${r.tier - 1} Workshop.`;
+  if (content.items.get(r.output)?.relic && (state.relics ?? []).includes(r.output)) return "You already have that relic.";
   for (const m of r.materials) {
     if ((state.inventory[m.item] ?? 0) < m.count) return `Needs ${m.count} ${content.items.get(m.item)?.name ?? m.item}.`;
   }

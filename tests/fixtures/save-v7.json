@@ -1,0 +1,1206 @@
+{
+ "version": 7,
+ "createdAt": 1799074800000,
+ "lastSeenAt": 1799191800000,
+ "rng": [
+  684246445,
+  -1087803138,
+  -1955913279,
+  264623597
+ ],
+ "nextUid": 89,
+ "gold": 701,
+ "unlocks": [
+  "area-corner-store",
+  "scout-party-2",
+  "fusion-same-family",
+  "gear-slot-1",
+  "area-fairgrounds",
+  "family-hometown",
+  "raising-care",
+  "eggs",
+  "ranch-buildings",
+  "league-3",
+  "fusion-cross-family",
+  "area-rest-stop",
+  "trait-grid",
+  "area-rotation",
+  "league-4",
+  "skill-inheritance",
+  "area-porch-pier",
+  "gear-crafting",
+  "side-quests",
+  "league-5",
+  "plus-levels",
+  "area-old-mine",
+  "gear-enhancement",
+  "expeditions",
+  "league-6",
+  "special-recipes",
+  "expeditions-far",
+  "area-subway",
+  "field-guide-resummon",
+  "area-rooftops",
+  "gear-slot-2",
+  "league-7"
+ ],
+ "clearedTourneys": [
+  "backyard-brawl-1",
+  "backyard-brawl-2",
+  "county-fair-1",
+  "county-fair-2",
+  "county-fair-3",
+  "route-66-1",
+  "route-66-2",
+  "route-66-3",
+  "bayou-bash-1",
+  "bayou-bash-2",
+  "bayou-bash-3",
+  "gold-rush-1",
+  "gold-rush-2",
+  "gold-rush-3",
+  "big-apple-1",
+  "big-apple-2",
+  "big-apple-3"
+ ],
+ "roster": [
+  {
+   "uid": "m1",
+   "species": "root-bear",
+   "level": 83,
+   "xp": 6064,
+   "plus": 0,
+   "potentials": {
+    "hp": 31,
+    "mp": 16,
+    "atk": 26,
+    "def": 31,
+    "wis": 20,
+    "agi": 0
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 47,
+    "mood": 86,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "tackle",
+    "bottle-rocket",
+    "sugar-rush",
+    "fizz-burst",
+    "crunch",
+    "cheddar-charge"
+   ],
+   "traits": [
+    "carbonated",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g31",
+     "item": "lucky-tackle-box",
+     "level": 0,
+     "charms": []
+    },
+    null
+   ],
+   "locked": true,
+   "bornAt": 1799074800000,
+   "battlesWon": 2374,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799167200000,
+    "train": 1799167200000
+   }
+  },
+  {
+   "uid": "m4",
+   "species": "bread-clipper",
+   "level": 59,
+   "xp": 2982,
+   "plus": 0,
+   "potentials": {
+    "hp": 20,
+    "mp": 26,
+    "atk": 18,
+    "def": 26,
+    "wis": 17,
+    "agi": 1
+   },
+   "temperament": "hardy",
+   "care": {
+    "food": 39,
+    "mood": 58,
+    "discipline": 100,
+    "fitness": 89
+   },
+   "skills": [
+    "snap-back",
+    "tackle",
+    "duct-tape-wrap",
+    "ring-toss",
+    "key-jangle"
+   ],
+   "traits": [
+    "stretchy",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799077080000,
+   "battlesWon": 1276,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799102400000,
+    "train": 1799102400000
+   }
+  },
+  {
+   "uid": "m32",
+   "species": "toll-troll",
+   "level": 82,
+   "xp": 3331,
+   "plus": 0,
+   "potentials": {
+    "hp": 12,
+    "mp": 9,
+    "atk": 29,
+    "def": 2,
+    "wis": 15,
+    "agi": 31
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 37,
+    "mood": 76,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "snap-back",
+    "crunch",
+    "exact-change",
+    "duct-tape-wrap",
+    "rumble-strip"
+   ],
+   "traits": [
+    "full-tank",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g28",
+     "item": "lucky-tackle-box",
+     "level": 0,
+     "charms": []
+    },
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799099160000,
+   "battlesWon": 1842,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799140200000,
+    "train": 1799140200000
+   }
+  },
+  {
+   "uid": "m51",
+   "species": "foldzilla",
+   "level": 94,
+   "xp": 4520,
+   "plus": 1,
+   "potentials": {
+    "hp": 24,
+    "mp": 23,
+    "atk": 12,
+    "def": 13,
+    "wis": 28,
+    "agi": 23
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 81,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "wind-chime",
+    "leaf-blower",
+    "tailwind",
+    "grass-clipping",
+    "duct-tape-wrap",
+    "snap-back",
+    "sandblast"
+   ],
+   "traits": [
+    "souvenir-hoarder",
+    "cruise-control",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g56",
+     "item": "hard-hat-gear",
+     "level": 4,
+     "charms": [
+      "railroad-spike",
+      "fools-gold-charm"
+     ]
+    },
+    {
+     "id": "g70",
+     "item": "messenger-bag",
+     "level": 1,
+     "charms": [
+      "fools-gold-charm",
+      "fools-gold-charm"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799104200000,
+   "battlesWon": 1811,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799192400000,
+    "train": 1799192400000
+   }
+  },
+  {
+   "uid": "m57",
+   "species": "toll-troll",
+   "level": 57,
+   "xp": 1244,
+   "plus": 0,
+   "potentials": {
+    "hp": 12,
+    "mp": 17,
+    "atk": 5,
+    "def": 21,
+    "wis": 17,
+    "agi": 17
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 54,
+    "mood": 14,
+    "discipline": 58,
+    "fitness": 50
+   },
+   "skills": [
+    "snap-back",
+    "crunch",
+    "exact-change",
+    "duct-tape-wrap",
+    "rumble-strip"
+   ],
+   "traits": [
+    "full-tank",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799112540000,
+   "battlesWon": 427,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m59",
+   "species": "vacancat",
+   "level": 58,
+   "xp": 3553,
+   "plus": 0,
+   "potentials": {
+    "hp": 11,
+    "mp": 4,
+    "atk": 6,
+    "def": 13,
+    "wis": 14,
+    "agi": 31
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 52,
+    "mood": 14,
+    "discipline": 58,
+    "fitness": 52
+   },
+   "skills": [
+    "static-slap",
+    "night-light",
+    "neon-buzz",
+    "high-beams",
+    "power-surge"
+   ],
+   "traits": [
+    "neon-glow",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799113200000,
+   "battlesWon": 437,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m63",
+   "species": "foldzilla",
+   "level": 94,
+   "xp": 2437,
+   "plus": 1,
+   "potentials": {
+    "hp": 8,
+    "mp": 19,
+    "atk": 17,
+    "def": 29,
+    "wis": 12,
+    "agi": 19
+   },
+   "temperament": "sturdy",
+   "care": {
+    "food": 53,
+    "mood": 98,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "wind-chime",
+    "leaf-blower",
+    "tailwind",
+    "grass-clipping",
+    "snap-back",
+    "neon-buzz",
+    "sandblast"
+   ],
+   "traits": [
+    "souvenir-hoarder",
+    "cruise-control",
+    "neon-glow",
+    "full-tank",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g57",
+     "item": "hard-hat-gear",
+     "level": 3,
+     "charms": [
+      "heads-up-penny",
+      "heads-up-penny"
+     ]
+    },
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799122200000,
+   "battlesWon": 1368,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799187000000,
+    "train": 1799187000000
+   }
+  },
+  {
+   "uid": "m71",
+   "species": "mowhawk",
+   "level": 75,
+   "xp": 4679,
+   "plus": 0,
+   "potentials": {
+    "hp": 20,
+    "mp": 7,
+    "atk": 20,
+    "def": 27,
+    "wis": 23,
+    "agi": 21
+   },
+   "temperament": "speedy",
+   "care": {
+    "food": 33,
+    "mood": 30,
+    "discipline": 54,
+    "fitness": 64
+   },
+   "skills": [
+    "tackle",
+    "snap-back",
+    "ring-toss",
+    "rev-up",
+    "grass-clipping",
+    "mower-blade"
+   ],
+   "traits": [
+    "grease-monkey",
+    "weatherstripped",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799148540000,
+   "battlesWon": 700,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m72",
+   "species": "fishtale",
+   "level": 99,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 26,
+    "mp": 10,
+    "atk": 30,
+    "def": 15,
+    "wis": 28,
+    "agi": 27
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 43,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "slushie-blast",
+    "porch-scare",
+    "ghost-story",
+    "tall-tale",
+    "kiddie-wave"
+   ],
+   "traits": [
+    "mossy",
+    "campfire-teller",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g52",
+     "item": "tool-belt",
+     "level": 4,
+     "charms": [
+      "bottle-opener",
+      "peppermint"
+     ]
+    },
+    {
+     "id": "g68",
+     "item": "messenger-bag",
+     "level": 1,
+     "charms": [
+      "railroad-spike",
+      "subway-token"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799148720000,
+   "battlesWon": 834,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799192400000,
+    "train": 1799192400000
+   }
+  },
+  {
+   "uid": "m73",
+   "species": "mowhawk",
+   "level": 95,
+   "xp": 8706,
+   "plus": 0,
+   "potentials": {
+    "hp": 29,
+    "mp": 6,
+    "atk": 11,
+    "def": 14,
+    "wis": 23,
+    "agi": 30
+   },
+   "temperament": "jittery",
+   "care": {
+    "food": 87,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "grass-clipping",
+    "snap-back",
+    "mower-blade",
+    "rev-up"
+   ],
+   "traits": [
+    "weatherstripped",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g61",
+     "item": "hard-hat-gear",
+     "level": 4,
+     "charms": [
+      "railroad-spike",
+      "fools-gold-charm"
+     ]
+    },
+    {
+     "id": "g78",
+     "item": "messenger-bag",
+     "level": 1,
+     "charms": [
+      "heads-up-penny",
+      "heads-up-penny"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799148720000,
+   "battlesWon": 822,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799191800000,
+    "train": 1799191800000
+   }
+  },
+  {
+   "uid": "m75",
+   "species": "fishtale",
+   "level": 99,
+   "xp": 0,
+   "plus": 1,
+   "potentials": {
+    "hp": 18,
+    "mp": 18,
+    "atk": 16,
+    "def": 20,
+    "wis": 7,
+    "agi": 26
+   },
+   "temperament": "clever",
+   "care": {
+    "food": 51,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "slushie-blast",
+    "porch-scare",
+    "ghost-story",
+    "cheddar-charge",
+    "lucky-break",
+    "tall-tale",
+    "kiddie-wave"
+   ],
+   "traits": [
+    "mossy",
+    "campfire-teller",
+    "shelf-stable",
+    "bog-dweller",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g60",
+     "item": "hard-hat-gear",
+     "level": 4,
+     "charms": [
+      "railroad-spike",
+      "railroad-spike"
+     ]
+    },
+    {
+     "id": "g69",
+     "item": "messenger-bag",
+     "level": 1,
+     "charms": [
+      "subway-token",
+      "subway-token"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799151000000,
+   "battlesWon": 809,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799192400000,
+    "train": 1799192400000
+   }
+  },
+  {
+   "uid": "m83",
+   "species": "mowhawk",
+   "level": 55,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 16,
+    "mp": 23,
+    "atk": 12,
+    "def": 11,
+    "wis": 6,
+    "agi": 22
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 75,
+    "mood": 40,
+    "discipline": 54,
+    "fitness": 47
+   },
+   "skills": [
+    "grass-clipping",
+    "snap-back",
+    "mower-blade",
+    "rev-up"
+   ],
+   "traits": [
+    "weatherstripped",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799167260000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  },
+  {
+   "uid": "m87",
+   "species": "roadside-rex",
+   "level": 91,
+   "xp": 5092,
+   "plus": 1,
+   "potentials": {
+    "hp": 31,
+    "mp": 3,
+    "atk": 21,
+    "def": 31,
+    "wis": 19,
+    "agi": 20
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 74,
+    "mood": 100,
+    "discipline": 100,
+    "fitness": 100
+   },
+   "skills": [
+    "crunch",
+    "sizzle-slam",
+    "rumble-strip",
+    "big-stomp",
+    "pickaxe-swing",
+    "mud-wallow",
+    "cheddar-charge"
+   ],
+   "traits": [
+    "sun-baked",
+    "prospector",
+    "neon-glow",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    {
+     "id": "g66",
+     "item": "messenger-bag",
+     "level": 3,
+     "charms": [
+      "fools-gold-charm",
+      "fools-gold-charm"
+     ]
+    },
+    {
+     "id": "g67",
+     "item": "messenger-bag",
+     "level": 1,
+     "charms": [
+      "railroad-spike",
+      "railroad-spike"
+     ]
+    }
+   ],
+   "locked": false,
+   "bornAt": 1799169000000,
+   "battlesWon": 409,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 1799192400000,
+    "train": 1799192400000
+   }
+  },
+  {
+   "uid": "m88",
+   "species": "mowhawk",
+   "level": 58,
+   "xp": 0,
+   "plus": 0,
+   "potentials": {
+    "hp": 22,
+    "mp": 2,
+    "atk": 27,
+    "def": 7,
+    "wis": 9,
+    "agi": 19
+   },
+   "temperament": "brave",
+   "care": {
+    "food": 79,
+    "mood": 42,
+    "discipline": 54,
+    "fitness": 48
+   },
+   "skills": [
+    "grass-clipping",
+    "snap-back",
+    "mower-blade",
+    "rev-up"
+   ],
+   "traits": [
+    "weatherstripped",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gear": [
+    null,
+    null
+   ],
+   "locked": false,
+   "bornAt": 1799169120000,
+   "battlesWon": 0,
+   "holdEvolution": false,
+   "cooldowns": {
+    "play": 0,
+    "train": 0
+   }
+  }
+ ],
+ "inventory": {
+  "crumbs": 109,
+  "bottle-cap": 288,
+  "corn-dog": 12,
+  "pressed-penny": 249,
+  "gas-station-burrito": 37,
+  "spanish-moss": 187,
+  "cypress-knot": 137,
+  "bayou-egg": 5,
+  "fishing-lure": 96,
+  "screen-door-spring": 111,
+  "lucky-charm-egg": 4,
+  "lucky-clover": 77,
+  "storm-glass": 18,
+  "crawdad-shell": 47,
+  "scrap-bolt": 154,
+  "fools-gold": 74,
+  "toolbox-egg": 3,
+  "geode-egg": 3,
+  "heads-up-penny": 5,
+  "bottle-opener": 2,
+  "half-a-sandwich": 2,
+  "peppermint": 2,
+  "gold-nugget": 40,
+  "nugget-charm": 1,
+  "subway-egg": 1,
+  "fare-stub": 91,
+  "fairground-egg": 1,
+  "rubber-boot": 2,
+  "rooftop-egg": 6,
+  "deli-ticket": 57,
+  "shop-door-bell": 3,
+  "rubber-band": 1,
+  "kibble": 10,
+  "canary-feather": 1,
+  "foam-earplugs": 1
+ },
+ "parties": [
+  {
+   "id": "p-subway-platform",
+   "area": "subway-platform",
+   "members": [
+    "m72",
+    "m75",
+    "m51"
+   ],
+   "nextAt": 1799191860000,
+   "battles": 10,
+   "wins": 10
+  },
+  {
+   "id": "p-old-mine-shaft",
+   "area": "old-mine-shaft",
+   "members": [
+    "m73",
+    "m63",
+    "m71"
+   ],
+   "nextAt": 1799191860000,
+   "battles": 10,
+   "wins": 10
+  },
+  {
+   "id": "p-rooftops",
+   "area": "rooftops",
+   "members": [
+    "m1",
+    "m32",
+    "m87"
+   ],
+   "nextAt": 1799191860000,
+   "battles": 10,
+   "wins": 10
+  }
+ ],
+ "discovered": [
+  "fizzlet",
+  "wishpuff",
+  "snapper",
+  "twisttie",
+  "crumbsy",
+  "batt-ree",
+  "puffball",
+  "pretzel-knot",
+  "capsule",
+  "corndoggle",
+  "ribbonette",
+  "root-bear",
+  "funnelfluff",
+  "bread-clipper",
+  "pretzel-golem",
+  "toll-troll",
+  "freshling",
+  "ice-pip",
+  "tumblewisp",
+  "you-are-hare",
+  "plateling",
+  "vacancat",
+  "rumblechill",
+  "foldzilla",
+  "spoonie",
+  "new-car-smell",
+  "vanity-plate",
+  "jackalump",
+  "crawdaddle",
+  "lanternwick",
+  "lugnut",
+  "fishtale",
+  "mowhawk",
+  "skeeterling",
+  "shimmerage",
+  "dust-devilkin",
+  "wishbone",
+  "pickaxolotl",
+  "dripcan",
+  "creaky-rocker",
+  "bellowfrog",
+  "roadside-rex"
+ ],
+ "feed": [
+  {
+   "at": 1799191800000,
+   "text": "Polished a Messenger Bag to +1."
+  },
+  {
+   "at": 1799191800000,
+   "text": "Polished a Messenger Bag to +1."
+  },
+  {
+   "at": 1799191800000,
+   "text": "Polished a Messenger Bag to +1."
+  },
+  {
+   "at": 1799191800000,
+   "text": "Polished a Messenger Bag to +1."
+  },
+  {
+   "at": 1799191800000,
+   "text": "Polished a Messenger Bag to +1."
+  }
+ ],
+ "settings": {
+  "battleSpeed": 1,
+  "autoFeed": true
+ },
+ "careTickAt": 1799193000000,
+ "buildings": {
+  "barn": 5,
+  "incubator": 3,
+  "kitchen": 3,
+  "permit": 1,
+  "workshop": 3,
+  "camper": 0
+ },
+ "incubator": [
+  {
+   "egg": "canteen-egg",
+   "placedAt": 1799166600000,
+   "hatchAt": 1799175600000
+  },
+  {
+   "egg": "canteen-egg",
+   "placedAt": 1799166600000,
+   "hatchAt": 1799175600000
+  },
+  {
+   "egg": "canteen-egg",
+   "placedAt": 1799166600000,
+   "hatchAt": 1799175600000
+  },
+  {
+   "egg": "bayou-egg",
+   "placedAt": 1799166600000,
+   "hatchAt": 1799177400000
+  }
+ ],
+ "questSeed": 2102574117,
+ "crafting": {
+  "queue": "messenger-bag",
+  "known": [
+   "gator-tooth-necklace"
+  ]
+ },
+ "quests": {
+  "day": 20823,
+  "board": [
+   {
+    "template": "craft-1",
+    "progress": 1,
+    "claimed": true
+   },
+   {
+    "template": "fuse-folklore",
+    "progress": 1,
+    "claimed": true
+   },
+   {
+    "template": "hatch-2",
+    "progress": 2,
+    "claimed": true
+   },
+   {
+    "template": "deliver-splash",
+    "progress": 0,
+    "claimed": true
+   }
+  ],
+  "autoClaim": true
+ },
+ "gearBag": [
+  {
+   "id": "g1",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g2",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g3",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g4",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g5",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g6",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g7",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g8",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g9",
+   "item": "foil-cape",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g10",
+   "item": "bendy-straw",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g11",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  },
+  {
+   "id": "g12",
+   "item": "fuzzy-dice",
+   "level": 0,
+   "charms": []
+  }
+ ],
+ "nextGearId": 90,
+ "expeditions": {
+  "active": [
+   {
+    "id": "x1799170800000-0-grandmas-attic",
+    "destination": "grandmas-attic",
+    "members": [
+     "m88",
+     "m83",
+     "m59"
+    ],
+    "hours": 24,
+    "startedAt": 1799170800000,
+    "returnAt": 1799257200000,
+    "power": 3295
+   }
+  ],
+  "log": []
+ },
+ "recipesFound": [
+  "third-rail-jump"
+ ]
+}

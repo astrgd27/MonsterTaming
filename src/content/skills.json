@@ -1117,5 +1117,348 @@
       "chance": 1
     },
     "description": "Sits down on the front steps and will not budge."
+  },
+  {
+    "id": "mail-call",
+    "name": "Mail Call",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "Swings its little door open right into the foe."
+  },
+  {
+    "id": "gravel-spray",
+    "name": "Gravel Spray",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 40,
+    "mpCost": 7,
+    "description": "Peels out and sprays every foe with county road gravel."
+  },
+  {
+    "id": "hay-toss",
+    "name": "Hay Toss",
+    "element": "leaf",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "description": "Heaves a bale at the foe. Straw everywhere."
+  },
+  {
+    "id": "cattle-rattle",
+    "name": "Cattle Rattle",
+    "element": "metal",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "dazed",
+      "chance": 0.6
+    },
+    "description": "Rattles like a cattle guard under a pickup, shaking every foe."
+  },
+  {
+    "id": "windmill-whirl",
+    "name": "Windmill Whirl",
+    "element": "gust",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 7,
+    "description": "Spins up a prairie wind that buffets every foe."
+  },
+  {
+    "id": "pump-gush",
+    "name": "Pump Gush",
+    "element": "splash",
+    "kind": "heal",
+    "target": "all-allies",
+    "power": 22,
+    "mpCost": 6,
+    "description": "A few strokes of the handle and cold well water for everyone."
+  },
+  {
+    "id": "crop-dust",
+    "name": "Crop Dust",
+    "element": "leaf",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "sticky",
+      "chance": 0.6
+    },
+    "description": "A low pass that leaves every foe coated and slow."
+  },
+  {
+    "id": "grain-chute",
+    "name": "Grain Chute",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 85,
+    "mpCost": 8,
+    "description": "Opens the chute and buries the foe in a rush of grain."
+  },
+  {
+    "id": "pivot-spray",
+    "name": "Pivot Spray",
+    "element": "splash",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 8,
+    "status": {
+      "id": "soggy",
+      "chance": 0.3
+    },
+    "description": "Sweeps the whole field with a long arc of sprinkler water."
+  },
+  {
+    "id": "harvest-sweep",
+    "name": "Harvest Sweep",
+    "element": "leaf",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 44,
+    "mpCost": 8,
+    "description": "A wide header pass that mows through every foe."
+  },
+  {
+    "id": "syrup-splash",
+    "name": "Syrup Splash",
+    "element": "splash",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 4,
+    "status": {
+      "id": "sticky",
+      "chance": 0.25
+    },
+    "description": "Sloshes sweet, sticky syrup at the foe."
+  },
+  {
+    "id": "flicker",
+    "name": "Flicker",
+    "element": "glow",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 4,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "A smack, a beam, four seconds of light right in the eyes."
+  },
+  {
+    "id": "static-crackle",
+    "name": "Static Crackle",
+    "element": "spark",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 34,
+    "mpCost": 7,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Between stations: a burst of static that zaps every foe."
+  },
+  {
+    "id": "jar-seal",
+    "name": "Jar Seal",
+    "element": "metal",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "bundled-up",
+      "chance": 1
+    },
+    "description": "Screws every ally down tight, like lids on canning day."
+  },
+  {
+    "id": "pickle-brine",
+    "name": "Pickle Brine",
+    "element": "grime",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 6,
+    "status": {
+      "id": "stinky",
+      "chance": 0.3
+    },
+    "description": "A splash of sour brine. The smell lingers."
+  },
+  {
+    "id": "candle-flicker",
+    "name": "Candle Flicker",
+    "element": "heat",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 5,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "A small flame flares up at the foe."
+  },
+  {
+    "id": "roll-the-dice",
+    "name": "Roll the Dice",
+    "element": "spook",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 70,
+    "mpCost": 5,
+    "accuracy": 0.85,
+    "description": "Rolls for damage. Sometimes it rolls a one."
+  },
+  {
+    "id": "cellar-slam",
+    "name": "Cellar Slam",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "description": "Slams down like storm cellar doors in a gale."
+  },
+  {
+    "id": "peach-preserve",
+    "name": "Peach Preserves",
+    "element": "leaf",
+    "kind": "heal",
+    "target": "ally",
+    "power": 40,
+    "mpCost": 5,
+    "description": "A spoonful of home-canned peaches. Everything is better."
+  },
+  {
+    "id": "lights-out",
+    "name": "Lights Out",
+    "element": "spook",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 38,
+    "mpCost": 8,
+    "status": {
+      "id": "dazed",
+      "chance": 0.25
+    },
+    "description": "The power goes out. Something in the dark is winning at checkers."
+  },
+  {
+    "id": "tornado-siren",
+    "name": "Tornado Siren",
+    "element": "spark",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "A rising wail that rattles the foe to the bone."
+  },
+  {
+    "id": "all-clear",
+    "name": "All Clear",
+    "element": "glow",
+    "kind": "heal",
+    "target": "all-allies",
+    "power": 24,
+    "mpCost": 7,
+    "description": "The storm has passed. Everyone climbs out into the light."
+  },
+  {
+    "id": "sparkler-spin",
+    "name": "Sparkler Spin",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 30,
+    "mpCost": 6,
+    "status": {
+      "id": "toasty",
+      "chance": 0.15
+    },
+    "description": "Twirls a sparkler in a big bright circle at every foe."
+  },
+  {
+    "id": "finale-burst",
+    "name": "Finale Burst",
+    "element": "fizz",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 42,
+    "mpCost": 9,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Everything goes up at once. Car horns honk across the field."
+  },
+  {
+    "id": "seed-spit",
+    "name": "Seed Spit",
+    "element": "leaf",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "Rapid-fire watermelon seeds. It has a good arm."
+  },
+  {
+    "id": "leftovers",
+    "name": "Leftovers",
+    "element": "dirt",
+    "kind": "heal",
+    "target": "self",
+    "power": 40,
+    "mpCost": 4,
+    "description": "A second plate. And a third."
+  },
+  {
+    "id": "parade-wave",
+    "name": "Parade Wave",
+    "element": "gust",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 42,
+    "mpCost": 9,
+    "description": "A big float drifts by and waves, and the gust knocks everyone over."
+  },
+  {
+    "id": "snowball",
+    "name": "Snowball",
+    "element": "frost",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 50,
+    "mpCost": 1,
+    "description": "A packed snowball, right in the collar."
+  },
+  {
+    "id": "cocoa-warmup",
+    "name": "Cocoa Warm-Up",
+    "element": "heat",
+    "kind": "heal",
+    "target": "ally",
+    "power": 40,
+    "mpCost": 5,
+    "description": "A mug of cocoa with tiny marshmallows warms an ally right up."
   }
 ]

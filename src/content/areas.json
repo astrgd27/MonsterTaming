@@ -159,7 +159,30 @@
         "item": "picnic-basket-egg",
         "chance": 0.004
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 5
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 1
+      },
+      {
+        "weather": "wind",
+        "weight": 1
+      },
+      {
+        "weather": "snow",
+        "weight": 1
+      }
+    ],
+    "terrain": "field"
   },
   {
     "id": "corner-store",
@@ -309,7 +332,26 @@
         "item": "cooler-egg",
         "chance": 0.004
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 5
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 1
+      },
+      {
+        "weather": "snow",
+        "weight": 1
+      }
+    ],
+    "terrain": "pavement"
   },
   {
     "id": "fairgrounds",
@@ -525,7 +567,30 @@
         "item": "cooler-egg",
         "chance": 0.003
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "rain",
+        "weight": 1
+      },
+      {
+        "weather": "wind",
+        "weight": 1
+      },
+      {
+        "weather": "storm",
+        "weight": 1
+      }
+    ],
+    "terrain": "field"
   },
   {
     "id": "route-66",
@@ -703,7 +768,22 @@
         "item": "glovebox-egg",
         "chance": 0.005
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 3
+      },
+      {
+        "weather": "wind",
+        "weight": 2
+      }
+    ],
+    "terrain": "pavement"
   },
   {
     "id": "rest-stop",
@@ -921,7 +1001,22 @@
         "item": "canteen-egg",
         "chance": 0.005
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 3
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 4
+      },
+      {
+        "weather": "wind",
+        "weight": 2
+      }
+    ],
+    "terrain": "pavement"
   },
   {
     "id": "cypress-bayou",
@@ -1084,7 +1179,26 @@
         "item": "bayou-egg",
         "chance": 0.005
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "rain",
+        "weight": 3
+      },
+      {
+        "weather": "clear",
+        "weight": 2
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "storm",
+        "weight": 2
+      }
+    ],
+    "terrain": "water"
   },
   {
     "id": "porch-pier",
@@ -1253,7 +1367,26 @@
         "item": "lucky-charm-egg",
         "chance": 0.003
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "rain",
+        "weight": 3
+      },
+      {
+        "weather": "clear",
+        "weight": 3
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 1
+      },
+      {
+        "weather": "storm",
+        "weight": 1
+      }
+    ],
+    "terrain": "water"
   },
   {
     "id": "prospectors-creek",
@@ -1460,7 +1593,26 @@
         "item": "prospector-egg",
         "chance": 0.003
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 3
+      },
+      {
+        "weather": "snow",
+        "weight": 2
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "wind",
+        "weight": 1
+      }
+    ],
+    "terrain": "water"
   },
   {
     "id": "old-mine-shaft",
@@ -1667,7 +1819,22 @@
         "item": "prospector-egg",
         "chance": 0.004
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "snow",
+        "weight": 2
+      },
+      {
+        "weather": "wind",
+        "weight": 1
+      }
+    ],
+    "terrain": "indoors"
   },
   {
     "id": "subway-platform",
@@ -1905,7 +2072,26 @@
         "item": "subway-egg",
         "chance": 0.005
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "rain",
+        "weight": 3
+      },
+      {
+        "weather": "snow",
+        "weight": 1
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 1
+      }
+    ],
+    "terrain": "pavement"
   },
   {
     "id": "rooftops",
@@ -2158,6 +2344,546 @@
         "item": "rooftop-egg",
         "chance": 0.005
       }
-    ]
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 3
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "wind",
+        "weight": 2
+      },
+      {
+        "weather": "snow",
+        "weight": 1
+      }
+    ],
+    "terrain": "pavement"
+  },
+  {
+    "id": "county-road",
+    "name": "Prairie County Road",
+    "region": "Great Plains",
+    "description": "Gravel section-line roads, a mailbox at every quarter mile, a windmill by the stock tank and a grain elevator on the horizon. The sky out here goes on forever.",
+    "unlock": "league-7",
+    "encounters": [
+      {
+        "species": "mailpup",
+        "weight": 20,
+        "levels": [
+          76,
+          80
+        ]
+      },
+      {
+        "species": "gravelette",
+        "weight": 20,
+        "levels": [
+          76,
+          80
+        ]
+      },
+      {
+        "species": "haybun",
+        "weight": 18,
+        "levels": [
+          76,
+          80
+        ]
+      },
+      {
+        "species": "pumplet",
+        "weight": 16,
+        "levels": [
+          76,
+          80
+        ]
+      },
+      {
+        "species": "rattlegrate",
+        "weight": 12,
+        "levels": [
+          78,
+          82
+        ]
+      },
+      {
+        "species": "fencewren",
+        "weight": 12,
+        "levels": [
+          78,
+          82
+        ],
+        "schedule": {
+          "hours": [
+            5,
+            20
+          ]
+        }
+      },
+      {
+        "species": "feedcap",
+        "weight": 12,
+        "levels": [
+          78,
+          82
+        ]
+      },
+      {
+        "species": "culvertle",
+        "weight": 10,
+        "levels": [
+          78,
+          82
+        ]
+      },
+      {
+        "species": "tumblewisp",
+        "weight": 8,
+        "levels": [
+          76,
+          80
+        ]
+      },
+      {
+        "species": "dust-devilkin",
+        "weight": 6,
+        "levels": [
+          78,
+          82
+        ]
+      },
+      {
+        "species": "windmiller",
+        "weight": 6,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "troughseal",
+        "weight": 5,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "hopperbale",
+        "weight": 6,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "rural-rover",
+        "weight": 5,
+        "levels": [
+          80,
+          84
+        ],
+        "schedule": {
+          "hours": [
+            7,
+            15
+          ]
+        }
+      },
+      {
+        "species": "silosaurus",
+        "weight": 4,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "dusterwing",
+        "weight": 3,
+        "levels": [
+          82,
+          86
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            12
+          ]
+        }
+      },
+      {
+        "species": "graderback",
+        "weight": 3,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "elevatower",
+        "weight": 2,
+        "levels": [
+          84,
+          86
+        ]
+      },
+      {
+        "species": "pivotail",
+        "weight": 4,
+        "levels": [
+          84,
+          86
+        ],
+        "schedule": {
+          "days": [
+            2
+          ],
+          "hours": [
+            6,
+            12
+          ]
+        },
+        "event": "Irrigation Tuesday"
+      },
+      {
+        "species": "midnight-harvester",
+        "weight": 2,
+        "levels": [
+          85,
+          86
+        ],
+        "schedule": {
+          "days": [
+            5,
+            6
+          ],
+          "hours": [
+            21,
+            24
+          ]
+        },
+        "event": "Midnight Harvest"
+      }
+    ],
+    "drops": [
+      {
+        "item": "baling-twine",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "scrap-bolt",
+        "chance": 0.08
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      },
+      {
+        "item": "storm-glass",
+        "chance": 0.04
+      },
+      {
+        "item": "storm-chaser-goggles",
+        "chance": 0.003
+      },
+      {
+        "item": "barn-coat",
+        "chance": 0.003
+      }
+    ],
+    "den": [
+      {
+        "item": "county-road-egg",
+        "chance": 0.005
+      }
+    ],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 3
+      },
+      {
+        "weather": "wind",
+        "weight": 3
+      },
+      {
+        "weather": "storm",
+        "weight": 3
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "snow",
+        "weight": 1
+      }
+    ],
+    "terrain": "field"
+  },
+  {
+    "id": "storm-cellar",
+    "name": "Farmhouse Storm Cellar",
+    "region": "Great Plains",
+    "description": "A white farmhouse with a porch swing, a root cellar dug into the yard and a pantry lined with jars. When the siren goes, everybody heads down the steps with a flashlight.",
+    "unlock": "area-storm-cellar",
+    "encounters": [
+      {
+        "species": "peachling",
+        "weight": 20,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "jarbit",
+        "weight": 20,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "dimlight",
+        "weight": 18,
+        "levels": [
+          80,
+          84
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            6
+          ]
+        }
+      },
+      {
+        "species": "tunelet",
+        "weight": 16,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "candlemouse",
+        "weight": 12,
+        "levels": [
+          82,
+          86
+        ],
+        "schedule": {
+          "hours": [
+            17,
+            7
+          ]
+        }
+      },
+      {
+        "species": "picklump",
+        "weight": 12,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "snakeyes",
+        "weight": 12,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "fuseboxer",
+        "weight": 10,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "alert-owl",
+        "weight": 6,
+        "levels": [
+          84,
+          88
+        ]
+      },
+      {
+        "species": "doorcrab",
+        "weight": 6,
+        "levels": [
+          84,
+          88
+        ]
+      },
+      {
+        "species": "jamboree",
+        "weight": 6,
+        "levels": [
+          84,
+          88
+        ]
+      },
+      {
+        "species": "king-meerkat",
+        "weight": 5,
+        "levels": [
+          84,
+          88
+        ]
+      },
+      {
+        "species": "pantryphant",
+        "weight": 4,
+        "levels": [
+          86,
+          90
+        ]
+      },
+      {
+        "species": "hurricandle",
+        "weight": 3,
+        "levels": [
+          86,
+          90
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            6
+          ]
+        }
+      },
+      {
+        "species": "crankster",
+        "weight": 3,
+        "levels": [
+          86,
+          90
+        ]
+      },
+      {
+        "species": "hunkerdown",
+        "weight": 2,
+        "levels": [
+          88,
+          90
+        ]
+      },
+      {
+        "species": "allclear",
+        "weight": 4,
+        "levels": [
+          88,
+          90
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            12,
+            16
+          ]
+        },
+        "event": "Siren Test Wednesday"
+      },
+      {
+        "species": "candle-keeper",
+        "weight": 2,
+        "levels": [
+          89,
+          90
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            19,
+            24
+          ]
+        },
+        "event": "Sunday Game Night"
+      }
+    ],
+    "drops": [
+      {
+        "item": "canning-lid",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "scrap-bolt",
+        "chance": 0.08
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      },
+      {
+        "item": "storm-glass",
+        "chance": 0.05
+      },
+      {
+        "item": "mason-jar-buckler",
+        "chance": 0.003
+      },
+      {
+        "item": "cellar-lantern",
+        "chance": 0.003
+      }
+    ],
+    "den": [
+      {
+        "item": "storm-cellar-egg",
+        "chance": 0.005
+      }
+    ],
+    "weather": [
+      {
+        "weather": "storm",
+        "weight": 4
+      },
+      {
+        "weather": "rain",
+        "weight": 3
+      },
+      {
+        "weather": "wind",
+        "weight": 2
+      },
+      {
+        "weather": "clear",
+        "weight": 2
+      }
+    ],
+    "terrain": "indoors"
   }
 ]

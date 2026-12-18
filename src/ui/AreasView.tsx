@@ -6,6 +6,7 @@ import { RotationBoard } from "./RotationBoard";
 import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
+import { areaConditions, conditionsLabel } from "../engine/weather";
 
 export function AreasView({ game }: { game: Game }) {
   const state = game.state!;
@@ -34,6 +35,10 @@ export function AreasView({ game }: { game: Game }) {
               <div className="card-body">
                 <h3>{area.name} <span className="hint">· {area.region}</span>{featured && <span className="badge">⭐ Featured</span>}</h3>
                 {featured && <p className="meta">Today: rare spawns more common, +{Math.round((FEATURED_XP_MULT - 1) * 100)}% XP, double drop chance.</p>}
+                {open && (() => {
+                  const c = areaConditions(state, content, area.id, now);
+                  return c.terrain ? <p className="meta conditions-line">Today: {conditionsLabel(content, c)}</p> : null;
+                })()}
                 <p className="flavor">{area.description}</p>
                 {!open ? (
                   <p className="hint">🔒 Unlocks with {content.unlocks.get(area.unlock!)?.name ?? "progress"}.</p>

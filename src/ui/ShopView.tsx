@@ -2,12 +2,16 @@ import { content } from "../content";
 import { BUILDINGS, buildingAvailable, buildingCost, buildingsUnlocked, upgradeBuilding } from "../engine/buildings";
 import { buyItem, shopItems, shopOpen } from "../engine/shop";
 import type { Game } from "./useGame";
+import { activeEvents, buyEventItem } from "../engine/events";
+import { useNow } from "./useNow";
 
 /** Shop (food and bait) and ranch building upgrades. */
 export function ShopView({ game }: { game: Game }) {
   const state = game.state!;
+  const now = useNow(60_000);
   if (!shopOpen(state)) return <section><h2>Shop</h2><p className="hint">🔒 The Shop opens with the County Fair Cup.</p></section>;
   const items = shopItems(state, content);
+  const events = activeEvents(state, content, now);
   const buildOn = buildingsUnlocked(state);
   return (
     <section>
@@ -34,6 +38,29 @@ export function ShopView({ game }: { game: Game }) {
           );
         })}
       </div>
+      {events.map((ev) => (
+        <div key={ev.id}>
+          <h2>{ev.emoji} {ev.name} shop</h2>
+          <p className="hint">Only open while the event runs.</p>
+          <div className="grid wide">
+            {ev.shop.map(({ item: id, price }) => {
+              const item = content.items.get(id)!;
+              return (
+                <article key={id} className="card shop-item">
+                  <div className="card-body">
+                    <h3>{item.name} <span className="hint">· {price} gold</span></h3>
+                    <p className="meta">{item.description}</p>
+                    <div className="row small">
+                      <button disabled={state.gold < price} onClick={() => game.act((s, t) => buyEventItem(s, content, ev.id, id, t))}>Buy 1</button>
+                      <span className="hint">Have {state.inventory[id] ?? 0}</span>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      ))}
       <h2>Ranch upgrades</h2>
       {!buildOn && <p className="hint">🔒 Upgrades unlock by winning the County Fair Cup final.</p>}
       {buildOn && (

@@ -34,5 +34,11 @@
   {"id": "messenger-bag", "output": "messenger-bag", "tier": 3, "gold": 9000, "materials": [{"item": "deli-ticket", "count": 6}, {"item": "fishing-lure", "count": 4}, {"item": "gold-nugget", "count": 4}], "unlock": "league-6"},
   {"id": "fire-escape-gauntlets", "output": "fire-escape-gauntlets", "tier": 3, "gold": 10000, "materials": [{"item": "deli-ticket", "count": 6}, {"item": "fare-stub", "count": 6}, {"item": "gold-nugget", "count": 6}], "unlock": "league-6"},
   {"id": "subway-token", "output": "subway-token", "tier": 1, "gold": 2000, "materials": [{"item": "fare-stub", "count": 6}, {"item": "scrap-bolt", "count": 3}], "unlock": "league-6"},
-  {"id": "shop-door-bell", "output": "shop-door-bell", "tier": 2, "gold": 3000, "materials": [{"item": "deli-ticket", "count": 6}, {"item": "ribbon-scrap", "count": 4}], "unlock": "league-6"}
+  {"id": "shop-door-bell", "output": "shop-door-bell", "tier": 2, "gold": 3000, "materials": [{"item": "deli-ticket", "count": 6}, {"item": "ribbon-scrap", "count": 4}], "unlock": "league-6"},
+  {"id": "storm-chaser-goggles", "output": "storm-chaser-goggles", "tier": 3, "gold": 9000, "materials": [{"item": "baling-twine", "count": 10}, {"item": "storm-glass", "count": 6}], "unlock": "league-7"},
+  {"id": "barn-coat", "output": "barn-coat", "tier": 3, "gold": 10000, "materials": [{"item": "baling-twine", "count": 12}, {"item": "canning-lid", "count": 6}], "unlock": "league-7"},
+  {"id": "mason-jar-buckler", "output": "mason-jar-buckler", "tier": 3, "gold": 9000, "materials": [{"item": "canning-lid", "count": 10}, {"item": "gold-nugget", "count": 4}], "unlock": "league-7"},
+  {"id": "cellar-lantern", "output": "cellar-lantern", "tier": 3, "gold": 10000, "materials": [{"item": "canning-lid", "count": 12}, {"item": "storm-glass", "count": 4}], "unlock": "league-7"},
+  {"id": "grain-scale", "output": "grain-scale", "tier": 3, "gold": 30000, "materials": [{"item": "baling-twine", "count": 20}, {"item": "gold-nugget", "count": 10}], "unlock": "relics"},
+  {"id": "pantry-key", "output": "pantry-key", "tier": 3, "gold": 30000, "materials": [{"item": "canning-lid", "count": 20}, {"item": "gold-nugget", "count": 10}], "unlock": "relics"}
 ]

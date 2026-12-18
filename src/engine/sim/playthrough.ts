@@ -3,7 +3,8 @@ import { BUILDINGS, buildingAvailable, buildingCost, buildingsUnlocked, upgradeB
 import { RANKS } from "../data/schema";
 import { autoPickSkills, candidatesForSpecies, crossFusionUnlocked, fuse, fusionProblem, inheritableSkills, inheritSlots, plusLevelsUnlocked, skillInheritanceUnlocked } from "../fusion";
 import { craftGear, craftProblem, craftingUnlocked, recipeTierOpen, setCraftQueue, visibleRecipes } from "../crafting";
-import { enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, equipGear, gearSockets, gearStats, openGearSlots, ownedCount, socketCharm } from "../gear";
+import { enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, equipGear, gearSetsUnlocked, gearSockets, gearStats, openGearSlots, ownedCount, socketCharm } from "../gear";
+import { usableRelics } from "../relics";
 import { EXPEDITION_HOURS, awayUids, expeditionProblem, expeditionSlots, expeditionsUnlocked, destinationOpen, startExpedition, teamPower } from "../expeditions";
 import { equippedGear, type GearInstance } from "../state";
 import { questsUnlocked, setAutoClaim } from "../quests";
@@ -44,7 +45,9 @@ function power(content: ContentIndex, s: GameState, uid: string) {
  * Used to check pacing targets headlessly.
  */
 export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinutes: number): PlaythroughReport {
-  let now = Date.UTC(2027, 0, 4, 15, 0, 0);
+  // A Monday in mid-January, clear of every seasonal event window (Snow Day ends January 5), so
+  // pacing measures the everyday game; events are a bonus on top.
+  let now = Date.UTC(2027, 0, 11, 15, 0, 0);
   let s = createNewGame(content, seed, now);
   const start = now;
   const clearedAt: Record<string, number> = {};
@@ -146,6 +149,9 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     return Object.values(gearStats(content, g)).reduce((a: number, v) => a + (v ?? 0), 0) + 6 * (def.effects.length + charmEffects) + 4 * def.sockets;
   };
 
+  const SET_SCORE = 30;
+  const setOf = (g: GearInstance | null | undefined) => (g ? content.items.get(g.item)?.gear?.set : undefined);
+
   /**
    * Once gear crafting opens: auto-claim quests, queue the best open recipe, craft gear for the
    * top team when it can, and hand the best pieces in the bag to the strongest monsters.
@@ -163,12 +169,39 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     }
     const best = open[0];
     if (best && s.crafting.queue !== best.id) s = setCraftQueue(s, content, best.id);
+    // With gear sets: give each top monster the best two different pieces of one set when the
+    // set bonus (scored as SET_SCORE) beats what it wears.
+    if (gearSetsUnlocked(s) && openGearSlots(s) === 2) {
+      for (const m of byPower().slice(0, 5)) {
+        const cur = s.roster.find((r) => r.uid === m.uid)!;
+        const now2 = gearScore(cur.gear[0] ?? null) + gearScore(cur.gear[1] ?? null) + (setOf(cur.gear[0]) && setOf(cur.gear[0]) === setOf(cur.gear[1]) && cur.gear[0]!.item !== cur.gear[1]!.item ? SET_SCORE : 0);
+        let best: { a: GearInstance; b: GearInstance; score: number } | null = null;
+        const pool = [...s.gearBag, ...equippedGear(cur)].filter((g) => setOf(g));
+        for (let x = 0; x < pool.length; x++) {
+          for (let y = x + 1; y < pool.length; y++) {
+            const a = pool[x]!;
+            const b = pool[y]!;
+            if (a.item === b.item || setOf(a) !== setOf(b)) continue;
+            const score = gearScore(a) + gearScore(b) + SET_SCORE;
+            if (score > now2 && (!best || score > best.score)) best = { a, b, score };
+          }
+        }
+        if (!best) continue;
+        s = equipGear(s, content, m.uid, null, 0);
+        s = equipGear(s, content, m.uid, null, 1);
+        s = equipGear(s, content, m.uid, best.a.id, 0);
+        s = equipGear(s, content, m.uid, best.b.id, 1);
+      }
+    }
     // Fill every open slot (two once gear-slot-2 is in) with the best piece in the bag.
     for (let slot = 0; slot < openGearSlots(s); slot++) {
       for (const m of byPower().slice(0, 5)) {
         const bag = [...s.gearBag].sort((x, y) => gearScore(y) - gearScore(x))[0];
         const cur = s.roster.find((r) => r.uid === m.uid)!;
-        if (bag && gearScore(bag) > gearScore(cur.gear[slot] ?? null)) s = equipGear(s, content, m.uid, bag.id, slot);
+        // Don't break up a worn set for a slightly better single piece.
+        const other = cur.gear[1 - slot];
+        const keepsSet = gearSetsUnlocked(s) && cur.gear[slot] && other && setOf(cur.gear[slot]!) && setOf(cur.gear[slot]!) === setOf(other) && cur.gear[slot]!.item !== other.item;
+        if (bag && gearScore(bag) > gearScore(cur.gear[slot] ?? null) + (keepsSet ? SET_SCORE : 0)) s = equipGear(s, content, m.uid, bag.id, slot);
       }
     }
     enhance();
@@ -275,7 +308,9 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
       .slice(0, next.teamSize)
       .map((m) => m.uid);
     attempts[next.id] = (attempts[next.id] ?? 0) + 1;
-    const { state, run } = runTourney(s, content, next.id, team, now);
+    // With relics: bring the first one (the bot doesn't weigh relics against each other).
+    const relic = usableRelics(s)[0] ?? null;
+    const { state, run } = runTourney(s, content, next.id, team, now, "balanced", relic);
     s = state;
     if (run.won) {
       clearedAt[next.id] = (now - start) / 60_000;

@@ -2334,5 +2334,651 @@
         "count": 1
       }
     ]
+  },
+  {
+    "id": "tornado-alley-1",
+    "name": "Tornado Alley Classic: County Road Qualifier",
+    "track": "main",
+    "league": 7,
+    "tier": 1,
+    "requires": "league-7",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five",
+      "Each fight declares its weather"
+    ],
+    "fights": [
+      {
+        "name": "Rural Mail Carrier",
+        "team": [
+          {
+            "species": "silosaurus",
+            "level": 82
+          },
+          {
+            "species": "graderback",
+            "level": 82
+          },
+          {
+            "species": "windmiller",
+            "level": 82
+          },
+          {
+            "species": "troughseal",
+            "level": 82
+          },
+          {
+            "species": "elevatower",
+            "level": 82
+          }
+        ],
+        "weather": "clear",
+        "terrain": "field"
+      },
+      {
+        "name": "Feed Store Regulars",
+        "team": [
+          {
+            "species": "silosaurus",
+            "level": 83
+          },
+          {
+            "species": "grand-torque",
+            "level": 83
+          },
+          {
+            "species": "dusterwing",
+            "level": 83
+          },
+          {
+            "species": "pivotail",
+            "level": 83
+          },
+          {
+            "species": "elevatower",
+            "level": 83
+          }
+        ],
+        "weather": "wind",
+        "terrain": "field"
+      },
+      {
+        "name": "Grain Co-op Crew",
+        "team": [
+          {
+            "species": "elevatower",
+            "level": 84
+          },
+          {
+            "species": "boilerbeast",
+            "level": 84
+          },
+          {
+            "species": "grand-torque",
+            "level": 84
+          },
+          {
+            "species": "mother-lode",
+            "level": 84
+          },
+          {
+            "species": "silosaurus",
+            "level": 84
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "field"
+      },
+      {
+        "name": "Volunteer Fire Department",
+        "team": [
+          {
+            "species": "watertowl",
+            "level": 85
+          },
+          {
+            "species": "pivotail",
+            "level": 85
+          },
+          {
+            "species": "expresstodon",
+            "level": 85
+          },
+          {
+            "species": "mother-lode",
+            "level": 85
+          },
+          {
+            "species": "concourse-colossus",
+            "level": 85
+          }
+        ],
+        "weather": "rain",
+        "terrain": "pavement"
+      },
+      {
+        "name": "Crop Duster Pilot",
+        "team": [
+          {
+            "species": "cloverleaf",
+            "level": 86
+          },
+          {
+            "species": "pivotail",
+            "level": 86
+          },
+          {
+            "species": "thunderhead",
+            "level": 86
+          },
+          {
+            "species": "skyline-tom",
+            "level": 86
+          },
+          {
+            "species": "blizzardon",
+            "level": 86
+          }
+        ],
+        "weather": "wind",
+        "terrain": "field"
+      },
+      {
+        "name": "Storm Spotter",
+        "team": [
+          {
+            "species": "midnight-harvester",
+            "level": 87
+          },
+          {
+            "species": "elevatower",
+            "level": 87
+          },
+          {
+            "species": "blizzardon",
+            "level": 87
+          },
+          {
+            "species": "allclear",
+            "level": 87
+          },
+          {
+            "species": "pivotail",
+            "level": 87
+          }
+        ],
+        "weather": "storm",
+        "terrain": "field"
+      }
+    ],
+    "grants": [
+      "weather-affinities",
+      "gear-sets",
+      "area-storm-cellar"
+    ],
+    "items": [
+      {
+        "item": "county-road-egg",
+        "count": 1
+      },
+      {
+        "item": "baling-twine",
+        "count": 10
+      },
+      {
+        "item": "weather-vane",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "tornado-alley-2",
+    "name": "Tornado Alley Classic: Storm Cellar Semifinal",
+    "track": "main",
+    "league": 7,
+    "tier": 2,
+    "requires": "area-storm-cellar",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five",
+      "Each fight declares its weather"
+    ],
+    "fights": [
+      {
+        "name": "Pantry Shelf",
+        "team": [
+          {
+            "species": "pantryphant",
+            "level": 87
+          },
+          {
+            "species": "hunkerdown",
+            "level": 87
+          },
+          {
+            "species": "hurricandle",
+            "level": 87
+          },
+          {
+            "species": "doorcrab",
+            "level": 87
+          },
+          {
+            "species": "jamboree",
+            "level": 87
+          }
+        ],
+        "weather": "rain",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Board Game Night",
+        "team": [
+          {
+            "species": "king-meerkat",
+            "level": 88
+          },
+          {
+            "species": "crankster",
+            "level": 88
+          },
+          {
+            "species": "hurricandle",
+            "level": 88
+          },
+          {
+            "species": "allclear",
+            "level": 88
+          },
+          {
+            "species": "candle-keeper",
+            "level": 88
+          }
+        ],
+        "weather": "storm",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Weather Radio Club",
+        "team": [
+          {
+            "species": "allclear",
+            "level": 89
+          },
+          {
+            "species": "crankster",
+            "level": 89
+          },
+          {
+            "species": "alert-owl",
+            "level": 89
+          },
+          {
+            "species": "thunderhead",
+            "level": 89
+          },
+          {
+            "species": "blizzardon",
+            "level": 89
+          }
+        ],
+        "weather": "storm",
+        "terrain": "field"
+      },
+      {
+        "name": "Church Basement Potluck",
+        "team": [
+          {
+            "species": "hunkerdown",
+            "level": 90
+          },
+          {
+            "species": "pantryphant",
+            "level": 90
+          },
+          {
+            "species": "candle-keeper",
+            "level": 90
+          },
+          {
+            "species": "hurricandle",
+            "level": 90
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Hail Watch",
+        "team": [
+          {
+            "species": "blizzardon",
+            "level": 91
+          },
+          {
+            "species": "hunkerdown",
+            "level": 91
+          },
+          {
+            "species": "elevatower",
+            "level": 91
+          },
+          {
+            "species": "allclear",
+            "level": 91
+          },
+          {
+            "species": "alert-owl",
+            "level": 91
+          }
+        ],
+        "weather": "snow",
+        "terrain": "field"
+      },
+      {
+        "name": "Siren Tower",
+        "team": [
+          {
+            "species": "candle-keeper",
+            "level": 92
+          },
+          {
+            "species": "allclear",
+            "level": 92
+          },
+          {
+            "species": "hunkerdown",
+            "level": 92
+          },
+          {
+            "species": "midnight-harvester",
+            "level": 92
+          }
+        ],
+        "weather": "storm",
+        "terrain": "field"
+      }
+    ],
+    "grants": [
+      "trait-grid-4x4"
+    ],
+    "items": [
+      {
+        "item": "storm-cellar-egg",
+        "count": 1
+      },
+      {
+        "item": "canning-lid",
+        "count": 10
+      },
+      {
+        "item": "gold-nugget",
+        "count": 8
+      },
+      {
+        "item": "first-aid-tin",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "tornado-alley-3",
+    "name": "Tornado Alley Classic: Twister Final",
+    "track": "main",
+    "league": 7,
+    "tier": 3,
+    "requires": "trait-grid-4x4",
+    "teamSize": 5,
+    "rules": [
+      "No healing between fights",
+      "Teams of five",
+      "Each fight declares its weather"
+    ],
+    "fights": [
+      {
+        "name": "Section Line Road",
+        "team": [
+          {
+            "species": "midnight-harvester",
+            "level": 92
+          },
+          {
+            "species": "dusterwing",
+            "level": 92
+          },
+          {
+            "species": "pivotail",
+            "level": 92
+          },
+          {
+            "species": "elevatower",
+            "level": 92
+          },
+          {
+            "species": "silosaurus",
+            "level": 92
+          }
+        ],
+        "weather": "wind",
+        "terrain": "field"
+      },
+      {
+        "name": "Grain Elevator Row",
+        "team": [
+          {
+            "species": "elevatower",
+            "level": 93
+          },
+          {
+            "species": "hunkerdown",
+            "level": 93
+          },
+          {
+            "species": "grand-torque",
+            "level": 93
+          },
+          {
+            "species": "boilerbeast",
+            "level": 93
+          },
+          {
+            "species": "graderback",
+            "level": 93
+          }
+        ],
+        "weather": "heat-wave",
+        "terrain": "field"
+      },
+      {
+        "name": "Flash Flood Crossing",
+        "team": [
+          {
+            "species": "pivotail",
+            "level": 94
+          },
+          {
+            "species": "watertowl",
+            "level": 94
+          },
+          {
+            "species": "troughseal",
+            "level": 94
+          }
+        ],
+        "weather": "rain",
+        "terrain": "water"
+      },
+      {
+        "name": "Blue Norther",
+        "team": [
+          {
+            "species": "blizzardon",
+            "level": 95
+          },
+          {
+            "species": "hunkerdown",
+            "level": 95
+          },
+          {
+            "species": "pantryphant",
+            "level": 95
+          }
+        ],
+        "weather": "snow",
+        "terrain": "field"
+      },
+      {
+        "name": "Supercell",
+        "team": [
+          {
+            "species": "allclear",
+            "level": 96
+          },
+          {
+            "species": "thunderhead",
+            "level": 96
+          },
+          {
+            "species": "crankster",
+            "level": 96
+          }
+        ],
+        "weather": "storm",
+        "terrain": "field"
+      },
+      {
+        "name": "Eye of the Storm",
+        "team": [
+          {
+            "species": "candle-keeper",
+            "level": 97
+          },
+          {
+            "species": "midnight-harvester",
+            "level": 97
+          },
+          {
+            "species": "allclear",
+            "level": 97
+          }
+        ],
+        "weather": "storm",
+        "terrain": "field"
+      }
+    ],
+    "grants": [
+      "relics",
+      "league-8"
+    ],
+    "items": [
+      {
+        "item": "county-road-egg",
+        "count": 2
+      },
+      {
+        "item": "storm-cellar-egg",
+        "count": 2
+      },
+      {
+        "item": "gold-nugget",
+        "count": 12
+      },
+      {
+        "item": "storm-shutters",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "storm-chaser-stakes",
+    "name": "Storm Chaser Stakes",
+    "track": "side",
+    "league": 7,
+    "tier": 1,
+    "requires": "league-7",
+    "teamSize": 3,
+    "rules": [
+      "County Road or Gust monsters only"
+    ],
+    "restrict": {
+      "families": [
+        "county-road"
+      ],
+      "elements": [
+        "gust"
+      ],
+      "match": "any"
+    },
+    "fights": [
+      {
+        "name": "Back Road Chase",
+        "team": [
+          {
+            "species": "fencewren",
+            "level": 80
+          },
+          {
+            "species": "hopperbale",
+            "level": 80
+          }
+        ],
+        "weather": "wind",
+        "terrain": "field"
+      },
+      {
+        "name": "Wall Cloud Watch",
+        "team": [
+          {
+            "species": "dusterwing",
+            "level": 82
+          },
+          {
+            "species": "windmiller",
+            "level": 82
+          },
+          {
+            "species": "skyline-tom",
+            "level": 82
+          }
+        ],
+        "weather": "storm",
+        "terrain": "field"
+      },
+      {
+        "name": "Touchdown",
+        "team": [
+          {
+            "species": "pivotail",
+            "level": 84
+          },
+          {
+            "species": "dusterwing",
+            "level": 84
+          },
+          {
+            "species": "thunderhead",
+            "level": 84
+          }
+        ],
+        "weather": "storm",
+        "terrain": "field"
+      }
+    ],
+    "items": [
+      {
+        "item": "county-road-egg",
+        "count": 2
+      },
+      {
+        "item": "baling-twine",
+        "count": 8
+      },
+      {
+        "item": "lucky-horseshoe",
+        "count": 1
+      }
+    ]
   }
 ]

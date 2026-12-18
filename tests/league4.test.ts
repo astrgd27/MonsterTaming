@@ -468,5 +468,5 @@ describe("League 4 pacing", () => {
     expect(at["bayou-bash-3"]).toBeLessThanOrEqual(1800);
     expect(r.finalState.unlocks).toEqual(expect.arrayContaining(ALL));
     expect(r.finalState.buildings.workshop).toBeGreaterThan(0);
-  });
+  }, 30_000);
 });

@@ -11,5 +11,8 @@
   {"id": "tar-beach", "name": "Tar Beach", "parents": ["roof-gardenia", "firefly-jar"], "child": "kiddie-pool-kraken", "hint": "A garden up high and a summer night in a jar..."},
   {"id": "ice-machine-drip", "name": "Ice Machine Drip", "parents": ["drip-unit", "ice-pip"], "child": "rumblechill", "hint": "Something that drips from six floors up and something from the motel ice machine..."},
   {"id": "cart-to-grill", "name": "Cart to Grill", "parents": ["roastnut", "pretzel-golem"], "child": "roller-grill-wyrm", "hint": "Something from a street cart and a big twist of baked dough..."},
-  {"id": "rush-hour-toll", "name": "Rush Hour Toll", "parents": ["commutipede", "toll-troll"], "child": "expresstodon", "hint": "A crowd with too many legs and someone who collects at the bridge..."}
+  {"id": "rush-hour-toll", "name": "Rush Hour Toll", "parents": ["commutipede", "toll-troll"], "child": "expresstodon", "hint": "A crowd with too many legs and someone who collects at the bridge..."},
+  {"id": "storm-chase", "name": "Storm Chase", "parents": ["dusterwing", "alert-owl"], "child": "allclear", "hint": "Something that flies low over the wheat and something that hoots when the sky turns green..."},
+  {"id": "harvest-moon", "name": "Harvest Moon", "parents": ["elevatower", "pivotail"], "child": "midnight-harvester", "hint": "The tallest thing in town and the thing that draws circles in the corn..."},
+  {"id": "the-long-night", "name": "The Long Night", "parents": ["hurricandle", "hunkerdown"], "child": "candle-keeper", "hint": "Something glowing behind glass and something that never leaves the cellar..."}
 ]

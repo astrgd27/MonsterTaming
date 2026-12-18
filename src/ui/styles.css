@@ -145,3 +145,20 @@ select { max-width: 100%; }
   .gear-piece .sockets select { width: 100%; }
 }
 .finder.recipes li { gap: 8px; }
+/* Phase 5b: event banner, weather and terrain, 4x4 trait grid, relics, gear sets, Field Guide completion */
+.event-banner { margin: 6px 0; padding: 8px 12px; border-radius: 10px; background: linear-gradient(90deg, #fff3b0, #ffe0e6); border: 1px solid #f4b6c2; }
+.conditions { padding: 2px 8px; border-radius: 999px; background: #e8f4fd; font-size: 0.8rem; }
+.trait-grid.four { grid-template-columns: repeat(4, 1fr); }
+.trait-grid.four .slot { min-height: 50px; font-size: 0.68rem; }
+.trait-grid.four .slot strong { font-size: 0.7rem; }
+.fight-preview { margin: 4px 0; padding-left: 18px; }
+.fight-preview li { margin: 2px 0; }
+.set-bonus { color: #0a7d5a; }
+.guide-progress { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; margin: 6px 0 12px; }
+.guide-progress .fam { padding: 6px 8px; border: 1px solid #e4dcc4; border-radius: 8px; background: #fffdf6; }
+.guide-progress .bar { margin: 4px 0; }
+.weather-cell div { white-space: nowrap; font-size: 0.8rem; }
+@media (max-width: 420px) {
+  .trait-grid.four .slot { min-height: 44px; font-size: 0.62rem; }
+  .trait-grid.four .slot .tags { display: none; }
+}

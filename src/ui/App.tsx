@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useGame } from "./useGame";
+import { content } from "../content";
 import { RanchView } from "./RanchView";
 import { AreasView } from "./AreasView";
 import { FusionView } from "./FusionView";
@@ -19,12 +20,15 @@ import { GearView } from "./GearView";
 import { ExpeditionsView } from "./ExpeditionsView";
 import { enhanceUnlocked } from "../engine/gear";
 import { expeditionsUnlocked } from "../engine/expeditions";
+import { activeEvents } from "../engine/events";
+import { useNow } from "./useNow";
 
 type Tab = "ranch" | "areas" | "fusion" | "shop" | "workshop" | "gear" | "expeditions" | "quests" | "tourneys" | "guide" | "lab" | "save";
 
 export function App() {
   const game = useGame();
   const [tab, setTab] = useState<Tab>("ranch");
+  const now = useNow(60_000);
 
   if (game.error) return <main className="app"><p className="error">Could not load your save: {game.error}</p></main>;
   if (!game.state) return <main className="app"><p>Loading…</p></main>;
@@ -55,6 +59,9 @@ export function App() {
           <button key={id} className={tab === id ? "active" : ""} onClick={() => { setTab(id); game.setNotice(null); }}>{label}</button>
         ))}
       </nav>
+      {activeEvents(game.state, content, now).map((ev) => (
+        <p key={ev.id} className="event-banner" role="status">{ev.emoji} <strong>{ev.name}:</strong> {ev.banner}</p>
+      ))}
       {game.notice && <p className="error notice" onClick={() => game.setNotice(null)}>{game.notice}</p>}
       {tab === "ranch" && <RanchView game={game} />}
       {tab === "areas" && <AreasView game={game} />}

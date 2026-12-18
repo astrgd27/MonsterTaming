@@ -14,6 +14,8 @@ export interface ReplayCombatant {
   active: boolean;
   fainted: boolean;
   statuses: string[];
+  /** On its home terrain (+10% stats). */
+  homeTerrain?: boolean;
 }
 
 export interface ReplayState {
@@ -34,6 +36,8 @@ export function replayTo(log: BattleEvent[], count: number): ReplayState {
     switch (e.t) {
       case "start":
         for (const m of e.combatants) state.combatants.set(m.key, { ...m, fainted: m.hp <= 0, statuses: [] });
+        if (e.weather) say(`Weather: ${content.weather.get(e.weather)?.name ?? e.weather}.`);
+        if (e.terrain) say(`Terrain: ${content.terrains.get(e.terrain)?.name ?? e.terrain}.`);
         break;
       case "round":
         state.round = e.round;

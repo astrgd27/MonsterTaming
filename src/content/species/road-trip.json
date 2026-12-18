@@ -80,7 +80,8 @@
       "emoji": "🚘",
       "color": "#1565c0"
     },
-    "flavor": "A license plate that fell off somewhere in Ohio. Collects stickers from every state it rolls through."
+    "flavor": "A license plate that fell off somewhere in Ohio. Collects stickers from every state it rolls through.",
+    "terrain": "pavement"
   },
   {
     "id": "freshling",
@@ -150,7 +151,8 @@
       "emoji": "🌲",
       "color": "#2e7d32"
     },
-    "flavor": "A cardboard pine tree that dangles from the rearview mirror. Its scent wore off years ago; its confidence didn't."
+    "flavor": "A cardboard pine tree that dangles from the rearview mirror. Its scent wore off years ago; its confidence didn't.",
+    "terrain": "pavement"
   },
   {
     "id": "ice-pip",
@@ -217,7 +219,8 @@
       "emoji": "🧊",
       "color": "#81d4fa"
     },
-    "flavor": "One cube that hopped out of the motel ice bucket and kept going down the hallway."
+    "flavor": "One cube that hopped out of the motel ice bucket and kept going down the hallway.",
+    "terrain": "pavement"
   },
   {
     "id": "vanity-plate",
@@ -271,7 +274,8 @@
       "emoji": "🔤",
       "color": "#0d47a1"
     },
-    "flavor": "Spells out a pun only it understands. Honks at anyone who reads it out loud."
+    "flavor": "Spells out a pun only it understands. Honks at anyone who reads it out loud.",
+    "terrain": "pavement"
   },
   {
     "id": "new-car-smell",
@@ -325,7 +329,8 @@
       "emoji": "🍃",
       "color": "#66bb6a"
     },
-    "flavor": "Smells like fresh upholstery and optimism. Fades a little every time someone eats fries in the back seat."
+    "flavor": "Smells like fresh upholstery and optimism. Fades a little every time someone eats fries in the back seat.",
+    "terrain": "pavement"
   },
   {
     "id": "you-are-hare",
@@ -394,7 +399,8 @@
       "emoji": "🐇",
       "color": "#8d6e63"
     },
-    "flavor": "Hops out of the rest stop map case. Points at a red dot and insists that's where you are."
+    "flavor": "Hops out of the rest stop map case. Points at a red dot and insists that's where you are.",
+    "terrain": "pavement"
   },
   {
     "id": "postcardinal",
@@ -447,7 +453,8 @@
       "emoji": "🐦",
       "color": "#e53935"
     },
-    "flavor": "Wish you were here! Delivers itself to grandma's fridge three weeks after you get home."
+    "flavor": "Wish you were here! Delivers itself to grandma's fridge three weeks after you get home.",
+    "terrain": "pavement"
   },
   {
     "id": "spoonie",
@@ -500,7 +507,8 @@
       "emoji": "🥄",
       "color": "#b0bec5"
     },
-    "flavor": "A souvenir spoon with a tiny state painted on the handle. Lives in a velvet rack with forty cousins."
+    "flavor": "A souvenir spoon with a tiny state painted on the handle. Lives in a velvet rack with forty cousins.",
+    "terrain": "pavement"
   },
   {
     "id": "toll-troll",
@@ -558,7 +566,8 @@
       "emoji": "🚧",
       "color": "#ffb300"
     },
-    "flavor": "Lives in the booth at the end of the turnpike. Exact change only, and it will count every penny."
+    "flavor": "Lives in the booth at the end of the turnpike. Exact change only, and it will count every penny.",
+    "terrain": "pavement"
   },
   {
     "id": "vacancat",
@@ -616,7 +625,8 @@
       "emoji": "🐈",
       "color": "#ff4081"
     },
-    "flavor": "The pink neon cat over a motel sign. The 'NO' in front of VACANCY flickers whenever it blinks."
+    "flavor": "The pink neon cat over a motel sign. The 'NO' in front of VACANCY flickers whenever it blinks.",
+    "terrain": "pavement"
   },
   {
     "id": "rumblechill",
@@ -674,7 +684,8 @@
       "emoji": "🥶",
       "color": "#4fc3f7"
     },
-    "flavor": "The ice machine at the end of the motel hall. Clunks, groans and drops a load of ice at exactly 3 a.m."
+    "flavor": "The ice machine at the end of the motel hall. Clunks, groans and drops a load of ice at exactly 3 a.m.",
+    "terrain": "pavement"
   },
   {
     "id": "foldzilla",
@@ -733,7 +744,8 @@
       "emoji": "🗺️",
       "color": "#a1887f"
     },
-    "flavor": "A road map that has never once been folded back the right way. Grows a new crease every argument."
+    "flavor": "A road map that has never once been folded back the right way. Grows a new crease every argument.",
+    "terrain": "pavement"
   },
   {
     "id": "roadside-rex",
@@ -791,7 +803,8 @@
       "emoji": "🦖",
       "color": "#43a047"
     },
-    "flavor": "A forty-foot concrete dinosaur behind the gift shop. Free to look at, a dollar to climb."
+    "flavor": "A forty-foot concrete dinosaur behind the gift shop. Free to look at, a dollar to climb.",
+    "terrain": "pavement"
   },
   {
     "id": "fiberglass-fella",
@@ -850,7 +863,8 @@
       "emoji": "🗿",
       "color": "#ffca28"
     },
-    "flavor": "A giant fiberglass statue holding a hot dog the size of a canoe. Waves at every car, even at night."
+    "flavor": "A giant fiberglass statue holding a hot dog the size of a canoe. Waves at every car, even at night.",
+    "terrain": "pavement"
   },
   {
     "id": "twine-titan",
@@ -912,7 +926,8 @@
       "emoji": "🧶",
       "color": "#bcaaa4"
     },
-    "flavor": "The second-largest ball of twine in the state, and very sore about it. Unrolls a little when it's upset."
+    "flavor": "The second-largest ball of twine in the state, and very sore about it. Unrolls a little when it's upset.",
+    "terrain": "pavement"
   },
   {
     "id": "cloverleaf",
@@ -977,6 +992,7 @@
       "color": "#9e9e9e"
     },
     "flavor": "A highway interchange that stood up, still dripping from the last rainstorm. You will take the wrong ramp at least twice, and it will feel bad about it every time.",
-    "unlock": "league-5"
+    "unlock": "league-5",
+    "terrain": "water"
   }
 ]

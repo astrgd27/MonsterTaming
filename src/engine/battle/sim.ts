@@ -15,6 +15,12 @@ const STRONG_MULT = 1.5;
 const RESISTED_MULT = 0.75;
 /** Tunes how many hits a fight lasts. ~4-6 even hits to knock out a same-level foe. */
 const DAMAGE_SCALE = 0.4;
+/** Damage multiplier for a skill element the weather boosts. */
+export const WEATHER_BOOST = 1.2;
+/** Damage multiplier for a skill element the weather dampens. */
+export const WEATHER_DAMPEN = 0.8;
+/** Every stat multiplier for a monster on its home terrain. */
+export const TERRAIN_BONUS = 1.1;
 
 /** Used when a monster has no MP for any of its skills. */
 export const SCUFFLE: Skill = {
@@ -34,9 +40,11 @@ export interface BattleContext {
   rng: Rng;
   combatants: Combatant[];
   log: BattleEvent[] | null;
+  /** Battle weather, if any (undefined = clear). */
+  weather?: { boost: readonly string[]; dampen: readonly string[] };
 }
 
-function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot: number, teamTactic: BattleInput["teams"][0]["tactic"]): Combatant {
+function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot: number, teamTactic: BattleInput["teams"][0]["tactic"], terrain?: string): Combatant {
   const species = content.species.get(m.species);
   if (!species) throw new Error(`Battle: unknown species ${m.species}`);
   const potentials = { hp: 15, mp: 15, atk: 15, def: 15, wis: 15, agi: 15, ...m.potentials } as Record<StatKey, number>;
@@ -64,6 +72,8 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
     }
   }
 
+  for (const [k, v] of Object.entries(m.extraStats ?? {})) stats[k as StatKey] += v ?? 0;
+
   const regen = { hp: 0, mp: 0 };
   const resist: Record<string, number> = {};
   const immune = new Set<string>();
@@ -79,12 +89,16 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
     if (!trait) throw new Error(`Battle: unknown trait ${tid}`);
     trait.effects.forEach(applyEffect);
   }
-  // Gear passives use the same effect shapes as traits.
+  // Gear passives use the same effect shapes as traits; then set bonuses and relics.
   gearEffects.forEach(applyEffect);
+  m.extraEffects?.forEach(applyEffect);
 
   if (m.statBonus) {
     for (const [k, mult] of Object.entries(m.statBonus)) stats[k as StatKey] = Math.round(stats[k as StatKey] * (mult ?? 1));
   }
+  // Home terrain: +10% to every stat.
+  const onHomeTerrain = !!terrain && species.terrain === terrain;
+  if (onHomeTerrain) for (const k of Object.keys(stats) as StatKey[]) stats[k] = Math.round(stats[k] * TERRAIN_BONUS);
 
   const skillIds = m.skills ?? species.learnset.filter((l) => l.level <= m.level).map((l) => l.skill).slice(-MAX_EQUIPPED_SKILLS);
   const skills = skillIds.map((id) => {
@@ -116,6 +130,8 @@ function buildCombatant(content: ContentIndex, m: MemberInput, side: Side, slot:
     immune,
     active: false,
     entered: false,
+    weatherShield: m.weatherShield || undefined,
+    onHomeTerrain: onHomeTerrain || undefined,
   };
 }
 
@@ -159,7 +175,16 @@ export function expectedDamage(ctx: BattleContext, attacker: Combatant, skill: S
   // Fixed per action (targetCount), so knocking out one target doesn't power up the rest.
   const foes = targetCount ?? ctx.combatants.filter((c) => c.side !== attacker.side && c.active && c.hp > 0).length;
   const spread = skill.target === "all-enemies" && foes > 1 ? 0.75 : 1;
-  return skill.power * (a / (a + d)) * levelFactor * spread * DAMAGE_SCALE * elementMultiplier(ctx, skill.element, defender).mult;
+  return skill.power * (a / (a + d)) * levelFactor * spread * DAMAGE_SCALE * elementMultiplier(ctx, skill.element, defender).mult * weatherMultiplier(ctx, attacker, skill.element);
+}
+
+/** Weather on a skill element: x1.2 when boosted, x0.8 when dampened (unless the attacker is shielded). */
+export function weatherMultiplier(ctx: BattleContext, attacker: Combatant, element: string): number {
+  const w = ctx.weather;
+  if (!w) return 1;
+  if (w.boost.includes(element)) return WEATHER_BOOST;
+  if (w.dampen.includes(element) && !attacker.weatherShield) return WEATHER_DAMPEN;
+  return 1;
 }
 
 /**
@@ -334,8 +359,12 @@ export function runBattle(content: ContentIndex, input: BattleInput): BattleResu
     combatants: [],
     log: input.log === false ? null : [],
   };
+  const weather = input.weather && input.weather !== "clear" ? content.weather.get(input.weather) : undefined;
+  if (input.weather && !content.weather.get(input.weather) && input.weather !== "clear") throw new Error(`Battle: unknown weather ${input.weather}`);
+  if (input.terrain && !content.terrains.get(input.terrain)) throw new Error(`Battle: unknown terrain ${input.terrain}`);
+  if (weather && (weather.boost.length || weather.dampen.length)) ctx.weather = { boost: weather.boost, dampen: weather.dampen };
   input.teams.forEach((team, side) => {
-    team.members.forEach((m, slot) => ctx.combatants.push(buildCombatant(content, m, side as Side, slot, team.tactic)));
+    team.members.forEach((m, slot) => ctx.combatants.push(buildCombatant(content, m, side as Side, slot, team.tactic, input.terrain)));
   });
 
   // Fill opening slots silently so the start event shows the line-up.
@@ -351,7 +380,12 @@ export function runBattle(content: ContentIndex, input: BattleInput): BattleResu
   }
   emit(ctx, {
     t: "start",
-    combatants: ctx.combatants.map((c) => ({ key: c.key, side: c.side, name: c.name, species: c.species, level: c.level, hp: c.hp, maxHp: c.maxHp, mp: c.mp, maxMp: c.maxMp, active: c.active })),
+    combatants: ctx.combatants.map((c) => ({
+      key: c.key, side: c.side, name: c.name, species: c.species, level: c.level, hp: c.hp, maxHp: c.maxHp, mp: c.mp, maxMp: c.maxMp, active: c.active,
+      ...(c.onHomeTerrain ? { homeTerrain: true } : {}),
+    })),
+    ...(input.weather && input.weather !== "clear" ? { weather: input.weather } : {}),
+    ...(input.terrain ? { terrain: input.terrain } : {}),
   });
 
   let round = 0;

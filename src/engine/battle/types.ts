@@ -1,4 +1,4 @@
-import type { Skill, StatKey, Stats } from "../data/schema";
+import type { Skill, StatKey, Stats, TraitEffect } from "../data/schema";
 import type { Temperament } from "../state";
 
 /** The one battle control the player sets: how each monster prioritizes its skills. */
@@ -29,6 +29,12 @@ export interface MemberInput {
   statMult?: number;
   /** Per-stat multipliers applied after traits (trait grid bingos). */
   statBonus?: Partial<Record<StatKey, number>>;
+  /** Extra flat stats added with gear (gear set bonuses). */
+  extraStats?: Partial<Record<StatKey, number>>;
+  /** Extra passives in trait effect shapes (gear set bonuses, relics), applied after gear. */
+  extraEffects?: TraitEffect[];
+  /** This monster's skills ignore weather dampening (a relic). */
+  weatherShield?: boolean;
   tactic?: Tactic;
   /** Starting HP/MP for gauntlets (carry-over). Defaults to full. */
   hp?: number;
@@ -49,6 +55,10 @@ export interface BattleInput {
   maxRounds?: number;
   /** Skip building the event log (faster for bulk/offline simulation). */
   log?: boolean;
+  /** Weather (weather.json): boosts and dampens skill elements. Omit or "clear" for none. */
+  weather?: string;
+  /** Terrain (terrains.json): monsters whose species terrain matches get +10% stats. */
+  terrain?: string;
 }
 
 export type Side = 0 | 1;
@@ -83,10 +93,19 @@ export interface Combatant {
   active: boolean;
   /** Has been on the field this battle (bench monsters enter once). */
   entered: boolean;
+  /** Ignores weather dampening on its own skills. */
+  weatherShield?: boolean;
+  /** Its species terrain matches the battle's terrain. */
+  onHomeTerrain?: boolean;
 }
 
 export type BattleEvent =
-  | { t: "start"; combatants: { key: string; side: Side; name: string; species: string; level: number; hp: number; maxHp: number; mp: number; maxMp: number; active: boolean }[] }
+  | {
+      t: "start";
+      combatants: { key: string; side: Side; name: string; species: string; level: number; hp: number; maxHp: number; mp: number; maxMp: number; active: boolean; homeTerrain?: boolean }[];
+      weather?: string;
+      terrain?: string;
+    }
   | { t: "round"; round: number }
   | { t: "action"; actor: string; skill: string; skillName: string; targets: string[] }
   | { t: "damage"; target: string; amount: number; hp: number; crit: boolean; effect: "normal" | "strong" | "weak" | "none" }

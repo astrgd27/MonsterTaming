@@ -1,7 +1,7 @@
 import { content } from "../content";
-import { ENHANCE_BOLT, ENHANCE_NUGGET, MAX_ENHANCE, enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, gearSlot2Unlocked, gearSockets, socketCharm } from "../engine/gear";
+import { ENHANCE_BOLT, ENHANCE_NUGGET, MAX_ENHANCE, enhanceCost, enhanceGear, enhanceProblem, enhanceUnlocked, gearSetsUnlocked, gearSlot2Unlocked, gearSockets, socketCharm, wornSet } from "../engine/gear";
 import { displayName, type GearInstance } from "../engine/state";
-import { bagChoices, charmText, gearName, pieceText } from "./gearText";
+import { bagChoices, charmText, gearName, pieceText, setBonusText } from "./gearText";
 import type { Game } from "./useGame";
 
 const itemName = (id: string) => content.items.get(id)?.name ?? id;
@@ -84,6 +84,24 @@ export function GearView({ game }: { game: Game }) {
       </p>
       <h3>Charms</h3>
       <p className="meta">{charms.length ? charms.map(([id, n]) => `${itemName(id)} × ${n} (${charmText(content.items.get(id))})`).join(" · ") : "None yet. Scout the Old Mine Shaft or craft some at the Workshop."}</p>
+      <h3>Gear sets</h3>
+      {!gearSetsUnlocked(state) && <p className="hint">🔒 Set bonuses open with the Tornado Alley Classic qualifier. Pieces already show which set they belong to.</p>}
+      <ul className="finder recipes">
+        {content.bundle.gearSets.map((set) => {
+          const pieces = content.bundle.items.filter((i) => i.gear?.set === set.id);
+          const wearers = state.roster.filter((m) => wornSet(content, m)?.id === set.id);
+          return (
+            <li key={set.id}>
+              <strong>{set.name}</strong>
+              <span>
+                {pieces.map((p) => p.name).join(" / ")} → <span className="set-bonus">{setBonusText(set)}</span>
+                {gearSetsUnlocked(state) && wearers.length > 0 && <span className="hint"> · worn by {wearers.map((m) => displayName(content, m)).join(", ")}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="hint">Wear two different pieces of one set (one in each gear slot) for its bonus.</p>
       <h3>Your gear</h3>
       {pieces.length === 0 && <p className="hint">No gear yet.</p>}
       <div className="grid wide">{pieces.map((p) => piece(p.gear, p.owner, p.count))}</div>

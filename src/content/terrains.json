@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pavement",
+    "name": "Pavement",
+    "emoji": "🛣️",
+    "description": "Streets, parking lots and blacktop. Pavement monsters get +10% stats here."
+  },
+  {
+    "id": "field",
+    "name": "Field",
+    "emoji": "🌾",
+    "description": "Lawns, pastures, wheat and open prairie. Field monsters get +10% stats here."
+  },
+  {
+    "id": "water",
+    "name": "Water",
+    "emoji": "🌊",
+    "description": "Creeks, ditches, ponds and the bayou. Water monsters get +10% stats here."
+  },
+  {
+    "id": "indoors",
+    "name": "Indoors",
+    "emoji": "🏠",
+    "description": "Kitchens, basements, garages and cellars. Indoor monsters get +10% stats here."
+  }
+]

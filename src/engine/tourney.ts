@@ -10,6 +10,9 @@ import { ownedMember } from "./member";
 import { addFeed, findMonster, type GameState } from "./state";
 import { gainItem } from "./gear";
 import { awayUids } from "./expeditions";
+import { relicFightHeal, relicProblem } from "./relics";
+import { syncGridSize } from "./traitgrid";
+import { fightConditions } from "./weather";
 
 export type TourneyStatus = "locked" | "open" | "cleared";
 
@@ -22,6 +25,8 @@ export function tourneyStatus(state: GameState, t: Tourney): TourneyStatus {
 export interface TourneyFightResult {
   name: string;
   result: BattleResult;
+  weather?: string;
+  terrain?: string;
 }
 
 export interface TourneyRun {
@@ -35,6 +40,8 @@ export interface TourneyRun {
   items: { item: string; count: number }[];
   levelUps: LevelUp[];
   evolutions: Evolution[];
+  /** The relic the team brought, if any. */
+  relic?: string;
 }
 
 /** Why a monster can't enter under a tourney's restrictions, or null if it can. */
@@ -88,6 +95,7 @@ export function runTourney(
   uids: string[],
   now: number,
   tactic: Tactic = "balanced",
+  relic: string | null = null,
 ): { state: GameState; run: TourneyRun } {
   const t = content.tourneys.get(tourneyId);
   if (!t) throw new Error("Unknown tourney.");
@@ -95,6 +103,9 @@ export function runTourney(
   if (status === "locked") throw new Error("This tourney is still locked.");
   const problem = teamProblem(state, content, t, uids);
   if (problem) throw new Error(problem);
+  const relicIssue = relicProblem(state, content, relic);
+  if (relicIssue) throw new Error(relicIssue);
+  const heal = relicFightHeal(content, relic);
 
   const s = structuredClone(state);
   const rng = new Rng(s.rng);
@@ -104,17 +115,31 @@ export function runTourney(
   const levelUps: LevelUp[] = [];
   let won = true;
 
+  /** Max HP/MP from the last fight, for relic heals between fights. */
+  const maxes = new Map<string, { hp: number; mp: number }>();
   for (const fight of t.fights) {
+    // A fight-heal relic restores a share of max HP/MP to standing monsters before each fight.
+    for (const [uid, h] of health) {
+      const max = maxes.get(uid);
+      if (!max || h.hp === 0) continue;
+      if (heal.hp && h.hp !== undefined) h.hp = Math.min(max.hp, h.hp + Math.round(max.hp * heal.hp));
+      if (heal.mp && h.mp !== undefined) h.mp = Math.min(max.mp, h.mp + Math.round(max.mp * heal.mp));
+    }
     const entering = team.filter((m) => health.get(m.uid)!.hp !== 0);
+    const conditions = fightConditions(s, fight);
     const result = runBattle(content, {
       seed: rng.nextUint32(),
+      ...conditions,
       teams: [
-        { name: "You", tactic, members: entering.map((m) => ({ ...ownedMember(s, content, m), hp: health.get(m.uid)!.hp, mp: health.get(m.uid)!.mp })) },
+        { name: "You", tactic, members: entering.map((m) => ({ ...ownedMember(s, content, m, relic), hp: health.get(m.uid)!.hp, mp: health.get(m.uid)!.mp })) },
         { name: fight.name, members: fight.team.map((f) => ({ species: f.species, level: f.level })) },
       ],
     });
-    fights.push({ name: fight.name, result });
-    for (const r of result.teams[0]) health.set(r.uid!, { hp: r.hp, mp: r.mp });
+    fights.push({ name: fight.name, result, ...conditions });
+    for (const r of result.teams[0]) {
+      health.set(r.uid!, { hp: r.hp, mp: r.mp });
+      maxes.set(r.uid!, { hp: r.maxHp, mp: r.maxMp });
+    }
     if (result.winner !== 0) {
       won = false;
       break;
@@ -149,6 +174,8 @@ export function runTourney(
         if (g === CARE_UNLOCK) s.careTickAt = now + CARE_TICK_MS;
       }
     }
+    // The 4x4 trait grid: every grid grows, keeping traits in their rows and columns.
+    syncGridSize(s);
     for (const i of t.items) {
       gainItem(s, content, i.item, i.count);
       items.push({ ...i });
@@ -166,5 +193,5 @@ export function runTourney(
         }`
       : `Your team fell in ${t.name} after ${fightsWon} win${fightsWon === 1 ? "" : "s"}.`,
   );
-  return { state: s, run: { tourney: t.id, won, firstClear, fights, gold, granted, items, levelUps, evolutions } };
+  return { state: s, run: { tourney: t.id, won, firstClear, fights, gold, granted, items, levelUps, evolutions, ...(relic ? { relic } : {}) } };
 }

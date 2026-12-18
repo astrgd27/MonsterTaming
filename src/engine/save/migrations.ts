@@ -3,7 +3,7 @@
  * a migration from the previous version. Migrations must be pure and never throw
  * on valid old saves. Every version gets a fixture test in tests/save.test.ts.
  */
-export const CURRENT_SAVE_VERSION = 7;
+export const CURRENT_SAVE_VERSION = 8;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySave = Record<string, any>;
@@ -93,6 +93,14 @@ export const MIGRATIONS: Record<number, Migration> = {
       return { ...m, gear: [m.gear && typeof m.gear === "object" ? m.gear : null, null] };
     }),
     recipesFound: Array.isArray(s.recipesFound) ? s.recipesFound : [],
+  }),
+  // Phase 5b: relics owned and Field Guide family rewards claimed. Trait grids keep their 3x3
+  // shape; they grow to 4x4 when the Tornado Alley Classic grants trait-grid-4x4.
+  7: (s) => ({
+    ...s,
+    version: 8,
+    relics: Array.isArray(s.relics) ? s.relics : [],
+    guideRewards: Array.isArray(s.guideRewards) ? s.guideRewards : [],
   }),
 };
 
