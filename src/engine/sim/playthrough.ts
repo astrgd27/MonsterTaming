@@ -353,6 +353,8 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
   const expedition = () => {
     if (!expeditionsUnlocked(s)) return;
     const inParty = new Set(s.parties.flatMap((p) => p.members));
+    // League 10: keep the next Liberty team home so it can enter the tourney.
+    if (finals() && finalsLeft()) for (const m of eligible().slice(0, 6)) inParty.add(m.uid);
     while (s.expeditions.active.length < expeditionSlots(s)) {
       const spare = byPower().filter((m) => !inParty.has(m.uid)).slice(0, 3).map((m) => m.uid);
       if (spare.length === 0) return;
@@ -453,7 +455,9 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     attempts[next.id] = (attempts[next.id] ?? 0) + 1;
     // With relics: bring the first one (the bot doesn't weigh relics against each other).
     const relic = usableRelics(s)[0] ?? null;
-    const { state, run } = runTourney(s, content, next.id, team, now, "balanced", relic);
+    // Liberty gauntlets punish stalling, so every other attempt goes all-out on attack.
+    const tactic = next.restrict?.noRepeats && attempts[next.id]! % 2 === 0 ? "attack" : "balanced";
+    const { state, run } = runTourney(s, content, next.id, team, now, tactic, relic);
     s = state;
     if (run.won) {
       clearedAt[next.id] = (now - start) / 60_000;

@@ -4884,21 +4884,6 @@
             "species": "counselowl",
             "level": 99,
             "stars": 4
-          },
-          {
-            "species": "canoodle",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "marqueen",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "skyline-tom",
-            "level": 99,
-            "stars": 4
           }
         ],
         "weather": "clear",
@@ -4925,16 +4910,6 @@
             "species": "fiberglass-fella",
             "level": 99,
             "stars": 4
-          },
-          {
-            "species": "ghostorian",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "counselowl",
-            "level": 99,
-            "stars": 4
           }
         ],
         "weather": "clear",
@@ -4956,16 +4931,6 @@
           },
           {
             "species": "coilossus",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "haboomer",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "weedwhacken",
             "level": 99,
             "stars": 4
           }
@@ -4994,16 +4959,6 @@
               "catalyst": "static-balloon",
               "trait": "grounded"
             }
-          },
-          {
-            "species": "pivotail",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "canoodle",
-            "level": 99,
-            "stars": 4
           }
         ],
         "weather": "rain",
@@ -5013,15 +4968,10 @@
         "name": "Ribbon Row",
         "team": [
           {
-            "species": "trophytron",
+            "species": "hollerhorn",
             "level": 99,
             "stars": 4,
             "mythicGear": "bubble-helmet"
-          },
-          {
-            "species": "hollerhorn",
-            "level": 99,
-            "stars": 4
           },
           {
             "species": "nebulynx",
@@ -5030,11 +4980,6 @@
           },
           {
             "species": "skyline-tom",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "ghostorian",
             "level": 99,
             "stars": 4
           }
@@ -5046,11 +4991,6 @@
         "name": "Potluck Line",
         "team": [
           {
-            "species": "bonfiremaw",
-            "level": 99,
-            "stars": 4
-          },
-          {
             "species": "manhole-monarch",
             "level": 99,
             "stars": 4,
@@ -5058,11 +4998,6 @@
               "catalyst": "glow-stick-goo",
               "trait": "neon-veins"
             }
-          },
-          {
-            "species": "trackwraith",
-            "level": 99,
-            "stars": 4
           },
           {
             "species": "messhall-mammoth",
@@ -5103,16 +5038,6 @@
           },
           {
             "species": "candle-keeper",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "bodega-sphinx",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "ghostorian",
             "level": 99,
             "stars": 4
           }
@@ -5190,16 +5115,6 @@
               "catalyst": "tinfoil-hat-scrap",
               "trait": "antenna-ears"
             }
-          },
-          {
-            "species": "marqueen",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "skyline-tom",
-            "level": 99,
-            "stars": 4
           }
         ],
         "weather": "clear",
@@ -5221,16 +5136,6 @@
           },
           {
             "species": "nebulynx",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "counselowl",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "allclear",
             "level": 99,
             "stars": 4
           }
@@ -5259,16 +5164,6 @@
               "catalyst": "meteorite-shard",
               "trait": "space-iron"
             }
-          },
-          {
-            "species": "weedwhacken",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "boilerbeast",
-            "level": 99,
-            "stars": 4
           }
         ],
         "weather": "heat-wave",
@@ -5292,16 +5187,6 @@
             "species": "thunderhead",
             "level": 99,
             "stars": 4
-          },
-          {
-            "species": "swampjaw",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "canoodle",
-            "level": 99,
-            "stars": 4
           }
         ],
         "weather": "rain",
@@ -5311,23 +5196,13 @@
         "name": "Blue Ribbon Barn",
         "team": [
           {
-            "species": "trophytron",
+            "species": "hollerhorn",
             "level": 99,
             "stars": 4,
             "mutation": {
               "catalyst": "static-balloon",
               "trait": "hair-raiser"
             }
-          },
-          {
-            "species": "hollerhorn",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "ribbonhorn",
-            "level": 99,
-            "stars": 4
           },
           {
             "species": "coilossus",
@@ -5358,11 +5233,6 @@
             "mythicGear": "countdown-clock"
           },
           {
-            "species": "boilerbeast",
-            "level": 99,
-            "stars": 4
-          },
-          {
             "species": "manhole-monarch",
             "level": 99,
             "stars": 4,
@@ -5370,11 +5240,6 @@
               "catalyst": "fizz-crystal",
               "trait": "popping-crystals"
             }
-          },
-          {
-            "species": "fiberglass-fella",
-            "level": 99,
-            "stars": 4
           }
         ],
         "weather": "heat-wave",
@@ -5404,19 +5269,9 @@
             "mythicGear": "bubble-helmet"
           },
           {
-            "species": "candle-keeper",
-            "level": 99,
-            "stars": 4
-          },
-          {
             "species": "creaturama",
             "level": 99,
             "stars": 5
-          },
-          {
-            "species": "blizzardon",
-            "level": 99,
-            "stars": 4
           }
         ],
         "weather": "clear",
@@ -5482,7 +5337,7 @@
           {
             "species": "marqueen",
             "level": 99,
-            "stars": 5
+            "stars": 4
           },
           {
             "species": "allclear",
@@ -5492,16 +5347,6 @@
               "catalyst": "glow-stick-goo",
               "trait": "snap-and-shake"
             }
-          },
-          {
-            "species": "expresstodon",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "skyline-tom",
-            "level": 99,
-            "stars": 4
           }
         ],
         "weather": "clear",
@@ -5511,7 +5356,7 @@
         "name": "County Fair Midway",
         "team": [
           {
-            "species": "ribbonhorn",
+            "species": "hollerhorn",
             "level": 99,
             "stars": 5
           },
@@ -5520,16 +5365,6 @@
             "level": 99,
             "stars": 4,
             "mythicGear": "space-blanket"
-          },
-          {
-            "species": "trophytron",
-            "level": 99,
-            "stars": 5
-          },
-          {
-            "species": "hollerhorn",
-            "level": 99,
-            "stars": 4
           },
           {
             "species": "roadside-rex",
@@ -5544,7 +5379,7 @@
         "name": "Potluck at the Pavilion",
         "team": [
           {
-            "species": "messhall-mammoth",
+            "species": "bonfiremaw",
             "level": 99,
             "stars": 5,
             "mutation": {
@@ -5553,22 +5388,12 @@
             }
           },
           {
-            "species": "bodega-sphinx",
-            "level": 99,
-            "stars": 5
-          },
-          {
-            "species": "grand-torque",
-            "level": 99,
-            "stars": 4
-          },
-          {
             "species": "manhole-monarch",
             "level": 99,
             "stars": 4
           },
           {
-            "species": "bonfiremaw",
+            "species": "counselowl",
             "level": 99,
             "stars": 4
           }
@@ -5586,16 +5411,6 @@
             "mythicGear": "gold-foil-visor"
           },
           {
-            "species": "old-deepwater",
-            "level": 99,
-            "stars": 5
-          },
-          {
-            "species": "cloverleaf",
-            "level": 99,
-            "stars": 4
-          },
-          {
             "species": "thunderhead",
             "level": 99,
             "stars": 4,
@@ -5605,7 +5420,7 @@
             }
           },
           {
-            "species": "swampjaw",
+            "species": "canoodle",
             "level": 99,
             "stars": 4
           }
@@ -5626,23 +5441,13 @@
             }
           },
           {
-            "species": "screen-phantom",
-            "level": 99,
-            "stars": 5
-          },
-          {
             "species": "counselowl",
-            "level": 99,
-            "stars": 4
-          },
-          {
-            "species": "candle-keeper",
             "level": 99,
             "stars": 4,
             "mythicGear": "freeze-dried-pouch"
           },
           {
-            "species": "creaturama",
+            "species": "fiberglass-fella",
             "level": 99,
             "stars": 4
           }
@@ -5661,27 +5466,17 @@
           {
             "species": "rewyrm",
             "level": 99,
-            "stars": 5,
+            "stars": 4,
             "mutation": {
               "catalyst": "fizz-crystal",
               "trait": "effervescent"
             }
           },
           {
-            "species": "perseidragon",
-            "level": 99,
-            "stars": 4
-          },
-          {
             "species": "midnight-harvester",
             "level": 99,
             "stars": 4,
             "mythicGear": "countdown-clock"
-          },
-          {
-            "species": "blizzardon",
-            "level": 99,
-            "stars": 4
           }
         ],
         "weather": "wind",
@@ -5704,11 +5499,6 @@
               "catalyst": "meteorite-shard",
               "trait": "impact-crater"
             }
-          },
-          {
-            "species": "orrerion",
-            "level": 99,
-            "stars": 4
           },
           {
             "species": "countdown-colossus",
