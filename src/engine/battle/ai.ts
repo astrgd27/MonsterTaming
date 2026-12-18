@@ -1,6 +1,6 @@
 import type { Skill } from "../data/schema";
 import type { BattleContext } from "./sim";
-import { SCUFFLE, elementMultiplier, expectedDamage, healAmount } from "./sim";
+import { SCUFFLE, elementMultiplier, expectedDamage, healAmount, suddenDeathDamage, suddenDeathHeal } from "./sim";
 import type { Combatant, Tactic } from "./types";
 
 /** How much each tactic values each kind of action. */
@@ -51,13 +51,13 @@ export function chooseAction(ctx: BattleContext, actor: Combatant): Choice {
         const pool = skill.target === "self" ? [actor] : skill.target === "ally" ? allies : allies;
         const missing = pool.map((a) => ({ a, missing: (a.maxHp - a.hp) / a.maxHp }));
         if (skill.target === "all-allies") {
-          const total = missing.reduce((s, m) => s + Math.min(m.missing, healAmount(ctx, actor, skill, m.a) / m.a.maxHp), 0);
+          const total = missing.reduce((s, m) => s + Math.min(m.missing, healAmount(ctx, actor, skill, m.a) * suddenDeathHeal(ctx.round ?? 0) / m.a.maxHp), 0);
           // Healing only matters once someone is actually hurt.
           if (missing.some((m) => m.missing > 0.3)) candidates.push({ score: total * w.heal });
         } else {
           for (const m of missing) {
             if (m.missing < 0.3) continue;
-            candidates.push({ target: m.a, score: Math.min(m.missing, healAmount(ctx, actor, skill, m.a) / m.a.maxHp) * 1.2 * w.heal });
+            candidates.push({ target: m.a, score: Math.min(m.missing, healAmount(ctx, actor, skill, m.a) * suddenDeathHeal(ctx.round ?? 0) / m.a.maxHp) * 1.2 * w.heal });
           }
         }
         break;
@@ -101,7 +101,8 @@ export function chooseAction(ctx: BattleContext, actor: Combatant): Choice {
 
 function damageScore(ctx: BattleContext, actor: Combatant, skill: Skill, target: Combatant): number {
   if (elementMultiplier(ctx, skill.element, target).mult === 0) return 0;
-  const dmg = expectedDamage(ctx, actor, skill, target) * skill.accuracy;
+  // Score what the hit will really do, sudden death included, so the AI sees late KOs.
+  const dmg = expectedDamage(ctx, actor, skill, target) * suddenDeathDamage(ctx.round ?? 0) * skill.accuracy;
   const share = Math.min(dmg, target.hp) / target.maxHp;
   return dmg >= target.hp ? share * KO_BONUS + 0.1 : share;
 }

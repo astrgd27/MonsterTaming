@@ -99,8 +99,12 @@ export function replayTo(log: BattleEvent[], count: number): ReplayState {
         if (c) c.active = true;
         say(`${name(e.target)} jumps in from the bench!`);
         break;
+      case "sudden-death":
+        say("Sudden death! Every hit lands harder each round and healing is halved.");
+        break;
       case "end":
         state.winner = e.winner;
+        if (e.onHp) say("Time's up! The team with more HP left takes it.");
         break;
     }
   }

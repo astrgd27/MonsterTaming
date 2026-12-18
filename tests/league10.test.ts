@@ -22,6 +22,7 @@ import { ASCENSION_STAT_BONUS, computeStats } from "../src/engine/stats";
 import { runTourney, teamProblem } from "../src/engine/tourney";
 import { areaWeather } from "../src/engine/weather";
 import { advance, isAreaOpen } from "../src/engine/world";
+import { simulatePlaythrough } from "../src/engine/sim/playthrough";
 import v10Fixture from "./fixtures/save-v10.json";
 
 /** A Monday in mid-January, outside every event window. */
@@ -507,4 +508,20 @@ describe("save version 11", () => {
     expect(fresh.roster[0]!.ascended).toBe(0);
     expect(deserialize(JSON.stringify(fresh))).toEqual(fresh);
   });
+});
+
+describe("League 10 pacing", () => {
+  // Every one of the 11 pacing seeds should clear the Liberty League Finals within 300 hours of
+  // bot time (`npm run pacing:check` runs all 11). These are the three slowest seeds at Phase 7a.
+  for (const seed of ["pacing-1", "pacing-6", "pacing-10"]) {
+    it(`clears the Liberty League Finals within 300 hours (bot time) on ${seed}`, () => {
+      const r = simulatePlaythrough(content, seed, 18_000, { stopAfter: "liberty-3" });
+      const at = r.clearedAt;
+      expect(at["liberty-1"]).toBeGreaterThan(at["space-coast-3"]!);
+      expect(at["liberty-2"]).toBeGreaterThan(at["liberty-1"]!);
+      expect(at["liberty-3"]).toBeGreaterThan(at["liberty-2"]!);
+      expect(at["liberty-3"]).toBeLessThanOrEqual(18_000);
+      expect(isChampion(r.finalState)).toBe(true);
+    }, 240_000);
+  }
 });
