@@ -55,6 +55,8 @@ export function findGear(s: GameState, gearId: string): { gear: GearInstance; ow
 /** Equip a piece of gear from the bag (or null to unequip). The old piece goes back to the bag. */
 export function equipGear(state: GameState, content: ContentIndex, uid: string, gearId: string | null): GameState {
   if (!gearUnlocked(state)) throw new Error("Gear unlocks after the Backyard Brawl.");
+  // Expedition power is fixed at departure, so gear can't move on or off an away monster.
+  if ((state.expeditions?.active ?? []).some((e) => e.members.includes(uid))) throw new Error("That monster is away on an expedition.");
   const s = structuredClone(state);
   const m = findMonster(s, uid);
   if (gearId && m.gear?.id === gearId) return s;

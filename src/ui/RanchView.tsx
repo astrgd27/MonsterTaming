@@ -1,3 +1,4 @@
+import { awayUids } from "../engine/expeditions";
 import { useState } from "react";
 import { content } from "../content";
 import { careUnlocked, toggleAutoFeed } from "../engine/care";
@@ -57,7 +58,7 @@ export function RanchView({ game }: { game: Game }) {
                     <button onClick={() => setDetail(m.uid)}>{careOn ? "Care" : "Details"}</button>
                     <button onClick={() => game.act((s) => toggleLock(s, m.uid))}>{m.locked ? "🔒 Locked" : "🔓 Lock"}</button>
                     {gearOn && (
-                      <select value={m.gear?.id ?? ""} onChange={(e) => game.act((s) => equipGear(s, content, m.uid, e.target.value || null))} aria-label="Gear">
+                      <select disabled={awayUids(state).has(m.uid)} value={m.gear?.id ?? ""} onChange={(e) => game.act((s) => equipGear(s, content, m.uid, e.target.value || null))} aria-label="Gear">
                         <option value="">No gear</option>
                         {m.gear && <option value={m.gear.id}>{gearName(m.gear)} · {pieceText(m.gear)}</option>}
                         {choices.map(({ gear, count }) => <option key={gear.id} value={gear.id}>{gearName(gear)}{count > 1 ? ` (${count})` : ""} · {pieceText(gear)}</option>)}

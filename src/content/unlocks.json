@@ -30,5 +30,6 @@
   {"id": "area-old-mine", "name": "Old Mine Shaft", "system": "world", "layer": 5, "description": "A played-out gold mine above the creek. A new place to scout, with charms in the tailings."},
   {"id": "gear-enhancement", "name": "Gear Enhancement and Sockets", "system": "gear", "layer": 5, "description": "Polish gear up to +10 and slot charms into its sockets."},
   {"id": "expeditions", "name": "Expeditions", "system": "automation", "layer": 5, "description": "Send a small party far away for hours. They come home with rare finds, even while you're offline."},
+  {"id": "expeditions-far", "name": "Far Expeditions", "system": "world", "layer": 2, "description": "Two far-off expedition destinations. Granted by League 6."},
   {"id": "league-6", "name": "League 6", "system": "tourney", "layer": 6, "description": "The next circuit. Coming soon."}
 ]

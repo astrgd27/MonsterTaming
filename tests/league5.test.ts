@@ -375,7 +375,7 @@ describe("expeditions", () => {
     const uids = s.roster.slice(1, 4).map((m) => m.uid);
     expect(expeditionProblem(s, content, "ghost-town", uids, 5)).toMatch(/2, 8, 24/);
     expect(expeditionProblem(s, content, "ghost-town", [...uids, s.roster[4]!.uid], 2)).toMatch(/1 to 3/);
-    expect(expeditionProblem(s, content, "bowling-alley", uids, 2)).toMatch(/League 6/);
+    expect(expeditionProblem(s, content, "bowling-alley", uids, 2)).toMatch(/Far Expeditions/);
     s = startExpedition(s, content, "ghost-town", uids, 8, T0);
     expect(s.expeditions.active[0]).toMatchObject({ destination: "ghost-town", hours: 8, startedAt: T0, returnAt: T0 + 8 * HOUR, power: expeditionPreview(team(), content, "ghost-town", uids, 8).power });
     expect(awayUids(s)).toEqual(new Set(uids));
@@ -486,5 +486,13 @@ describe("League 5 pacing", () => {
     const pieces = [...r.finalState.gearBag, ...r.finalState.roster.flatMap((m) => (m.gear ? [m.gear] : []))];
     expect(pieces.some((g) => g.level > 0)).toBe(true);
     expect(pieces.some((g) => g.charms.some((c) => c))).toBe(true);
+  });
+});
+
+describe("review fixes", () => {
+  it("keeps the far destinations locked until League 6 grants them", () => {
+    const dests = content.bundle.expeditions.filter((d) => d.unlock === "expeditions-far");
+    expect(dests.length).toBe(2);
+    expect(content.tourneys.get("gold-rush-3")!.grants).not.toContain("expeditions-far");
   });
 });
