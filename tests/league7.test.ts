@@ -88,7 +88,7 @@ describe("League 7 content", () => {
 
   it("has the Tornado Alley Classic: three tiers of six fights, teams of five, climbing levels, declared weather", () => {
     const ranges: Record<string, [number, number]> = { "tornado-alley-1": [82, 87], "tornado-alley-2": [87, 92], "tornado-alley-3": [92, 97] };
-    expect(t("tornado-alley-1")).toMatchObject({ league: 7, tier: 1, track: "main", requires: "league-7", teamSize: 5, grants: ["weather-affinities", "gear-sets", "area-storm-cellar"] });
+    expect(t("tornado-alley-1")).toMatchObject({ league: 7, tier: 1, track: "main", requires: "league-7", teamSize: 5, grants: ["weather-affinities", "gear-sets", "area-storm-cellar", "family-friday-night"] });
     expect(t("tornado-alley-2")).toMatchObject({ league: 7, tier: 2, requires: "area-storm-cellar", teamSize: 5, grants: ["trait-grid-4x4"] });
     expect(t("tornado-alley-3")).toMatchObject({ league: 7, tier: 3, requires: "trait-grid-4x4", teamSize: 5, grants: ["relics", "league-8"] });
     for (const [id, [lo, hi]] of Object.entries(ranges)) {
@@ -150,7 +150,7 @@ describe("Tornado Alley tier grants", () => {
     const team = s.roster.slice(1).map((m) => m.uid);
     const r1 = runTourney(s, content, "tornado-alley-1", team, T0);
     expect(r1.run.won).toBe(true);
-    expect(r1.run.granted).toEqual(["weather-affinities", "gear-sets", "area-storm-cellar"]);
+    expect(r1.run.granted).toEqual(["weather-affinities", "gear-sets", "area-storm-cellar", "family-friday-night"]);
     expect(r1.state.relics).toEqual(["weather-vane"]);
     s = r1.state;
     expect(isAreaOpen(s, content, "storm-cellar")).toBe(true);

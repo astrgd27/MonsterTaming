@@ -116,7 +116,7 @@ describe("League 8 content", () => {
   });
 
   it("has the Hollywood Showdown: three tiers of six fights at level 95-99, teams of five, climbing opponent stars", () => {
-    expect(t("hollywood-1")).toMatchObject({ league: 8, tier: 1, track: "main", requires: "league-8", teamSize: 5, grants: ["star-ranks", "area-video-store"] });
+    expect(t("hollywood-1")).toMatchObject({ league: 8, tier: 1, track: "main", requires: "league-8", teamSize: 5, grants: ["star-ranks", "area-video-store", "family-golden-age"] });
     expect(t("hollywood-2")).toMatchObject({ league: 8, tier: 2, requires: "area-video-store", teamSize: 5, grants: ["legendary-dens"] });
     expect(t("hollywood-3")).toMatchObject({ league: 8, tier: 3, requires: "legendary-dens", teamSize: 5, grants: ["seasons", "league-9"] });
     const stars: Record<string, [number, number]> = { "hollywood-1": [0, 1], "hollywood-2": [1, 2], "hollywood-3": [2, 4] };
@@ -162,7 +162,7 @@ describe("Hollywood Showdown tier grants", () => {
     expect(isAreaOpen(s, content, "video-store")).toBe(false);
     const r1 = runTourney(s, content, "hollywood-1", team(s), T0);
     expect(r1.run.won).toBe(true);
-    expect(r1.run.granted).toEqual(["star-ranks", "area-video-store"]);
+    expect(r1.run.granted).toEqual(["star-ranks", "area-video-store", "family-golden-age"]);
     expect(r1.state.inventory[GOLD_STAR]).toBe(15);
     s = r1.state;
     expect(isAreaOpen(s, content, "video-store")).toBe(true);

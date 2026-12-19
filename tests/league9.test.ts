@@ -144,7 +144,7 @@ describe("Space Coast Grand Prix tier grants", () => {
     expect(isAreaOpen(s, content, "rocket-motel")).toBe(false);
     const r1 = runTourney(s, content, "space-coast-1", team(s), T0);
     expect(r1.run.won).toBe(true);
-    expect(r1.run.granted).toEqual(["mutation-fusion", "area-rocket-motel"]);
+    expect(r1.run.granted).toEqual(["mutation-fusion", "area-rocket-motel", "family-mission-control"]);
     s = r1.state;
     expect(isAreaOpen(s, content, "rocket-motel")).toBe(true);
     const r2 = runTourney(s, content, "space-coast-2", team(s), T0);

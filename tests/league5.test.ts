@@ -58,7 +58,9 @@ const sp = (id: string) => content.species.get(id)!;
 const GARAGE = content.bundle.species.filter((s) => s.family === "garage");
 const MINE = ["pickaxolotl", "glowhat", "gold-panda", "bonanza-cart", "mother-lode"];
 // League 6 and 7 families bring their own rank A; this suite checks League 5's.
-const A_RANK = content.bundle.species.filter((s) => s.rank === "A" && !["league-6", "league-7", "league-8", "league-9", "league-10"].includes(content.families.get(s.family)!.unlock ?? ""));
+// Families unlocked by League 7-10 tourneys (or post-game) count as later families too.
+const LATER = ["league-6", "league-7", "league-8", "league-9", "league-10", "family-friday-night", "family-golden-age", "family-mission-control", "post-game"];
+const A_RANK = content.bundle.species.filter((s) => s.rank === "A" && !LATER.includes(content.families.get(s.family)!.unlock ?? ""));
 
 describe("League 5 content", () => {
   it("fills the Garage family F through B with branches and adds mine monsters and the first rank A", () => {
@@ -69,8 +71,9 @@ describe("League 5 content", () => {
     expect(content.families.get("garage")!.unlock).toBe("league-5");
     for (const id of MINE) expect(sp(id)).toMatchObject({ family: "junk-drawer", unlock: "league-5" });
     expect(A_RANK.length).toBeGreaterThanOrEqual(3);
-    // Galleriath (Mall and Arcade, behind league-5) and Mainspring (Main Street, from Gold Rush tier 1) joined later.
-    expect(A_RANK.length).toBeLessThanOrEqual(6);
+    // Galleriath (Mall and Arcade, behind league-5) and Mainspring (Main Street, from Gold Rush tier 1) joined later,
+    // then Ballyard, Boulevardier and Neonhorn (Ballpark, Car Show, Honky-Tonk, all behind league-5).
+    expect(A_RANK.length).toBeLessThanOrEqual(9);
     // Rank A outside the Garage family waits for League 5 so earlier fusions don't change.
     for (const a of A_RANK) expect(a.family === "garage" || a.unlock === "league-5").toBe(true);
   });
