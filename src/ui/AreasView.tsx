@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { content } from "../content";
 import { FEATURED_XP_MULT, rotationUnlocked } from "../engine/rotation";
 import { PARTY_SIZE, areaBonuses, assignParty, busyUids, encounterPool, isAreaOpen, offlineCap, partySlots, recallParty } from "../engine/world";
@@ -9,6 +9,7 @@ import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
 import { areaConditions, conditionsLabel } from "../engine/weather";
+import { Info, Term } from "./Info";
 
 export function AreasView({ game }: { game: Game }) {
   const state = game.state!;
@@ -18,7 +19,7 @@ export function AreasView({ game }: { game: Game }) {
 
   return (
     <section>
-      <h2>Areas</h2>
+      <h2>Areas <Info id="party" /></h2>
       <p className="hint">
         Station a party in an area and it battles wild monsters once a minute, even while the game is closed (up to {offlineCap(state) / 3_600_000} hours).
         Wins earn XP, gold and items, and wild monsters sometimes ask to join. Parties: {state.parties.length}/{partySlots(state)}.
@@ -34,7 +35,7 @@ export function AreasView({ game }: { game: Game }) {
       })()}
       {rotationUnlocked(state) && <RotationBoard state={state} now={now} />}
       <div className="grid wide">
-        {content.bundle.areas.map((area) => {
+        {content.bundle.areas.map((area, areaIndex) => {
           const open = isAreaOpen(state, content, area.id);
           const party = state.parties.find((p) => p.area === area.id);
           const spawns = encounterPool(state, content, area.id, now);
@@ -42,9 +43,9 @@ export function AreasView({ game }: { game: Game }) {
           const free = state.roster.filter((m) => !busy.has(m.uid) || party?.members.includes(m.uid));
           const selected = picking[area.id] ?? party?.members ?? [];
           return (
-            <article key={area.id} className={`card area ${open ? "" : "locked"}`}>
+            <article key={area.id} className={`card area ${open ? "" : "locked"}`} data-guide={areaIndex === 0 ? "area" : undefined}>
               <div className="card-body">
-                <h3>{area.name} <span className="hint">· {area.region}</span>{featured && <span className="badge">⭐ Featured</span>}</h3>
+                <h3>{area.name} <span className="hint">· {area.region}</span>{featured && <Term id="featured"><span className="badge">⭐ Featured</span></Term>}</h3>
                 {featured && <p className="meta">Today: rare spawns more common, +{Math.round((FEATURED_XP_MULT - 1) * 100)}% XP, double drop chance.</p>}
                 {open && (() => {
                   const c = areaConditions(state, content, area.id, now);
@@ -57,20 +58,24 @@ export function AreasView({ game }: { game: Game }) {
                   <>
                     <p className="meta">
                       Around right now:{" "}
+                      {spawns.length === 0 && <span className="hint">nothing at the moment.</span>}
                       {spawns.map((e) => {
                         const sp = content.species.get(e.species)!;
                         const seen = state.discovered.includes(sp.id);
                         return (
-                          <span key={`${e.species}-${e.levels[0]}`} className={`spawn ${e.event ? "event" : ""}`} title={`${seen ? sp.name : "Not in your Field Guide yet"}${e.event ? ` (${e.event})` : ""}`}>
-                            {seen ? sp.art.emoji : "❔"}
-                          </span>
+                          <Fragment key={`${e.species}-${e.levels[0]}`}>
+                          <span className={`spawn ${e.event ? "event" : ""}`} title={`${seen ? sp.name : "Not in your Field Guide yet"}${e.event ? ` (${e.event})` : ""}`}>
+                            <span aria-hidden="true">{seen ? sp.art.emoji : "❔"}</span>
+                            <span className="sr-only">{seen ? sp.name : "unknown monster"}{e.event ? ` (${e.event})` : ""},</span>
+                          </span>{" "}
+                          </Fragment>
                         );
                       })}
                     </p>
                     <DenPanel game={game} area={area.id} now={now} />
                     {party && (
                       <p className="meta">
-                        Party record {party.wins}/{party.battles} · next battle in {Math.max(0, Math.ceil((party.nextAt - now) / 1000))}s
+                        Party record: {party.wins} wins in {party.battles} battles · next battle in {Math.max(0, Math.ceil((party.nextAt - now) / 1000))}s
                       </p>
                     )}
                     <MonsterPicker monsters={free} selected={selected} max={PARTY_SIZE} onChange={(uids) => setPicking({ ...picking, [area.id]: uids })} />

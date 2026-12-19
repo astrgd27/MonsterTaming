@@ -8,6 +8,7 @@ import { rosterLimit } from "../engine/buildings";
 import { GUIDE_MILESTONES, claimGuideReward, familyProgress, guideRewardGold, guideRewardKey, guideRewardProblem, guideTotals } from "../engine/fieldguide";
 import { MonsterCard } from "./MonsterCard";
 import type { Game } from "./useGame";
+import { Info } from "./Info";
 
 const AVERAGE = { level: 1, plus: 0, temperament: "steady" as const, potentials: { hp: 15, mp: 15, atk: 15, def: 15, wis: 15, agi: 15 } };
 
@@ -40,7 +41,7 @@ export function FieldGuideView({ game }: { game: Game }) {
 
   return (
     <section>
-      <h2>Field Guide</h2>
+      <h2>Field Guide <Info id="field-guide" /></h2>
       {(() => {
         const totals = guideTotals(state, content);
         return (
@@ -128,15 +129,17 @@ export function FieldGuideView({ game }: { game: Game }) {
       {message && <p className="message">{message}</p>}
 
       <div className="filters">
-        <select value={family} onChange={(e) => setFamily(e.target.value)}>
+        <select value={family} onChange={(e) => setFamily(e.target.value)} aria-label="Family">
           <option value="all">All families</option>
           {b.families.map((f) => (
             <option key={f.id} value={f.id}>{f.name}</option>
           ))}
         </select>
-        <input placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input type="search" placeholder="Search" aria-label="Search monsters" value={query} onChange={(e) => setQuery(e.target.value)} />
         <label className="hint"><input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Show undiscovered (dev)</label>
       </div>
+      <p className="hint">Stats on these cards are for level 1 with average potentials.</p>
+      {list.length === 0 && <p className="hint">No monsters match. Try another family or search.</p>}
       <div className="grid">
         {list.map((sp) => {
           const problem = resummonOn ? resummonProblem(state, content, sp.id) : null;

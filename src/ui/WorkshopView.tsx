@@ -4,6 +4,7 @@ import { QUEUE_KEEP, craftCost, craftGear, craftProblem, craftingUnlocked, recip
 import { ownedCount } from "../engine/gear";
 import { charmText, gearText } from "./gearText";
 import type { Game } from "./useGame";
+import { Info } from "./Info";
 
 const itemName = (id: string) => content.items.get(id)?.name ?? id;
 
@@ -27,7 +28,7 @@ export function WorkshopView({ game }: { game: Game }) {
 
   return (
     <section>
-      <h2>Workshop</h2>
+      <h2>Workshop <Info id="gear" /></h2>
       <p className="hint">
         Craft gear from materials and gold. Materials drop in areas and from wild monsters by family. Set the craft queue and the Workshop keeps
         making that piece whenever you have enough, even while you're away (up to {QUEUE_KEEP} in the bag).
@@ -49,7 +50,7 @@ export function WorkshopView({ game }: { game: Game }) {
       <h3>Materials</h3>
       <p className="meta">{materials.length ? materials.map(([id, n]) => `${itemName(id)} × ${n}`).join(" · ") : "None yet. Send a party out scouting."}</p>
 
-      <h3>Craft queue</h3>
+      <h3>Craft queue <Info id="craft-queue" /></h3>
       <div className="row">
         <select value={queued ?? ""} onChange={(e) => game.act((s) => setCraftQueue(s, content, e.target.value || null))} aria-label="Craft queue">
           <option value="">Off</option>
@@ -79,11 +80,14 @@ export function WorkshopView({ game }: { game: Game }) {
                     const have = state.inventory[m.item] ?? 0;
                     return (
                       <li key={m.item} className={have >= m.count ? "ok" : "short"}>
-                        {itemName(m.item)} {have}/{m.count}
+                        <span aria-hidden="true">{have >= m.count ? "✓" : "✗"}</span> {itemName(m.item)} {have}/{m.count}
+                        <span className="sr-only">{have >= m.count ? "(enough)" : "(not enough)"}</span>
                       </li>
                     );
                   })}
-                  <li className={state.gold >= craftCost(state, r) ? "ok" : "short"}>{craftCost(state, r)} gold</li>
+                  <li className={state.gold >= craftCost(state, r) ? "ok" : "short"}>
+                    <span aria-hidden="true">{state.gold >= craftCost(state, r) ? "✓" : "✗"}</span> {craftCost(state, r)} gold
+                  </li>
                 </ul>
                 <div className="row small">
                   <button disabled={!!problem} onClick={() => game.act((s, t) => craftGear(s, content, r.id, t))}>Craft</button>

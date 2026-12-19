@@ -12,6 +12,8 @@ import { CHAMPION_TITLE, isChampion, usedInEarlierRounds } from "../engine/liber
 import { BattleReplay } from "./BattleReplay";
 import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
+import { announce } from "./announce";
+import { Info, Term } from "./Info";
 
 export function TourneyView({ game }: { game: Game }) {
   const state = game.state!;
@@ -32,8 +34,10 @@ export function TourneyView({ game }: { game: Game }) {
 
   return (
     <section>
-      <h2>Tourneys</h2>
-      <p className="hint">Tourneys are always entered by hand. Your team fights every round back to back with no healing in between.</p>
+      <h2>Tourneys <Info id="tourney" /></h2>
+      <p className="hint">
+        Tourneys are always entered by hand. Your team fights every round back to back with <Term id="gauntlet">no healing</Term> in between. Clearing tiers unlocks new systems.
+      </p>
       {state.unlocks.includes("league-9") && !state.unlocks.includes("league-10") && (
         <p className="dup-hint">🚀 League 9: the Space Coast Grand Prix. Teams of six, level 99 opponents with star tiers, and some of them mutated (🧬).</p>
       )}
@@ -46,10 +50,10 @@ export function TourneyView({ game }: { game: Game }) {
       {isChampion(state) && <p className="dup-hint">🏆 {CHAMPION_TITLE}! Weekly cups and Marathon mode wait in the Post-game tab; Ascension is in each monster's detail.</p>}
       {seasonsUnlocked(state) && state.season.number > 1 && <p className="hint">Season {state.season.number}: a tourney first cleared this Season pays its full gold and XP again (unlocks and prizes only come once).</p>}
       <div className="grid wide">
-        {content.bundle.tourneys.map((tt) => {
+        {content.bundle.tourneys.map((tt, ti) => {
           const status = tourneyStatus(state, tt);
           return (
-            <article key={tt.id} className={`card ${status === "locked" ? "locked" : ""} ${chosen === tt.id ? "selected" : ""}`}>
+            <article key={tt.id} className={`card ${status === "locked" ? "locked" : ""} ${chosen === tt.id ? "selected" : ""}`} data-guide={ti === 0 ? "tourney" : undefined}>
               <div className="card-body">
                 <h3>{tt.name} <span className="hint">· {tt.track === "main" ? `League ${tt.league}, tier ${tt.tier}` : "Side cup"}</span></h3>
                 <p className="meta">
@@ -66,7 +70,9 @@ export function TourneyView({ game }: { game: Game }) {
                 {status === "locked" && <p className="hint">🔒 Needs {content.unlocks.get(tt.requires!)?.name}.</p>}
                 {status === "cleared" && <p className="hint">🏆 Cleared. Re-entering is for practice (a small gold tip, no XP).</p>}
                 {status !== "locked" && (
-                  <button onClick={() => { setChosen(tt.id); setRun(null); setTeam([]); }}>{chosen === tt.id ? "Selected" : "Choose"}</button>
+                  <button aria-pressed={chosen === tt.id} onClick={() => { setChosen(tt.id); setRun(null); setTeam([]); }}>
+                    {chosen === tt.id ? "Selected ✓" : status === "cleared" ? "Practice" : "Choose team"}
+                  </button>
                 )}
               </div>
             </article>
@@ -89,7 +95,7 @@ export function TourneyView({ game }: { game: Game }) {
                     const st = f.team.map((m) => m.stars ?? 0);
                     const lo = Math.min(...st);
                     const hi = Math.max(...st);
-                    return hi > 0 ? <span className="stars" title="Opponent star tiers: +5% stats per star"> · ★{lo === hi ? lo : `${lo}-${hi}`}</span> : null;
+                    return hi > 0 ? <> · <Term id="stars" extra="Opponent star tiers." className="stars-term"><span className="stars">★{lo === hi ? lo : `${lo}-${hi}`}</span></Term></> : null;
                   })()}
                   {f.team.some((m) => m.mythicGear) && (
                     <span className="hint" title={f.team.filter((m) => m.mythicGear).map((m) => `${content.species.get(m.species)?.name}: ${content.items.get(m.mythicGear!)?.name}`).join(", ")}>
@@ -123,9 +129,10 @@ export function TourneyView({ game }: { game: Game }) {
           {mythicGearUnlocked(state) && <p className="hint">🌌 Mythic gear: each piece once per team.</p>}
           {busy.size > 0 && <p className="hint">Monsters out with a party can enter too. They head back to their area afterward.</p>}
           <div className="row">
-            <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)}>
+            <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)} aria-label="Tactic">
               {TACTICS.map((x) => <option key={x} value={x}>Tactic: {x}</option>)}
             </select>
+            <Info id="tactic" />
             {relicsUnlocked(state) && (
               <select value={relic} onChange={(e) => setRelic(e.target.value)} aria-label="Relic">
                 <option value="">Relic: none</option>
@@ -134,6 +141,9 @@ export function TourneyView({ game }: { game: Game }) {
                   return <option key={r} value={r} title={item.description}>Relic: {item.name}</option>;
                 })}
               </select>
+            )}
+            {relicsUnlocked(state) && (
+              <Info id="relic" />
             )}
             <button
               className="active"
@@ -146,6 +156,10 @@ export function TourneyView({ game }: { game: Game }) {
                 if (r) {
                   setRun(r);
                   setWatching(0);
+                  announce(
+                    `${r.won ? `You won ${t.name}!` : `Your team fell in ${t.name} after ${r.fights.filter((f) => f.result.winner === 0).length} of ${t.fights.length} fights.`} Plus ${r.gold} gold.` +
+                      (r.granted.length ? ` Unlocked: ${r.granted.map((g) => content.unlocks.get(g)?.name ?? g).join(", ")}.` : ""),
+                  );
                 }
               }}
             >
@@ -170,8 +184,9 @@ export function TourneyView({ game }: { game: Game }) {
           </p>
           <div className="row small">
             {run.fights.map((f, i) => (
-              <button key={i} className={watching === i ? "active" : ""} onClick={() => setWatching(i)}>
-                {i + 1}. {f.name} {f.weather ? content.weather.get(f.weather)?.emoji : ""} {f.result.winner === 0 ? "✅" : "❌"}
+              <button key={i} className={watching === i ? "active" : ""} aria-pressed={watching === i} onClick={() => setWatching(i)}>
+                {i + 1}. {f.name} {f.weather ? content.weather.get(f.weather)?.emoji : ""} <span aria-hidden="true">{f.result.winner === 0 ? "✅" : "❌"}</span>
+                <span className="sr-only">{f.result.winner === 0 ? "won" : "lost"}</span>
               </button>
             ))}
             <button onClick={() => setRun(null)}>Done</button>

@@ -17,6 +17,8 @@ import { busyUids } from "../engine/world";
 import { MonsterPicker } from "./MonsterPicker";
 import { useNow } from "./useNow";
 import type { Game } from "./useGame";
+import { ConfirmButton } from "./ConfirmButton";
+import { Info, Term } from "./Info";
 
 function left(ms: number) {
   const m = Math.max(0, Math.ceil(ms / 60_000));
@@ -47,7 +49,7 @@ export function ExpeditionsView({ game }: { game: Game }) {
 
   return (
     <section>
-      <h2>Expeditions</h2>
+      <h2>Expeditions <Info id="expedition" /></h2>
       <p className="hint">
         Send 1 to {EXPEDITION_PARTY_MAX} monsters that aren't scouting on a long trip. They come home on their own, even while the game is closed, with
         gold, XP, rare materials, charms and eggs. Stronger parties and longer trips bring back more. Monsters away can't scout, fuse or enter tourneys.
@@ -63,7 +65,13 @@ export function ExpeditionsView({ game }: { game: Game }) {
             <div className="bar"><div style={{ width: `${Math.min(100, ((now - x.startedAt) / total) * 100)}%` }} /></div>
             <div className="row small">
               <span className="hint">{x.returnAt <= now ? "Coming up the drive…" : `Back in ${left(x.returnAt - now)}`}</span>
-              <button className="danger" onClick={() => game.act((s, t) => recallExpedition(s, content, x.id, t))}>Call home (no rewards)</button>
+              <ConfirmButton
+                question="Call them home now? They bring back nothing."
+                confirmLabel="Call home"
+                onConfirm={() => game.act((s, t) => recallExpedition(s, content, x.id, t))}
+              >
+                Call home early (no rewards)
+              </ConfirmButton>
             </div>
           </div>
         );
@@ -80,10 +88,17 @@ export function ExpeditionsView({ game }: { game: Game }) {
         {content.bundle.expeditions.map((d) => {
           const open = destinationOpen(state, d);
           return (
-            <button key={d.id} className={`dest ${open ? "" : "locked"} ${dest === d.id ? "selected" : ""}`} disabled={!open} onClick={() => setDest(d.id)} style={{ textAlign: "left" }}>
-              <h4>{open ? "" : "🔒 "}{d.name}</h4>
+            <button
+              key={d.id}
+              className={`dest ${open ? "" : "locked"} ${dest === d.id ? "selected" : ""}`}
+              disabled={!open}
+              aria-pressed={dest === d.id}
+              onClick={() => setDest(d.id)}
+              style={{ textAlign: "left" }}
+            >
+              <span className="dest-name">{open ? "" : "🔒 "}{d.name}{dest === d.id ? " ✓" : ""}</span>
               <span className="hint">Recommended power {d.power.toLocaleString()}</span>
-              <p className="flavor">{d.description}</p>
+              <span className="flavor">{d.description}</span>
             </button>
           );
         })}
@@ -106,7 +121,7 @@ export function ExpeditionsView({ game }: { game: Game }) {
       </div>
       {preview && (
         <p className="meta">
-          Party power {preview.power.toLocaleString()} ({Math.round(preview.ratio * 100)}% of recommended) · about {preview.gold.toLocaleString()} gold,{" "}
+          Party <Term id="power">power</Term> {preview.power.toLocaleString()} ({Math.round(preview.ratio * 100)}% of recommended) · about {preview.gold.toLocaleString()} gold,{" "}
           {preview.xp.toLocaleString()} XP and {preview.finds.toFixed(1)} finds
         </p>
       )}

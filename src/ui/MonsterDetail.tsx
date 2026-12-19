@@ -16,6 +16,8 @@ import { LIBERTY_MEDAL } from "../engine/cups";
 import { gearName, pieceText, setBonusText } from "./gearText";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
+import { useDialog } from "./useDialog";
+import { ElementChip, Info, PlusBadge, RankBadge, StarsBadge, StatLine, Term } from "./Info";
 
 const CARE_COLORS: Record<string, string> = { food: "#e17055", mood: "#fdcb6e", discipline: "#0984e3", fitness: "#00b894" };
 const CARE_LABELS: Record<string, string> = { food: "🍽️ Food", mood: "😊 Mood", discipline: "📏 Discipline", fitness: "💪 Fitness" };
@@ -32,6 +34,7 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
   const m = state.roster.find((r) => r.uid === uid);
   const foods = Object.entries(state.inventory).filter(([id]) => content.items.get(id)?.food);
   const [food, setFood] = useState<string>("");
+  const dialog = useDialog<HTMLDivElement>(onClose);
   if (!m) return null;
   const sp = content.species.get(m.species)!;
   const stats = computeStats(sp, m);
@@ -46,17 +49,27 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal detail" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`${displayName(content, m)} details`}>
+      <div ref={dialog} className="modal detail" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="detail-title">
         <div className="detail-head">
-          <div className="portrait" style={{ background: sp.art.color + "33" }}>{sp.art.emoji}</div>
+          <div className="portrait" style={{ background: sp.art.color + "33" }} aria-hidden="true">{sp.art.emoji}</div>
           <div>
-            <h2>{displayName(content, m)}{m.stars ? <span className="stars"> {"★".repeat(m.stars)}{"✪".repeat(m.ascended)}</span> : null} <span className="rank">{sp.rank}</span>{m.mutation ? <span className="mutation-badge" title="Mutated"> 🧬</span> : null}</h2>
-            <p className="meta">{sp.name} · Lv {m.level}{m.plus ? ` +${m.plus}` : ""} · {m.temperament} · {m.battlesWon} wins</p>
+            <h2 id="detail-title">
+              {displayName(content, m)}
+              <StarsBadge stars={m.stars} ascended={m.ascended} /> <RankBadge rank={sp.rank} />
+              {m.mutation ? <Term id="mutation" className="mutation-term"><span className="mutation-badge"><span aria-hidden="true">🧬</span><span className="sr-only">Mutated</span></span></Term> : null}
+              <PlusBadge plus={m.plus} />
+            </h2>
+            <p className="meta">
+              {sp.name} · <Term id="lv">Lv</Term> {m.level} · <Term id="temperament">{m.temperament}</Term> · {m.battlesWon} wins ·{" "}
+              {(m.mutation?.elements ?? sp.elements).map((e) => <ElementChip key={e} id={e} />)}
+            </p>
           </div>
-          <button className="close" onClick={onClose} aria-label="Close">✕</button>
+          <button className="close" onClick={onClose} aria-label="Close details">✕</button>
         </div>
-        <div className="bar xp" title={`${m.xp}/${xpToNext(m.level)} XP`}><div style={{ width: `${(m.xp / xpToNext(m.level)) * 100}%` }} /></div>
-        <p className="stats">HP {stats.hp} · MP {stats.mp} · ATK {stats.atk} · DEF {stats.def} · WIS {stats.wis} · AGI {stats.agi}</p>
+        <div className="bar xp" role="progressbar" aria-label={`XP to level ${m.level + 1}`} aria-valuemin={0} aria-valuemax={xpToNext(m.level)} aria-valuenow={Math.floor(m.xp)}>
+          <div style={{ width: `${(m.xp / xpToNext(m.level)) * 100}%` }} />
+        </div>
+        <StatLine stats={stats} />
         {!gridOn && <p className="meta">Traits: {m.traits.filter((t): t is string => !!t).map((t) => content.traits.get(t)?.name ?? t).join(", ") || "none"}</p>}
         <p className="flavor">{sp.flavor}</p>
         {sp.legendary && <p className="meta">👑 Legendary: it can't go into a two-parent fusion or be re-summoned (triple recipes can use it).</p>}
@@ -114,13 +127,15 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
             <h3>Care</h3>
             {CARE_KEYS.map((k) => (
               <div key={k} className="care-row">
-                <span className="care-label">{CARE_LABELS[k]}</span>
-                <div className="bar care"><div style={{ width: `${m.care[k]}%`, background: CARE_COLORS[k] }} /></div>
+                <span className="care-label"><Term id={`care-${k}`}>{CARE_LABELS[k]}</Term></span>
+                <div className="bar care" role="progressbar" aria-label={CARE_LABELS[k]!.replace(/^\S+ /, "")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={m.care[k]}>
+                  <div style={{ width: `${m.care[k]}%`, background: CARE_COLORS[k] }} />
+                </div>
                 <span className="care-num">{m.care[k]}</span>
               </div>
             ))}
             <p className="hint">
-              Average {Math.round(careAverage(m.care))}.{" "}
+              <Term id="care-average">Average</Term> {Math.round(careAverage(m.care))}.{" "}
               {mult > 1 ? "Well cared for: +5% stats in battle." : mult < 1 ? "Hungry: -10% stats in battle." : "Average 70+ gives +5% in battle; food under 20 gives -10%."}
             </p>
             <div className="row small">
@@ -144,14 +159,14 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
 
         {evoOn && (
           <>
-            <h3>Evolution</h3>
+            <h3>Evolution <Info id="evolution" /></h3>
             {branches.length === 0 && <p className="hint">This is a final form.</p>}
             {branches.map((b) => {
               const to = content.species.get(b.to)!;
               const seen = state.discovered.includes(to.id);
               return (
                 <div key={b.to} className="branch">
-                  <strong>{seen ? `${to.art.emoji} ${to.name}` : "❔ ???"}</strong> <span className="rank">{to.rank}</span>
+                  <strong>{seen ? `${to.art.emoji} ${to.name}` : "❔ ???"}</strong> <RankBadge rank={to.rank} />
                   <ul>
                     {b.conditions.map((c, i) => (
                       <li key={i} className={c.met ? "met" : "unmet"}>{c.met ? "✔" : "○"} {c.text}</li>

@@ -1,5 +1,8 @@
 import { content } from "../content";
 import type { ProgressSummary } from "../engine/world";
+import { useEffect, useRef } from "react";
+import { announce } from "./announce";
+import { useDialog } from "./useDialog";
 
 function duration(ms: number) {
   const m = Math.round(ms / 60_000);
@@ -9,11 +12,17 @@ function duration(ms: number) {
 /** "While you were away" summary shown after offline progress. */
 export function CheckInModal({ summary, onClose }: { summary: ProgressSummary; onClose: () => void }) {
   const items = Object.entries(summary.items);
+  const dialog = useDialog<HTMLDivElement>(onClose);
+  const list = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    // Read the summary out once for screen readers (the dialog's focus lands on its button).
+    announce(`While you were away (${duration(summary.to - summary.from)}): ${list.current?.innerText.replace(/\n+/g, " ") ?? ""}`);
+  }, [summary]);
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <h2>While you were away ({duration(summary.to - summary.from)})</h2>
-        <ul>
+      <div ref={dialog} className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="checkin-title" aria-describedby="checkin-list">
+        <h2 id="checkin-title">While you were away ({duration(summary.to - summary.from)})</h2>
+        <ul ref={list} id="checkin-list">
           {summary.battles > 0 && <li>Your parties fought {summary.battles} battles and won {summary.wins}.</li>}
           {summary.gold > 0 && <li>Earned {summary.gold} gold.</li>}
           {summary.levelUps.length > 0 && <li>{summary.levelUps.length} level-ups.</li>}
@@ -43,7 +52,7 @@ export function CheckInModal({ summary, onClose }: { summary: ProgressSummary; o
           {summary.autoFed > 0 && <li>Hungry monsters ate {summary.autoFed} Ranch Kibble from the bag.</li>}
           {summary.released.length > 0 && <li>{summary.released.length} wild monsters wanted to join but the barn was full.</li>}
         </ul>
-        <button className="active" onClick={onClose}>Back to the ranch</button>
+        <button className="active" data-autofocus onClick={onClose}>Back to the game</button>
       </div>
     </div>
   );

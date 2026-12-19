@@ -3,6 +3,7 @@ import { content } from "../content";
 import { PERKS, perkRank } from "../engine/perks";
 import { SEASON_RESET_MAX_LEAGUE, TOKENS_PER_DEN, buyPerk, buyPerkProblem, closeSeason, closeSeasonProblem, perkCost, seasonStipend, seasonTokens, seasonsUnlocked } from "../engine/seasons";
 import type { Game } from "./useGame";
+import { Info } from "./Info";
 
 /** Seasons: tokens, perks and closing the Season (with a confirmation step). */
 export function SeasonsView({ game }: { game: Game }) {
@@ -19,7 +20,7 @@ export function SeasonsView({ game }: { game: Game }) {
   const tokens = seasonTokens(state, content);
   return (
     <section>
-      <h2>Season {state.season.number}</h2>
+      <h2>Season {state.season.number} <Info id="season" /></h2>
       <p className="hint">
         Close the Season to start the circuit over and earn Season Tokens for what you achieved. Tokens buy permanent perks.
       </p>

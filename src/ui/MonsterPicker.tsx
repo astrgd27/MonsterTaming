@@ -10,9 +10,10 @@ export function MonsterPicker({ monsters, selected, max, onChange, unavailable }
   onChange: (uids: string[]) => void;
   unavailable?: Record<string, string>;
 }) {
-  if (monsters.length === 0) return <p className="hint">No free monsters.</p>;
+  if (monsters.length === 0) return <p className="hint">No monsters can join this right now: they may be away on an expedition, busy, or not allowed by the rules.</p>;
   return (
-    <div className="picker">
+    <div className="picker" role="group" aria-label={`Choose up to ${max} monsters`}>
+      <span className="hint picker-count" aria-live="polite">Picked {selected.length}/{max}</span>
       {monsters.map((m) => {
         const sp = content.species.get(m.species);
         const checked = selected.includes(m.uid);
@@ -26,7 +27,9 @@ export function MonsterPicker({ monsters, selected, max, onChange, unavailable }
               disabled={full}
               onChange={() => onChange(checked ? selected.filter((u) => u !== m.uid) : [...selected, m.uid])}
             />
-            {sp?.art.emoji} {displayName(content, m)}{m.stars ? <span className="stars"> {"★".repeat(m.stars)}{"✪".repeat(m.ascended ?? 0)}</span> : null} <span className="hint">Lv {m.level}</span>{m.plus ? <span className="plus-badge">+{m.plus}</span> : null}{blocked ? <span className="hint"> · played</span> : null}
+            <span aria-hidden="true">{sp?.art.emoji}</span> {displayName(content, m)}
+            {m.stars ? <span className="stars"> <span aria-hidden="true">{"★".repeat(m.stars)}{"✪".repeat(m.ascended ?? 0)}</span><span className="sr-only">{m.stars + (m.ascended ?? 0)} stars</span></span> : null}{" "}
+            <span className="hint">Lv {m.level}</span>{m.plus ? <span className="plus-badge">+{m.plus}</span> : null}{blocked ? <span className="hint"> · played an earlier round</span> : null}
           </label>
         );
       })}

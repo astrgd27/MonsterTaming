@@ -31,6 +31,9 @@ import {
 import { heldCatalysts, mutationUnlocked } from "../engine/mutation";
 import { displayName, type MonsterInstance } from "../engine/state";
 import type { Game } from "./useGame";
+import { ConfirmButton } from "./ConfirmButton";
+import { announce } from "./announce";
+import { Info, PlusBadge, RankBadge } from "./Info";
 
 const familyName = (id: string | undefined) => (id ? (content.families.get(id)?.name ?? id) : "?");
 
@@ -109,7 +112,7 @@ export function FusionView({ game }: { game: Game }) {
 
   return (
     <section>
-      <h2>Fusion</h2>
+      <h2>Fusion <Info id="fusion" /></h2>
       <p className="hint">
         Fuse two monsters (both level {FUSION_MIN_LEVEL}+) into a higher-rank child. Parents are used up; the child starts at level 1 with a plus
         level, better potentials, {picking ? "the parent skills you choose" : "up to two inherited skills"} and up to {INHERITED_TRAITS} of its parents' traits.{" "}
@@ -150,7 +153,7 @@ export function FusionView({ game }: { game: Game }) {
       {problem && <p className="error">{problem}</p>}
       {mutationUnlocked(state) && (
         <p className="row">
-          🧬 Catalyst:{" "}
+          🧬 Catalyst <Info id="catalyst" />:{" "}
           <select value={useCatalyst ?? ""} onChange={(e) => setCatalyst(e.target.value)} aria-label="Catalyst">
             <option value="">None</option>
             {catalysts.map((c) => (
@@ -202,11 +205,11 @@ export function FusionView({ game }: { game: Game }) {
             const keeps = duplicate && c.id === ma!.species;
             return (
               <article key={c.id} className="card" style={{ borderColor: c.art.color }}>
-                <div className="portrait" style={{ background: c.art.color + "33" }}>{seen ? c.art.emoji : "❔"}</div>
+                <div className="portrait" style={{ background: c.art.color + "33" }} aria-hidden="true">{seen ? c.art.emoji : "❔"}</div>
                 <div className="card-body">
                   <h3>
-                    {seen ? c.name : "???"} {!secret && <span className="rank">{c.rank}</span>} <span className="plus-badge">+{plus}</span>
-                    {childStars(ma!, mb!) > 0 && <span className="stars" title="Fused children keep floor(average parent stars / 2)"> {"★".repeat(childStars(ma!, mb!))}</span>}
+                    {seen ? c.name : "???"} {!secret && <RankBadge rank={c.rank} />} <PlusBadge plus={plus} />
+                    {childStars(ma!, mb!) > 0 && <span className="stars"> <span aria-hidden="true">{"★".repeat(childStars(ma!, mb!))}</span><span className="sr-only">{childStars(ma!, mb!)} stars (half the parents' average)</span></span>}
                   </h3>
                   <p className="meta">
                     {secret ? "??? special result" : familyName(c.family)}
@@ -214,17 +217,21 @@ export function FusionView({ game }: { game: Game }) {
                     {keeps ? " · duplicate fusion: keeps the species, +2 plus" : ""}
                   </p>
                   <p className="flavor">{secret ? "Something special. Fuse to find out." : seen ? c.flavor : "A monster you haven't met yet."}</p>
-                  <button
+                  <ConfirmButton
                     className="active"
                     disabled={!!problem}
-                    onClick={() => {
+                    question={`Fuse ${displayName(content, ma!)} and ${displayName(content, mb!)}? Both are used up.`}
+                    confirmLabel="Fuse"
+                    onConfirm={() => {
                       const out = game.act((s, now) => {
                         const res = fuse(s, content, a, b, c.id, now, picking && pickFor(c.id).length > 0 ? pickFor(c.id) : undefined, useCatalyst);
                         return { state: res.state, result: res };
                       });
                       if (out) {
                         const recipe = out.recipe ? content.specialRecipes.get(out.recipe) : undefined;
-                        setLast(`${displayName(content, out.child)} +${out.child.plus} was born!${out.child.mutation ? " It came out mutated!" : ""}${recipe ? ` You found a special recipe: ${recipe.name}.` : ""}`);
+                        const msg = `${displayName(content, out.child)} +${out.child.plus} was born!${out.child.mutation ? " It came out mutated!" : ""}${recipe ? ` You found a special recipe: ${recipe.name}.` : ""}`;
+                        setLast(msg);
+                        announce(msg);
                         setA("");
                         setB("");
                         setPicked([]);
@@ -232,7 +239,7 @@ export function FusionView({ game }: { game: Game }) {
                     }}
                   >
                     Fuse
-                  </button>
+                  </ConfirmButton>
                 </div>
               </article>
             );
@@ -240,10 +247,11 @@ export function FusionView({ game }: { game: Game }) {
         </div>
       )}
       {last && <p className="message">{last}</p>}
+      {!ma && !mb && <p className="hint">Pick two parents above to see the possible children.</p>}
 
       {tripleOn && (
         <>
-          <h3>Triple fusion</h3>
+          <h3>Triple fusion <Info id="triple-fusion" /></h3>
           <p className="hint">
             Three monsters (each level {TRIPLE_MIN_LEVEL}+) in any order can make a legendary or a rank X mythic, but only by a secret recipe. The Field Guide has
             hints. The child keeps floor(average stars / 2), gets the average plus + 1 and draws traits from all three parents. Mythics can't be fused again.
@@ -276,23 +284,27 @@ export function FusionView({ game }: { game: Game }) {
             </p>
           )}
           {tripleProblem && <p className="error">{tripleProblem}</p>}
-          <button
+          <ConfirmButton
             className="active"
             disabled={!trioPicked || !!tripleProblem}
-            onClick={() => {
+            question="Fuse these three? All three are used up."
+            confirmLabel="Triple fuse"
+            onConfirm={() => {
               const out = game.act((s, now) => {
                 const res = tripleFuse(s, content, trio, now, { catalyst: useCatalyst });
                 return { state: res.state, result: res };
               });
               if (out) {
                 const recipe = content.tripleRecipes.get(out.recipe);
-                setLast(`${displayName(content, out.child)} +${out.child.plus} was born!${out.child.mutation ? " It came out mutated!" : ""}${out.firstTime && recipe ? ` You found a triple recipe: ${recipe.name}.` : ""}`);
+                const msg = `${displayName(content, out.child)} +${out.child.plus} was born!${out.child.mutation ? " It came out mutated!" : ""}${out.firstTime && recipe ? ` You found a triple recipe: ${recipe.name}.` : ""}`;
+                setLast(msg);
+                announce(msg);
                 setTrio(["", "", ""]);
               }
             }}
           >
             Triple fuse
-          </button>
+          </ConfirmButton>
         </>
       )}
 

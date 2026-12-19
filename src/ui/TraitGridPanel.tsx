@@ -3,6 +3,7 @@ import { content } from "../content";
 import type { MonsterInstance } from "../engine/state";
 import { autoArrangeGrid, findBingos, swapTraitSlots } from "../engine/traitgrid";
 import type { Game } from "./useGame";
+import { Info } from "./Info";
 
 const STAT_LABEL: Record<string, string> = { hp: "HP", mp: "MP", atk: "ATK", def: "DEF", wis: "WIS", agi: "AGI" };
 
@@ -21,14 +22,14 @@ export function TraitGridPanel({ game, m }: { game: Game; m: MonsterInstance }) 
 
   return (
     <>
-      <h3>Trait grid</h3>
+      <h3>Trait grid <Info id="trait-grid" /></h3>
       <p className="hint">
         {four
           ? "Four traits sharing a tag in a row, column or diagonal score a bingo (worth a bit more than a line of three)."
           : "Three traits sharing a tag in a row, column or diagonal score a bingo."}{" "}
         Tap two slots to swap them.
       </p>
-      <div className={`trait-grid ${four ? "four" : ""}`} role="grid" aria-label={four ? "Trait grid, 4 by 4" : "Trait grid"}>
+      <div className={`trait-grid ${four ? "four" : ""}`} role="group" aria-label={four ? "Trait grid, 4 by 4" : "Trait grid, 3 by 3"}>
         {m.traits.map((t, i) => {
           const trait = t ? content.traits.get(t) : undefined;
           return (
@@ -37,16 +38,17 @@ export function TraitGridPanel({ game, m }: { game: Game; m: MonsterInstance }) 
               className={`slot ${t ? "" : "empty"} ${lit.has(i) ? "bingo" : ""} ${picked === i ? "picked" : ""}`}
               onClick={() => tap(i)}
               title={trait ? `${trait.name}: ${trait.description}` : "Empty slot"}
-              aria-label={trait ? `${trait.name}, tags ${trait.tags.join(", ")}` : `Empty slot ${i + 1}`}
+              aria-pressed={picked === i}
             >
               {trait ? (
                 <>
-                  <strong>{trait.name}</strong>
-                  <span className="tags">{trait.tags.join(" · ")}</span>
+                  <strong><span aria-hidden="true">{lit.has(i) ? "★ " : ""}</span>{trait.name}</strong>
+                  <span className="tags"><span className="sr-only">, tags </span>{trait.tags.join(" · ")}</span>
                 </>
               ) : (
-                <span className="tags">empty</span>
+                <span className="tags">empty<span className="sr-only"> slot {i + 1}</span></span>
               )}
+              {lit.has(i) && <span className="sr-only">, in a bingo line</span>}
             </button>
           );
         })}

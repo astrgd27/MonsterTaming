@@ -5,6 +5,8 @@ import { awayUids } from "../engine/expeditions";
 import { BattleReplay } from "./BattleReplay";
 import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
+import { announce } from "./announce";
+import { RankBadge, Term } from "./Info";
 
 /** Legendary dens open in one area today, each with a team picker and a Challenge button. */
 export function DenPanel({ game, area, now }: { game: Game; area: string; now: number }) {
@@ -24,7 +26,10 @@ export function DenPanel({ game, area, now }: { game: Game; area: string; now: n
         const seen = state.discovered.includes(boss.id);
         return (
           <div key={den.id} className="panel den">
-            <h4>👑 {den.name}: {seen ? `${boss.art.emoji} ${boss.name}` : "❔ a legend"} <span className="stars">{"★".repeat(den.stars)}</span> <span className="rank">S</span></h4>
+            <h4>
+              <Term id="den">👑 {den.name}</Term>: {seen ? `${boss.art.emoji} ${boss.name}` : "❔ a legend"}{" "}
+              <span className="stars"><span aria-hidden="true">{"★".repeat(den.stars)}</span><span className="sr-only">{den.stars} stars</span></span> <RankBadge rank="S" />
+            </h4>
             <p className="flavor">{den.description}</p>
             <p className="meta">
               Lv {den.level} boss with {den.hpMult}x HP
@@ -46,7 +51,10 @@ export function DenPanel({ game, area, now }: { game: Game; area: string; now: n
                         const out = challengeDen(s, content, den.id, team, t);
                         return { state: out.state, result: out.run };
                       });
-                      if (r) setRun(r);
+                      if (r) {
+                        setRun(r);
+                        announce(r.won ? `Beat ${boss.name}! Plus ${r.goldStars} Gold Stars and ${r.gold} gold.${r.tamed ? ` ${boss.name} joined your ranch!` : ""}` : `${boss.name} held its ground.`);
+                      }
                     }}
                   >
                     Challenge
