@@ -53,6 +53,8 @@ const RECRUIT_CUSHION = 30_000;
 const BARN_ROOM = 10;
 /** The barn clearing starts with League 8, whose areas tame rank B and A monsters in their high 90s. */
 const BARN_LEAGUE = "league-8";
+/** From League 6 a full barn that has nothing left to fuse upward is cleared too (see clearBarn). */
+const STUCK_BARN_LEAGUE = "league-6";
 /** Strong monsters League 10 needs: three Liberty teams of six. */
 const FINALS_ROSTER = 18;
 /** League 10: the star tier the bot stops at while gold is short, and what counts as gold to spare. */
@@ -256,11 +258,15 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
   /**
    * From League 8 the wild monsters in the newest areas are rank B and A in their high 90s, so the
    * bot keeps room in the barn to tame them: when it's nearly full, it releases its weakest rank F-D
-   * monsters (never the starter, a party member or one away on an expedition).
+   * monsters (never the starter, a party member or one away on an expedition). Earlier, from League 6,
+   * it also clears a barn that is completely full when no two spares in it fuse into anything better
+   * (see fuseSpares): with 400 species a run can fill the barn with early catches like that, and a
+   * full barn tames nothing, so the run would stall.
    */
   const clearBarn = () => {
-    if (!s.unlocks.includes(BARN_LEAGUE)) return;
     const limit = rosterLimit(s);
+    const stuck = s.unlocks.includes(STUCK_BARN_LEAGUE) && s.roster.length >= limit && !sparesFuse;
+    if (!s.unlocks.includes(BARN_LEAGUE) && !stuck) return;
     if (s.roster.length < limit - BARN_ROOM / 2) return;
     const busy = busyUids(s);
     const junk = [...byPower()].reverse().filter((m) => !m.locked && !busy.has(m.uid) && m.origin !== "starter" && rankOf(content, m.species) < TRAINEE_MIN_RANK);
@@ -315,6 +321,8 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
     }
   };
 
+  /** Whether the last fusion search found a pair to fuse (clearBarn reads it). */
+  let sparesFuse = true;
   /**
    * Cross-family fusion when it helps: with no trainee in progress, fuse the two spare monsters
    * (outside the top six) whose child would out-rank both parents and reach at least rank C.
@@ -342,6 +350,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
         }
       }
     }
+    sparesFuse = !!best;
     if (!best) return;
     s = { ...s, parties: [] };
     // With skill inheritance: keep the strongest damaging skills plus one heal or buff.
