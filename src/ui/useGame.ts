@@ -1,3 +1,4 @@
+import { blipForFeed, play } from "./sound";
 import { newSeed } from "../platform/seed";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { content } from "../content";
@@ -63,7 +64,11 @@ export function useGame() {
     const tick = setInterval(() => {
       const s = stateRef.current;
       if (!s) return;
-      if (nextEventAt(s) <= Date.now()) commit(advance(s, content, Date.now()).state);
+      if (nextEventAt(s) > Date.now()) return;
+      const next = advance(s, content, Date.now()).state;
+      const blip = blipForFeed(s.feed, next.feed);
+      if (blip) play(blip);
+      commit(next);
     }, TICK_MS);
     const save = setInterval(persist, AUTOSAVE_MS);
     const onHide = () => {

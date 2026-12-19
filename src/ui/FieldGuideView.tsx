@@ -9,6 +9,7 @@ import { GUIDE_MILESTONES, claimGuideReward, familyProgress, guideRewardGold, gu
 import { MonsterCard } from "./MonsterCard";
 import type { Game } from "./useGame";
 import { Info } from "./Info";
+import { Portrait } from "./art/Portrait";
 
 const AVERAGE = { level: 1, plus: 0, temperament: "steady" as const, potentials: { hp: 15, mp: 15, atk: 15, def: 15, wis: 15, agi: 15 } };
 
@@ -26,6 +27,7 @@ export function FieldGuideView({ game }: { game: Game }) {
   const [showAll, setShowAll] = useState(false);
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState<string | null>(null);
+  const [gallery, setGallery] = useState(false);
   const list = useMemo(
     () =>
       content.bundle.species.filter(
@@ -78,6 +80,36 @@ export function FieldGuideView({ game }: { game: Game }) {
         {b.species.length} species · {b.families.length} families · {b.skills.length} skills · {b.areas.length} areas ·{" "}
         {b.tourneys.length} tourneys · {b.recipes.length + b.specialRecipes.length + b.tripleRecipes.length} recipes
       </p>
+
+      <div className="panel gallery-panel">
+        <h3>Art Gallery</h3>
+        <p className="hint">Portraits of every monster you've discovered ({discovered.length}), by family.</p>
+        <button type="button" aria-expanded={gallery} aria-controls="art-gallery" onClick={() => setGallery((g) => !g)}>
+          {gallery ? "Hide the gallery" : "Open the gallery"}
+        </button>
+        {gallery && (
+          <div id="art-gallery">
+            {discovered.length === 0 && <p className="hint">Tame a monster to start the gallery.</p>}
+            {b.families.map((f) => {
+              const seen = b.species.filter((s) => s.family === f.id && discovered.includes(s.id));
+              if (!seen.length) return null;
+              return (
+                <section key={f.id} aria-label={f.name}>
+                  <h4>{f.name} <span className="hint">({seen.length})</span></h4>
+                  <ul className="gallery">
+                    {seen.map((s) => (
+                      <li key={s.id}>
+                        <Portrait species={s} size="lg" />
+                        <span className="gallery-name">{s.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
       {recipesOn && (
         <>

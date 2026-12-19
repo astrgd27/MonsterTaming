@@ -4,6 +4,7 @@ import { content } from "../content";
 import { replayTo, type ReplayCombatant } from "./battleText";
 import { conditionsLabel } from "../engine/weather";
 import { StatusChip } from "./Info";
+import { Portrait } from "./art/Portrait";
 
 const SPEEDS = [1, 2, 4] as const;
 const MS_PER_EVENT = 450;
@@ -65,7 +66,7 @@ function CombatantRow({ c }: { c: ReplayCombatant }) {
   const color = pct > 50 ? "#44bd32" : pct > 20 ? "#f9ca24" : "#e4572e";
   return (
     <div className={`combatant ${c.fainted ? "fainted" : c.active ? "" : "bench"}`}>
-      <span className="mini-portrait" aria-hidden="true">{species?.art.emoji}</span>
+      {species ? <Portrait species={species} size="sm" className="mini-portrait" decorative /> : <span className="mini-portrait" />}
       <div className="combatant-info">
         <div>
           {c.name} <span className="hint">Lv {c.level}{c.fainted ? " · fainted" : !c.active ? " · bench" : ""}{c.homeTerrain ? " · home terrain" : ""}</span>

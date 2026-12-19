@@ -1,3 +1,5 @@
+import { play } from "./sound";
+import { Portrait, UnknownPortrait } from "./art/Portrait";
 import { useState } from "react";
 import { content } from "../content";
 import { TACTICS, type Tactic } from "../engine/battle/types";
@@ -107,6 +109,17 @@ export function TourneyView({ game }: { game: Game }) {
                       {" "}· 🧬 {f.team.filter((m) => m.mutation).length} mutated
                     </span>
                   )}
+                  <span className="foe-row">
+                    {f.team.map((m, j) => {
+                      const sp = content.species.get(m.species);
+                      const seen = sp && state.discovered.includes(sp.id);
+                      return seen ? (
+                        <Portrait key={j} species={sp} size="xs" stars={m.stars} mutation={m.mutation ? { catalyst: m.mutation.catalyst, trait: m.mutation.trait, elements: [] } : null} />
+                      ) : (
+                        <UnknownPortrait key={j} size="xs" />
+                      );
+                    })}
+                  </span>
                   {label && <span className="hint"> · {label}{f.terrain && !weatherUnlocked(state) ? " (terrain bonuses open with Weather and Terrain)" : ""}</span>}
                 </li>
               );
@@ -156,6 +169,7 @@ export function TourneyView({ game }: { game: Game }) {
                 if (r) {
                   setRun(r);
                   setWatching(0);
+                  play(r.won ? "win" : "loss");
                   announce(
                     `${r.won ? `You won ${t.name}!` : `Your team fell in ${t.name} after ${r.fights.filter((f) => f.result.winner === 0).length} of ${t.fights.length} fights.`} Plus ${r.gold} gold.` +
                       (r.granted.length ? ` Unlocked: ${r.granted.map((g) => content.unlocks.get(g)?.name ?? g).join(", ")}.` : ""),

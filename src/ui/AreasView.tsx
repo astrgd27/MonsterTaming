@@ -1,3 +1,4 @@
+import { Portrait, UnknownPortrait } from "./art/Portrait";
 import { Fragment, useState } from "react";
 import { content } from "../content";
 import { FEATURED_XP_MULT, rotationUnlocked } from "../engine/rotation";
@@ -72,7 +73,7 @@ export function AreasView({ game }: { game: Game }) {
                         return (
                           <Fragment key={`${e.species}-${e.levels[0]}`}>
                           <span className={`spawn ${e.event ? "event" : ""}`} title={`${seen ? sp.name : "Not in your Field Guide yet"}${e.event ? ` (${e.event})` : ""}`}>
-                            <span aria-hidden="true">{seen ? sp.art.emoji : "❔"}</span>
+                            {seen ? <Portrait species={sp} size="xs" decorative /> : <UnknownPortrait size="xs" decorative />}
                             <span className="sr-only">{seen ? sp.name : "unknown monster"}{e.event ? ` (${e.event})` : ""},</span>
                           </span>{" "}
                           </Fragment>
