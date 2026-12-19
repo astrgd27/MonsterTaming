@@ -13,6 +13,7 @@ export function RotationBoard({ state, now }: { state: GameState; now: number })
     <div className="panel rotation">
       <h3>Rotation board</h3>
       <p className="hint">Each day one area is featured: rarer spawns show up more, wins give +25% XP and drops are twice as likely. Event spawns run on their days and hours.{weatherOn ? " Each area also rolls its weather for the day." : ""}</p>
+      <div className="table-scroll" role="region" aria-label="Rotation board for the week" tabIndex={0}>
       <table>
         <thead>
           <tr><th>Day</th><th>Featured</th><th>Events</th>{weatherOn && <th>Weather</th>}</tr>
@@ -50,6 +51,7 @@ export function RotationBoard({ state, now }: { state: GameState; now: number })
           })}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

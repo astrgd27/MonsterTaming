@@ -3,6 +3,7 @@ import { incubatorSlots } from "../engine/buildings";
 import { eggsUnlocked, placeEgg } from "../engine/eggs";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
+import { Info } from "./Info";
 
 function timeLeft(ms: number) {
   const m = Math.ceil(ms / 60_000);
@@ -12,14 +13,14 @@ function timeLeft(ms: number) {
 /** Egg slots: place eggs from the bag; they hatch on their own, even while you're away. */
 export function IncubatorPanel({ game }: { game: Game }) {
   const state = game.state!;
-  const now = useNow();
+  const now = useNow(5_000);
   if (!eggsUnlocked(state)) return null;
   const slots = incubatorSlots(state);
   const eggs = Object.entries(state.inventory).filter(([id]) => content.items.get(id)?.egg);
   const free = slots - state.incubator.length;
   return (
     <div className="incubator">
-      <h3>Incubator ({state.incubator.length}/{slots})</h3>
+      <h3>Incubator ({state.incubator.length}/{slots}) <Info id="eggs" /></h3>
       <ul className="bag">
         {state.incubator.map((e, i) => {
           const item = content.items.get(e.egg);
@@ -38,7 +39,7 @@ export function IncubatorPanel({ game }: { game: Game }) {
         <div className="row small">
           {eggs.map(([id, n]) => (
             <button key={id} disabled={free <= 0} title={content.items.get(id)?.description} onClick={() => game.act((s, t) => placeEgg(s, content, id, t))}>
-              Warm {content.items.get(id)?.name} ({n})
+              Incubate {content.items.get(id)?.name} ({n})
             </button>
           ))}
         </div>

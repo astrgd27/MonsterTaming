@@ -3,6 +3,7 @@ import type { BattleResult } from "../engine/battle/types";
 import { content } from "../content";
 import { replayTo, type ReplayCombatant } from "./battleText";
 import { conditionsLabel } from "../engine/weather";
+import { StatusChip } from "./Info";
 
 const SPEEDS = [1, 2, 4] as const;
 const MS_PER_EVENT = 450;
@@ -34,7 +35,7 @@ export function BattleReplay({ result, teamNames }: { result: BattleResult; team
       <div className="row">
         <button onClick={() => setPlaying((p) => !p)} disabled={shown >= total}>{playing ? "Pause" : "Play"}</button>
         {SPEEDS.map((s) => (
-          <button key={s} className={speed === s ? "active" : ""} onClick={() => setSpeed(s)}>{s}x</button>
+          <button key={s} className={speed === s ? "active" : ""} aria-pressed={speed === s} aria-label={`Speed ${s}x`} onClick={() => setSpeed(s)}>{s}x</button>
         ))}
         <button onClick={() => setShown(total)}>Skip to result</button>
         <span className="hint">Round {state.round}</span>
@@ -64,11 +65,11 @@ function CombatantRow({ c }: { c: ReplayCombatant }) {
   const color = pct > 50 ? "#44bd32" : pct > 20 ? "#f9ca24" : "#e4572e";
   return (
     <div className={`combatant ${c.fainted ? "fainted" : c.active ? "" : "bench"}`}>
-      <span className="mini-portrait">{species?.art.emoji}</span>
+      <span className="mini-portrait" aria-hidden="true">{species?.art.emoji}</span>
       <div className="combatant-info">
         <div>
-          {c.name} <span className="hint">Lv {c.level}{!c.active && !c.fainted ? " · bench" : ""}{c.homeTerrain ? " · home terrain" : ""}</span>
-          {c.statuses.map((s) => <span key={s} className="status-chip">{content.statuses.get(s)?.name}</span>)}
+          {c.name} <span className="hint">Lv {c.level}{c.fainted ? " · fainted" : !c.active ? " · bench" : ""}{c.homeTerrain ? " · home terrain" : ""}</span>
+          {c.statuses.map((s) => <StatusChip key={s} id={s} />)}
         </div>
         <div className="bar"><div style={{ width: `${pct}%`, background: color }} /></div>
         <div className="hint">HP {c.hp}/{c.maxHp} · MP {c.mp}/{c.maxMp}</div>

@@ -1,8 +1,11 @@
 import type { Species, Stats } from "../engine/data/schema";
 import type { Mutation } from "../engine/state";
 import { content } from "../content";
+import { ElementChip, PlusBadge, RankBadge, StarsBadge, StatLine, Term } from "./Info";
 
-export function MonsterCard({ species, title, subtitle, stats, plus, stars, ascended, mutation, children }: {
+export function MonsterCard({ species, title, subtitle, stats, plus, stars, ascended, mutation, children, guide }: {
+  /** data-guide hook for the first-run guide. */
+  guide?: string;
   species: Species;
   /** Plus level from fusion, shown as a badge next to the rank. */
   plus?: number;
@@ -13,34 +16,34 @@ export function MonsterCard({ species, title, subtitle, stats, plus, stars, asce
   /** Mutation (mutation fusion): shown as a badge, and its elements replace the species' in the element chips. */
   mutation?: Mutation | null;
   title?: string;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   stats: Stats;
   children?: React.ReactNode;
 }) {
   const family = content.families.get(species.family);
   return (
-    <article className="card" style={{ borderColor: species.art.color }}>
-      <div className="portrait" style={{ background: species.art.color + "33" }}>{species.art.emoji}</div>
+    <article className="card" style={{ borderColor: species.art.color }} data-guide={guide}>
+      <div className="portrait" style={{ background: species.art.color + "33" }} aria-hidden="true">{species.art.emoji}</div>
       <div className="card-body">
         <h3>
-          {title ?? species.name}{stars ? <span className="stars" title={`${stars} star${stars > 1 ? "s" : ""}: +${stars * 5}% stats`}> {"★".repeat(stars)}</span> : null}{ascended ? <span className="stars ascended" title={`${ascended} ascended star${ascended > 1 ? "s" : ""}: +${ascended * 4}% stats`}>{"✪".repeat(ascended)}</span> : null} <span className="rank">{species.rank}</span>
+          {title ?? species.name}
+          <StarsBadge stars={stars ?? 0} ascended={ascended ?? 0} /> <RankBadge rank={species.rank} />
           {mutation ? (
-            <span className="mutation-badge" title={`Mutated by ${content.items.get(mutation.catalyst)?.name ?? mutation.catalyst}: +10% stats, ${content.traits.get(mutation.trait)?.name ?? mutation.trait}`}>
-              🧬
-            </span>
+            <Term
+              id="mutation"
+              className="mutation-term"
+              extra={`Mutated by ${content.items.get(mutation.catalyst)?.name ?? mutation.catalyst}: ${content.traits.get(mutation.trait)?.name ?? mutation.trait}.`}
+            >
+              <span className="mutation-badge"><span aria-hidden="true">🧬</span><span className="sr-only">Mutated</span></span>
+            </Term>
           ) : null}
-          {plus ? <span className="plus-badge" title={`Plus ${plus}: +${plus * 2}% stats`}>+{plus}</span> : null}
+          <PlusBadge plus={plus ?? 0} />
         </h3>
         <p className="meta">
-          {subtitle ? `${subtitle} · ` : ""}{family?.name} ·{" "}
-          {(mutation?.elements ?? species.elements).map((e) => {
-            const el = content.elements.get(e);
-            return <span key={e} className="element" style={{ background: el?.color }}>{el?.name}</span>;
-          })}
+          {subtitle ? <>{subtitle} · </> : ""}{family?.name} ·{" "}
+          {(mutation?.elements ?? species.elements).map((e) => <ElementChip key={e} id={e} />)}
         </p>
-        <p className="stats">
-          HP {stats.hp} · MP {stats.mp} · ATK {stats.atk} · DEF {stats.def} · WIS {stats.wis} · AGI {stats.agi}
-        </p>
+        <StatLine stats={stats} />
         {mutation && <p className="meta">🧬 Mutated: {content.traits.get(mutation.trait)?.name ?? mutation.trait} ({content.traits.get(mutation.trait)?.description})</p>}
         {children}
       </div>

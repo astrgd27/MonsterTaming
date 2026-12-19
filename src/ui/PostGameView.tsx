@@ -11,6 +11,8 @@ import { GOLD_STAR } from "../engine/stars";
 import { BattleReplay } from "./BattleReplay";
 import { MonsterPicker } from "./MonsterPicker";
 import type { Game } from "./useGame";
+import { announce } from "./announce";
+import { Info } from "./Info";
 import { useNow } from "./useNow";
 
 const itemsText = (items: { item: string; count: number }[]) => items.map((i) => `${content.items.get(i.item)?.name ?? i.item}${i.count > 1 ? ` × ${i.count}` : ""}`).join(", ");
@@ -23,8 +25,10 @@ function Replays({ fights, offset = 0, onDone }: { fights: GauntletFight[]; offs
     <>
       <div className="row small">
         {fights.map((x, i) => (
-          <button key={i} className={watching === i ? "active" : ""} onClick={() => setWatching(i)}>
-            {offset + i + 1}. {x.name} {x.weather ? content.weather.get(x.weather)?.emoji : ""} {x.result.winner === 0 ? "✅" : x.result.winner === "draw" ? "⏱️" : "❌"}
+          <button key={i} className={watching === i ? "active" : ""} aria-pressed={watching === i} onClick={() => setWatching(i)}>
+            {offset + i + 1}. {x.name} {x.weather ? content.weather.get(x.weather)?.emoji : ""}{" "}
+            <span aria-hidden="true">{x.result.winner === 0 ? "✅" : x.result.winner === "draw" ? "⏱️" : "❌"}</span>
+            <span className="sr-only">{x.result.winner === 0 ? "won" : x.result.winner === "draw" ? "draw" : "lost"}</span>
           </button>
         ))}
         <button onClick={onDone}>Done</button>
@@ -75,7 +79,7 @@ export function PostGameView({ game }: { game: Game }) {
       </p>
 
       <div className="panel">
-        <h3>{cup.emoji} This week: {cup.name}</h3>
+        <h3>{cup.emoji} This week: {cup.name} <Info id="weekly-cup" /></h3>
         <p className="meta">{cup.description} Rules: {cup.rules.join(", ")}. Teams of {CUP_TEAM_SIZE}, no healing between fights, no XP.</p>
         <p className="meta">
           Prize (once a week): {CUP_REWARD.gold} gold, {CUP_REWARD.goldStars} Gold Stars, {CUP_REWARD.libertyMedals} Liberty Medal and {CUP_REWARD.catalysts}{" "}
@@ -97,7 +101,7 @@ export function PostGameView({ game }: { game: Game }) {
               onChange={setCupTeam}
             />
             <div className="row">
-              <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)}>
+              <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)} aria-label="Cup tactic">
                 {TACTICS.map((x) => <option key={x} value={x}>Tactic: {x}</option>)}
               </select>
               <button
@@ -108,7 +112,10 @@ export function PostGameView({ game }: { game: Game }) {
                     const out = runCup(s, content, cupTeam, t, tactic);
                     return { state: out.state, result: out.run };
                   });
-                  if (r) setCupRun(r);
+                  if (r) {
+                    setCupRun(r);
+                    announce(r.won ? `You won the ${cup.name}!${r.paid ? ` Plus ${r.gold} gold.` : ""}` : `Your team fell in the ${cup.name}.`);
+                  }
                 }}
               >
                 Enter cup
@@ -128,7 +135,7 @@ export function PostGameView({ game }: { game: Game }) {
       </div>
 
       <div className="panel">
-        <h3>🏃 Marathon</h3>
+        <h3>🏃 Marathon <Info id="marathon" /></h3>
         <p className="meta">
           An endless gauntlet: a team of {MARATHON_TEAM_SIZE}, no healing, and every leg tougher than the last (level 99, more foes, then stars, mutations, mythic gear and
           bigger HP). Score = legs won, up to {MARATHON_MAX_FIGHTS}. Everyone meets the same legs on the same day.
@@ -151,7 +158,7 @@ export function PostGameView({ game }: { game: Game }) {
           <>
             <MonsterPicker monsters={state.roster.filter((x) => !away.has(x.uid))} selected={runTeam} max={MARATHON_TEAM_SIZE} onChange={setRunTeam} />
             <div className="row">
-              <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)}>
+              <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)} aria-label="Marathon tactic">
                 {TACTICS.map((x) => <option key={x} value={x}>Tactic: {x}</option>)}
               </select>
               {open && (
@@ -163,7 +170,10 @@ export function PostGameView({ game }: { game: Game }) {
                       const out = runMarathon(s, content, runTeam, t, { tactic });
                       return { state: out.state, result: out.run };
                     });
-                    if (r) setMarathon(r);
+                    if (r) {
+                      setMarathon(r);
+                      announce(`${r.scored ? "Scored" : "Practice"} Marathon run: ${r.wins} wins.`);
+                    }
                   }}
                 >
                   Run the scored Marathon
@@ -173,7 +183,10 @@ export function PostGameView({ game }: { game: Game }) {
                 disabled={!!mIssue}
                 onClick={() => {
                   const r = game.act((s, t) => ({ state: s, result: runMarathon(s, content, runTeam, t, { tactic, practice: true }).run }));
-                  if (r) setMarathon(r);
+                  if (r) {
+                    setMarathon(r);
+                    announce(`Practice Marathon run: ${r.wins} wins.`);
+                  }
                 }}
               >
                 Practice run

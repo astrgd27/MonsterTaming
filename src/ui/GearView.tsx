@@ -3,6 +3,7 @@ import { ENHANCE_BOLT, ENHANCE_NUGGET, MAX_ENHANCE, enhanceCost, enhanceGear, en
 import { displayName, type GearInstance } from "../engine/state";
 import { bagChoices, charmText, gearName, pieceText, setBonusText } from "./gearText";
 import type { Game } from "./useGame";
+import { Info, Term } from "./Info";
 
 const itemName = (id: string) => content.items.get(id)?.name ?? id;
 
@@ -34,7 +35,12 @@ export function GearView({ game }: { game: Game }) {
           <h3>
             {gearName(g)} {count > 1 && <span className="hint">× {count}</span>}
           </h3>
-          <p className="enh-pips" aria-label={`Enhancement ${g.level} of ${MAX_ENHANCE}`}>{"★".repeat(g.level)}{"☆".repeat(MAX_ENHANCE - g.level)}</p>
+          <p className="enh-pips">
+            <Term id="enhance" extra={`This piece is at +${g.level} of ${MAX_ENHANCE}.`}>
+              <span aria-hidden="true">{"★".repeat(g.level)}{"☆".repeat(MAX_ENHANCE - g.level)}</span>
+              <span className="sr-only">Polish +{g.level} of {MAX_ENHANCE}</span>
+            </Term>
+          </p>
           <p className="meta">{owner ? `Worn by ${owner}` : "In the bag"} · {pieceText(g)}</p>
           {cost ? (
             <div className="row small">
@@ -74,7 +80,7 @@ export function GearView({ game }: { game: Game }) {
 
   return (
     <section>
-      <h2>Gear</h2>
+      <h2>Gear <Info id="gear" /></h2>
       <p className="hint">
         Polish gear up to +{MAX_ENHANCE}: each level adds 8% of its stats. Levels +1 to +5 take Scrap Bolts; +6 to +10 also take Gold Nuggets from the Old Mine
         Shaft. Some gear has 1 or 2 sockets for charms, which drop in the mine and can be crafted at the Workshop. A charm taken out goes back to the bag.
@@ -82,9 +88,9 @@ export function GearView({ game }: { game: Game }) {
       <p className="meta">
         {itemName(ENHANCE_BOLT)} × {state.inventory[ENHANCE_BOLT] ?? 0} · {itemName(ENHANCE_NUGGET)} × {state.inventory[ENHANCE_NUGGET] ?? 0}
       </p>
-      <h3>Charms</h3>
+      <h3>Charms <Info id="charm" /></h3>
       <p className="meta">{charms.length ? charms.map(([id, n]) => `${itemName(id)} × ${n} (${charmText(content.items.get(id))})`).join(" · ") : "None yet. Scout the Old Mine Shaft or craft some at the Workshop."}</p>
-      <h3>Gear sets</h3>
+      <h3>Gear sets <Info id="gear-set" /></h3>
       {!gearSetsUnlocked(state) && <p className="hint">🔒 Set bonuses open with the Tornado Alley Classic qualifier. Pieces already show which set they belong to.</p>}
       <ul className="finder recipes">
         {content.bundle.gearSets.map((set) => {

@@ -41,30 +41,30 @@ export function BattleLabView() {
   return (
     <section>
       <h2>Battle Lab (dev)</h2>
-      <p className="hint">Pick a team and an opponent. The monsters fight on their own; the tactic is the only control.</p>
+      <p className="hint">A sandbox for trying matchups: nothing here touches your save. Pick a team and an opponent. The monsters fight on their own; the tactic is the only control.</p>
       <div className="lab">
         <div>
           <h3>Your team</h3>
           {home.map((slot, i) => (
             <div key={i} className="row">
-              <select value={slot.species} onChange={(e) => setHome(home.map((s, j) => (j === i ? { ...s, species: e.target.value } : s)))}>
+              <select aria-label={`Slot ${i + 1} species`} value={slot.species} onChange={(e) => setHome(home.map((s, j) => (j === i ? { ...s, species: e.target.value } : s)))}>
                 <option value="">(empty)</option>
                 {speciesIds.map((id) => <option key={id} value={id}>{content.species.get(id)!.name}</option>)}
               </select>
-              <input type="number" min={1} max={99} value={slot.level} style={{ width: 64 }}
+              <input type="number" aria-label={`Slot ${i + 1} level`} min={1} max={99} value={slot.level} style={{ width: 64 }}
                 onChange={(e) => setHome(home.map((s, j) => (j === i ? { ...s, level: Math.max(1, Math.min(99, Number(e.target.value) || 1)) } : s)))} />
             </div>
           ))}
           <div className="row">
             <button onClick={() => home.length < 6 && setHome([...home, { species: "puffball", level: 8 }])} disabled={home.length >= 6}>Add bench slot</button>
-            <select value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)}>
+            <select aria-label="Tactic" value={tactic} onChange={(e) => setTactic(e.target.value as Tactic)}>
               {TACTICS.map((t) => <option key={t} value={t}>Tactic: {t}</option>)}
             </select>
           </div>
         </div>
         <div>
           <h3>Opponent</h3>
-          <select value={opponent} onChange={(e) => setOpponent(e.target.value)}>
+          <select aria-label="Opponent" value={opponent} onChange={(e) => setOpponent(e.target.value)}>
             {fights.map((f) => <option key={f.key} value={f.key}>{f.label}</option>)}
           </select>
           <div className="row" style={{ marginTop: 10 }}>

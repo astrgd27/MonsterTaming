@@ -15,7 +15,7 @@ import { Rng } from "../src/engine/rng";
 import { simulatePlaythrough } from "../src/engine/sim/playthrough";
 import { createMonster, createNewGame, type GameState, type QuestInstance } from "../src/engine/state";
 import { entryProblem, runTourney } from "../src/engine/tourney";
-import { advance, assignParty, encounterPool, isAreaOpen } from "../src/engine/world";
+import { advance, assignParty, encounterPool, isAreaOpen, nextEventAt } from "../src/engine/world";
 import v4Fixture from "./fixtures/save-v4.json";
 
 /** A Monday, 3pm local time. */
@@ -312,6 +312,19 @@ describe("gear crafting", () => {
 
 describe("side quest board", () => {
   const Q = [...L4, "gear-crafting", "side-quests"];
+
+  it("isn't due every tick when the board is from a later day (clock moved back)", () => {
+    const s = game(Q);
+    s.lastSeenAt = T0;
+    s.quests.day = dayNumber(new Date(T0)) - 1;
+    expect(nextEventAt(s)).toBe(T0);
+    s.quests.day = dayNumber(new Date(T0)) + 3;
+    expect(nextEventAt(s)).toBeGreaterThan(T0);
+    // The board is kept (never redrawn backward) once advance runs.
+    const board = drawBoard(s, content, new Date(T0 + 3 * DAY));
+    s.quests.board = board;
+    expect(advance(s, content, T0 + 1000).state.quests.board).toEqual(board);
+  });
 
   it("draws 3-5 requests, one per kind, the same for the same save and day", () => {
     const s = game(Q);

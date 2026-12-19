@@ -1,6 +1,7 @@
 import { content } from "../content";
 import { claimQuest, describeQuest, questProgress, questReward, questsUnlocked, setAutoClaim } from "../engine/quests";
 import type { Game } from "./useGame";
+import { Info } from "./Info";
 
 /** Side quest board: today's requests, progress, rewards and the auto-claim toggle. */
 export function QuestView({ game }: { game: Game }) {
@@ -16,7 +17,7 @@ export function QuestView({ game }: { game: Game }) {
   const board = state.quests.board;
   return (
     <section>
-      <h2>Quest board</h2>
+      <h2>Quest board <Info id="quest" /></h2>
       <p className="hint">A few requests go up each day and come down at midnight. Progress counts while you're away.</p>
       <label className="toggle">
         <input type="checkbox" checked={state.quests.autoClaim} onChange={(e) => game.act((s) => setAutoClaim(s, e.target.checked))} /> Auto-claim finished quests
@@ -37,7 +38,7 @@ export function QuestView({ game }: { game: Game }) {
               <div>
                 <strong>{describeQuest(content, q)}</strong>
                 <div className="meta">
-                  {q.claimed ? "Claimed ✓" : `${p.have}/${p.need}`} · Reward: {parts.join(", ")}
+                  {q.claimed ? "Claimed ✓" : done ? "Done ✓ ready to claim" : `${p.have}/${p.need}`} · Reward: {parts.join(", ")}
                 </div>
               </div>
               {!q.claimed && (
