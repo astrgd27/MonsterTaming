@@ -110,9 +110,11 @@ export function nextEventAt(state: GameState): number {
   if (state.roster.length < rosterLimit(state)) for (const e of state.incubator) t = Math.min(t, e.hatchAt);
   for (const x of state.expeditions?.active ?? []) t = Math.min(t, x.returnAt);
   if (questsUnlocked(state)) {
-    // The quest board goes up right away, then refreshes at local midnight.
+    // The quest board goes up right away, then refreshes at local midnight. A board from a later
+    // day (the clock moved back) never redraws, so it isn't due now: without this the UI would
+    // advance and re-render every second.
     const d = new Date(state.lastSeenAt);
-    t = Math.min(t, state.quests.day !== dayNumber(d) ? state.lastSeenAt : new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime());
+    t = Math.min(t, state.quests.day < dayNumber(d) ? state.lastSeenAt : new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime());
   }
   return t;
 }
