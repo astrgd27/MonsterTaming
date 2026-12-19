@@ -3902,6 +3902,239 @@
     "terrain": "pavement"
   },
   {
+    "id": "small-town-stadium",
+    "name": "Small-Town Stadium",
+    "region": "Great Plains",
+    "description": "Aluminum bleachers, a press box on stilts, a scoreboard donated by the feed store and a field that's half mud by October. On Friday nights the whole town is here, and the lights can be seen from three counties.",
+    "unlock": "family-friday-night",
+    "encounters": [
+      {
+        "species": "whistlet",
+        "weight": 18,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "mumlet",
+        "weight": 18,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "numberwon",
+        "weight": 16,
+        "levels": [
+          80,
+          84
+        ],
+        "schedule": {
+          "hours": [
+            16,
+            23
+          ]
+        }
+      },
+      {
+        "species": "kickling",
+        "weight": 16,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "zebref",
+        "weight": 10,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "homecomet",
+        "weight": 8,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "downmarker",
+        "weight": 8,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "tubadour",
+        "weight": 5,
+        "levels": [
+          84,
+          88
+        ]
+      },
+      {
+        "species": "grillback",
+        "weight": 5,
+        "levels": [
+          84,
+          88
+        ]
+      },
+      {
+        "species": "dunkbucket",
+        "weight": 5,
+        "levels": [
+          84,
+          88
+        ]
+      },
+      {
+        "species": "letterbear",
+        "weight": 3,
+        "levels": [
+          85,
+          88
+        ]
+      },
+      {
+        "species": "snowzone",
+        "weight": 2,
+        "levels": [
+          85,
+          88
+        ]
+      },
+      {
+        "species": "floodlighter",
+        "weight": 1,
+        "levels": [
+          86,
+          88
+        ]
+      },
+      {
+        "species": "floodlighter",
+        "weight": 4,
+        "levels": [
+          86,
+          88
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            18,
+            23
+          ]
+        },
+        "event": "Friday Night Game"
+      },
+      {
+        "species": "sousaphoenix",
+        "weight": 3,
+        "levels": [
+          86,
+          88
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            18,
+            23
+          ]
+        },
+        "event": "Friday Night Game"
+      },
+      {
+        "species": "uprighteous",
+        "weight": 2,
+        "levels": [
+          87,
+          88
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            10,
+            16
+          ]
+        },
+        "event": "Homecoming Saturday"
+      },
+      {
+        "species": "letterbear",
+        "weight": 8,
+        "levels": [
+          84,
+          88
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            10,
+            16
+          ]
+        },
+        "event": "Homecoming Saturday"
+      }
+    ],
+    "drops": [
+      {
+        "item": "spirit-ribbon",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "scrap-bolt",
+        "chance": 0.08
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      }
+    ],
+    "den": [],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 3
+      },
+      {
+        "weather": "wind",
+        "weight": 2
+      },
+      {
+        "weather": "storm",
+        "weight": 2
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "snow",
+        "weight": 1
+      }
+    ],
+    "terrain": "field"
+  },
+  {
     "id": "county-road",
     "name": "Prairie County Road",
     "region": "Great Plains",
@@ -4167,239 +4400,6 @@
       },
       {
         "weather": "heat-wave",
-        "weight": 2
-      },
-      {
-        "weather": "rain",
-        "weight": 2
-      },
-      {
-        "weather": "snow",
-        "weight": 1
-      }
-    ],
-    "terrain": "field"
-  },
-  {
-    "id": "small-town-stadium",
-    "name": "Small-Town Stadium",
-    "region": "Great Plains",
-    "description": "Aluminum bleachers, a press box on stilts, a scoreboard donated by the feed store and a field that's half mud by October. On Friday nights the whole town is here, and the lights can be seen from three counties.",
-    "unlock": "family-friday-night",
-    "encounters": [
-      {
-        "species": "whistlet",
-        "weight": 18,
-        "levels": [
-          80,
-          84
-        ]
-      },
-      {
-        "species": "mumlet",
-        "weight": 18,
-        "levels": [
-          80,
-          84
-        ]
-      },
-      {
-        "species": "numberwon",
-        "weight": 16,
-        "levels": [
-          80,
-          84
-        ],
-        "schedule": {
-          "hours": [
-            16,
-            23
-          ]
-        }
-      },
-      {
-        "species": "kickling",
-        "weight": 16,
-        "levels": [
-          80,
-          84
-        ]
-      },
-      {
-        "species": "zebref",
-        "weight": 10,
-        "levels": [
-          82,
-          86
-        ]
-      },
-      {
-        "species": "homecomet",
-        "weight": 8,
-        "levels": [
-          82,
-          86
-        ]
-      },
-      {
-        "species": "downmarker",
-        "weight": 8,
-        "levels": [
-          82,
-          86
-        ]
-      },
-      {
-        "species": "tubadour",
-        "weight": 5,
-        "levels": [
-          84,
-          88
-        ]
-      },
-      {
-        "species": "grillback",
-        "weight": 5,
-        "levels": [
-          84,
-          88
-        ]
-      },
-      {
-        "species": "dunkbucket",
-        "weight": 5,
-        "levels": [
-          84,
-          88
-        ]
-      },
-      {
-        "species": "letterbear",
-        "weight": 3,
-        "levels": [
-          85,
-          88
-        ]
-      },
-      {
-        "species": "snowzone",
-        "weight": 2,
-        "levels": [
-          85,
-          88
-        ]
-      },
-      {
-        "species": "floodlighter",
-        "weight": 1,
-        "levels": [
-          86,
-          88
-        ]
-      },
-      {
-        "species": "floodlighter",
-        "weight": 4,
-        "levels": [
-          86,
-          88
-        ],
-        "schedule": {
-          "days": [
-            5
-          ],
-          "hours": [
-            18,
-            23
-          ]
-        },
-        "event": "Friday Night Game"
-      },
-      {
-        "species": "sousaphoenix",
-        "weight": 3,
-        "levels": [
-          86,
-          88
-        ],
-        "schedule": {
-          "days": [
-            5
-          ],
-          "hours": [
-            18,
-            23
-          ]
-        },
-        "event": "Friday Night Game"
-      },
-      {
-        "species": "uprighteous",
-        "weight": 2,
-        "levels": [
-          87,
-          88
-        ],
-        "schedule": {
-          "days": [
-            6
-          ],
-          "hours": [
-            10,
-            16
-          ]
-        },
-        "event": "Homecoming Saturday"
-      },
-      {
-        "species": "letterbear",
-        "weight": 8,
-        "levels": [
-          84,
-          88
-        ],
-        "schedule": {
-          "days": [
-            6
-          ],
-          "hours": [
-            10,
-            16
-          ]
-        },
-        "event": "Homecoming Saturday"
-      }
-    ],
-    "drops": [
-      {
-        "item": "spirit-ribbon",
-        "chance": 0.15
-      },
-      {
-        "item": "gold-nugget",
-        "chance": 0.1
-      },
-      {
-        "item": "scrap-bolt",
-        "chance": 0.08
-      },
-      {
-        "item": "kibble",
-        "chance": 0.05
-      }
-    ],
-    "den": [],
-    "weather": [
-      {
-        "weather": "clear",
-        "weight": 3
-      },
-      {
-        "weather": "wind",
-        "weight": 2
-      },
-      {
-        "weather": "storm",
         "weight": 2
       },
       {
