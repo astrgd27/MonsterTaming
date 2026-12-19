@@ -1,0 +1,1029 @@
+[
+  {
+    "id": "punchkin",
+    "name": "Punchkin",
+    "family": "mission-control",
+    "elements": [
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "potato-zap",
+        "level": 3
+      },
+      {
+        "skill": "recharge",
+        "level": 8
+      },
+      {
+        "skill": "static-crackle",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "cool-under-pressure"
+    ],
+    "evolutions": [
+      {
+        "to": "reelkeeper",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📇",
+      "color": "#e8dcc0"
+    },
+    "flavor": "A computer punch card with a few too many holes. Do not fold, spindle or mutilate it. It is very sensitive about that.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "sliderulet",
+    "name": "Sliderulet",
+    "family": "mission-control",
+    "elements": [
+      "metal",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "think-cap",
+        "level": 8
+      },
+      {
+        "skill": "flicker",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "mission-patch"
+    ],
+    "evolutions": [
+      {
+        "to": "hamstenna",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 4
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📐",
+      "color": "#f5e6b8"
+    },
+    "flavor": "A pocket slide rule that does long division faster than you can find a pencil. It lives in a pocket protector with three pens.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "pouchling",
+    "name": "Pouchling",
+    "family": "mission-control",
+    "elements": [
+      "frost",
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snowball",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "ice-dump",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "foil-pouch-dinner"
+    ],
+    "evolutions": [
+      {
+        "to": "orangestronaut",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧊",
+      "color": "#c0c7d0"
+    },
+    "flavor": "A crinkly foil pouch of freeze-dried peas. Add water, wait a minute, and it puffs up into a very proud dinner.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "tminus",
+    "name": "T-Minus",
+    "family": "mission-control",
+    "elements": [
+      "heat",
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 3
+      },
+      {
+        "skill": "static-slap",
+        "level": 8
+      },
+      {
+        "skill": "swipe-again",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "all-systems-go"
+    ],
+    "evolutions": [
+      {
+        "to": "gantraffe",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "capsotter",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔟",
+      "color": "#ff7043"
+    },
+    "flavor": "Counts backward from ten all day long. Nobody knows what happens when it gets to zero, including it.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "reelkeeper",
+    "name": "Reelkeeper",
+    "family": "mission-control",
+    "elements": [
+      "spark",
+      "metal"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "ham-radio-chatter",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "cool-under-pressure",
+      "mission-patch"
+    ],
+    "evolutions": [
+      {
+        "to": "consolemn",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📼",
+      "color": "#7d8a96"
+    },
+    "flavor": "Two big tape reels spinning behind glass, recording every word of every mission and most of lunch.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "hamstenna",
+    "name": "Hamstenna",
+    "family": "mission-control",
+    "elements": [
+      "spark",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-flutter",
+        "level": 1
+      },
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "ham-radio-chatter",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "foil-pouch-dinner",
+      "cool-under-pressure"
+    ],
+    "evolutions": [
+      {
+        "to": "moonchatter",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 21,
+            "toHour": 3
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐹",
+      "color": "#d9a066"
+    },
+    "flavor": "A hamster with a rooftop antenna that stays up past midnight chatting with somebody in a town it's never visited. Tonight, very faintly, it heard the Moon.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "orangestronaut",
+    "name": "Orangestronaut",
+    "family": "mission-control",
+    "elements": [
+      "fizz",
+      "frost"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "bottle-rocket",
+        "level": 1
+      },
+      {
+        "skill": "snowball",
+        "level": 1
+      },
+      {
+        "skill": "lemon-squirt",
+        "level": 10
+      },
+      {
+        "skill": "big-dipper-scoop",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "foil-pouch-dinner",
+      "all-systems-go"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍊",
+      "color": "#ff9800"
+    },
+    "flavor": "Mixed in a pitcher with way too many scoops. It's the brightest orange anyone has ever seen, and it insists astronauts drink it every morning.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "gantraffe",
+    "name": "Gantraffe",
+    "family": "mission-control",
+    "elements": [
+      "metal",
+      "heat"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "t-minus-ten",
+        "level": 1
+      },
+      {
+        "skill": "fire-escape-drop",
+        "level": 20
+      },
+      {
+        "skill": "ignition",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "all-systems-go",
+      "mission-patch"
+    ],
+    "evolutions": [
+      {
+        "to": "moonshot",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦒",
+      "color": "#c0392b"
+    },
+    "flavor": "A launch tower giraffe, all red girders and swing arms. It stands beside the rocket for the whole countdown and leans away at the very last second.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "capsotter",
+    "name": "Capsotter",
+    "family": "mission-control",
+    "elements": [
+      "splash",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "creek-rinse",
+        "level": 1
+      },
+      {
+        "skill": "gator-roll",
+        "level": 20
+      },
+      {
+        "skill": "splashdown",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "foil-pouch-dinner",
+      "mission-patch"
+    ],
+    "evolutions": [
+      {
+        "to": "recoverwhale",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦦",
+      "color": "#e6e2d3"
+    },
+    "flavor": "A scorched little capsule bobbing in the ocean under three striped parachutes. It floats on its back like an otter and waits for the boat.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "consolemn",
+    "name": "Consolemn",
+    "family": "mission-control",
+    "elements": [
+      "spark",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "ham-radio-chatter",
+        "level": 20
+      },
+      {
+        "skill": "tesla-arc",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "cool-under-pressure",
+      "all-systems-go"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🖥️",
+      "color": "#3e4a52"
+    },
+    "flavor": "A long row of consoles with blinking buttons and a coffee ring on every one. It takes its job very seriously and has never once said oops.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "moonchatter",
+    "name": "Moonchatter",
+    "family": "mission-control",
+    "elements": [
+      "spark",
+      "spook"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "ham-radio-chatter",
+        "level": 24
+      },
+      {
+        "skill": "flashlight-tale",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "cool-under-pressure",
+      "mission-patch"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎧",
+      "color": "#5a6d7c"
+    },
+    "flavor": "Sits by the big radio with headphones on, listening to the static between here and the Moon. Every so often the static says something back.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "tickertiger",
+    "name": "Tickertiger",
+    "family": "mission-control",
+    "elements": [
+      "gust",
+      "glow"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "walk-signal",
+        "level": 1
+      },
+      {
+        "skill": "ticker-tape",
+        "level": 24
+      },
+      {
+        "skill": "parade-wave",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "all-systems-go",
+      "foil-pouch-dinner"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐅",
+      "color": "#f5a623"
+    },
+    "flavor": "Rides down the avenue in the back of a convertible while a blizzard of paper drifts down from every office window. It waves until its paw gets tired.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "recoverwhale",
+    "name": "Recoverwhale",
+    "family": "mission-control",
+    "elements": [
+      "splash",
+      "metal"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "creek-rinse",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "gator-roll",
+        "level": 1
+      },
+      {
+        "skill": "splashdown",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "mission-patch",
+      "foil-pouch-dinner"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐋",
+      "color": "#5b7c99"
+    },
+    "flavor": "A whole recovery ship with a helicopter on its back, circling the splashdown zone. It fishes the crew out and hands each of them a towel.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "moonshot",
+    "name": "Moonshot",
+    "family": "mission-control",
+    "elements": [
+      "heat",
+      "frost"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 81,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "t-minus-ten",
+        "level": 1
+      },
+      {
+        "skill": "meteor-streak",
+        "level": 1
+      },
+      {
+        "skill": "fire-escape-drop",
+        "level": 1
+      },
+      {
+        "skill": "ignition",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "all-systems-go",
+      "mission-patch"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🚀",
+      "color": "#f0f0f0"
+    },
+    "flavor": "Thirty stories of white rocket with black stripes, rumbling on the pad. When the countdown hits zero, windows rattle in three counties.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "controlossus",
+    "name": "Controlossus",
+    "family": "mission-control",
+    "elements": [
+      "splash",
+      "glow"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 86,
+      "mp": 41,
+      "atk": 20,
+      "def": 27,
+      "wis": 61,
+      "agi": 40
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 5,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "ham-radio-chatter",
+        "level": 1
+      },
+      {
+        "skill": "t-minus-ten",
+        "level": 1
+      },
+      {
+        "skill": "ticker-tape",
+        "level": 1
+      },
+      {
+        "skill": "projector-beam",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "all-systems-go",
+      "cool-under-pressure"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🛰️",
+      "color": "#2c3e50"
+    },
+    "flavor": "A whole room of consoles, headsets and cold coffee, all holding its breath. When it finally says we copy, the whole country cheers.",
+    "terrain": "indoors"
+  }
+]

@@ -1,0 +1,1111 @@
+[
+  {
+    "id": "foldy",
+    "name": "Foldy",
+    "family": "grudge-match",
+    "elements": [
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 32,
+      "mp": 7,
+      "atk": 18,
+      "def": 13,
+      "wis": 7,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "lawn-chair-fold",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "ring-toss",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "turnbuckle-padding"
+    ],
+    "evolutions": [
+      {
+        "to": "clangfold",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪑",
+      "color": "#9e9e9e"
+    },
+    "flavor": "A folding chair from the church basement. It means well, but it has been in a lot of storylines.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "belldinger",
+    "name": "Belldinger",
+    "family": "grudge-match",
+    "elements": [
+      "metal",
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 3
+      },
+      {
+        "skill": "recharge",
+        "level": 8
+      },
+      {
+        "skill": "key-jangle",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "entrance-music"
+    ],
+    "evolutions": [
+      {
+        "to": "announcrow",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔔",
+      "color": "#f2c443"
+    },
+    "flavor": "The little bell at ringside. Ding ding! It rings to start things, rings to end them and hides under the ring apron in between.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "maskling",
+    "name": "Maskling",
+    "family": "grudge-match",
+    "elements": [
+      "glow",
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "cool",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "mosquito-dive",
+        "level": 3
+      },
+      {
+        "skill": "star-sticker",
+        "level": 8
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "kayfabe"
+    ],
+    "evolutions": [
+      {
+        "to": "highflyer",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎭",
+      "color": "#e53935"
+    },
+    "flavor": "A small hero in a bright stitched mask with flames around the eyes. It flips off the porch steps and always lands on its feet.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "pillowpin",
+    "name": "Pillowpin",
+    "family": "grudge-match",
+    "elements": [
+      "dirt",
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 3
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 8
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "main-event"
+    ],
+    "evolutions": [
+      {
+        "to": "turnbuckaroo",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🛋️",
+      "color": "#8fbf9f"
+    },
+    "flavor": "Two couch cushions and a beanbag dragged into the backyard for the championship of the whole block. Everybody gets a turn being champ.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "clangfold",
+    "name": "Clangfold",
+    "family": "grudge-match",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "lawn-chair-fold",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 10
+      },
+      {
+        "skill": "turnstile-spin",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "turnbuckle-padding",
+      "main-event"
+    ],
+    "evolutions": [
+      {
+        "to": "heelhound",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 0,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "to": "goodguyrilla",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪑",
+      "color": "#757575"
+    },
+    "flavor": "It has learned exactly how loud a folding chair can be on a concrete floor. The answer is very.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "announcrow",
+    "name": "Announcrow",
+    "family": "grudge-match",
+    "elements": [
+      "gust",
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "crowd-pop",
+        "level": 10
+      },
+      {
+        "skill": "speaker-crackle",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "entrance-music",
+      "kayfabe"
+    ],
+    "evolutions": [
+      {
+        "to": "entrancer",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 19,
+            "toHour": 1
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎤",
+      "color": "#263238"
+    },
+    "flavor": "Drops from the rafters on a microphone cord and announces everyone's weight, hometown and favorite sandwich.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "highflyer",
+    "name": "Highflyer",
+    "family": "grudge-match",
+    "elements": [
+      "gust",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "top-rope-dive",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "kayfabe",
+      "entrance-music"
+    ],
+    "evolutions": [
+      {
+        "to": "ringroper",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌟",
+      "color": "#1e88e5"
+    },
+    "flavor": "Climbs the turnbuckle, points at the crowd, and flies. The mask never comes off, not even for school pictures.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "entrancer",
+    "name": "Entrancer",
+    "family": "grudge-match",
+    "elements": [
+      "spook",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "entrance-smoke",
+        "level": 1
+      },
+      {
+        "skill": "extra-extra",
+        "level": 20
+      },
+      {
+        "skill": "creature-feature",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "entrance-music",
+      "kayfabe"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🌫️",
+      "color": "#7e57c2"
+    },
+    "flavor": "A fog machine and one colored spotlight. The music starts, the smoke rolls out, and the crowd loses its mind before anybody walks through the curtain.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "ringroper",
+    "name": "Ringroper",
+    "family": "grudge-match",
+    "elements": [
+      "gust",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "top-rope-dive",
+        "level": 20
+      },
+      {
+        "skill": "express-rush",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "kayfabe",
+      "turnbuckle-padding"
+    ],
+    "evolutions": [
+      {
+        "to": "moonsaulter",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "➰",
+      "color": "#d32f2f"
+    },
+    "flavor": "Bounces off the ring ropes and comes back twice as fast, then does it again just because the crowd likes it.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "turnbuckaroo",
+    "name": "Turnbuckaroo",
+    "family": "grudge-match",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 20
+      },
+      {
+        "skill": "folding-chair",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "turnbuckle-padding",
+      "main-event"
+    ],
+    "evolutions": [
+      {
+        "to": "cagegrizzly",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🥊",
+      "color": "#c62828"
+    },
+    "flavor": "A padded turnbuckle that waits in the corner. Everybody who gets sent into it comes out a little dizzier and a lot more polite.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "heelhound",
+    "name": "Heelhound",
+    "family": "grudge-match",
+    "elements": [
+      "spook",
+      "grime"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 66,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "skeeter-sip",
+        "level": 1
+      },
+      {
+        "skill": "back-alley-hiss",
+        "level": 1
+      },
+      {
+        "skill": "late-fee",
+        "level": 24
+      },
+      {
+        "skill": "folding-chair",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "kayfabe",
+      "turnbuckle-padding"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐺",
+      "color": "#4e342e"
+    },
+    "flavor": "Booed in every town and loves every second of it. It cheats the moment the ref looks away, then points at its own name on the crowd's signs.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "goodguyrilla",
+    "name": "Goodguyrilla",
+    "family": "grudge-match",
+    "elements": [
+      "glow",
+      "dirt"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "crowd-pop",
+        "level": 1
+      },
+      {
+        "skill": "gravel-spray",
+        "level": 24
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "main-event",
+      "entrance-music"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦍",
+      "color": "#6d4c41"
+    },
+    "flavor": "High-fives every kid along the aisle, waves to the cheap seats and drinks its milk. Even the bad guys secretly like it.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "moonsaulter",
+    "name": "Moonsaulter",
+    "family": "grudge-match",
+    "elements": [
+      "gust",
+      "glow"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 81,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "top-rope-dive",
+        "level": 1
+      },
+      {
+        "skill": "crowd-pop",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "fast-forward",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "kayfabe",
+      "entrance-music"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🌙",
+      "color": "#3949ab"
+    },
+    "flavor": "Flips backward off the top rope so high the crowd swears it hangs there a second, framed against the arena lights like a moon.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "cagegrizzly",
+    "name": "Cagegrizzly",
+    "family": "grudge-match",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 1
+      },
+      {
+        "skill": "folding-chair",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "turnbuckle-padding",
+      "main-event"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐻",
+      "color": "#5d4037"
+    },
+    "flavor": "A steel cage lowered from the ceiling with a bear-sized grudge inside. It isn't mad at you. It's mad at the last guy.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "headlinerhino",
+    "name": "Headlinerhino",
+    "family": "grudge-match",
+    "elements": [
+      "dirt",
+      "heat"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 99,
+      "mp": 22,
+      "atk": 55,
+      "def": 38,
+      "wis": 22,
+      "agi": 39
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 5,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "folding-chair",
+        "level": 1
+      },
+      {
+        "skill": "crowd-pop",
+        "level": 1
+      },
+      {
+        "skill": "top-rope-dive",
+        "level": 1
+      },
+      {
+        "skill": "title-defense",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "main-event",
+      "kayfabe"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦏",
+      "color": "#78909c"
+    },
+    "flavor": "Last match of the night, top of the poster, name in letters a foot tall. The crowd starts chanting before the bell.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "undisputed",
+    "name": "Undisputed",
+    "family": "grudge-match",
+    "elements": [
+      "metal",
+      "glow"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 99,
+      "mp": 22,
+      "atk": 55,
+      "def": 38,
+      "wis": 22,
+      "agi": 39
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 5,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "folding-chair",
+        "level": 1
+      },
+      {
+        "skill": "crowd-pop",
+        "level": 1
+      },
+      {
+        "skill": "entrance-smoke",
+        "level": 1
+      },
+      {
+        "skill": "title-defense",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "title-belt",
+      "main-event"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏆",
+      "color": "#ffc107"
+    },
+    "flavor": "A championship belt the size of a car door, all gold plates and glass jewels, worn by the monster who won it at the County Armory. It has never once taken it off, not even to sleep.",
+    "terrain": "indoors",
+    "cupPrize": true
+  }
+]

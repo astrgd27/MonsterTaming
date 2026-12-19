@@ -138,5 +138,12 @@
   {"id": "recipe-card", "name": "Recipe Card", "kind": "material", "description": "A stained index card in somebody's grandmother's handwriting. Dropped by Kitchen Drawer monsters."},
   {"id": "prize-ticket", "name": "Prize Ticket", "kind": "material", "description": "A single orange arcade ticket. You need 4,000 for the good stuff. Dropped by Mall and Arcade monsters."},
   {"id": "price-sticker", "name": "Price Sticker", "kind": "material", "description": "A round orange sticker that says 25 cents. Dropped by Yard Sale and Thrift monsters."},
-  {"id": "parking-token", "name": "Parking Token", "kind": "material", "description": "A brass token from the meter by the barber shop. Dropped by Main Street monsters."}
+  {"id": "parking-token", "name": "Parking Token", "kind": "material", "description": "A brass token from the meter by the barber shop. Dropped by Main Street monsters."},
+  {"id": "sunflower-shell", "name": "Sunflower Shell", "kind": "material", "description": "A split black-and-white shell, spat from the dugout. Dropped by Ballpark monsters."},
+  {"id": "chrome-flake", "name": "Chrome Flake", "kind": "material", "description": "A curl of shiny trim that came off a bumper. Dropped by Car Show monsters."},
+  {"id": "rhinestone", "name": "Rhinestone", "kind": "material", "description": "A loose rhinestone off a stage jacket. Dropped by Honky-Tonk monsters."},
+  {"id": "spirit-ribbon", "name": "Spirit Ribbon", "kind": "material", "description": "A school-color ribbon off a homecoming mum. Dropped by Friday Night Lights monsters."},
+  {"id": "film-snippet", "name": "Film Snippet", "kind": "material", "description": "A few frames of black-and-white film off the cutting-room floor. Dropped by Golden Age Studio monsters."},
+  {"id": "punch-card", "name": "Punch Card", "kind": "material", "description": "A stiff card full of little rectangular holes. Do not fold. Dropped by Mission Control monsters."},
+  {"id": "ring-rope-scrap", "name": "Ring Rope Scrap", "kind": "material", "description": "A frayed red length of ring rope. Dropped by Grudge Match monsters."}
 ]

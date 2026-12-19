@@ -1,0 +1,1100 @@
+[
+  {
+    "id": "spitseed",
+    "name": "Spitseed",
+    "family": "ballpark",
+    "elements": [
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "seed-spit",
+        "level": 3
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 8
+      },
+      {
+        "skill": "shell-spray",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "seventh-inning-snack"
+    ],
+    "evolutions": [
+      {
+        "to": "husker",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌻",
+      "color": "#e8b923"
+    },
+    "flavor": "A sunflower seed that cracks its own shell and spits it clear across the dugout. It keeps track of its personal best on the bench in pen.",
+    "terrain": "field"
+  },
+  {
+    "id": "mittkit",
+    "name": "Mittkit",
+    "family": "ballpark",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "home-team"
+    ],
+    "evolutions": [
+      {
+        "to": "snagglove",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "backstopper",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧤",
+      "color": "#b5651d"
+    },
+    "flavor": "A kid's first glove, still stiff and smelling like new leather. It sleeps with a ball in its pocket and a rubber band around it to break it in.",
+    "terrain": "field"
+  },
+  {
+    "id": "bulblet",
+    "name": "Bulblet",
+    "family": "ballpark",
+    "elements": [
+      "glow",
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "static-slap",
+        "level": 8
+      },
+      {
+        "skill": "power-surge",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "rally-cap"
+    ],
+    "evolutions": [
+      {
+        "to": "linescore",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "💡",
+      "color": "#ffe066"
+    },
+    "flavor": "One bulb from the outfield scoreboard. When it blinks it is spelling out a number, but nobody has ever worked out which.",
+    "terrain": "field"
+  },
+  {
+    "id": "rosinpuff",
+    "name": "Rosinpuff",
+    "family": "ballpark",
+    "elements": [
+      "gust",
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 3
+      },
+      {
+        "skill": "powdered-sugar",
+        "level": 8
+      },
+      {
+        "skill": "sandblast",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "pine-tar-grip"
+    ],
+    "evolutions": [
+      {
+        "to": "chalkliner",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "👝",
+      "color": "#f4f1e8"
+    },
+    "flavor": "A little rosin bag on the back of the mound. Give it a pat and it sighs out a puff of white, then looks very pleased with itself.",
+    "terrain": "field"
+  },
+  {
+    "id": "husker",
+    "name": "Husker",
+    "family": "ballpark",
+    "elements": [
+      "leaf",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "seed-spit",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "shell-spray",
+        "level": 10
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "seventh-inning-snack",
+      "home-team"
+    ],
+    "evolutions": [
+      {
+        "to": "seventh-stretcher",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌰",
+      "color": "#8d6e3f"
+    },
+    "flavor": "Sits at the end of the dugout bench cracking seeds one-handed without looking. The pile of shells at its feet tells you how many innings it's been.",
+    "terrain": "field"
+  },
+  {
+    "id": "snagglove",
+    "name": "Snagglove",
+    "family": "ballpark",
+    "elements": [
+      "dirt",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "claw-grab",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "home-team",
+      "rally-cap"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🧤",
+      "color": "#a0522d"
+    },
+    "flavor": "Leans over the railing on the third-base line with its glove stretched out. It has caught nine foul balls this season and handed every one to a kid.",
+    "terrain": "field"
+  },
+  {
+    "id": "linescore",
+    "name": "Linescore",
+    "family": "ballpark",
+    "elements": [
+      "glow",
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "neon-buzz",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "rally-cap",
+      "pine-tar-grip"
+    ],
+    "evolutions": [
+      {
+        "to": "scoretower",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔢",
+      "color": "#2f6b3a"
+    },
+    "flavor": "A row of numbered cards that flips itself between innings. For one second it always shows the home team a run ahead, just to see how it feels.",
+    "terrain": "field"
+  },
+  {
+    "id": "chalkliner",
+    "name": "Chalkliner",
+    "family": "ballpark",
+    "elements": [
+      "dirt",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "stoop-sit",
+        "level": 10
+      },
+      {
+        "skill": "gravel-spray",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "pine-tar-grip",
+      "home-team"
+    ],
+    "evolutions": [
+      {
+        "to": "tarpoon",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📏",
+      "color": "#efeee6"
+    },
+    "flavor": "Walks the baselines behind a squeaky chalk cart, very slowly and perfectly straight. Step on its lines before the first pitch and it will sigh at you.",
+    "terrain": "field"
+  },
+  {
+    "id": "seventh-stretcher",
+    "name": "Seventh Stretcher",
+    "family": "ballpark",
+    "elements": [
+      "gust",
+      "leaf"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "seed-spit",
+        "level": 1
+      },
+      {
+        "skill": "seventh-inning-stretch",
+        "level": 1
+      },
+      {
+        "skill": "line-drive",
+        "level": 20
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "seventh-inning-snack",
+      "home-team"
+    ],
+    "evolutions": [
+      {
+        "to": "walkoff",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🙆",
+      "color": "#f2a541"
+    },
+    "flavor": "Stands up halfway through the seventh, every single game, and stretches so hard its arms clear the press box. The whole crowd sings along.",
+    "terrain": "field"
+  },
+  {
+    "id": "backstopper",
+    "name": "Backstopper",
+    "family": "ballpark",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 20
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "pine-tar-grip",
+      "rally-cap"
+    ],
+    "evolutions": [
+      {
+        "to": "dugoutdon",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🛡️",
+      "color": "#6d7a86"
+    },
+    "flavor": "Squats behind home plate for nine innings in a mask and shin guards. Its knees creak like a screen door, but it never drops a pitch.",
+    "terrain": "field"
+  },
+  {
+    "id": "tarpoon",
+    "name": "Tarpoon",
+    "family": "ballpark",
+    "elements": [
+      "splash",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "spill",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 1
+      },
+      {
+        "skill": "rain-delay",
+        "level": 20
+      },
+      {
+        "skill": "suction",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "seventh-inning-snack",
+      "rally-cap"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🌧️",
+      "color": "#3d6fb6"
+    },
+    "flavor": "The rain-delay tarp, rolled up like a giant burrito along the first-base line. When the sky goes gray it tumbles out over the infield and lies there for an hour while everybody eats hot dogs under the bleachers.",
+    "terrain": "field"
+  },
+  {
+    "id": "snackshack",
+    "name": "Snackshack",
+    "family": "ballpark",
+    "elements": [
+      "heat",
+      "dirt"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 24
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "seventh-inning-snack",
+      "home-team"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🌭",
+      "color": "#e05a3a"
+    },
+    "flavor": "The Little League snack shack, run by whichever parent drew the short straw. Hot dogs, ring pops, sunflower seeds and a cash box full of quarters.",
+    "terrain": "field"
+  },
+  {
+    "id": "scoretower",
+    "name": "Scoretower",
+    "family": "ballpark",
+    "elements": [
+      "glow",
+      "spark"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 55,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "neon-buzz",
+        "level": 24
+      },
+      {
+        "skill": "tesla-arc",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "rally-cap",
+      "home-team"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏟️",
+      "color": "#2f6b3a"
+    },
+    "flavor": "The hand-turned scoreboard out in left field. A kid sits inside on a stool all game and slides the numbers through little doors.",
+    "terrain": "field"
+  },
+  {
+    "id": "walkoff",
+    "name": "Walkoff",
+    "family": "ballpark",
+    "elements": [
+      "leaf",
+      "gust"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 81,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "seed-spit",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "line-drive",
+        "level": 1
+      },
+      {
+        "skill": "seventh-inning-stretch",
+        "level": 1
+      },
+      {
+        "skill": "shell-spray",
+        "level": 1
+      },
+      {
+        "skill": "fast-forward",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "home-team",
+      "seventh-inning-snack"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "⚾",
+      "color": "#f5f5f0"
+    },
+    "flavor": "Only shows up in the bottom of the last inning with the game tied. It crosses home plate with the whole team already waiting to jump on it.",
+    "terrain": "field"
+  },
+  {
+    "id": "dugoutdon",
+    "name": "Dugoutdon",
+    "family": "ballpark",
+    "elements": [
+      "dirt",
+      "leaf"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "pine-tar-grip",
+      "home-team"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦕",
+      "color": "#7a5c3e"
+    },
+    "flavor": "A whole dugout, bench and all, with a bucket of sunflower seeds at one end and gum stuck under every seat. It never leaves a game early.",
+    "terrain": "field"
+  },
+  {
+    "id": "ballyard",
+    "name": "Old Ballyard",
+    "family": "ballpark",
+    "elements": [
+      "leaf",
+      "glow"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 86,
+      "mp": 41,
+      "atk": 20,
+      "def": 27,
+      "wis": 61,
+      "agi": 40
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 5,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 1
+      },
+      {
+        "skill": "seventh-inning-stretch",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "shell-spray",
+        "level": 1
+      },
+      {
+        "skill": "north-star",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "home-team",
+      "rally-cap"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏟️",
+      "color": "#3e8e41"
+    },
+    "flavor": "The old ballpark itself, wooden grandstand and all, waking up on opening day. It smells like cut grass, rosin and the first hot dog of the year.",
+    "unlock": "league-5",
+    "terrain": "field"
+  }
+]

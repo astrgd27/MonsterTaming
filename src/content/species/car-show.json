@@ -1,0 +1,1088 @@
+[
+  {
+    "id": "dicey",
+    "name": "Dicey",
+    "family": "car-show",
+    "elements": [
+      "gust",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "wind-chime",
+        "level": 8
+      },
+      {
+        "skill": "chrome-glare",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "cruise-night"
+    ],
+    "evolutions": [
+      {
+        "to": "boxcar",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎲",
+      "color": "#f4f4f4"
+    },
+    "flavor": "A pair of fuzzy dice hanging from a rearview mirror. They swing on every turn and always land on the number the driver needed.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "whitewallaby",
+    "name": "Whitewallaby",
+    "family": "car-show",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "lawn-chair-fold",
+        "level": 3
+      },
+      {
+        "skill": "crunch",
+        "level": 8
+      },
+      {
+        "skill": "gravel-spray",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "best-in-show"
+    ],
+    "evolutions": [
+      {
+        "to": "spinnercap",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "cruiseroo",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 19,
+            "toHour": 23
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦘",
+      "color": "#d9d9d9"
+    },
+    "flavor": "Bounces around the car show on a whitewall tire. Every Sunday it scrubs the white part with an old toothbrush until it shines.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "chamoisette",
+    "name": "Chamoisette",
+    "family": "car-show",
+    "elements": [
+      "splash"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "syrup-splash",
+        "level": 3
+      },
+      {
+        "skill": "sprinkle",
+        "level": 8
+      },
+      {
+        "skill": "drive-thru-rinse",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "fresh-wax"
+    ],
+    "evolutions": [
+      {
+        "to": "bristlebrush",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧽",
+      "color": "#f3d36b"
+    },
+    "flavor": "A soft yellow chamois that dries cars in long, careful strokes. It has never left a streak and would like you to notice.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "flamelet",
+    "name": "Flamelet",
+    "family": "car-show",
+    "elements": [
+      "heat"
+    ],
+    "rank": "F",
+    "tone": "cool",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 3
+      },
+      {
+        "skill": "rev-up",
+        "level": 8
+      },
+      {
+        "skill": "candied-crunch",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "dual-exhaust"
+    ],
+    "evolutions": [
+      {
+        "to": "flamejob",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔥",
+      "color": "#ff6b1a"
+    },
+    "flavor": "A painted flame that peeled off a hot rod's fender and kept on going. Mostly it's a sticker, but a very fast one.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "boxcar",
+    "name": "Boxcar",
+    "family": "car-show",
+    "elements": [
+      "gust",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "chrome-glare",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "cruise-night",
+      "best-in-show"
+    ],
+    "evolutions": [
+      {
+        "to": "showshine",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎲",
+      "color": "#e94b6a"
+    },
+    "flavor": "A pair of fuzzy dice that rolled double sixes once, in 1962, and has never stopped bringing it up.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "bristlebrush",
+    "name": "Bristlebrush",
+    "family": "car-show",
+    "elements": [
+      "splash",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 10
+      },
+      {
+        "skill": "dunk",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "fresh-wax",
+      "best-in-show"
+    ],
+    "evolutions": [
+      {
+        "to": "washtopus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧹",
+      "color": "#4aa3df"
+    },
+    "flavor": "One of the big floppy blue brushes from the drive-thru car wash. It slaps every car exactly the same, bumper to bumper, and hums while it works.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "spinnercap",
+    "name": "Spinnercap",
+    "family": "car-show",
+    "elements": [
+      "metal"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "lawn-chair-fold",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "turnstile-spin",
+        "level": 10
+      },
+      {
+        "skill": "exact-change",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "best-in-show",
+      "dual-exhaust"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "💿",
+      "color": "#c0c7ce"
+    },
+    "flavor": "A chrome hubcap that keeps spinning long after the car has stopped. It's a little dizzy, but it looks great.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "flamejob",
+    "name": "Flamejob",
+    "family": "car-show",
+    "elements": [
+      "heat",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "rev-up",
+        "level": 1
+      },
+      {
+        "skill": "burnout",
+        "level": 20
+      },
+      {
+        "skill": "ignition",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "dual-exhaust",
+      "cruise-night"
+    ],
+    "evolutions": [
+      {
+        "to": "flamethrottle",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🔥",
+      "color": "#e8471f"
+    },
+    "flavor": "Custom flames down both sides and a chrome air cleaner sticking out of the hood. It takes the long way around the block so everyone can see.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "washtopus",
+    "name": "Washtopus",
+    "family": "car-show",
+    "elements": [
+      "splash",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "drive-thru-rinse",
+        "level": 1
+      },
+      {
+        "skill": "flash-flood",
+        "level": 20
+      },
+      {
+        "skill": "gator-roll",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "fresh-wax",
+      "best-in-show"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐙",
+      "color": "#3b8fd9"
+    },
+    "flavor": "A drive-thru car wash with eight spinning arms. Put it in neutral, keep your hands inside and don't panic when everything goes dark and soapy.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "cruiseroo",
+    "name": "Cruiseroo",
+    "family": "car-show",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "lawn-chair-fold",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "gravel-peel",
+        "level": 20
+      },
+      {
+        "skill": "express-rush",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "cruise-night",
+      "best-in-show"
+    ],
+    "evolutions": [
+      {
+        "to": "chromosaurus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦘",
+      "color": "#8c5a3c"
+    },
+    "flavor": "Lowered to an inch off the ground, with whitewalls on all four paws. It rolls down Main Street at exactly walking speed every Friday night and waves.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "hoodwing",
+    "name": "Hoodwing",
+    "family": "car-show",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "chrome-glare",
+        "level": 20
+      },
+      {
+        "skill": "suction",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "best-in-show",
+      "cruise-night"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦅",
+      "color": "#d0d6dc"
+    },
+    "flavor": "A chrome hood ornament with its wings swept back, leaning into a wind only it can feel. It points the way down the highway.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "showshine",
+    "name": "Showshine",
+    "family": "car-show",
+    "elements": [
+      "metal",
+      "glow"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 55,
+      "mp": 27,
+      "atk": 13,
+      "def": 18,
+      "wis": 40,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "chrome-glare",
+        "level": 24
+      },
+      {
+        "skill": "north-star",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "best-in-show",
+      "fresh-wax"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "✨",
+      "color": "#e9eef2"
+    },
+    "flavor": "Waxed to a mirror finish, it sits under a canopy beside a little sign that says PLEASE DON'T TOUCH, and watches you fix your hair in its fender.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "tailfinny",
+    "name": "Tailfinny",
+    "family": "car-show",
+    "elements": [
+      "gust",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "lawn-chair-fold",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "burnout",
+        "level": 24
+      },
+      {
+        "skill": "rush-hour",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "cruise-night",
+      "dual-exhaust"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🚗",
+      "color": "#66c2c2"
+    },
+    "flavor": "Two tail fins taller than a kid, red bullet taillights and a trunk you could sleep in. It parks diagonally across three spaces and does not apologize.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "chromosaurus",
+    "name": "Chromosaurus",
+    "family": "car-show",
+    "elements": [
+      "metal",
+      "splash"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 1
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "best-in-show",
+      "fresh-wax"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦖",
+      "color": "#b8c2cc"
+    },
+    "flavor": "A whole front end of chrome: bumper, grille and two round headlights for eyes. You can fix your hair in it from across the parking lot.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "flamethrottle",
+    "name": "Flamethrottle",
+    "family": "car-show",
+    "elements": [
+      "heat",
+      "metal"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 81,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "rev-up",
+        "level": 1
+      },
+      {
+        "skill": "burnout",
+        "level": 1
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 1
+      },
+      {
+        "skill": "ignition",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "dual-exhaust",
+      "cruise-night"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🔥",
+      "color": "#d93a1e"
+    },
+    "flavor": "A hot rod with flames licking back from the grille and a blower poking through the hood. At a stoplight it rumbles so hard the next car's coffee ripples.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "boulevardier",
+    "name": "Boulevardier",
+    "family": "car-show",
+    "elements": [
+      "metal",
+      "heat"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 99,
+      "mp": 22,
+      "atk": 55,
+      "def": 38,
+      "wis": 22,
+      "agi": 39
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 5,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "burnout",
+        "level": 1
+      },
+      {
+        "skill": "chrome-glare",
+        "level": 1
+      },
+      {
+        "skill": "rev-up",
+        "level": 1
+      },
+      {
+        "skill": "express-rush",
+        "level": 1
+      },
+      {
+        "skill": "torque-twist",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "cruise-night",
+      "best-in-show"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🚘",
+      "color": "#7f1d2e"
+    },
+    "flavor": "The longest, lowest, shiniest car on cruise night, idling down the boulevard at four miles an hour while the whole town watches from lawn chairs on the curb.",
+    "unlock": "league-5",
+    "terrain": "pavement"
+  }
+]

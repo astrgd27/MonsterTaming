@@ -576,7 +576,8 @@
     ],
     "grants": [
       "fusion-cross-family",
-      "area-rest-stop"
+      "area-rest-stop",
+      "family-ballpark"
     ],
     "items": [
       {
@@ -768,7 +769,8 @@
     ],
     "grants": [
       "area-rotation",
-      "league-4"
+      "league-4",
+      "family-car-show"
     ],
     "items": [
       {
@@ -1086,7 +1088,8 @@
       }
     ],
     "grants": [
-      "gear-crafting"
+      "gear-crafting",
+      "family-honky-tonk"
     ],
     "items": [
       {
@@ -2520,7 +2523,8 @@
     "grants": [
       "weather-affinities",
       "gear-sets",
-      "area-storm-cellar"
+      "area-storm-cellar",
+      "family-friday-night"
     ],
     "items": [
       {
@@ -3176,7 +3180,8 @@
     ],
     "grants": [
       "star-ranks",
-      "area-video-store"
+      "area-video-store",
+      "family-golden-age"
     ],
     "items": [
       {
@@ -4031,7 +4036,8 @@
     ],
     "grants": [
       "mutation-fusion",
-      "area-rocket-motel"
+      "area-rocket-motel",
+      "family-mission-control"
     ],
     "items": [
       {

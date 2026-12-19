@@ -1,0 +1,1027 @@
+[
+  {
+    "id": "clapperling",
+    "name": "Clapperling",
+    "family": "golden-age",
+    "elements": [
+      "metal"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 32,
+      "mp": 7,
+      "atk": 18,
+      "def": 13,
+      "wis": 7,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "lawn-chair-fold",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "tap-routine",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "top-billing"
+    ],
+    "evolutions": [
+      {
+        "to": "megaphony",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "facadillo",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎬",
+      "color": "#2b2b2b"
+    },
+    "flavor": "A clapperboard that snaps at anything that moves. Scene one, take forty-two.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "titlecat",
+    "name": "Titlecat",
+    "family": "golden-age",
+    "elements": [
+      "spook",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 3
+      },
+      {
+        "skill": "night-light",
+        "level": 8
+      },
+      {
+        "skill": "flicker",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "film-noir"
+    ],
+    "evolutions": [
+      {
+        "to": "gumshade",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐈",
+      "color": "#3a3a3a"
+    },
+    "flavor": "A black cat from a silent picture. It can't talk, so a little card in curly white letters pops up beside it that says: Meow.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "taptoe",
+    "name": "Taptoe",
+    "family": "golden-age",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "lawn-chair-fold",
+        "level": 3
+      },
+      {
+        "skill": "mosquito-dive",
+        "level": 8
+      },
+      {
+        "skill": "turnstile-spin",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "soft-shoe"
+    ],
+    "evolutions": [
+      {
+        "to": "hoofer",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "👞",
+      "color": "#1f1f1f"
+    },
+    "flavor": "A pair of tap shoes that practices in the hallway after everyone has gone home. Shuffle, ball, change, and a tiny bow at the end.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "plaquette",
+    "name": "Plaquette",
+    "family": "golden-age",
+    "elements": [
+      "dirt",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 3
+      },
+      {
+        "skill": "star-sticker",
+        "level": 8
+      },
+      {
+        "skill": "stoop-sit",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "craft-services"
+    ],
+    "evolutions": [
+      {
+        "to": "searchlynx",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 19,
+            "toHour": 4
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "⭐",
+      "color": "#f2a0b5"
+    },
+    "flavor": "A pink star set into the sidewalk with a name nobody remembers anymore. Tourists stand on it for pictures anyway, and it beams.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "gumshade",
+    "name": "Gumshade",
+    "family": "golden-age",
+    "elements": [
+      "spook"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "flicker",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "noir-shadow",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "film-noir",
+      "top-billing"
+    ],
+    "evolutions": [
+      {
+        "to": "trenchcoyote",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🕶️",
+      "color": "#3b3b4f"
+    },
+    "flavor": "A trench-coated shadow that leans on lamp posts in the rain. It has a hunch about you, and it's usually right.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "hoofer",
+    "name": "Hoofer",
+    "family": "golden-age",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "lawn-chair-fold",
+        "level": 1
+      },
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "tap-routine",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "soft-shoe",
+      "top-billing"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎩",
+      "color": "#c9a227"
+    },
+    "flavor": "Dances up and down the studio staircase in a top hat and tails. Every step it takes rings like a little bell.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "megaphony",
+    "name": "Megaphony",
+    "family": "golden-age",
+    "elements": [
+      "gust",
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 38,
+      "mp": 8,
+      "atk": 21,
+      "def": 15,
+      "wis": 8,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "swipe-again",
+        "level": 10
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "top-billing",
+      "craft-services"
+    ],
+    "evolutions": [
+      {
+        "to": "chairector",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📣",
+      "color": "#e0c070"
+    },
+    "flavor": "Yells CUT! through a canvas megaphone at anything that goes on too long, including lunch.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "facadillo",
+    "name": "Facadillo",
+    "family": "golden-age",
+    "elements": [
+      "dirt",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "stoop-sit",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 20
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "craft-services",
+      "top-billing"
+    ],
+    "evolutions": [
+      {
+        "to": "stagosaurus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🏚️",
+      "color": "#b08d57"
+    },
+    "flavor": "From the front it's a whole saloon, a bank and a barber shop. Walk around back and it's two-by-fours, sandbags and a ladder.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "searchlynx",
+    "name": "Searchlynx",
+    "family": "golden-age",
+    "elements": [
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "walk-signal",
+        "level": 1
+      },
+      {
+        "skill": "premiere-searchlight",
+        "level": 20
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "top-billing",
+      "film-noir"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐆",
+      "color": "#f7f2d0"
+    },
+    "flavor": "Sweeps the night sky over a movie premiere in two slow arcs. The other cats think it's showing off, and it is.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "mirrorbelle",
+    "name": "Mirrorbelle",
+    "family": "golden-age",
+    "elements": [
+      "glow",
+      "frost"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "take-two",
+        "level": 1
+      },
+      {
+        "skill": "extra-extra",
+        "level": 20
+      },
+      {
+        "skill": "projector-beam",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "top-billing",
+      "craft-services"
+    ],
+    "evolutions": [
+      {
+        "to": "limelighter",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 19,
+            "toHour": 2
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪞",
+      "color": "#ffe9a8"
+    },
+    "flavor": "A dressing-room mirror ringed with round light bulbs. It tells you that you look wonderful, every single time, and means it.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "chairector",
+    "name": "Chairector",
+    "family": "golden-age",
+    "elements": [
+      "leaf",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "lawn-chair-fold",
+        "level": 1
+      },
+      {
+        "skill": "tap-routine",
+        "level": 24
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "top-billing",
+      "soft-shoe"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🪑",
+      "color": "#8b5e3c"
+    },
+    "flavor": "A canvas folding chair with a name stenciled on the back. It sits next to the camera and says ACTION in a voice like gravel.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "trenchcoyote",
+    "name": "Trenchcoyote",
+    "family": "golden-age",
+    "elements": [
+      "spook",
+      "splash"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 66,
+      "mp": 14,
+      "atk": 36,
+      "def": 25,
+      "wis": 14,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "window-drip",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "cat-nap",
+        "level": 1
+      },
+      {
+        "skill": "noir-shadow",
+        "level": 24
+      },
+      {
+        "skill": "roll-the-dice",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "film-noir",
+      "top-billing"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🧥",
+      "color": "#4a4a5a"
+    },
+    "flavor": "Rain on its hat brim and a city in black and white behind it. It never raises its voice, and it never loses a case.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "stagosaurus",
+    "name": "Stagosaurus",
+    "family": "golden-age",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "tap-routine",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "craft-services",
+      "top-billing"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦕",
+      "color": "#9a8f7a"
+    },
+    "flavor": "A soundstage the size of an airplane hangar, with a red light over the door. When the light is on, everybody whispers.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "limelighter",
+    "name": "Limelighter",
+    "family": "golden-age",
+    "elements": [
+      "glow",
+      "heat"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 69,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "candle-flicker",
+        "level": 1
+      },
+      {
+        "skill": "premiere-searchlight",
+        "level": 1
+      },
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "projector-beam",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "top-billing",
+      "soft-shoe"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🔦",
+      "color": "#fff1b8"
+    },
+    "flavor": "One warm white spotlight that follows whoever is singing. Step out of it and the song just isn't the same.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "premierion",
+    "name": "Premierion",
+    "family": "golden-age",
+    "elements": [
+      "glow",
+      "spook"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 86,
+      "mp": 41,
+      "atk": 20,
+      "def": 27,
+      "wis": 61,
+      "agi": 40
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 5,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "noir-shadow",
+        "level": 1
+      },
+      {
+        "skill": "premiere-searchlight",
+        "level": 1
+      },
+      {
+        "skill": "take-two",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "projector-beam",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "top-billing",
+      "film-noir"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎞️",
+      "color": "#c9a227"
+    },
+    "flavor": "Searchlights, a red carpet and flashbulbs popping like popcorn. It only steps out of the car once the whole street is waiting.",
+    "terrain": "indoors"
+  }
+]

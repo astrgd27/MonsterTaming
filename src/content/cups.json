@@ -850,5 +850,154 @@
         "terrain": "water"
       }
     ]
+  },
+  {
+    "id": "grudge-match",
+    "name": "Grudge Match Cup",
+    "emoji": "🤼",
+    "description": "Settle it in the ring at the County Armory. Bring at least three Grudge Match monsters, and the first team to win it takes home the belt.",
+    "rules": [
+      "At least 3 Grudge Match monsters"
+    ],
+    "restrict": {
+      "minFamily": {
+        "family": "grudge-match",
+        "count": 3
+      }
+    },
+    "prize": {
+      "species": "undisputed",
+      "unlock": "grudge-match-champion"
+    },
+    "fights": [
+      {
+        "name": "Opening Bout",
+        "team": [
+          {
+            "species": "heelhound",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "goodguyrilla",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "ringroper",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "entrancer",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Tag Team Tussle",
+        "team": [
+          {
+            "species": "moonsaulter",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "cagegrizzly",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "heelhound",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "ringroper",
+            "level": 99,
+            "stars": 3
+          },
+          {
+            "species": "entrancer",
+            "level": 99,
+            "stars": 3
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Steel Cage Semifinal",
+        "team": [
+          {
+            "species": "cagegrizzly",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "headlinerhino",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "moonsaulter",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "heelhound",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "goodguyrilla",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "storm",
+        "terrain": "indoors"
+      },
+      {
+        "name": "Saturday Night Main Event",
+        "team": [
+          {
+            "species": "headlinerhino",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "moonsaulter",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "cagegrizzly",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "heelhound",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "goodguyrilla",
+            "level": 99,
+            "stars": 4
+          },
+          {
+            "species": "entrancer",
+            "level": 99,
+            "stars": 4
+          }
+        ],
+        "weather": "clear",
+        "terrain": "indoors"
+      }
+    ]
   }
 ]

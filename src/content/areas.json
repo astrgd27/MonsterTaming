@@ -1020,6 +1020,118 @@
           ]
         },
         "event": "Roadside Attraction Day"
+      },
+      {
+        "species": "spitseed",
+        "weight": 4,
+        "levels": [
+          18,
+          22
+        ],
+        "schedule": {
+          "hours": [
+            12,
+            19
+          ]
+        }
+      },
+      {
+        "species": "dicey",
+        "weight": 6,
+        "levels": [
+          18,
+          22
+        ]
+      },
+      {
+        "species": "whitewallaby",
+        "weight": 6,
+        "levels": [
+          18,
+          22
+        ]
+      },
+      {
+        "species": "chamoisette",
+        "weight": 5,
+        "levels": [
+          18,
+          22
+        ],
+        "schedule": {
+          "hours": [
+            8,
+            18
+          ]
+        }
+      },
+      {
+        "species": "flamelet",
+        "weight": 5,
+        "levels": [
+          20,
+          24
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            4
+          ]
+        }
+      },
+      {
+        "species": "cruiseroo",
+        "weight": 10,
+        "levels": [
+          26,
+          30
+        ],
+        "schedule": {
+          "days": [
+            4
+          ],
+          "hours": [
+            19,
+            23
+          ]
+        },
+        "event": "Cruise Night"
+      },
+      {
+        "species": "flamethrottle",
+        "weight": 3,
+        "levels": [
+          28,
+          32
+        ],
+        "schedule": {
+          "days": [
+            4
+          ],
+          "hours": [
+            19,
+            23
+          ]
+        },
+        "event": "Cruise Night"
+      },
+      {
+        "species": "boulevardier",
+        "weight": 1,
+        "levels": [
+          32,
+          34
+        ],
+        "schedule": {
+          "days": [
+            4
+          ],
+          "hours": [
+            19,
+            23
+          ]
+        },
+        "event": "Cruise Night"
       }
     ],
     "drops": [
@@ -1065,6 +1177,245 @@
       }
     ],
     "terrain": "pavement"
+  },
+  {
+    "id": "little-league-field",
+    "name": "Little League Field",
+    "region": "Southwest",
+    "description": "A chain-link backstop behind the motor court, a snack shack with a hand-lettered menu, a scoreboard with three bulbs out and aluminum bleachers that burn the backs of your legs by noon.",
+    "unlock": "family-ballpark",
+    "encounters": [
+      {
+        "species": "spitseed",
+        "weight": 20,
+        "levels": [
+          22,
+          26
+        ]
+      },
+      {
+        "species": "mittkit",
+        "weight": 18,
+        "levels": [
+          22,
+          26
+        ]
+      },
+      {
+        "species": "bulblet",
+        "weight": 16,
+        "levels": [
+          22,
+          26
+        ],
+        "schedule": {
+          "hours": [
+            16,
+            23
+          ]
+        }
+      },
+      {
+        "species": "rosinpuff",
+        "weight": 16,
+        "levels": [
+          22,
+          26
+        ]
+      },
+      {
+        "species": "husker",
+        "weight": 10,
+        "levels": [
+          25,
+          29
+        ]
+      },
+      {
+        "species": "snagglove",
+        "weight": 8,
+        "levels": [
+          25,
+          29
+        ]
+      },
+      {
+        "species": "linescore",
+        "weight": 8,
+        "levels": [
+          25,
+          29
+        ]
+      },
+      {
+        "species": "chalkliner",
+        "weight": 8,
+        "levels": [
+          24,
+          28
+        ],
+        "schedule": {
+          "hours": [
+            7,
+            12
+          ]
+        }
+      },
+      {
+        "species": "seventh-stretcher",
+        "weight": 4,
+        "levels": [
+          28,
+          32
+        ]
+      },
+      {
+        "species": "backstopper",
+        "weight": 4,
+        "levels": [
+          28,
+          32
+        ]
+      },
+      {
+        "species": "tarpoon",
+        "weight": 4,
+        "levels": [
+          28,
+          32
+        ]
+      },
+      {
+        "species": "snackshack",
+        "weight": 3,
+        "levels": [
+          30,
+          32
+        ]
+      },
+      {
+        "species": "scoretower",
+        "weight": 2,
+        "levels": [
+          30,
+          32
+        ]
+      },
+      {
+        "species": "dugoutdon",
+        "weight": 1,
+        "levels": [
+          31,
+          32
+        ]
+      },
+      {
+        "species": "walkoff",
+        "weight": 3,
+        "levels": [
+          31,
+          34
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            9,
+            17
+          ]
+        },
+        "event": "Saturday Doubleheader"
+      },
+      {
+        "species": "snackshack",
+        "weight": 8,
+        "levels": [
+          29,
+          32
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            9,
+            17
+          ]
+        },
+        "event": "Saturday Doubleheader"
+      },
+      {
+        "species": "whistlet",
+        "weight": 8,
+        "levels": [
+          26,
+          30
+        ],
+        "schedule": {
+          "days": [
+            2
+          ],
+          "hours": [
+            15,
+            19
+          ]
+        },
+        "event": "Fall Scrimmage"
+      },
+      {
+        "species": "numberwon",
+        "weight": 6,
+        "levels": [
+          26,
+          30
+        ],
+        "schedule": {
+          "days": [
+            2
+          ],
+          "hours": [
+            15,
+            19
+          ]
+        },
+        "event": "Fall Scrimmage"
+      }
+    ],
+    "drops": [
+      {
+        "item": "sunflower-shell",
+        "chance": 0.2
+      },
+      {
+        "item": "pressed-penny",
+        "chance": 0.1
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      }
+    ],
+    "den": [],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 3
+      },
+      {
+        "weather": "rain",
+        "weight": 1
+      },
+      {
+        "weather": "wind",
+        "weight": 1
+      }
+    ],
+    "terrain": "field"
   },
   {
     "id": "rest-stop",
@@ -1415,6 +1766,98 @@
           ]
         },
         "event": "Arcade Night"
+      },
+      {
+        "species": "boxcar",
+        "weight": 4,
+        "levels": [
+          26,
+          30
+        ]
+      },
+      {
+        "species": "bristlebrush",
+        "weight": 4,
+        "levels": [
+          26,
+          30
+        ]
+      },
+      {
+        "species": "spinnercap",
+        "weight": 4,
+        "levels": [
+          26,
+          30
+        ]
+      },
+      {
+        "species": "hoodwing",
+        "weight": 3,
+        "levels": [
+          28,
+          32
+        ]
+      },
+      {
+        "species": "flamejob",
+        "weight": 2,
+        "levels": [
+          30,
+          34
+        ]
+      },
+      {
+        "species": "washtopus",
+        "weight": 2,
+        "levels": [
+          30,
+          34
+        ]
+      },
+      {
+        "species": "tailfinny",
+        "weight": 1,
+        "levels": [
+          32,
+          35
+        ]
+      },
+      {
+        "species": "showshine",
+        "weight": 6,
+        "levels": [
+          30,
+          34
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            10,
+            16
+          ]
+        },
+        "event": "Sunday Car Show"
+      },
+      {
+        "species": "chromosaurus",
+        "weight": 3,
+        "levels": [
+          30,
+          34
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            10,
+            16
+          ]
+        },
+        "event": "Sunday Car Show"
       }
     ],
     "drops": [
@@ -1652,6 +2095,255 @@
     "terrain": "water"
   },
   {
+    "id": "saturday-night-honky-tonk",
+    "name": "Saturday Night Honky-Tonk",
+    "region": "South",
+    "description": "A cinder-block dance hall at the end of a shell road, with a jukebox by the door, sawdust on the floor, a band stand strung with Christmas lights in July and pickups parked in the grass out back.",
+    "unlock": "family-honky-tonk",
+    "encounters": [
+      {
+        "species": "harmonicub",
+        "weight": 18,
+        "levels": [
+          42,
+          46
+        ]
+      },
+      {
+        "species": "rhinestony",
+        "weight": 18,
+        "levels": [
+          42,
+          46
+        ],
+        "schedule": {
+          "hours": [
+            17,
+            4
+          ]
+        }
+      },
+      {
+        "species": "fiddlebug",
+        "weight": 16,
+        "levels": [
+          42,
+          46
+        ]
+      },
+      {
+        "species": "jukelet",
+        "weight": 16,
+        "levels": [
+          42,
+          46
+        ]
+      },
+      {
+        "species": "porchbear",
+        "weight": 10,
+        "levels": [
+          44,
+          48
+        ]
+      },
+      {
+        "species": "fringefly",
+        "weight": 8,
+        "levels": [
+          44,
+          48
+        ]
+      },
+      {
+        "species": "fiddleback",
+        "weight": 8,
+        "levels": [
+          44,
+          48
+        ]
+      },
+      {
+        "species": "jukeboxer",
+        "weight": 5,
+        "levels": [
+          46,
+          50
+        ]
+      },
+      {
+        "species": "bootscooter",
+        "weight": 5,
+        "levels": [
+          46,
+          50
+        ]
+      },
+      {
+        "species": "tailgator",
+        "weight": 5,
+        "levels": [
+          46,
+          50
+        ]
+      },
+      {
+        "species": "twostepper",
+        "weight": 3,
+        "levels": [
+          47,
+          50
+        ]
+      },
+      {
+        "species": "slidewail",
+        "weight": 2,
+        "levels": [
+          47,
+          50
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            4
+          ]
+        }
+      },
+      {
+        "species": "pickupotamus",
+        "weight": 1,
+        "levels": [
+          48,
+          50
+        ]
+      },
+      {
+        "species": "glitterspur",
+        "weight": 3,
+        "levels": [
+          48,
+          50
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            20,
+            24
+          ]
+        },
+        "event": "Saturday Night Dance"
+      },
+      {
+        "species": "twostepper",
+        "weight": 8,
+        "levels": [
+          46,
+          50
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            20,
+            24
+          ]
+        },
+        "event": "Saturday Night Dance"
+      },
+      {
+        "species": "pickupotamus",
+        "weight": 3,
+        "levels": [
+          48,
+          50
+        ],
+        "schedule": {
+          "days": [
+            4
+          ],
+          "hours": [
+            17,
+            22
+          ]
+        },
+        "event": "Tailgate Thursday"
+      },
+      {
+        "species": "tailgator",
+        "weight": 8,
+        "levels": [
+          46,
+          50
+        ],
+        "schedule": {
+          "days": [
+            4
+          ],
+          "hours": [
+            17,
+            22
+          ]
+        },
+        "event": "Tailgate Thursday"
+      },
+      {
+        "species": "neonhorn",
+        "weight": 2,
+        "levels": [
+          50,
+          52
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            22,
+            2
+          ]
+        },
+        "event": "One More Song"
+      }
+    ],
+    "drops": [
+      {
+        "item": "rhinestone",
+        "chance": 0.2
+      },
+      {
+        "item": "screen-door-spring",
+        "chance": 0.1
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      }
+    ],
+    "den": [],
+    "weather": [
+      {
+        "weather": "rain",
+        "weight": 3
+      },
+      {
+        "weather": "clear",
+        "weight": 3
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 1
+      },
+      {
+        "weather": "storm",
+        "weight": 1
+      }
+    ],
+    "terrain": "indoors"
+  },
+  {
     "id": "porch-pier",
     "name": "Porch & Pier",
     "region": "South",
@@ -1869,6 +2561,20 @@
           ]
         },
         "event": "Saturday Yard Sale"
+      },
+      {
+        "species": "harmonicub",
+        "weight": 4,
+        "levels": [
+          40,
+          44
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            23
+          ]
+        }
       }
     ],
     "drops": [
@@ -3400,6 +4106,14 @@
           ]
         },
         "event": "Midnight Harvest"
+      },
+      {
+        "species": "kickling",
+        "weight": 4,
+        "levels": [
+          76,
+          80
+        ]
       }
     ],
     "drops": [
@@ -3453,6 +4167,239 @@
       },
       {
         "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "snow",
+        "weight": 1
+      }
+    ],
+    "terrain": "field"
+  },
+  {
+    "id": "small-town-stadium",
+    "name": "Small-Town Stadium",
+    "region": "Great Plains",
+    "description": "Aluminum bleachers, a press box on stilts, a scoreboard donated by the feed store and a field that's half mud by October. On Friday nights the whole town is here, and the lights can be seen from three counties.",
+    "unlock": "family-friday-night",
+    "encounters": [
+      {
+        "species": "whistlet",
+        "weight": 18,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "mumlet",
+        "weight": 18,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "numberwon",
+        "weight": 16,
+        "levels": [
+          80,
+          84
+        ],
+        "schedule": {
+          "hours": [
+            16,
+            23
+          ]
+        }
+      },
+      {
+        "species": "kickling",
+        "weight": 16,
+        "levels": [
+          80,
+          84
+        ]
+      },
+      {
+        "species": "zebref",
+        "weight": 10,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "homecomet",
+        "weight": 8,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "downmarker",
+        "weight": 8,
+        "levels": [
+          82,
+          86
+        ]
+      },
+      {
+        "species": "tubadour",
+        "weight": 5,
+        "levels": [
+          84,
+          88
+        ]
+      },
+      {
+        "species": "grillback",
+        "weight": 5,
+        "levels": [
+          84,
+          88
+        ]
+      },
+      {
+        "species": "dunkbucket",
+        "weight": 5,
+        "levels": [
+          84,
+          88
+        ]
+      },
+      {
+        "species": "letterbear",
+        "weight": 3,
+        "levels": [
+          85,
+          88
+        ]
+      },
+      {
+        "species": "snowzone",
+        "weight": 2,
+        "levels": [
+          85,
+          88
+        ]
+      },
+      {
+        "species": "floodlighter",
+        "weight": 1,
+        "levels": [
+          86,
+          88
+        ]
+      },
+      {
+        "species": "floodlighter",
+        "weight": 4,
+        "levels": [
+          86,
+          88
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            18,
+            23
+          ]
+        },
+        "event": "Friday Night Game"
+      },
+      {
+        "species": "sousaphoenix",
+        "weight": 3,
+        "levels": [
+          86,
+          88
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            18,
+            23
+          ]
+        },
+        "event": "Friday Night Game"
+      },
+      {
+        "species": "uprighteous",
+        "weight": 2,
+        "levels": [
+          87,
+          88
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            10,
+            16
+          ]
+        },
+        "event": "Homecoming Saturday"
+      },
+      {
+        "species": "letterbear",
+        "weight": 8,
+        "levels": [
+          84,
+          88
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            10,
+            16
+          ]
+        },
+        "event": "Homecoming Saturday"
+      }
+    ],
+    "drops": [
+      {
+        "item": "spirit-ribbon",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "scrap-bolt",
+        "chance": 0.08
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      }
+    ],
+    "den": [],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 3
+      },
+      {
+        "weather": "wind",
+        "weight": 2
+      },
+      {
+        "weather": "storm",
         "weight": 2
       },
       {
@@ -3930,6 +4877,28 @@
           ]
         },
         "event": "Sunday Swap Meet"
+      },
+      {
+        "species": "plaquette",
+        "weight": 5,
+        "levels": [
+          88,
+          92
+        ]
+      },
+      {
+        "species": "searchlynx",
+        "weight": 3,
+        "levels": [
+          92,
+          96
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            4
+          ]
+        }
       }
     ],
     "drops": [
@@ -3975,6 +4944,237 @@
       }
     ],
     "terrain": "pavement"
+  },
+  {
+    "id": "studio-backlot",
+    "name": "Studio Backlot Soundstage",
+    "region": "Southern California",
+    "description": "An old movie studio lot with a gate guard, golf carts, a painted sky on a wall and a frontier town only one board thick. Inside the biggest soundstage, a red light over the door means quiet on the set.",
+    "unlock": "family-golden-age",
+    "encounters": [
+      {
+        "species": "clapperling",
+        "weight": 18,
+        "levels": [
+          92,
+          94
+        ]
+      },
+      {
+        "species": "titlecat",
+        "weight": 18,
+        "levels": [
+          92,
+          94
+        ]
+      },
+      {
+        "species": "taptoe",
+        "weight": 16,
+        "levels": [
+          92,
+          94
+        ]
+      },
+      {
+        "species": "plaquette",
+        "weight": 16,
+        "levels": [
+          92,
+          94
+        ]
+      },
+      {
+        "species": "gumshade",
+        "weight": 10,
+        "levels": [
+          93,
+          95
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            6
+          ]
+        }
+      },
+      {
+        "species": "hoofer",
+        "weight": 8,
+        "levels": [
+          93,
+          95
+        ]
+      },
+      {
+        "species": "megaphony",
+        "weight": 8,
+        "levels": [
+          93,
+          95
+        ]
+      },
+      {
+        "species": "facadillo",
+        "weight": 5,
+        "levels": [
+          94,
+          96
+        ]
+      },
+      {
+        "species": "searchlynx",
+        "weight": 5,
+        "levels": [
+          94,
+          96
+        ]
+      },
+      {
+        "species": "mirrorbelle",
+        "weight": 5,
+        "levels": [
+          94,
+          96
+        ]
+      },
+      {
+        "species": "chairector",
+        "weight": 3,
+        "levels": [
+          95,
+          97
+        ]
+      },
+      {
+        "species": "trenchcoyote",
+        "weight": 2,
+        "levels": [
+          95,
+          97
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            5
+          ]
+        }
+      },
+      {
+        "species": "stagosaurus",
+        "weight": 1,
+        "levels": [
+          96,
+          97
+        ]
+      },
+      {
+        "species": "premierion",
+        "weight": 2,
+        "levels": [
+          96,
+          97
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            19,
+            24
+          ]
+        },
+        "event": "Premiere Night"
+      },
+      {
+        "species": "limelighter",
+        "weight": 4,
+        "levels": [
+          96,
+          97
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            19,
+            24
+          ]
+        },
+        "event": "Premiere Night"
+      },
+      {
+        "species": "stagosaurus",
+        "weight": 3,
+        "levels": [
+          96,
+          97
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            9,
+            17
+          ]
+        },
+        "event": "Screen Test Wednesday"
+      },
+      {
+        "species": "chairector",
+        "weight": 8,
+        "levels": [
+          94,
+          96
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            9,
+            17
+          ]
+        },
+        "event": "Screen Test Wednesday"
+      }
+    ],
+    "drops": [
+      {
+        "item": "film-snippet",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "ticket-stub",
+        "chance": 0.05
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      }
+    ],
+    "den": [],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 5
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "rain",
+        "weight": 1
+      }
+    ],
+    "terrain": "indoors"
   },
   {
     "id": "video-store",
@@ -4196,6 +5396,28 @@
           ]
         },
         "event": "Overnight Drop Box"
+      },
+      {
+        "species": "titlecat",
+        "weight": 4,
+        "levels": [
+          92,
+          95
+        ]
+      },
+      {
+        "species": "gumshade",
+        "weight": 3,
+        "levels": [
+          93,
+          96
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            6
+          ]
+        }
       }
     ],
     "drops": [
@@ -4496,6 +5718,22 @@
           ]
         },
         "event": "Saturday Meteor Shower"
+      },
+      {
+        "species": "tminus",
+        "weight": 4,
+        "levels": [
+          95,
+          97
+        ]
+      },
+      {
+        "species": "capsotter",
+        "weight": 2,
+        "levels": [
+          97,
+          99
+        ]
       }
     ],
     "drops": [
@@ -4553,6 +5791,259 @@
       }
     ],
     "terrain": "field"
+  },
+  {
+    "id": "mission-control-room",
+    "name": "Mission Control Room",
+    "region": "Florida's Space Coast",
+    "description": "Rows of gray consoles under a wall of screens, a coffee urn that never runs dry, reel-to-reel recorders humming in the corner and a ham radio club that meets in the break room on Thursday nights.",
+    "unlock": "family-mission-control",
+    "encounters": [
+      {
+        "species": "punchkin",
+        "weight": 18,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "sliderulet",
+        "weight": 18,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "pouchling",
+        "weight": 16,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "tminus",
+        "weight": 16,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "reelkeeper",
+        "weight": 10,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "hamstenna",
+        "weight": 8,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            5
+          ]
+        }
+      },
+      {
+        "species": "orangestronaut",
+        "weight": 8,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "gantraffe",
+        "weight": 5,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "capsotter",
+        "weight": 5,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "consolemn",
+        "weight": 5,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "moonchatter",
+        "weight": 3,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            4
+          ]
+        }
+      },
+      {
+        "species": "tickertiger",
+        "weight": 2,
+        "levels": [
+          98,
+          99
+        ]
+      },
+      {
+        "species": "recoverwhale",
+        "weight": 1,
+        "levels": [
+          98,
+          99
+        ]
+      },
+      {
+        "species": "moonshot",
+        "weight": 4,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            6,
+            14
+          ]
+        },
+        "event": "Launch Window"
+      },
+      {
+        "species": "gantraffe",
+        "weight": 8,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "days": [
+            3
+          ],
+          "hours": [
+            6,
+            14
+          ]
+        },
+        "event": "Launch Window"
+      },
+      {
+        "species": "recoverwhale",
+        "weight": 4,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            10,
+            16
+          ]
+        },
+        "event": "Splashdown Sunday"
+      },
+      {
+        "species": "controlossus",
+        "weight": 2,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            10,
+            16
+          ]
+        },
+        "event": "Splashdown Sunday"
+      },
+      {
+        "species": "moonchatter",
+        "weight": 8,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            4
+          ],
+          "hours": [
+            19,
+            24
+          ]
+        },
+        "event": "Ham Radio Night"
+      }
+    ],
+    "drops": [
+      {
+        "item": "punch-card",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "moon-rock",
+        "chance": 0.02
+      },
+      {
+        "item": "gold-star",
+        "chance": 0.006
+      }
+    ],
+    "den": [],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 2
+      },
+      {
+        "weather": "storm",
+        "weight": 1
+      }
+    ],
+    "terrain": "indoors"
   },
   {
     "id": "rocket-motel",
@@ -4808,6 +6299,22 @@
           ]
         },
         "event": "Sunday Pool Party"
+      },
+      {
+        "species": "pouchling",
+        "weight": 4,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "orangestronaut",
+        "weight": 3,
+        "levels": [
+          96,
+          98
+        ]
       }
     ],
     "drops": [
@@ -5209,5 +6716,234 @@
       }
     ],
     "terrain": "water"
+  },
+  {
+    "id": "county-armory",
+    "name": "County Armory Wrestling Night",
+    "region": "Back Home",
+    "description": "The county armory on a Saturday night: one ring under one hot light, folding chairs in rows, a bake sale table by the door and a crowd with very strong opinions about who the bad guy is.",
+    "unlock": "post-game",
+    "encounters": [
+      {
+        "species": "foldy",
+        "weight": 18,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "belldinger",
+        "weight": 18,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "maskling",
+        "weight": 16,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "pillowpin",
+        "weight": 16,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "clangfold",
+        "weight": 10,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "announcrow",
+        "weight": 8,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "highflyer",
+        "weight": 8,
+        "levels": [
+          96,
+          98
+        ]
+      },
+      {
+        "species": "entrancer",
+        "weight": 5,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            4
+          ]
+        }
+      },
+      {
+        "species": "ringroper",
+        "weight": 5,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "turnbuckaroo",
+        "weight": 5,
+        "levels": [
+          97,
+          99
+        ]
+      },
+      {
+        "species": "heelhound",
+        "weight": 3,
+        "levels": [
+          98,
+          99
+        ]
+      },
+      {
+        "species": "goodguyrilla",
+        "weight": 3,
+        "levels": [
+          98,
+          99
+        ]
+      },
+      {
+        "species": "cagegrizzly",
+        "weight": 1,
+        "levels": [
+          98,
+          99
+        ]
+      },
+      {
+        "species": "headlinerhino",
+        "weight": 2,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            19,
+            24
+          ]
+        },
+        "event": "Saturday Night Main Event"
+      },
+      {
+        "species": "moonsaulter",
+        "weight": 4,
+        "levels": [
+          98,
+          99
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            19,
+            24
+          ]
+        },
+        "event": "Saturday Night Main Event"
+      },
+      {
+        "species": "pillowpin",
+        "weight": 10,
+        "levels": [
+          96,
+          98
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            12,
+            18
+          ]
+        },
+        "event": "Backyard Championship"
+      },
+      {
+        "species": "turnbuckaroo",
+        "weight": 6,
+        "levels": [
+          97,
+          99
+        ],
+        "schedule": {
+          "days": [
+            0
+          ],
+          "hours": [
+            12,
+            18
+          ]
+        },
+        "event": "Backyard Championship"
+      }
+    ],
+    "drops": [
+      {
+        "item": "ring-rope-scrap",
+        "chance": 0.15
+      },
+      {
+        "item": "gold-nugget",
+        "chance": 0.1
+      },
+      {
+        "item": "moon-rock",
+        "chance": 0.02
+      },
+      {
+        "item": "gold-star",
+        "chance": 0.006
+      }
+    ],
+    "den": [],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "storm",
+        "weight": 1
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 1
+      }
+    ],
+    "terrain": "indoors"
   }
 ]

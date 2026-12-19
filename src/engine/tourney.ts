@@ -19,6 +19,23 @@ import { recordLibertyClear, repeatProblem } from "./liberty";
 
 export type TourneyStatus = "locked" | "open" | "cleared";
 
+/**
+ * Content updates can add grants to tourneys a save already cleared (a new family joining an old
+ * tier). On load, every tourney cleared this Season or an earlier one hands over any grant the save
+ * is missing. Pure: returns the same state when nothing is missing.
+ */
+export function syncTourneyGrants(state: GameState, content: ContentIndex, now: number): GameState {
+  const cleared = new Set([...state.clearedTourneys, ...state.season.pastClears]);
+  const missing = content.bundle.tourneys.filter((t) => cleared.has(t.id)).flatMap((t) => t.grants).filter((g, i, all) => !state.unlocks.includes(g) && all.indexOf(g) === i);
+  if (!missing.length) return state;
+  const s = structuredClone(state);
+  s.unlocks.push(...missing);
+  if (missing.includes(CARE_UNLOCK)) s.careTickAt = now + CARE_TICK_MS;
+  syncGridSize(s);
+  addFeed(s, now, `New in this version: ${missing.map((g) => content.unlocks.get(g)?.name ?? g).join(", ")}.`);
+  return s;
+}
+
 export function tourneyStatus(state: GameState, t: Tourney): TourneyStatus {
   if (state.clearedTourneys.includes(t.id)) return "cleared";
   if (t.requires && !state.unlocks.includes(t.requires)) return "locked";

@@ -9,7 +9,7 @@ import { ownedMember } from "./member";
 import { Rng } from "./rng";
 import { dayNumber } from "./rotation";
 import { GOLD_STAR } from "./stars";
-import { addFeed, findMonster, type GameState } from "./state";
+import { addFeed, createMonster, findMonster, type GameState } from "./state";
 
 /**
  * Weekly cups (post-game). One cup from cups.json runs each week; weeks turn over at local midnight
@@ -26,6 +26,8 @@ export const CUP_TEAM_SIZE = 6;
 /** Paid once per cup week, on the first win. */
 export const CUP_REWARD = { gold: 25_000, goldStars: 15, libertyMedals: 1, catalysts: 2 } as const;
 export const LIBERTY_MEDAL = "liberty-medal";
+/** Level of a cup's prize monster when it joins. */
+export const CUP_PRIZE_LEVEL = 50;
 
 /** Day number 4 (1970-01-05) was a Monday; weeks are counted from the CUP_RESET_WEEKDAY on or before it. */
 const EPOCH_WEEK_START = 4 - ((1 - CUP_RESET_WEEKDAY + 7) % 7);
@@ -93,6 +95,10 @@ export function cupProblem(state: GameState, content: ContentIndex, uids: string
   }
   if (cup.restrict.oneFamily && new Set(team.map((sp) => sp.family)).size > 1) return "One family only: every team member must share a family.";
   if (cup.restrict.oneElement && !team[0]!.elements.some((e) => team.every((sp) => sp.elements.includes(e)))) return "The whole team must share an element.";
+  const min = cup.restrict.minFamily;
+  if (min && team.filter((sp) => sp.family === min.family).length < min.count) {
+    return `Bring at least ${min.count} ${content.families.get(min.family)?.name ?? min.family} monsters.`;
+  }
   return cup.restrict.noMythicGear ? null : mythicTeamProblem(state, content, uids);
 }
 
@@ -102,6 +108,8 @@ export interface CupRun {
   won: boolean;
   /** True when this run paid the week's rewards. */
   paid: boolean;
+  /** Uid of the cup's prize monster when this run awarded it (first win of that cup ever). */
+  prize?: string;
   fights: GauntletFight[];
   gold: number;
   items: { item: string; count: number }[];
@@ -146,6 +154,17 @@ export function runCup(state: GameState, content: ContentIndex, uids: string[], 
     addFeed(s, now, `${cup.emoji} Your team won the ${cup.name} again. This week's prize was already claimed.`);
   } else {
     addFeed(s, now, `${cup.emoji} Your team fell in the ${cup.name} after ${fights.filter((f) => f.result.winner === 0).length} wins.`);
+  }
+  // The cup's prize monster comes once ever, on its first win (the unlock key records it). It joins
+  // even when the barn is full, so the one chance at it is never lost.
+  if (won && cup.prize && !s.unlocks.includes(cup.prize.unlock)) {
+    const m = createMonster(s, content, cup.prize.species, CUP_PRIZE_LEVEL, rng, now);
+    s.rng = rng.state();
+    s.roster.push(m);
+    s.unlocks.push(cup.prize.unlock);
+    if (!s.discovered.includes(m.species)) s.discovered.push(m.species);
+    run.prize = m.uid;
+    addFeed(s, now, `${cup.emoji} The ${content.species.get(m.species)!.name} joined your ranch, belt and all!`);
   }
   return { state: s, run };
 }

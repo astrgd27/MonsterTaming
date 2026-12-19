@@ -2572,5 +2572,331 @@
     "power": 85,
     "mpCost": 8,
     "description": "The flag drops. The ticket is already written."
+  },
+  {
+    "id": "shell-spray",
+    "name": "Shell Spray",
+    "element": "leaf",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 40,
+    "mpCost": 7,
+    "description": "Spits a whole cheekful of sunflower shells across the infield."
+  },
+  {
+    "id": "line-drive",
+    "name": "Line Drive",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 72,
+    "mpCost": 5,
+    "description": "Rips one right back up the middle. Pitchers duck."
+  },
+  {
+    "id": "seventh-inning-stretch",
+    "name": "Seventh-Inning Stretch",
+    "element": "gust",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "sugar-high",
+      "chance": 1
+    },
+    "description": "Everybody stands up, stretches and sings. Legs feel brand new."
+  },
+  {
+    "id": "rain-delay",
+    "name": "Rain Delay",
+    "element": "splash",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "soggy",
+      "chance": 0.6
+    },
+    "description": "Rolls the tarp out over everyone. Nobody's going anywhere for an hour."
+  },
+  {
+    "id": "chrome-glare",
+    "name": "Chrome Glare",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 32,
+    "mpCost": 6,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Catches the sun off a freshly polished bumper, right in everyone's eyes."
+  },
+  {
+    "id": "burnout",
+    "name": "Burnout",
+    "element": "heat",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 75,
+    "mpCost": 6,
+    "description": "Spins its back wheels in a cloud of smoke and launches."
+  },
+  {
+    "id": "drive-thru-rinse",
+    "name": "Drive-Thru Rinse",
+    "element": "splash",
+    "kind": "heal",
+    "target": "all-allies",
+    "power": 22,
+    "mpCost": 6,
+    "description": "Pull forward, put it in neutral and enjoy the warm soapy rinse."
+  },
+  {
+    "id": "steel-guitar-twang",
+    "name": "Steel Guitar Twang",
+    "element": "spark",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 6,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "One long, lonesome slide up the neck. Hard to think straight after that."
+  },
+  {
+    "id": "boot-scoot",
+    "name": "Boot Scoot",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 40,
+    "mpCost": 7,
+    "description": "Slide, scoot, heel, turn: the whole line stomps at once."
+  },
+  {
+    "id": "jukebox-request",
+    "name": "Jukebox Request",
+    "element": "glow",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "pumped",
+      "chance": 1
+    },
+    "description": "Drops a quarter in for everybody's favorite song."
+  },
+  {
+    "id": "stadium-lights",
+    "name": "Stadium Lights",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 7,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Every bank of lights clanks on at once. Somebody's squinting."
+  },
+  {
+    "id": "goal-line-stand",
+    "name": "Goal Line Stand",
+    "element": "metal",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "bundled-up",
+      "chance": 1
+    },
+    "description": "Arms locked, toes on the line. Nobody gets through."
+  },
+  {
+    "id": "tuba-blast",
+    "name": "Tuba Blast",
+    "element": "gust",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "description": "One enormous low note from the back row of the band."
+  },
+  {
+    "id": "cooler-dump",
+    "name": "Cooler Dump",
+    "element": "frost",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 72,
+    "mpCost": 5,
+    "description": "A whole bucket of ice water, right over the head, to celebrate."
+  },
+  {
+    "id": "premiere-searchlight",
+    "name": "Premiere Searchlight",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 7,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Two great beams sweep the night sky and then sweep the crowd."
+  },
+  {
+    "id": "noir-shadow",
+    "name": "Noir Shadow",
+    "element": "spook",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 6,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "A long shadow falls across the alley. Somebody's following you."
+  },
+  {
+    "id": "tap-routine",
+    "name": "Tap Routine",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "description": "Shuffle, ball, change, and a kick on the last beat."
+  },
+  {
+    "id": "take-two",
+    "name": "Take Two",
+    "element": "glow",
+    "kind": "heal",
+    "target": "ally",
+    "power": 40,
+    "mpCost": 5,
+    "description": "Back to one, everybody. Let's go again from the top."
+  },
+  {
+    "id": "t-minus-ten",
+    "name": "T-Minus Ten",
+    "element": "spark",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "sugar-high",
+      "chance": 1
+    },
+    "description": "Ten, nine, eight... everybody's heart beats a little faster."
+  },
+  {
+    "id": "splashdown",
+    "name": "Splashdown",
+    "element": "splash",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 85,
+    "mpCost": 8,
+    "description": "Drops out of the sky under three striped parachutes. Big splash."
+  },
+  {
+    "id": "ticker-tape",
+    "name": "Ticker Tape",
+    "element": "gust",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 7,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "A blizzard of paper from every office window on the avenue."
+  },
+  {
+    "id": "ham-radio-chatter",
+    "name": "Ham Radio Chatter",
+    "element": "spark",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 6,
+    "status": {
+      "id": "dazed",
+      "chance": 0.15
+    },
+    "description": "Static, a whistle, and a faraway voice that won't stop talking."
+  },
+  {
+    "id": "folding-chair",
+    "name": "Folding Chair",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "description": "Where did that come from? The ref definitely didn't see it."
+  },
+  {
+    "id": "top-rope-dive",
+    "name": "Top Rope Dive",
+    "element": "gust",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 75,
+    "mpCost": 6,
+    "description": "Climbs the turnbuckle, points at the crowd and flies."
+  },
+  {
+    "id": "entrance-smoke",
+    "name": "Entrance Smoke",
+    "element": "spook",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "dazed",
+      "chance": 0.4
+    },
+    "description": "The lights go down, the music hits and the smoke rolls out."
+  },
+  {
+    "id": "crowd-pop",
+    "name": "Crowd Pop",
+    "element": "glow",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "pumped",
+      "chance": 1
+    },
+    "description": "The whole armory comes to its feet at once."
+  },
+  {
+    "id": "title-defense",
+    "name": "Title Defense",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 88,
+    "mpCost": 8,
+    "description": "Holds the belt high, then defends it the hard way."
   }
 ]
