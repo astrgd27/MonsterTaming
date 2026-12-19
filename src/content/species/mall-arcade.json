@@ -1,0 +1,1066 @@
+[
+  {
+    "id": "ticketoo",
+    "name": "Ticketoo",
+    "family": "mall-arcade",
+    "elements": [
+      "glow",
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 26,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 19,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "bug-zap",
+        "level": 8
+      },
+      {
+        "skill": "ticket-shower",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "token-pocket"
+    ],
+    "evolutions": [
+      {
+        "to": "ticketwister",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎟️",
+      "color": "#ff7aa8"
+    },
+    "flavor": "A long curl of prize tickets that folds itself up like an accordion when it gets nervous.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "tokenette",
+    "name": "Tokenette",
+    "family": "mall-arcade",
+    "elements": [
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 29,
+      "mp": 10,
+      "atk": 12,
+      "def": 12,
+      "wis": 11,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "claw-grab",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "button-masher"
+    ],
+    "evolutions": [
+      {
+        "to": "pinbawl",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪙",
+      "color": "#d4b44a"
+    },
+    "flavor": "A brass arcade token with a star punched through the middle. Worth one play, or one wish.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "plushkin",
+    "name": "Plushkin",
+    "family": "mall-arcade",
+    "elements": [
+      "glow",
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 14,
+      "atk": 8,
+      "def": 13,
+      "wis": 18,
+      "agi": 11
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "lucky-break",
+        "level": 3
+      },
+      {
+        "skill": "night-light",
+        "level": 8
+      },
+      {
+        "skill": "pine-mist",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "extra-life"
+    ],
+    "evolutions": [
+      {
+        "to": "fountainette",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "mannequiet",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 21,
+            "toHour": 6
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧸",
+      "color": "#ffb3c7"
+    },
+    "flavor": "A plush prize that escaped the claw machine all on its own. It still has the tag on.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "puckling",
+    "name": "Puckling",
+    "family": "mall-arcade",
+    "elements": [
+      "gust",
+      "frost"
+    ],
+    "rank": "F",
+    "tone": "cool",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 37,
+      "mp": 7,
+      "atk": 20,
+      "def": 14,
+      "wis": 8,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "turnstile-spin",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "button-masher"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏒",
+      "color": "#e64a4a"
+    },
+    "flavor": "An air hockey puck that kept gliding after the table switched off. It hasn't stopped since.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "ticketwister",
+    "name": "Ticketwister",
+    "family": "mall-arcade",
+    "elements": [
+      "glow",
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 30,
+      "mp": 16,
+      "atk": 7,
+      "def": 9,
+      "wis": 21,
+      "agi": 15
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "ticket-shower",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "token-pocket"
+    ],
+    "evolutions": [
+      {
+        "to": "tiltmage",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎫",
+      "color": "#ff5c8a"
+    },
+    "flavor": "A tornado of prize tickets that spins faster the closer it gets to the prize counter.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "pinbawl",
+    "name": "Pinbawl",
+    "family": "mall-arcade",
+    "elements": [
+      "spark",
+      "fizz"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 31,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "swipe-again",
+        "level": 10
+      },
+      {
+        "skill": "claw-grab",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "button-masher"
+    ],
+    "evolutions": [
+      {
+        "to": "clawmander",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "⚪",
+      "color": "#c7cdd4"
+    },
+    "flavor": "A pinball that cries every time it drains, then bounces right back up when you feed in another token.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "fountainette",
+    "name": "Fountainette",
+    "family": "mall-arcade",
+    "elements": [
+      "splash",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 38,
+      "mp": 17,
+      "atk": 8,
+      "def": 15,
+      "wis": 20,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "lucky-break",
+        "level": 1
+      },
+      {
+        "skill": "food-court-feast",
+        "level": 10
+      },
+      {
+        "skill": "night-light",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "extra-life"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "⛲",
+      "color": "#7fd0e8"
+    },
+    "flavor": "Lives in the mall fountain on a bed of pennies and grants small wishes, mostly about parking spots.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "whackamole",
+    "name": "Whack-a-Mole",
+    "family": "mall-arcade",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 14,
+      "wis": 7,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 10
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "button-masher"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐹",
+      "color": "#a7744a"
+    },
+    "flavor": "Pops out of a different hole every time. It has never been whacked and is getting a little smug about it.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "clawmander",
+    "name": "Clawmander",
+    "family": "mall-arcade",
+    "elements": [
+      "metal",
+      "grime"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 51,
+      "mp": 11,
+      "atk": 29,
+      "def": 21,
+      "wis": 11,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "claw-grab",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "swipe-again",
+        "level": 20
+      },
+      {
+        "skill": "express-rush",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "button-masher",
+      "token-pocket"
+    ],
+    "evolutions": [
+      {
+        "to": "joustick",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦎",
+      "color": "#4fb0e0"
+    },
+    "flavor": "A salamander that lives inside a claw machine. The grip is rigged in its own favor.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "mannequiet",
+    "name": "Mannequiet",
+    "family": "mall-arcade",
+    "elements": [
+      "spook",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 41,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 1
+      },
+      {
+        "skill": "lights-out",
+        "level": 20
+      },
+      {
+        "skill": "ghost-story",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "mall-walker",
+      "extra-life"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🧍",
+      "color": "#d9cfc4"
+    },
+    "flavor": "A store mannequin that only moves after closing. Every morning it's in a slightly different pose.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "escalligator",
+    "name": "Escalligator",
+    "family": "mall-arcade",
+    "elements": [
+      "dirt",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 58,
+      "mp": 11,
+      "atk": 19,
+      "def": 32,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "stand-clear",
+        "level": 20
+      },
+      {
+        "skill": "gator-roll",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "mall-walker",
+      "button-masher"
+    ],
+    "evolutions": [
+      {
+        "to": "mallgamation",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐊",
+      "color": "#7f8c99"
+    },
+    "flavor": "Its back is a moving staircase. It rides up, rides down, never gets anywhere and loves every minute.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "tiltmage",
+    "name": "Tiltmage",
+    "family": "mall-arcade",
+    "elements": [
+      "glow",
+      "spook"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 50,
+      "mp": 27,
+      "atk": 12,
+      "def": 17,
+      "wis": 38,
+      "agi": 26
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "power-surge",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "ticket-shower",
+        "level": 24
+      },
+      {
+        "skill": "tesla-arc",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "token-pocket",
+      "extra-life"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🧙",
+      "color": "#9b6cff"
+    },
+    "flavor": "Reads the pinball table like a crystal ball and nudges the whole world just short of TILT.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "food-courtier",
+    "name": "Food Courtier",
+    "family": "mall-arcade",
+    "elements": [
+      "heat",
+      "fizz"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 55,
+      "mp": 20,
+      "atk": 24,
+      "def": 24,
+      "wis": 23,
+      "agi": 24
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "candied-crunch",
+        "level": 1
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 24
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "mall-walker",
+      "token-pocket"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍔",
+      "color": "#e3a03a"
+    },
+    "flavor": "Holds court at the center table of the food court and offers free samples on toothpicks to all who pass.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "joustick",
+    "name": "Joustick",
+    "family": "mall-arcade",
+    "elements": [
+      "metal",
+      "grime"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 80,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "claw-grab",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "swipe-again",
+        "level": 1
+      },
+      {
+        "skill": "rev-up",
+        "level": 1
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 1
+      },
+      {
+        "skill": "express-rush",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "button-masher",
+      "extra-life"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🕹️",
+      "color": "#3a6fd8"
+    },
+    "flavor": "An arcade joystick that fights like a knight. Its three initials have topped the high score board for a decade.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "mallgamation",
+    "name": "Mallgamation",
+    "family": "mall-arcade",
+    "elements": [
+      "glow",
+      "leaf"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 95,
+      "mp": 18,
+      "atk": 30,
+      "def": 52,
+      "wis": 19,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "stand-clear",
+        "level": 1
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "mall-walker",
+      "extra-life"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏬",
+      "color": "#c48fd6"
+    },
+    "flavor": "Every store in the mall stacked into one shuffling giant. It smells like pretzels, perfume and new sneakers.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "galleriath",
+    "name": "Galleriath",
+    "family": "mall-arcade",
+    "elements": [
+      "fizz",
+      "splash"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 83,
+      "mp": 41,
+      "atk": 19,
+      "def": 26,
+      "wis": 59,
+      "agi": 39
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 5,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "ticket-shower",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "food-court-feast",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "projector-beam",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "extra-life",
+      "button-masher"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏛️",
+      "color": "#b88cff"
+    },
+    "flavor": "The grand mall on opening day, skylights blazing and the fountain at full spray. Every escalator leads to it.",
+    "unlock": "league-5",
+    "terrain": "indoors"
+  }
+]

@@ -50,6 +50,8 @@ describe("content checks for League 3", () => {
     expect(() => loadContent(unknown)).toThrow(/unknown family "not-a-family"/);
 
     const empty = structuredClone(rawContent);
+    // Every declared everyday family has monsters now, so empty one out to check the rule.
+    empty.species = empty.species.filter((x) => x.family !== "laundromat");
     empty.fusionChart[0]!.result = "laundromat";
     expect(() => loadContent(empty)).toThrow(/has no monsters/);
   });
@@ -97,7 +99,7 @@ describe("League 3 unlocks", () => {
   it("grants the spec'd unlocks from each Route 66 Rally tier", () => {
     const grants = (id: string) => content.tourneys.get(id)!.grants;
     expect(grants("route-66-1")).toEqual(["fusion-cross-family", "area-rest-stop"]);
-    expect(grants("route-66-2")).toEqual(["trait-grid"]);
+    expect(grants("route-66-2")).toEqual(["trait-grid", "family-mall-arcade"]);
     expect(grants("route-66-3")).toEqual(["area-rotation", "league-4"]);
     for (const id of ["route-66-1", "route-66-2", "route-66-3"]) {
       const t = content.tourneys.get(id)!;

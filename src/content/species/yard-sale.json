@@ -1,0 +1,1064 @@
+[
+  {
+    "id": "two-bit",
+    "name": "Two-Bit",
+    "family": "yard-sale",
+    "elements": [
+      "glow",
+      "fizz"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 26,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 19,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "vinegar-fizz",
+        "level": 8
+      },
+      {
+        "skill": "haggle",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "price-tagged"
+    ],
+    "evolutions": [
+      {
+        "to": "lampshady",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 19,
+            "toHour": 0
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🏷️",
+      "color": "#ff9f43"
+    },
+    "flavor": "A round orange price sticker that says 25 cents. It will happily knock itself down to a dime.",
+    "terrain": "field"
+  },
+  {
+    "id": "teacuplet",
+    "name": "Teacuplet",
+    "family": "yard-sale",
+    "elements": [
+      "frost",
+      "splash"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 7,
+      "atk": 11,
+      "def": 18,
+      "wis": 6,
+      "agi": 7
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snowball",
+        "level": 3
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 8
+      },
+      {
+        "skill": "porcelain-shatter",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "vintage"
+    ],
+    "evolutions": [
+      {
+        "to": "figurina",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "snowglobber",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🍵",
+      "color": "#a8d8f0"
+    },
+    "flavor": "A chipped teacup from a set of eleven. It rattles on its saucer when it gets excited.",
+    "terrain": "field"
+  },
+  {
+    "id": "puzzlepup",
+    "name": "Puzzlepup",
+    "family": "yard-sale",
+    "elements": [
+      "leaf",
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 27,
+      "mp": 7,
+      "atk": 16,
+      "def": 12,
+      "wis": 6,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 3
+      },
+      {
+        "skill": "crunch",
+        "level": 8
+      },
+      {
+        "skill": "seed-spit",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "good-as-new"
+    ],
+    "evolutions": [
+      {
+        "to": "bored-game",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 50
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧩",
+      "color": "#7cc576"
+    },
+    "flavor": "A jigsaw puppy missing exactly one piece. The piece is under the couch. It's always under the couch.",
+    "terrain": "field"
+  },
+  {
+    "id": "shakerling",
+    "name": "Shakerling",
+    "family": "yard-sale",
+    "elements": [
+      "dirt",
+      "heat"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 27,
+      "mp": 7,
+      "atk": 15,
+      "def": 9,
+      "wis": 8,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 3
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 8
+      },
+      {
+        "skill": "cheese-dust",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "price-tagged"
+    ],
+    "evolutions": [
+      {
+        "to": "cuckoopus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 6,
+            "toHour": 12
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧂",
+      "color": "#f4f1ea"
+    },
+    "flavor": "A salt shaker that got separated from its pepper at a yard sale. It sneezes when it's sad.",
+    "terrain": "field"
+  },
+  {
+    "id": "figurina",
+    "name": "Figurina",
+    "family": "yard-sale",
+    "elements": [
+      "frost",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 36,
+      "mp": 16,
+      "atk": 8,
+      "def": 11,
+      "wis": 25,
+      "agi": 17
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "static-snow",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "vintage"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🩰",
+      "color": "#f7d6e6"
+    },
+    "flavor": "A porcelain ballerina from a curio cabinet. It spins on one toe whenever nobody is watching.",
+    "terrain": "field"
+  },
+  {
+    "id": "snowglobber",
+    "name": "Snowglobber",
+    "family": "yard-sale",
+    "elements": [
+      "frost",
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 40,
+      "mp": 8,
+      "atk": 14,
+      "def": 22,
+      "wis": 8,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snowball",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 10
+      },
+      {
+        "skill": "porcelain-shatter",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "vintage"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🔮",
+      "color": "#cfeaff"
+    },
+    "flavor": "A snow globe from a town nobody remembers visiting. Shake it and it throws a tiny blizzard tantrum.",
+    "terrain": "field"
+  },
+  {
+    "id": "bored-game",
+    "name": "Bored Game",
+    "family": "yard-sale",
+    "elements": [
+      "spook",
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 14,
+      "wis": 7,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "haggle",
+        "level": 10
+      },
+      {
+        "skill": "roll-the-dice",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "good-as-new"
+    ],
+    "evolutions": [
+      {
+        "to": "encyclopedrex",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎲",
+      "color": "#c94f4f"
+    },
+    "flavor": "A board game missing the dice, half the money and all the rules. It plays anyway, by its own rules.",
+    "terrain": "field"
+  },
+  {
+    "id": "decoy-duck",
+    "name": "Decoy Duck",
+    "family": "yard-sale",
+    "elements": [
+      "leaf",
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 37,
+      "mp": 8,
+      "atk": 21,
+      "def": 11,
+      "wis": 11,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "dunk",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "musty-attic"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦆",
+      "color": "#a0754a"
+    },
+    "flavor": "A hand-carved wooden duck that fools real ducks and most people. It bobs serenely and judges silently.",
+    "terrain": "field"
+  },
+  {
+    "id": "lampshady",
+    "name": "Lampshady",
+    "family": "yard-sale",
+    "elements": [
+      "glow",
+      "spook"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 45,
+      "mp": 21,
+      "atk": 11,
+      "def": 15,
+      "wis": 33,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "flicker",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 20
+      },
+      {
+        "skill": "ghost-story",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "musty-attic",
+      "vintage"
+    ],
+    "evolutions": [
+      {
+        "to": "heirloomer",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 0,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "💡",
+      "color": "#f3c96b"
+    },
+    "flavor": "A fringed lamp from somebody's grandmother's den. Its bulb flickers whenever you say something rude.",
+    "terrain": "field"
+  },
+  {
+    "id": "cuckoopus",
+    "name": "Cuckoopus",
+    "family": "yard-sale",
+    "elements": [
+      "leaf",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 55,
+      "mp": 11,
+      "atk": 30,
+      "def": 21,
+      "wis": 12,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 20
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "price-tagged",
+      "good-as-new"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐙",
+      "color": "#8b5a2b"
+    },
+    "flavor": "An octopus who lives in a cuckoo clock and pops out every hour, on the hour, with all eight arms.",
+    "terrain": "field"
+  },
+  {
+    "id": "rackcycle",
+    "name": "Rackcycle",
+    "family": "yard-sale",
+    "elements": [
+      "dirt",
+      "grime"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 59,
+      "mp": 11,
+      "atk": 19,
+      "def": 32,
+      "wis": 11,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 1
+      },
+      {
+        "skill": "everything-must-go",
+        "level": 20
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "vintage",
+      "price-tagged"
+    ],
+    "evolutions": [
+      {
+        "to": "tarnished-titan",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🚲",
+      "color": "#9aa0a6"
+    },
+    "flavor": "An exercise bike that became a clothes rack years ago. It still pedals a little at night.",
+    "terrain": "field"
+  },
+  {
+    "id": "rotarydactyl",
+    "name": "Rotarydactyl",
+    "family": "yard-sale",
+    "elements": [
+      "spark",
+      "fizz"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 47,
+      "mp": 11,
+      "atk": 27,
+      "def": 15,
+      "wis": 14,
+      "agi": 36
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "swipe-again",
+        "level": 1
+      },
+      {
+        "skill": "turnstile-spin",
+        "level": 20
+      },
+      {
+        "skill": "express-rush",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "musty-attic",
+      "good-as-new"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "📞",
+      "color": "#c0392b"
+    },
+    "flavor": "A rotary phone that flies by spinning its own dial. It rings so loud the whole block picks up.",
+    "terrain": "field"
+  },
+  {
+    "id": "macrowl",
+    "name": "Macrowl",
+    "family": "yard-sale",
+    "elements": [
+      "leaf",
+      "gust"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 59,
+      "mp": 27,
+      "atk": 14,
+      "def": 19,
+      "wis": 42,
+      "agi": 29
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 24
+      },
+      {
+        "skill": "suction",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "vintage",
+      "good-as-new"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦉",
+      "color": "#d9b98a"
+    },
+    "flavor": "A macrame owl with wooden-bead eyes. It hangs from a plant hook and offers wisdom, mostly about ferns.",
+    "terrain": "field"
+  },
+  {
+    "id": "encyclopedrex",
+    "name": "Encyclopedrex",
+    "family": "yard-sale",
+    "elements": [
+      "leaf",
+      "glow"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 67,
+      "mp": 14,
+      "atk": 22,
+      "def": 38,
+      "wis": 13,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "everything-must-go",
+        "level": 24
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "vintage",
+      "musty-attic"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "📚",
+      "color": "#6d4c8f"
+    },
+    "flavor": "A complete set of encyclopedias, A through Z except volume Q. It knows a little about everything up to 1987.",
+    "terrain": "field"
+  },
+  {
+    "id": "heirloomer",
+    "name": "Heirloomer",
+    "family": "yard-sale",
+    "elements": [
+      "spook",
+      "dirt"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 70,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "haggle",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "creature-feature",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "musty-attic",
+      "vintage"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🕰️",
+      "color": "#7b5ea7"
+    },
+    "flavor": "The grandfather clock nobody wanted to haul away. It chimes thirteen at midnight and remembers every family that owned it.",
+    "terrain": "field"
+  },
+  {
+    "id": "tarnished-titan",
+    "name": "Tarnished Titan",
+    "family": "yard-sale",
+    "elements": [
+      "metal",
+      "glow"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 78,
+      "mp": 18,
+      "atk": 43,
+      "def": 30,
+      "wis": 17,
+      "agi": 31
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "rev-up",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "everything-must-go",
+        "level": 1
+      },
+      {
+        "skill": "express-rush",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "vintage",
+      "price-tagged"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🏆",
+      "color": "#c9a227"
+    },
+    "flavor": "A bowling trophy from 1974 with its gold paint flaking. It still flexes for anyone who glances its way.",
+    "terrain": "field"
+  }
+]

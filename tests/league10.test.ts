@@ -84,7 +84,8 @@ describe("League 10 content", () => {
     expect(CAMP.every((s) => s.terrain)).toBe(true);
     expect(content.families.get("summer-camp")!.unlock).toBe("league-10");
     const pairs = content.bundle.fusionChart.filter((e) => e.families.includes("summer-camp"));
-    expect(pairs.length).toBe(18);
+    // 18 at League 10, plus one row for each of the six everyday families filled afterwards.
+    expect(pairs.length).toBe(24);
     expect(pairs.some((e) => e.result === "summer-camp")).toBe(true);
     // A cross-family pair with a camp parent follows the chart.
     expect(candidatesForSpecies(content, sp("smorelet"), sp("fizzlet"), L10).every((c) => c.family === "summer-camp")).toBe(true);

@@ -1,0 +1,1071 @@
+[
+  {
+    "id": "hydrapup",
+    "name": "Hydrapup",
+    "family": "main-street",
+    "elements": [
+      "splash"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 32,
+      "mp": 7,
+      "atk": 11,
+      "def": 18,
+      "wis": 6,
+      "agi": 7
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "window-drip",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "town-square"
+    ],
+    "evolutions": [
+      {
+        "to": "gushound",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🚒",
+      "color": "#e74c3c"
+    },
+    "flavor": "A fire hydrant puppy. The neighborhood dogs find it very confusing.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "meterbug",
+    "name": "Meterbug",
+    "family": "main-street",
+    "elements": [
+      "metal",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 10,
+      "atk": 12,
+      "def": 12,
+      "wis": 11,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 3
+      },
+      {
+        "skill": "night-light",
+        "level": 8
+      },
+      {
+        "skill": "exact-change",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "open-for-business"
+    ],
+    "evolutions": [
+      {
+        "to": "overtimer",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "⏱️",
+      "color": "#a6b1ba"
+    },
+    "flavor": "A parking meter beetle with a little red flag. It hums while it counts down your minutes.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "swirlby",
+    "name": "Swirlby",
+    "family": "main-street",
+    "elements": [
+      "glow",
+      "fizz"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 32,
+      "mp": 14,
+      "atk": 7,
+      "def": 10,
+      "wis": 22,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "lucky-break",
+        "level": 6
+      },
+      {
+        "skill": "barber-spin",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "town-square"
+    ],
+    "evolutions": [
+      {
+        "to": "barber-polecat",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "lamplighter",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 19,
+            "toHour": 6
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "💈",
+      "color": "#e84a5f"
+    },
+    "flavor": "A tiny barber pole that spins whenever it's happy, which is always.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "lettermunch",
+    "name": "Lettermunch",
+    "family": "main-street",
+    "elements": [
+      "metal",
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 30,
+      "mp": 7,
+      "atk": 17,
+      "def": 13,
+      "wis": 7,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "mail-call",
+        "level": 3
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 8
+      },
+      {
+        "skill": "ring-toss",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "fire-lane"
+    ],
+    "evolutions": [
+      {
+        "to": "mailstrom",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📮",
+      "color": "#2e5aa8"
+    },
+    "flavor": "A blue mailbox that eats letters and burps up postcards. The stamps are its favorite part.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "overtimer",
+    "name": "Overtimer",
+    "family": "main-street",
+    "elements": [
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 10
+      },
+      {
+        "skill": "exact-change",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "open-for-business"
+    ],
+    "evolutions": [
+      {
+        "to": "hourbell",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🅿️",
+      "color": "#8c99a6"
+    },
+    "flavor": "Its flag says EXPIRED and it has never felt more alive. It feeds itself nickels from a coffee can.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "barber-polecat",
+    "name": "Barber Polecat",
+    "family": "main-street",
+    "elements": [
+      "gust",
+      "grime"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 37,
+      "mp": 8,
+      "atk": 21,
+      "def": 11,
+      "wis": 11,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "barber-spin",
+        "level": 10
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "barber-chair"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦨",
+      "color": "#d6405a"
+    },
+    "flavor": "A polecat with red and white stripes that swirl. It gives a fine hot-towel shave and leaves a very bad smell.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "gumballoon",
+    "name": "Gumballoon",
+    "family": "main-street",
+    "elements": [
+      "fizz",
+      "glow"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 29,
+      "mp": 16,
+      "atk": 6,
+      "def": 9,
+      "wis": 21,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 10
+      },
+      {
+        "skill": "constellation",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "town-square"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍬",
+      "color": "#ff6fb5"
+    },
+    "flavor": "A penny gumball machine floating on a sugar high. Every gumball comes out a surprise color.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "gushound",
+    "name": "Gushound",
+    "family": "main-street",
+    "elements": [
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 48,
+      "mp": 11,
+      "atk": 27,
+      "def": 19,
+      "wis": 11,
+      "agi": 19
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "window-drip",
+        "level": 1
+      },
+      {
+        "skill": "hydrant-burst",
+        "level": 20
+      },
+      {
+        "skill": "gator-roll",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "town-square",
+      "fire-lane"
+    ],
+    "evolutions": [
+      {
+        "to": "hydrantasaurus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐕",
+      "color": "#e0483e"
+    },
+    "flavor": "A hydrant hound that opens itself on summer afternoons so the whole block can run through the spray.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "lamplighter",
+    "name": "Lamplighter",
+    "family": "main-street",
+    "elements": [
+      "glow",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 47,
+      "mp": 21,
+      "atk": 11,
+      "def": 15,
+      "wis": 33,
+      "agi": 23
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 20
+      },
+      {
+        "skill": "projector-beam",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "barber-chair",
+      "open-for-business"
+    ],
+    "evolutions": [
+      {
+        "to": "streetlumen",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🏮",
+      "color": "#ffd36b"
+    },
+    "flavor": "A street lamp that switches on one minute before dusk every night, just to be sure.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "mailstrom",
+    "name": "Mailstrom",
+    "family": "main-street",
+    "elements": [
+      "splash",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 55,
+      "mp": 11,
+      "atk": 30,
+      "def": 21,
+      "wis": 12,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "mail-call",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 20
+      },
+      {
+        "skill": "express-rush",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "fire-lane",
+      "open-for-business"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🌀",
+      "color": "#3a62b0"
+    },
+    "flavor": "A mailbox that swirls the letters into a little storm. Rain, snow and sleet only make it faster.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "benchwarmer",
+    "name": "Benchwarmer",
+    "family": "main-street",
+    "elements": [
+      "dirt",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 51,
+      "mp": 11,
+      "atk": 17,
+      "def": 29,
+      "wis": 10,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "hay-toss",
+        "level": 20
+      },
+      {
+        "skill": "big-stomp",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "town-square",
+      "barber-chair"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🪑",
+      "color": "#8b6b3d"
+    },
+    "flavor": "A park bench with a brass plaque nobody has read. It sits through every parade and never misses a thing.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "hourbell",
+    "name": "Hourbell",
+    "family": "main-street",
+    "elements": [
+      "metal",
+      "spook"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 50,
+      "mp": 27,
+      "atk": 12,
+      "def": 17,
+      "wis": 38,
+      "agi": 26
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "lights-out",
+        "level": 24
+      },
+      {
+        "skill": "flashlight-tale",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "open-for-business",
+      "barber-chair"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🔔",
+      "color": "#b08d57"
+    },
+    "flavor": "The courthouse clock bell. It bongs the hour so deep that pigeons lift off three blocks away.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "bandwagon",
+    "name": "Bandwagon",
+    "family": "main-street",
+    "elements": [
+      "glow",
+      "leaf"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "large",
+    "baseStats": {
+      "hp": 63,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 1
+      },
+      {
+        "skill": "parade-wave",
+        "level": 24
+      },
+      {
+        "skill": "harvest-sweep",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "town-square",
+      "fire-lane"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎉",
+      "color": "#ff8ad8"
+    },
+    "flavor": "A parade wagon of tissue-paper flowers that wandered off after the parade. Everybody keeps jumping on.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "hydrantasaurus",
+    "name": "Hydrantasaurus",
+    "family": "main-street",
+    "elements": [
+      "splash",
+      "metal"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "hydrant-burst",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "town-square",
+      "open-for-business"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦕",
+      "color": "#d63a2f"
+    },
+    "flavor": "A hydrant as tall as a water tower. On the hottest day of summer it opens up and the whole town cheers.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "streetlumen",
+    "name": "Streetlumen",
+    "family": "main-street",
+    "elements": [
+      "glow",
+      "leaf"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 68,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "barber-spin",
+        "level": 1
+      },
+      {
+        "skill": "projector-beam",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "barber-chair",
+      "town-square"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "💡",
+      "color": "#ffe08a"
+    },
+    "flavor": "Every lamp on Main Street glowing in one long line. It walks you home and waits until the porch light clicks on.",
+    "terrain": "pavement"
+  },
+  {
+    "id": "mainspring",
+    "name": "Mainspring",
+    "family": "main-street",
+    "elements": [
+      "metal",
+      "frost"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 104,
+      "mp": 22,
+      "atk": 57,
+      "def": 39,
+      "wis": 23,
+      "agi": 40
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 5,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "expired-meter",
+        "level": 1
+      },
+      {
+        "skill": "bottle-rocket",
+        "level": 1
+      },
+      {
+        "skill": "roll-the-dice",
+        "level": 1
+      },
+      {
+        "skill": "ice-dump",
+        "level": 1
+      },
+      {
+        "skill": "barber-spin",
+        "level": 1
+      },
+      {
+        "skill": "first-prize",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "town-square",
+      "open-for-business"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "⚙️",
+      "color": "#c9a54a"
+    },
+    "flavor": "The great brass spring inside the town clock, wound since the town was founded. When it ticks, the whole street keeps time.",
+    "unlock": "league-5",
+    "terrain": "pavement"
+  }
+]

@@ -2364,5 +2364,213 @@
       "chance": 0.25
     },
     "description": "Fireworks go up over the reservoir. Every foe stops to look up, and that's the end of it."
+  },
+  {
+    "id": "spin-cycle",
+    "name": "Spin Cycle",
+    "element": "splash",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 40,
+    "mpCost": 7,
+    "description": "Whirls everyone around like a full load of towels."
+  },
+  {
+    "id": "lint-trap",
+    "name": "Lint Trap",
+    "element": "grime",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "sticky",
+      "chance": 0.6
+    },
+    "description": "Sheds a fuzzy cloud that clings to everything."
+  },
+  {
+    "id": "steam-press",
+    "name": "Steam Press",
+    "element": "heat",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 72,
+    "mpCost": 5,
+    "description": "Irons out the wrinkles, and the opponent."
+  },
+  {
+    "id": "pop-quiz",
+    "name": "Pop Quiz",
+    "element": "glow",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 4,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "Nobody studied for this."
+  },
+  {
+    "id": "spitball",
+    "name": "Spitball",
+    "element": "splash",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 55,
+    "mpCost": 2,
+    "description": "Fired from the back row through a hollow pen."
+  },
+  {
+    "id": "recess-bell",
+    "name": "Recess Bell",
+    "element": "metal",
+    "kind": "buff",
+    "target": "all-allies",
+    "power": 0,
+    "mpCost": 6,
+    "status": {
+      "id": "sugar-high",
+      "chance": 1
+    },
+    "description": "Rrring! Everybody runs for the door."
+  },
+  {
+    "id": "whisk-whirl",
+    "name": "Whisk Whirl",
+    "element": "gust",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "description": "Whips the air into stiff peaks."
+  },
+  {
+    "id": "simmer",
+    "name": "Simmer Down",
+    "element": "heat",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 34,
+    "mpCost": 7,
+    "status": {
+      "id": "toasty",
+      "chance": 0.2
+    },
+    "description": "Brings the whole pot to a low, steady bubble."
+  },
+  {
+    "id": "casserole-slam",
+    "name": "Casserole Slam",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 80,
+    "mpCost": 8,
+    "description": "A full dish, still hot, delivered with love and great force."
+  },
+  {
+    "id": "claw-grab",
+    "name": "Claw Grab",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 60,
+    "mpCost": 3,
+    "description": "Drops, grabs and, for once, doesn't let go."
+  },
+  {
+    "id": "ticket-shower",
+    "name": "Ticket Shower",
+    "element": "glow",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 7,
+    "status": {
+      "id": "dazed",
+      "chance": 0.2
+    },
+    "description": "A jackpot of prize tickets spills out everywhere."
+  },
+  {
+    "id": "food-court-feast",
+    "name": "Food Court Feast",
+    "element": "heat",
+    "kind": "heal",
+    "target": "all-allies",
+    "power": 22,
+    "mpCost": 6,
+    "description": "Free samples for the whole table."
+  },
+  {
+    "id": "haggle",
+    "name": "Haggle",
+    "element": "spook",
+    "kind": "debuff",
+    "target": "all-enemies",
+    "power": 0,
+    "mpCost": 5,
+    "status": {
+      "id": "dazed",
+      "chance": 0.4
+    },
+    "description": "Would you take a dollar for it? Fifty cents? Everyone loses track."
+  },
+  {
+    "id": "porcelain-shatter",
+    "name": "Porcelain Shatter",
+    "element": "frost",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 72,
+    "mpCost": 5,
+    "description": "Breaks something fragile and very, very sharp."
+  },
+  {
+    "id": "everything-must-go",
+    "name": "Everything Must Go",
+    "element": "dirt",
+    "kind": "attack",
+    "target": "all-enemies",
+    "power": 44,
+    "mpCost": 8,
+    "description": "Throws the whole card table of stuff at the crowd."
+  },
+  {
+    "id": "hydrant-burst",
+    "name": "Hydrant Burst",
+    "element": "splash",
+    "kind": "magic",
+    "target": "enemy",
+    "power": 65,
+    "mpCost": 6,
+    "status": {
+      "id": "soggy",
+      "chance": 0.2
+    },
+    "description": "Opens up full blast on a summer afternoon."
+  },
+  {
+    "id": "barber-spin",
+    "name": "Barber Spin",
+    "element": "gust",
+    "kind": "magic",
+    "target": "all-enemies",
+    "power": 36,
+    "mpCost": 7,
+    "description": "Red and white stripes swirl until everyone is dizzy."
+  },
+  {
+    "id": "expired-meter",
+    "name": "Expired Meter",
+    "element": "metal",
+    "kind": "attack",
+    "target": "enemy",
+    "power": 85,
+    "mpCost": 8,
+    "description": "The flag drops. The ticket is already written."
   }
 ]

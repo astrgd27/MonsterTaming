@@ -17,5 +17,11 @@
   {"tag": "legend", "name": "Local Legend", "stat": "hp", "bonus": 0.08},
   {"tag": "stargazer", "name": "Clear Night", "stat": "agi", "bonus": 0.08},
   {"tag": "sciencefair", "name": "First Place", "stat": "wis", "bonus": 0.08},
-  {"tag": "camp", "name": "Camp Spirit Week", "stat": "hp", "bonus": 0.08}
+  {"tag": "camp", "name": "Camp Spirit Week", "stat": "hp", "bonus": 0.08},
+  {"tag": "chores", "name": "Spotless", "stat": "def", "bonus": 0.08},
+  {"tag": "school", "name": "Honor Roll", "stat": "wis", "bonus": 0.08},
+  {"tag": "kitchen", "name": "Home Cooking", "stat": "hp", "bonus": 0.08},
+  {"tag": "arcade", "name": "High Score", "stat": "atk", "bonus": 0.08},
+  {"tag": "thrift", "name": "Early Bird Special", "stat": "agi", "bonus": 0.08},
+  {"tag": "mainstreet", "name": "Small Town Pride", "stat": "hp", "bonus": 0.08}
 ]

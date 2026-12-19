@@ -122,6 +122,36 @@
         }
       },
       {
+        "species": "sockling",
+        "weight": 8,
+        "levels": [
+          3,
+          6
+        ]
+      },
+      {
+        "species": "lintbun",
+        "weight": 8,
+        "levels": [
+          3,
+          6
+        ]
+      },
+      {
+        "species": "paper-planette",
+        "weight": 6,
+        "levels": [
+          6,
+          10
+        ],
+        "schedule": {
+          "hours": [
+            15,
+            18
+          ]
+        }
+      },
+      {
         "species": "grillmaster",
         "weight": 8,
         "levels": [
@@ -295,6 +325,36 @@
         }
       },
       {
+        "species": "clothespinch",
+        "weight": 7,
+        "levels": [
+          4,
+          7
+        ]
+      },
+      {
+        "species": "quarterling",
+        "weight": 8,
+        "levels": [
+          4,
+          8
+        ]
+      },
+      {
+        "species": "starchbird",
+        "weight": 5,
+        "levels": [
+          6,
+          9
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            12
+          ]
+        }
+      },
+      {
         "species": "cream-sodapup",
         "weight": 10,
         "levels": [
@@ -311,6 +371,24 @@
           ]
         },
         "event": "Restock Morning"
+      },
+      {
+        "species": "sock-hopper",
+        "weight": 10,
+        "levels": [
+          10,
+          14
+        ],
+        "schedule": {
+          "days": [
+            1
+          ],
+          "hours": [
+            8,
+            20
+          ]
+        },
+        "event": "Laundry Day"
       }
     ],
     "drops": [
@@ -518,6 +596,86 @@
         }
       },
       {
+        "species": "pencilkin",
+        "weight": 7,
+        "levels": [
+          10,
+          14
+        ]
+      },
+      {
+        "species": "crayonette",
+        "weight": 7,
+        "levels": [
+          10,
+          14
+        ],
+        "schedule": {
+          "hours": [
+            8,
+            15
+          ]
+        }
+      },
+      {
+        "species": "gluey",
+        "weight": 5,
+        "levels": [
+          10,
+          14
+        ]
+      },
+      {
+        "species": "spelling-bee",
+        "weight": 4,
+        "levels": [
+          12,
+          16
+        ]
+      },
+      {
+        "species": "odd-sock",
+        "weight": 5,
+        "levels": [
+          12,
+          16
+        ]
+      },
+      {
+        "species": "coinop",
+        "weight": 4,
+        "levels": [
+          12,
+          16
+        ]
+      },
+      {
+        "species": "fluffnstuff",
+        "weight": 3,
+        "levels": [
+          13,
+          17
+        ]
+      },
+      {
+        "species": "flipjack",
+        "weight": 4,
+        "levels": [
+          15,
+          18
+        ],
+        "schedule": {
+          "days": [
+            0,
+            6
+          ],
+          "hours": [
+            7,
+            11
+          ]
+        }
+      },
+      {
         "species": "ferrisaurus",
         "weight": 6,
         "levels": [
@@ -534,6 +692,24 @@
           ]
         },
         "event": "Friday Fireworks"
+      },
+      {
+        "species": "lockjaw",
+        "weight": 10,
+        "levels": [
+          16,
+          20
+        ],
+        "schedule": {
+          "days": [
+            4
+          ],
+          "hours": [
+            17,
+            22
+          ]
+        },
+        "event": "Back to School Night"
       }
     ],
     "drops": [
@@ -700,6 +876,111 @@
           "hours": [
             20,
             4
+          ]
+        }
+      },
+      {
+        "species": "spatchling",
+        "weight": 5,
+        "levels": [
+          18,
+          22
+        ]
+      },
+      {
+        "species": "whiskit",
+        "weight": 3,
+        "levels": [
+          18,
+          22
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            11
+          ]
+        }
+      },
+      {
+        "species": "magnetini",
+        "weight": 3,
+        "levels": [
+          19,
+          23
+        ]
+      },
+      {
+        "species": "cubby",
+        "weight": 2,
+        "levels": [
+          19,
+          23
+        ],
+        "schedule": {
+          "hours": [
+            12,
+            20
+          ]
+        }
+      },
+      {
+        "species": "grate-dane",
+        "weight": 2,
+        "levels": [
+          21,
+          25
+        ]
+      },
+      {
+        "species": "hall-monitor",
+        "weight": 1,
+        "levels": [
+          22,
+          26
+        ],
+        "schedule": {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      {
+        "species": "busasaurus",
+        "weight": 1,
+        "levels": [
+          23,
+          27
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            10
+          ]
+        }
+      },
+      {
+        "species": "spin-cyclops",
+        "weight": 2,
+        "levels": [
+          22,
+          26
+        ]
+      },
+      {
+        "species": "pairanormal",
+        "weight": 2,
+        "levels": [
+          22,
+          26
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            5
           ]
         }
       },
@@ -937,6 +1218,136 @@
         ]
       },
       {
+        "species": "pinniroll",
+        "weight": 2,
+        "levels": [
+          26,
+          30
+        ]
+      },
+      {
+        "species": "crankodile",
+        "weight": 2,
+        "levels": [
+          27,
+          31
+        ]
+      },
+      {
+        "species": "cookie-cutlass",
+        "weight": 2,
+        "levels": [
+          28,
+          32
+        ]
+      },
+      {
+        "species": "popcornucopia",
+        "weight": 1,
+        "levels": [
+          30,
+          34
+        ],
+        "schedule": {
+          "hours": [
+            18,
+            24
+          ]
+        }
+      },
+      {
+        "species": "tokenette",
+        "weight": 2,
+        "levels": [
+          24,
+          28
+        ]
+      },
+      {
+        "species": "ticketoo",
+        "weight": 2,
+        "levels": [
+          24,
+          28
+        ]
+      },
+      {
+        "species": "plushkin",
+        "weight": 2,
+        "levels": [
+          25,
+          29
+        ],
+        "schedule": {
+          "hours": [
+            10,
+            21
+          ]
+        }
+      },
+      {
+        "species": "puckling",
+        "weight": 2,
+        "levels": [
+          25,
+          29
+        ]
+      },
+      {
+        "species": "whackamole",
+        "weight": 2,
+        "levels": [
+          27,
+          31
+        ]
+      },
+      {
+        "species": "pinbawl",
+        "weight": 1,
+        "levels": [
+          28,
+          32
+        ]
+      },
+      {
+        "species": "clawmander",
+        "weight": 1,
+        "levels": [
+          31,
+          35
+        ]
+      },
+      {
+        "species": "clothes-lion",
+        "weight": 2,
+        "levels": [
+          26,
+          30
+        ]
+      },
+      {
+        "species": "vacuumaw",
+        "weight": 1,
+        "levels": [
+          30,
+          34
+        ]
+      },
+      {
+        "species": "suds-serpent",
+        "weight": 1,
+        "levels": [
+          30,
+          34
+        ],
+        "schedule": {
+          "days": [
+            0,
+            1
+          ]
+        }
+      },
+      {
         "species": "haboomer",
         "weight": 4,
         "levels": [
@@ -972,6 +1383,38 @@
           ]
         },
         "event": "Tourist Season"
+      },
+      {
+        "species": "casserolossus",
+        "weight": 8,
+        "levels": [
+          30,
+          34
+        ],
+        "schedule": {
+          "days": [
+            0
+          ]
+        },
+        "event": "Potluck Sunday"
+      },
+      {
+        "species": "food-courtier",
+        "weight": 8,
+        "levels": [
+          30,
+          34
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            18,
+            24
+          ]
+        },
+        "event": "Arcade Night"
       }
     ],
     "drops": [
@@ -1119,6 +1562,14 @@
         "levels": [
           40,
           43
+        ]
+      },
+      {
+        "species": "decoy-duck",
+        "weight": 2,
+        "levels": [
+          36,
+          40
         ]
       },
       {
@@ -1304,6 +1755,68 @@
         ]
       },
       {
+        "species": "two-bit",
+        "weight": 5,
+        "levels": [
+          40,
+          44
+        ]
+      },
+      {
+        "species": "teacuplet",
+        "weight": 5,
+        "levels": [
+          40,
+          44
+        ]
+      },
+      {
+        "species": "puzzlepup",
+        "weight": 3,
+        "levels": [
+          41,
+          45
+        ]
+      },
+      {
+        "species": "shakerling",
+        "weight": 5,
+        "levels": [
+          41,
+          45
+        ],
+        "schedule": {
+          "hours": [
+            6,
+            12
+          ]
+        }
+      },
+      {
+        "species": "decoy-duck",
+        "weight": 4,
+        "levels": [
+          42,
+          46
+        ]
+      },
+      {
+        "species": "rotarydactyl",
+        "weight": 3,
+        "levels": [
+          44,
+          48
+        ]
+      },
+      {
+        "species": "macrowl",
+        "weight": 2,
+        "levels": [
+          46,
+          49
+        ]
+      },
+      {
         "species": "hollerhorn",
         "weight": 3,
         "levels": [
@@ -1338,6 +1851,24 @@
             11
           ]
         }
+      },
+      {
+        "species": "rackcycle",
+        "weight": 10,
+        "levels": [
+          44,
+          48
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            7,
+            13
+          ]
+        },
+        "event": "Saturday Yard Sale"
       }
     ],
     "drops": [
@@ -1387,6 +1918,301 @@
       }
     ],
     "terrain": "water"
+  },
+  {
+    "id": "boomtown",
+    "name": "Boomtown Main Street",
+    "region": "Mountain West",
+    "description": "False-front storefronts left over from the gold rush, now a barber shop, a five-and-dime with an arcade in back, and a parking meter on every old hitching post.",
+    "unlock": "family-main-street",
+    "encounters": [
+      {
+        "species": "hydrapup",
+        "weight": 12,
+        "levels": [
+          50,
+          54
+        ]
+      },
+      {
+        "species": "meterbug",
+        "weight": 12,
+        "levels": [
+          50,
+          54
+        ]
+      },
+      {
+        "species": "swirlby",
+        "weight": 10,
+        "levels": [
+          50,
+          54
+        ]
+      },
+      {
+        "species": "lettermunch",
+        "weight": 10,
+        "levels": [
+          50,
+          54
+        ]
+      },
+      {
+        "species": "overtimer",
+        "weight": 9,
+        "levels": [
+          52,
+          56
+        ]
+      },
+      {
+        "species": "barber-polecat",
+        "weight": 8,
+        "levels": [
+          52,
+          56
+        ]
+      },
+      {
+        "species": "gumballoon",
+        "weight": 6,
+        "levels": [
+          52,
+          56
+        ],
+        "schedule": {
+          "hours": [
+            10,
+            20
+          ]
+        }
+      },
+      {
+        "species": "benchwarmer",
+        "weight": 6,
+        "levels": [
+          54,
+          58
+        ]
+      },
+      {
+        "species": "gushound",
+        "weight": 6,
+        "levels": [
+          54,
+          58
+        ]
+      },
+      {
+        "species": "lamplighter",
+        "weight": 4,
+        "levels": [
+          54,
+          58
+        ],
+        "schedule": {
+          "hours": [
+            19,
+            6
+          ]
+        }
+      },
+      {
+        "species": "mailstrom",
+        "weight": 3,
+        "levels": [
+          55,
+          59
+        ]
+      },
+      {
+        "species": "escalligator",
+        "weight": 4,
+        "levels": [
+          52,
+          56
+        ]
+      },
+      {
+        "species": "mannequiet",
+        "weight": 3,
+        "levels": [
+          52,
+          56
+        ],
+        "schedule": {
+          "hours": [
+            21,
+            6
+          ]
+        }
+      },
+      {
+        "species": "tiltmage",
+        "weight": 3,
+        "levels": [
+          54,
+          58
+        ]
+      },
+      {
+        "species": "food-courtier",
+        "weight": 3,
+        "levels": [
+          54,
+          58
+        ]
+      },
+      {
+        "species": "hourbell",
+        "weight": 2,
+        "levels": [
+          57,
+          60
+        ]
+      },
+      {
+        "species": "bandwagon",
+        "weight": 2,
+        "levels": [
+          56,
+          60
+        ],
+        "schedule": {
+          "days": [
+            0,
+            6
+          ]
+        }
+      },
+      {
+        "species": "hydrantasaurus",
+        "weight": 1,
+        "levels": [
+          58,
+          60
+        ]
+      },
+      {
+        "species": "streetlumen",
+        "weight": 1,
+        "levels": [
+          58,
+          60
+        ],
+        "schedule": {
+          "hours": [
+            20,
+            5
+          ]
+        }
+      },
+      {
+        "species": "joustick",
+        "weight": 1,
+        "levels": [
+          58,
+          60
+        ]
+      },
+      {
+        "species": "mainspring",
+        "weight": 1,
+        "levels": [
+          59,
+          60
+        ],
+        "schedule": {
+          "days": [
+            0
+          ]
+        }
+      },
+      {
+        "species": "galleriath",
+        "weight": 1,
+        "levels": [
+          59,
+          60
+        ],
+        "schedule": {
+          "days": [
+            6
+          ]
+        }
+      },
+      {
+        "species": "bandwagon",
+        "weight": 10,
+        "levels": [
+          56,
+          60
+        ],
+        "schedule": {
+          "days": [
+            6
+          ],
+          "hours": [
+            10,
+            14
+          ]
+        },
+        "event": "Founders Day Parade"
+      },
+      {
+        "species": "mallgamation",
+        "weight": 8,
+        "levels": [
+          56,
+          60
+        ],
+        "schedule": {
+          "days": [
+            5
+          ],
+          "hours": [
+            20,
+            24
+          ]
+        },
+        "event": "Midnight Madness Sale"
+      }
+    ],
+    "drops": [
+      {
+        "item": "parking-token",
+        "chance": 0.2
+      },
+      {
+        "item": "prize-ticket",
+        "chance": 0.12
+      },
+      {
+        "item": "kibble",
+        "chance": 0.05
+      }
+    ],
+    "den": [],
+    "weather": [
+      {
+        "weather": "clear",
+        "weight": 4
+      },
+      {
+        "weather": "rain",
+        "weight": 2
+      },
+      {
+        "weather": "wind",
+        "weight": 1
+      },
+      {
+        "weather": "heat-wave",
+        "weight": 1
+      }
+    ],
+    "terrain": "pavement"
   },
   {
     "id": "prospectors-creek",

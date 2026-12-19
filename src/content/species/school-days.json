@@ -1,0 +1,1077 @@
+[
+  {
+    "id": "pencilkin",
+    "name": "Pencilkin",
+    "family": "school-days",
+    "elements": [
+      "leaf",
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 7,
+      "atk": 17,
+      "def": 12,
+      "wis": 7,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "poster-paper-cut",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "pop-quiz",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "top-of-the-class"
+    ],
+    "evolutions": [
+      {
+        "to": "graphighter",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "✏️",
+      "color": "#f2c443"
+    },
+    "flavor": "A No. 2 pencil chewed down to the lettering. It always knows the answer and raises its eraser first.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "crayonette",
+    "name": "Crayonette",
+    "family": "school-days",
+    "elements": [
+      "glow",
+      "heat"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 26,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 19,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "grill-flare",
+        "level": 8
+      },
+      {
+        "skill": "pop-quiz",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "perfect-attendance"
+    ],
+    "evolutions": [
+      {
+        "to": "sixtyfour",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🖍️",
+      "color": "#e8544b"
+    },
+    "flavor": "A crayon worn flat on one side from coloring every sky the exact same blue.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "paper-planette",
+    "name": "Paper Planette",
+    "family": "school-days",
+    "elements": [
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "cool",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 32,
+      "mp": 7,
+      "atk": 18,
+      "def": 10,
+      "wis": 9,
+      "agi": 24
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 3
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 8
+      },
+      {
+        "skill": "spitball",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "hall-pass"
+    ],
+    "evolutions": [
+      {
+        "to": "cranefold",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "✈️",
+      "color": "#dfe7f2"
+    },
+    "flavor": "Folded during a filmstrip and launched the second the lights came on. It still hasn't landed.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "gluey",
+    "name": "Gluey",
+    "family": "school-days",
+    "elements": [
+      "grime",
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 41,
+      "mp": 7,
+      "atk": 13,
+      "def": 22,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "slime-toss",
+        "level": 3
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 8
+      },
+      {
+        "skill": "oil-slick",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "packed-lunch"
+    ],
+    "evolutions": [
+      {
+        "to": "gluetton",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "lockjaw",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 0,
+            "max": 30
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧴",
+      "color": "#f5f0dc"
+    },
+    "flavor": "A glue stick that smells faintly of grapes. Everything it touches stays put, including itself.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "graphighter",
+    "name": "Graphighter",
+    "family": "school-days",
+    "elements": [
+      "dirt",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 14,
+      "wis": 7,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "pop-quiz",
+        "level": 10
+      },
+      {
+        "skill": "poster-paper-cut",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "top-of-the-class"
+    ],
+    "evolutions": [
+      {
+        "to": "sharpenator",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "✏️",
+      "color": "#6b6f75"
+    },
+    "flavor": "Sharpened to a dangerous point and very proud of it. It fights in neat, legible strokes.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "sixtyfour",
+    "name": "Sixty-Four",
+    "family": "school-days",
+    "elements": [
+      "glow",
+      "heat"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "midway-lights",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "perfect-attendance"
+    ],
+    "evolutions": [
+      {
+        "to": "chalkoala",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 8,
+            "toHour": 15
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎨",
+      "color": "#5bbf7a"
+    },
+    "flavor": "A full box of crayons with the sharpener built into the back. It will not lend out the silver one.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "gluetton",
+    "name": "Gluetton",
+    "family": "school-days",
+    "elements": [
+      "grime",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 41,
+      "mp": 8,
+      "atk": 22,
+      "def": 16,
+      "wis": 9,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "slime-toss",
+        "level": 1
+      },
+      {
+        "skill": "oil-slick",
+        "level": 10
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "packed-lunch"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🫙",
+      "color": "#efe6c4"
+    },
+    "flavor": "Ate the paste. Ate the other paste. It is now mostly paste, and happy about it.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "spelling-bee",
+    "name": "Spelling Bee",
+    "family": "school-days",
+    "elements": [
+      "gust",
+      "spark"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 31,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 22,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "bug-zap",
+        "level": 1
+      },
+      {
+        "skill": "pop-quiz",
+        "level": 10
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "top-of-the-class"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐝",
+      "color": "#f7cf3c"
+    },
+    "flavor": "Buzzes each letter out loud before it stings. It has never once misspelled \"necessary.\"",
+    "terrain": "indoors"
+  },
+  {
+    "id": "sharpenator",
+    "name": "Sharpenator",
+    "family": "school-days",
+    "elements": [
+      "metal",
+      "leaf"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 45,
+      "mp": 11,
+      "atk": 26,
+      "def": 19,
+      "wis": 10,
+      "agi": 19
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "poster-paper-cut",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 20
+      },
+      {
+        "skill": "express-rush",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "top-of-the-class",
+      "hall-pass"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "⚙️",
+      "color": "#8c949c"
+    },
+    "flavor": "A hand-crank pencil sharpener that grinds anything that wanders too close into a perfect point.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "cranefold",
+    "name": "Cranefold",
+    "family": "school-days",
+    "elements": [
+      "gust",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 55,
+      "mp": 11,
+      "atk": 30,
+      "def": 21,
+      "wis": 12,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 20
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "hall-pass",
+      "top-of-the-class"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🕊️",
+      "color": "#f4ecd8"
+    },
+    "flavor": "A paper crane folded from a perfect spelling test. It glides the halls without a pass and never gets caught.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "lockjaw",
+    "name": "Lockjaw",
+    "family": "school-days",
+    "elements": [
+      "spook",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 55,
+      "mp": 11,
+      "atk": 30,
+      "def": 21,
+      "wis": 12,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "window-drip",
+        "level": 1
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 20
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "perfect-attendance",
+      "packed-lunch"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🔒",
+      "color": "#3f7fbf"
+    },
+    "flavor": "A hallway locker with a sticky combination. It has been holding the same gym sock since October.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "hall-monitor",
+    "name": "Hall Monitor",
+    "family": "school-days",
+    "elements": [
+      "glow",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 61,
+      "mp": 11,
+      "atk": 19,
+      "def": 33,
+      "wis": 12,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "window-drip",
+        "level": 1
+      },
+      {
+        "skill": "dont-walk",
+        "level": 1
+      },
+      {
+        "skill": "recess-bell",
+        "level": 20
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "hall-pass",
+      "top-of-the-class"
+    ],
+    "evolutions": [
+      {
+        "to": "goldstarion",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦎",
+      "color": "#e8b93a"
+    },
+    "flavor": "A monitor lizard in an orange sash. It asks everyone who passes for a hall pass, slowly and very seriously.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "busasaurus",
+    "name": "Busasaurus",
+    "family": "school-days",
+    "elements": [
+      "dirt",
+      "glow"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 55,
+      "mp": 11,
+      "atk": 30,
+      "def": 21,
+      "wis": 12,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "junk-avalanche",
+        "level": 20
+      },
+      {
+        "skill": "big-stomp",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "perfect-attendance",
+      "hall-pass"
+    ],
+    "evolutions": [
+      {
+        "to": "thunderbus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🚌",
+      "color": "#f2b705"
+    },
+    "flavor": "A school bus with a stop sign for an arm. It waits patiently at every corner, lights flashing.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "chalkoala",
+    "name": "Chalkoala",
+    "family": "school-days",
+    "elements": [
+      "gust",
+      "dirt"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 59,
+      "mp": 27,
+      "atk": 14,
+      "def": 19,
+      "wis": 42,
+      "agi": 29
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 24
+      },
+      {
+        "skill": "suction",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "top-of-the-class",
+      "packed-lunch"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐨",
+      "color": "#b9c3c9"
+    },
+    "flavor": "Claps the chalkboard erasers together after school until the whole room is a happy gray cloud.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "goldstarion",
+    "name": "Goldstarion",
+    "family": "school-days",
+    "elements": [
+      "glow",
+      "dirt"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 82,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 1
+      },
+      {
+        "skill": "recess-bell",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "fast-forward",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "top-of-the-class",
+      "perfect-attendance"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "⭐",
+      "color": "#ffd23f"
+    },
+    "flavor": "A stallion with a gold foil star stuck to its forehead. It gallops into class exactly on the bell.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "thunderbus",
+    "name": "Thunderbus",
+    "family": "school-days",
+    "elements": [
+      "dirt",
+      "splash"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 86,
+      "mp": 18,
+      "atk": 47,
+      "def": 32,
+      "wis": 19,
+      "agi": 33
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 1
+      },
+      {
+        "skill": "recess-bell",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "perfect-attendance",
+      "hall-pass"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🚍",
+      "color": "#f5a300"
+    },
+    "flavor": "The bus on the last day of school, windows down and everybody singing. Nothing on the road can slow it down.",
+    "terrain": "indoors"
+  }
+]
