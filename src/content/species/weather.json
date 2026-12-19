@@ -443,5 +443,71 @@
     "flavor": "A snow day with legs. When it rolls over the pass, the radio reads out the school closings one by one, and every kid cheers.",
     "unlock": "league-5",
     "terrain": "field"
+  },
+  {
+    "id": "stratoswirl",
+    "name": "Stratoswirl",
+    "family": "weather",
+    "elements": [
+      "gust",
+      "frost"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 70,
+      "mp": 26,
+      "atk": 24,
+      "def": 26,
+      "wis": 44,
+      "agi": 35
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "suction",
+        "level": 1
+      },
+      {
+        "skill": "whiteout",
+        "level": 1
+      },
+      {
+        "skill": "inside-out",
+        "level": 24
+      },
+      {
+        "skill": "tailwind",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "sun-baked",
+      "mission-patch"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🌀",
+      "color": "#8fb8de"
+    },
+    "flavor": "The thin, cold wind at the very top of the sky, where the rockets go quiet and the weather balloons pop. It hums the countdown backward.",
+    "terrain": "field",
+    "recipeOnly": true
   }
 ]

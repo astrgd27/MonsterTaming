@@ -17,6 +17,7 @@ export interface ContentIndex {
   recipes: Map<string, Bundle["recipes"][number]>;
   specialRecipes: Map<string, Bundle["specialRecipes"][number]>;
   tripleRecipes: Map<string, Bundle["tripleRecipes"][number]>;
+  grandRecipes: Map<string, Bundle["grandRecipes"][number]>;
   unlocks: Map<string, Bundle["unlocks"][number]>;
   /** Cross-family fusion chart keyed by chartKey(a, b). */
   fusionChart: Map<string, string>;
@@ -77,6 +78,7 @@ export function loadContent(raw: unknown): ContentIndex {
     recipes: indexById("recipe", b.recipes, problems),
     specialRecipes: indexById("special recipe", b.specialRecipes, problems),
     tripleRecipes: indexById("triple recipe", b.tripleRecipes, problems),
+    grandRecipes: indexById("grand recipe", b.grandRecipes, problems),
     unlocks: indexById("unlock", b.unlocks, problems),
     fusionChart: new Map(),
     bingo: new Map(),
@@ -107,6 +109,7 @@ export function loadContent(raw: unknown): ContentIndex {
   for (const f of b.families) {
     ref(idx.unlocks, "unlock", f.unlock, `family ${f.id}`);
     if (f.legendary && f.mythic) problems.push(`family ${f.id}: can't be both legendary and mythic`);
+    if (f.grand && !f.mythic) problems.push(`family ${f.id}: a grand family is also a mythic family`);
     for (const d of f.drops) {
       ref(idx.items, "item", d.item, `family ${f.id}`);
       if (idx.items.get(d.item) && idx.items.get(d.item)!.kind !== "material") problems.push(`family ${f.id}: drop "${d.item}" must be a material`);
@@ -140,10 +143,15 @@ export function loadContent(raw: unknown): ContentIndex {
     if (fam && sp.mythic !== fam.mythic) problems.push(`${w}: mythic species and mythic families go together`);
     if (sp.mythic && sp.evolutions.length) problems.push(`${w}: mythics don't evolve`);
     if (sp.mythic && (sp.event || sp.legendary)) problems.push(`${w}: mythics aren't event species or legendaries`);
+    if (sp.grand && !sp.mythic) problems.push(`${w}: grand monsters are rank X mythics`);
+    if (fam && sp.grand !== fam.grand) problems.push(`${w}: grand species and grand families go together`);
+    if (sp.recipeOnly && (sp.legendary || sp.mythic || sp.event || sp.cupPrize)) problems.push(`${w}: a recipe-only species can't be a legendary, mythic, event species or cup prize`);
+    if (sp.recipeOnly && !b.specialRecipes.some((r) => r.child === sp.id)) problems.push(`${w}: recipe-only species needs a special recipe that makes it`);
     for (const evo of sp.evolutions) {
       ref(idx.species, "species", evo.to, w);
       if (idx.species.get(evo.to)?.legendary) problems.push(`${w}: can't evolve into a legendary`);
       if (idx.species.get(evo.to)?.mythic) problems.push(`${w}: can't evolve into a mythic`);
+      if (idx.species.get(evo.to)?.recipeOnly) problems.push(`${w}: can't evolve into a recipe-only species`);
       if (evo.to === sp.id) problems.push(`${w}: evolves into itself`);
       checkConditions(evo.conditions, w);
     }
@@ -155,6 +163,7 @@ export function loadContent(raw: unknown): ContentIndex {
       ref(idx.species, "species", enc.species, w);
       if (idx.species.get(enc.species)?.legendary) problems.push(`${w}: legendary ${enc.species} can't be a wild encounter (use a den)`);
       if (idx.species.get(enc.species)?.mythic) problems.push(`${w}: mythic ${enc.species} can't be a wild encounter (use triple fusion)`);
+      if (idx.species.get(enc.species)?.recipeOnly) problems.push(`${w}: recipe-only ${enc.species} can't be a wild encounter`);
       if (enc.levels[0] > enc.levels[1]) problems.push(`${w}: ${enc.species} level range is backwards`);
       if (enc.event && !enc.schedule) problems.push(`${w}: event spawn "${enc.event}" needs a schedule`);
     }
@@ -192,6 +201,7 @@ export function loadContent(raw: unknown): ContentIndex {
     it.egg?.pool.forEach((p) => ref(idx.species, "species", p.species, w));
     if (it.egg?.pool.some((p) => idx.species.get(p.species)?.legendary)) problems.push(`${w}: legendaries don't hatch from eggs`);
     if (it.egg?.pool.some((p) => idx.species.get(p.species)?.mythic)) problems.push(`${w}: mythics don't hatch from eggs`);
+    if (it.egg?.pool.some((p) => idx.species.get(p.species)?.recipeOnly)) problems.push(`${w}: recipe-only species don't hatch from eggs`);
     for (const eff of [...(it.gear?.effects ?? []), ...(it.charm?.effects ?? [])]) {
       if (eff.type === "element-resist") ref(idx.elements, "element", eff.element, w);
       if (eff.type === "status-immune") ref(idx.statuses, "status", eff.status, w);
@@ -384,7 +394,45 @@ export function loadContent(raw: unknown): ContentIndex {
     tripleSets.add(key);
   }
   for (const sp of b.species) {
-    if (sp.mythic && !b.tripleRecipes.some((r) => r.child === sp.id)) problems.push(`species ${sp.id}: mythic has no triple recipe`);
+    if (sp.grand) {
+      if (b.grandRecipes.filter((r) => r.child === sp.id).length !== 1) problems.push(`species ${sp.id}: a grand monster needs exactly one grand recipe`);
+    } else if (sp.mythic && !b.tripleRecipes.some((r) => r.child === sp.id)) problems.push(`species ${sp.id}: mythic has no triple recipe`);
+  }
+
+  // Grand recipes: four distinct parents (species or at most one "family:" slot), a grand child that
+  // isn't one of its parents, no grand, event or locked-out parents, conditions that name a species
+  // parent and real items and events, ids that don't clash with other recipes (all live in
+  // recipesFound), and each parent set used once.
+  const grandSets = new Set<string>();
+  for (const r of b.grandRecipes) {
+    const w = `grand recipe ${r.id}`;
+    ref(idx.species, "species", r.child, w);
+    if (idx.species.get(r.child) && !idx.species.get(r.child)!.grand) problems.push(`${w}: the child must be a grand monster`);
+    for (const p of r.parents) {
+      if (p.startsWith("family:")) {
+        ref(idx.families, "family", p.slice(7), w);
+        const fam = idx.families.get(p.slice(7));
+        if (fam?.mythic || fam?.legendary) problems.push(`${w}: family parents can't be legendary or mythic families`);
+      } else {
+        ref(idx.species, "species", p, w);
+        const sp = idx.species.get(p);
+        if (sp?.grand) problems.push(`${w}: grand monsters can't be grand fusion parents`);
+        if (sp?.event) problems.push(`${w}: event species can't be grand fusion parents`);
+        if (p === r.child) problems.push(`${w}: the child can't be one of its own parents`);
+      }
+    }
+    if (r.parents.filter((p) => p.startsWith("family:")).length > 1) problems.push(`${w}: at most one family parent`);
+    if (new Set(r.parents).size !== 4) problems.push(`${w}: parents must differ`);
+    for (const c of r.conditions) {
+      if ("parent" in c && c.parent !== undefined && !r.parents.includes(c.parent)) problems.push(`${w}: condition names "${c.parent}", which isn't a species parent`);
+      if (c.type === "mutation" && idx.items.get(c.catalyst)?.kind !== "catalyst") problems.push(`${w}: "${c.catalyst}" isn't a catalyst`);
+      if (c.type === "holding" && (!idx.items.get(c.item)?.gear || idx.items.get(c.item)!.gear!.mythic)) problems.push(`${w}: "${c.item}" isn't slot gear`);
+      if (c.type === "event") ref(idx.events, "event", c.event, w);
+    }
+    if (idx.specialRecipes.has(r.id) || idx.tripleRecipes.has(r.id)) problems.push(`${w}: id clashes with another recipe`);
+    const key = [...r.parents].sort().join("|");
+    if (grandSets.has(key)) problems.push(`${w}: duplicate parent set`);
+    grandSets.add(key);
   }
 
   // Fusion chart: every pair of families that have monsters needs exactly one entry. Legendary and

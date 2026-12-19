@@ -974,5 +974,70 @@
     "flavor": "The vein every old timer swore was down there. Hums like a fridge at night and smells faintly of pennies.",
     "unlock": "league-5",
     "terrain": "indoors"
+  },
+  {
+    "id": "chairshot",
+    "name": "Chairshot",
+    "family": "junk-drawer",
+    "elements": [
+      "metal",
+      "gust"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 76,
+      "mp": 16,
+      "atk": 49,
+      "def": 33,
+      "wis": 14,
+      "agi": 36
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "magnet-pull",
+        "level": 1
+      },
+      {
+        "skill": "folding-chair",
+        "level": 1
+      },
+      {
+        "skill": "top-rope-dive",
+        "level": 1
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 1
+      },
+      {
+        "skill": "title-defense",
+        "level": 24
+      },
+      {
+        "skill": "wind-chime",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "stretchy",
+      "turnbuckle-padding"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🪑",
+      "color": "#9aa3ab"
+    },
+    "flavor": "Every folding chair that ever went missing from a church basement ends up here, stacked into one wrestler. It swears it was never in the ring.",
+    "recipeOnly": true
   }
 ]

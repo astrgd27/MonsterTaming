@@ -40,11 +40,13 @@ import fridayNight from "./species/friday-night.json";
 import goldenAge from "./species/golden-age.json";
 import missionControl from "./species/mission-control.json";
 import grudgeMatch from "./species/grudge-match.json";
+import grandAmericana from "./species/grand-americana.json";
 import areas from "./areas.json";
 import tourneys from "./tourneys.json";
 import recipes from "./recipes.json";
 import specialRecipes from "./special-recipes.json";
 import tripleRecipes from "./triple-recipes.json";
+import grandRecipes from "./grand-recipes.json";
 import unlocks from "./unlocks.json";
 import fusionChart from "./fusion-chart.json";
 import bingo from "./bingo.json";
@@ -59,9 +61,9 @@ import dens from "./dens.json";
 import cups from "./cups.json";
 
 /** Species live in one file per family; add new family files here (scripts run under tsx, so no glob imports). */
-const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega, ...countyRoad, ...stormCellar, ...driveIn, ...videoRental, ...roadsideLegends, ...stargazing, ...scienceFair, ...spaceAgeMythics, ...summerCamp, ...jubileeMythics, ...laundromat, ...schoolDays, ...kitchenDrawer, ...mallArcade, ...yardSale, ...mainStreet, ...ballpark, ...carShow, ...honkyTonk, ...fridayNight, ...goldenAge, ...missionControl, ...grudgeMatch];
+const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega, ...countyRoad, ...stormCellar, ...driveIn, ...videoRental, ...roadsideLegends, ...stargazing, ...scienceFair, ...spaceAgeMythics, ...summerCamp, ...jubileeMythics, ...laundromat, ...schoolDays, ...kitchenDrawer, ...mallArcade, ...yardSale, ...mainStreet, ...ballpark, ...carShow, ...honkyTonk, ...fridayNight, ...goldenAge, ...missionControl, ...grudgeMatch, ...grandAmericana];
 
-export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, specialRecipes, tripleRecipes, unlocks, fusionChart, bingo, crafting, quests, expeditions, weather: weatherList, terrains, gearSets, events, dens, cups };
+export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, specialRecipes, tripleRecipes, grandRecipes, unlocks, fusionChart, bingo, crafting, quests, expeditions, weather: weatherList, terrains, gearSets, events, dens, cups };
 
 /** The validated game content. Importing this throws at startup if any content is broken. */
 export const content = loadContent(rawContent);

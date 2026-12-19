@@ -35,6 +35,14 @@ export interface BalanceOptions {
 }
 
 /**
+ * Grand monsters (Grand Fusion, post-game) are endgame targets meant to beat the rank X mythics, so
+ * the same-rank check scores them in their own group and the cross-rank check leaves them out;
+ * runGrandVersus measures them against the mythics.
+ */
+export const GRAND_GROUP = "Grand";
+const balanced = (content: ContentIndex) => content.bundle.species.filter((s) => !s.grand);
+
+/**
  * Headless balance check: random same-rank 3v3 teams fight; each species is scored by
  * its teams' win rate. Also measures first-side bias with mirror matches.
  */
@@ -46,16 +54,18 @@ export function runBalance(content: ContentIndex, opts: BalanceOptions = {}): Ba
   let battles = 0;
   let totalRounds = 0;
 
+  // Grand monsters only face each other here (their own "Grand" group), like the mythics do.
+  const groupOf = (s: { rank: Rank; grand: boolean }) => (s.grand ? GRAND_GROUP : s.rank);
   const groups = new Map<string, string[]>();
   for (const s of content.bundle.species) {
     if (opts.ranks && !opts.ranks.includes(s.rank)) continue;
-    groups.set(s.rank, [...(groups.get(s.rank) ?? []), s.id]);
+    groups.set(groupOf(s), [...(groups.get(groupOf(s)) ?? []), s.id]);
   }
 
   const byRank: Record<string, SpeciesRecord[]> = {};
   const rng = Rng.fromSeed(`balance-${level}`);
   for (const [rank, ids] of groups) {
-    const rec = new Map(ids.map((id) => [id, { species: id, rank: rank as Rank, wins: 0, losses: 0, draws: 0, winRate: 0 }]));
+    const rec = new Map(ids.map((id) => [id, { species: id, rank: content.species.get(id)!.rank, wins: 0, losses: 0, draws: 0, winRate: 0 }]));
     const size = Math.min(3, ids.length);
     // Random same-rank teams fight each other; a species' record is its teams' record.
     // Teams of 3 smooth out single element matchups, which is how the game is played.
@@ -112,7 +122,7 @@ export function runBalance(content: ContentIndex, opts: BalanceOptions = {}): Ba
 
   const outliers = Object.values(byRank)
     .flat()
-    .filter((r) => r.winRate > threshold && (groups.get(r.rank)?.length ?? 0) > 2);
+    .filter((r) => r.winRate > threshold && (groups.get(groupOf(content.species.get(r.species)!))?.length ?? 0) > 2);
   return { level, battles, avgRounds: totalRounds / battles, sideBias: decided ? side0 / decided : 0.5, byRank, outliers };
 }
 
@@ -130,13 +140,16 @@ export interface VersusReport {
  * Used to keep rank X mythics clearly ahead of the rank S legendaries without one mythic carrying
  * the result. Plain monsters only: no mutations, gear, stars or plus.
  */
-export function runRankVersus(content: ContentIndex, opts: { level?: number; a: Rank; b: Rank; games?: number; tactic?: Tactic }): VersusReport {
+export function runRankVersus(
+  content: ContentIndex,
+  opts: { level?: number; a: Rank; b: Rank; games?: number; tactic?: Tactic; aIds?: string[]; bIds?: string[] },
+): VersusReport {
   const level = opts.level ?? 99;
   const games = opts.games ?? 400;
   const tactic = opts.tactic ?? "balanced";
-  const ids = (rank: Rank) => content.bundle.species.filter((s) => s.rank === rank).map((s) => s.id);
-  const as = ids(opts.a);
-  const bs = ids(opts.b);
+  const ids = (rank: Rank) => balanced(content).filter((s) => s.rank === rank).map((s) => s.id);
+  const as = opts.aIds ?? ids(opts.a);
+  const bs = opts.bIds ?? ids(opts.b);
   const rec = new Map(as.map((id) => [id, { species: id, rank: opts.a, wins: 0, losses: 0, draws: 0, winRate: 0 }]));
   const rng = Rng.fromSeed(`versus-${opts.a}-${opts.b}-${level}`);
   let score = 0;
@@ -154,6 +167,17 @@ export function runRankVersus(content: ContentIndex, opts: { level?: number; a: 
   }
   const bySpecies = [...rec.values()].map((r) => ({ ...r, winRate: (r.wins + r.draws / 2) / Math.max(1, r.wins + r.losses + r.draws) })).sort((x, y) => y.winRate - x.winRate);
   return { level, battles: games, winRate: score / games, bySpecies };
+}
+
+/**
+ * Grand check: random 3v3 teams of Grand monsters fight random teams of rank X mythics (sides
+ * alternate), plain monsters only. Grand monsters should beat the mythics more often than not
+ * (an average of 50-70%) with none above 70%.
+ */
+export function runGrandVersus(content: ContentIndex, opts: { level?: number; games?: number; tactic?: Tactic } = {}): VersusReport {
+  const grand = content.bundle.species.filter((s) => s.grand).map((s) => s.id);
+  const mythic = content.bundle.species.filter((s) => s.rank === "X" && !s.grand).map((s) => s.id);
+  return runRankVersus(content, { ...opts, a: "X", b: "X", aIds: grand, bIds: mythic });
 }
 
 function sample(rng: Rng, ids: string[], n: number): string[] {

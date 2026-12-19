@@ -30,5 +30,6 @@
   {"tag": "fridaynight", "name": "Homecoming", "stat": "def", "bonus": 0.08},
   {"tag": "goldenage", "name": "Top Billing", "stat": "wis", "bonus": 0.08},
   {"tag": "mission", "name": "Go for Launch", "stat": "agi", "bonus": 0.08},
-  {"tag": "grudge", "name": "Main Event", "stat": "atk", "bonus": 0.08}
+  {"tag": "grudge", "name": "Main Event", "stat": "atk", "bonus": 0.08},
+  {"tag": "grand", "name": "Grand Old Flag", "stat": "hp", "bonus": 0.08}
 ]

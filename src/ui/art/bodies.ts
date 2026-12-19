@@ -345,4 +345,17 @@ export const BODIES: Record<string, BodyFn> = {
         path(roundRect(cx - w - 3, t - 5, 6, h * 1.3, 2), p.d) + path(roundRect(cx + w - 3, t - 5, 6, h * 1.3, 2), p.d),
     };
   },
+  /** A heraldic shield (Grand Americana): flat top with notched corners, tapering to a point, with a chief stripe. */
+  shield(cx, cy, w, h) {
+    const t = cy - h;
+    const b = cy + h * 1.05;
+    return {
+      d: `M${pts(cx - w, t + 4)}L${pts(cx - w + 4, t)}H${n(cx + w - 4)}L${pts(cx + w, t + 4)}V${n(cy + h * 0.15)}C${pts(cx + w, cy + h * 0.7, cx + w * 0.4, b - 6, cx, b)}C${pts(cx - w * 0.4, b - 6, cx - w, cy + h * 0.7, cx - w, cy + h * 0.15)}Z`,
+      face: [cx, cy + h * 0.05, w / 25],
+      top: t,
+      extra: (p) =>
+        path(`M${pts(cx - w + 1, t + h * 0.42)}H${n(cx + w - 1)}`, "none", ` stroke="${p.a}" stroke-width="4"`) +
+        path(`M${pts(cx - w * 0.45, cy + h * 0.55)}L${pts(cx, b - 3)}L${pts(cx + w * 0.45, cy + h * 0.55)}`, "none", ` stroke="${p.l}" stroke-width="2.5"`),
+    };
+  },
 };

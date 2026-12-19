@@ -160,7 +160,7 @@ describe("Liberty League Finals tier grants and the champion", () => {
     expect(isChampion(r2.state)).toBe(false);
     const r3 = runTourney(r2.state, content, "liberty-3", six(s, 2), T0 + HOUR);
     expect(r3.run.won).toBe(true);
-    expect(r3.run.granted).toEqual(["post-game"]);
+    expect(r3.run.granted).toEqual(["post-game", "grand-fusion"]);
     expect(r3.state.inventory[LIBERTY_MEDAL]).toBe(10);
   });
 
