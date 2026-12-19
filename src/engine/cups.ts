@@ -42,9 +42,12 @@ export function currentCupWeek(state: GameState, now: number): number {
   return Math.max(cupWeekOf(new Date(now)), state.postGame.cup.week);
 }
 
-/** The cup for a week number (cycles through the pool in content order). */
+/**
+ * The cup for a week number: cycles through the cups already in the rotation that week, in content
+ * order. A cup added later carries `sinceWeek`, so every week before it keeps the cup it always had.
+ */
 export function cupForWeek(content: ContentIndex, week: number): WeeklyCup {
-  const pool = content.bundle.cups;
+  const pool = content.bundle.cups.filter((c) => c.sinceWeek === undefined || c.sinceWeek <= week);
   return pool[((week % pool.length) + pool.length) % pool.length]!;
 }
 

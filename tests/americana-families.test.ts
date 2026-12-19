@@ -196,8 +196,11 @@ describe("Grudge Match Cup", () => {
   }
   const team = (s: GameState) => s.roster.slice(1).map((m) => m.uid);
 
-  it("joins the weekly rotation at the end of the pool, so earlier weeks keep their cups", () => {
+  it("joins the weekly rotation from week 2974 (2027-01-04), so earlier weeks keep their cups", () => {
     expect(content.bundle.cups[content.bundle.cups.length - 1]!.id).toBe("grudge-match");
+    const older = content.bundle.cups.filter((c) => c.id !== "grudge-match");
+    for (let w = 2900; w < 2974; w++) expect(cupForWeek(content, w).id).toBe(older[w % older.length]!.id);
+    expect(cupWeekOf(new Date(2027, 0, 4))).toBe(2974);
     expect(cup.restrict.minFamily).toEqual({ family: "grudge-match", count: 3 });
     expect(weekAt(1) - weekAt(0)).toBe(content.bundle.cups.length * WEEK);
   });

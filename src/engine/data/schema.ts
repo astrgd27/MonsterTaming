@@ -523,6 +523,8 @@ export const GameEvent = z.object({
  */
 export const WeeklyCup = z.object({
   id,
+  /** First cup week this cup joins the rotation (a cup added later can't reshuffle weeks already shown). */
+  sinceWeek: z.number().int().optional(),
   name: z.string(),
   emoji: z.string(),
   description: z.string(),

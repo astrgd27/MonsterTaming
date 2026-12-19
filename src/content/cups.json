@@ -853,6 +853,7 @@
   },
   {
     "id": "grudge-match",
+    "sinceWeek": 2974,
     "name": "Grudge Match Cup",
     "emoji": "🤼",
     "description": "Settle it in the ring at the County Armory. Bring at least three Grudge Match monsters, and the first team to win it takes home the belt.",
