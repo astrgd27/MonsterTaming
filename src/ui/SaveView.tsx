@@ -6,6 +6,8 @@ import { unlockLocation } from "./Onboarding";
 import { NEW_GUIDE } from "./onboarding";
 import { TEXT_SIZES, updatePrefs, usePrefs } from "./prefs";
 import type { Game } from "./useGame";
+import { CREDITS, GAME_TITLE, GAME_VERSION } from "./brand";
+import { play } from "./sound";
 
 export function SaveView({ game }: { game: Game }) {
   const [text, setText] = useState("");
@@ -34,6 +36,18 @@ export function SaveView({ game }: { game: Game }) {
         </fieldset>
         <label className="toggle">
           <input type="checkbox" checked={prefs.highContrast} onChange={(e) => updatePrefs((p) => ({ ...p, highContrast: e.target.checked }))} /> High contrast
+        </label>
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={prefs.sound}
+            onChange={(e) => {
+              const on = e.target.checked;
+              updatePrefs((p) => ({ ...p, sound: on }));
+              if (on) play("test", true);
+            }}
+          />{" "}
+          Sound effects (little blips for taming, level-ups and tourney results)
         </label>
         <p className="hint">These are kept in this browser, separate from your save. Animations follow your system's reduced-motion setting.</p>
       </div>
@@ -120,6 +134,15 @@ export function SaveView({ game }: { game: Game }) {
         {message && <p className="message" role="status">{message}</p>}
         <label className="sr-only" htmlFor="save-string">Save string</label>
         <textarea id="save-string" rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="Save string (paste here to import, or type RESET for a new game)" />
+      </div>
+      <div className="panel about">
+        <h3>About</h3>
+        <p>
+          <strong>{GAME_TITLE}</strong> <span className="hint">version {GAME_VERSION}</span>
+        </p>
+        <ul className="credits">
+          {CREDITS.map((c) => <li key={c}>{c}</li>)}
+        </ul>
       </div>
     </section>
   );

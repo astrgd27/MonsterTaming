@@ -14,7 +14,11 @@ button.active { background: #9b30c0; color: #fff; border-color: #7a1f9a; }
 button.danger { border-color: #b71c1c; color: #b71c1c; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
 .card { display: flex; gap: 10px; background: #fff; border: 2px solid; border-radius: 10px; padding: 10px; }
-.portrait { font-size: 2.4rem; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 8px; flex-shrink: 0; }
+.portrait-art { display: inline-block; flex-shrink: 0; width: 72px; height: 72px; line-height: 0; vertical-align: middle; }
+.portrait-art svg { width: 100%; height: 100%; display: block; }
+.portrait-art.xs { width: 28px; height: 28px; }
+.portrait-art.sm { width: 40px; height: 40px; }
+.portrait-art.lg { width: 96px; height: 96px; }
 .card-body h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .rank { font-size: 0.75rem; background: #222; color: #fff; padding: 1px 6px; border-radius: 4px; vertical-align: middle; }
 .meta, .stats, .flavor { margin: 2px 0; font-size: 0.85rem; }
@@ -256,3 +260,71 @@ fieldset.plain legend { font-weight: 600; margin-bottom: 4px; }
 .high-contrast :focus-visible { outline: 3px solid #000 !important; box-shadow: 0 0 0 5px #ffd400; }
 .high-contrast .term { border-bottom-style: solid; }
 .table-scroll { overflow-x: auto; max-width: 100%; }
+
+/* Phase 7c: art pass. Warm "Americana diner / scrapbook" look on shared tokens. */
+:root {
+  --ink: #2b1d16;
+  --paper: #fdf6e3;
+  --card: #fffdf7;
+  --red: #a8322a;
+  --red-dark: #7e231d;
+  --teal: #1f6f6b;
+  --mustard: #f2c443;
+  --line: #c9b98f;
+  --shadow: 0 1px 0 rgba(43, 29, 22, 0.08), 0 2px 8px rgba(43, 29, 22, 0.08);
+  --radius: 12px;
+  --gap: 10px;
+  color: var(--ink);
+  background: var(--paper) radial-gradient(rgba(168, 50, 42, 0.06) 1px, transparent 1.5px) 0 0 / 18px 18px;
+}
+h2 { margin: 6px 0 10px; font-size: 1.3rem; }
+h2, h3 { letter-spacing: 0.01em; }
+.topbar { padding: 8px 12px; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); border-bottom: 4px double var(--red); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-logo { width: 44px; height: 44px; flex-shrink: 0; line-height: 0; }
+.brand-logo svg { width: 100%; height: 100%; }
+.brand-name { font-family: Georgia, "Times New Roman", serif; font-weight: 800; color: var(--red); font-size: 1.35rem; line-height: 1.1; }
+.topbar .gold { font-weight: 700; background: #fff3c4; border: 1px solid #d9b44a; padding: 2px 10px; border-radius: 999px; }
+button { border-radius: 10px; transition: background-color 0.15s, box-shadow 0.15s, transform 0.1s; }
+button:not(:disabled):hover { box-shadow: 0 2px 0 rgba(43, 29, 22, 0.25); }
+button:not(:disabled):active { transform: translateY(1px); box-shadow: none; }
+button:disabled { cursor: not-allowed; color: #5f5a4f; background: #f1ece0; }
+button.active { background: var(--red); border-color: var(--red-dark); color: #fff; }
+.tabs { margin: 12px 0 14px; }
+.tab-groups { gap: 6px; border-bottom: 3px solid var(--red); }
+.group-tab { background: var(--card); border-color: var(--line); font-weight: 600; }
+.group-tab.active { background: var(--red); border-color: var(--red-dark); color: #fff; }
+.subtabs { gap: 6px; padding-top: 10px; }
+.subtabs button { border-radius: 999px; background: var(--card); }
+.subtabs button.active { background: var(--teal); border-color: #134a47; color: #fff; }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); gap: 12px; padding: 12px; align-items: flex-start; transition: box-shadow 0.15s, transform 0.15s; }
+.card:hover { box-shadow: 0 2px 0 rgba(43, 29, 22, 0.1), 0 6px 16px rgba(43, 29, 22, 0.12); }
+.grid { gap: var(--gap); }
+.panel, .replay, .incubator, .expedition, .dest { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+.panel h3:first-child { margin-top: 0; }
+.modal { background: var(--paper); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); border: 2px solid var(--line); }
+.detail-head .portrait-art { margin-right: 2px; }
+.combatant .mini-portrait.portrait-art { width: 40px; height: 40px; }
+.spawn .portrait-art { vertical-align: middle; }
+.foe-row { display: inline-flex; flex-wrap: wrap; gap: 2px; vertical-align: middle; margin: 0 4px; }
+.gallery { list-style: none; padding: 0; margin: 4px 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.gallery li { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 4px; text-align: center; }
+.gallery-name { font-size: 0.8rem; font-weight: 600; overflow-wrap: anywhere; }
+.gallery-panel h4 { margin: 10px 0 4px; }
+.credits { margin: 4px 0 0; padding-left: 18px; font-size: 0.9rem; }
+.footer { color: #5c4a1e; }
+@media (max-width: 420px) {
+  .brand-logo { width: 36px; height: 36px; }
+  .brand-name { font-size: 1.1rem; }
+  .portrait-art { width: 60px; height: 60px; }
+  .portrait-art.lg { width: 84px; height: 84px; }
+  .gallery { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}
+.high-contrast { background: #fff; }
+.high-contrast .topbar { background: #fff; border: 2px solid #000; box-shadow: none; }
+.high-contrast .brand-name { color: #000; }
+.high-contrast .card, .high-contrast .panel, .high-contrast .gallery li { box-shadow: none; background: #fff; }
+.high-contrast .subtabs button.active, .high-contrast .group-tab.active { background: #000; color: #fff; }
+.high-contrast .tab-groups { border-bottom-color: #000; }
+.high-contrast .portrait-art svg { outline: 1px solid #000; border-radius: 50%; }
+.high-contrast button:disabled { color: #333; background: #eee; }

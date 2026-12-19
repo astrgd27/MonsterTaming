@@ -106,7 +106,7 @@ async function main() {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
       const page = await ctx.newPage();
       await page.goto(BASE);
-      await page.getByRole("heading", { name: "MonsterTaming" }).waitFor();
+      await page.getByRole("heading", { level: 1 }).waitFor();
       await settle(page);
       await audit(page, "New game › Ranch with guide");
       await page.screenshot({ path: path.join(SHOTS, "new-game.png") });
@@ -131,7 +131,7 @@ async function main() {
     await page.goto(`${BASE}assets/${css}`);
     await page.evaluate(seedStorage, seed);
     await page.goto(BASE);
-    await page.getByRole("heading", { name: "MonsterTaming" }).waitFor();
+    await page.getByRole("heading", { level: 1 }).waitFor();
     const dialog = page.getByRole("dialog");
     if (await dialog.count()) {
       await audit(page, "Seeded › check-in dialog");
@@ -154,6 +154,15 @@ async function main() {
     await audit(page, "Seeded › monster details dialog");
     await page.keyboard.press("Escape");
 
+    // Field Guide art gallery (procedural portraits).
+    await page.getByRole("tab", { name: /Ranch/ }).first().click();
+    await page.getByRole("tab", { name: /Field Guide/ }).click();
+    await settle(page);
+    await page.getByRole("button", { name: /Open the gallery/ }).click();
+    await page.locator(".gallery .portrait-art").first().waitFor();
+    await audit(page, "Seeded › Field Guide art gallery");
+    await page.screenshot({ path: path.join(SHOTS, "seeded-gallery.png"), fullPage: false });
+
     // Keyboard: arrow keys move along the tab bar.
     await page.locator(".tab-groups [role=tab][aria-selected=true]").focus();
     await page.keyboard.press("ArrowRight");
@@ -166,7 +175,7 @@ async function main() {
       localStorage.setItem("monstertaming:ui-prefs", JSON.stringify({ guide: { done: true, step: 0 }, highContrast: true, textSize: 130 }));
     });
     await page.reload();
-    await page.getByRole("heading", { name: "MonsterTaming" }).waitFor();
+    await page.getByRole("heading", { level: 1 }).waitFor();
     if (await page.getByRole("dialog").count()) await page.keyboard.press("Escape");
     await settle(page);
     await audit(page, "High contrast 130% › Ranch");
@@ -181,7 +190,7 @@ async function main() {
     await mp.goto(`${BASE}assets/${css}`);
     await mp.evaluate(seedStorage, seed);
     await mp.goto(BASE);
-    await mp.getByRole("heading", { name: "MonsterTaming" }).waitFor();
+    await mp.getByRole("heading", { level: 1 }).waitFor();
     if (await mp.getByRole("dialog").count()) await mp.keyboard.press("Escape");
     await settle(mp);
     const groups = await mp.locator(".tab-groups [role=tab]").count();
