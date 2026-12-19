@@ -28,7 +28,7 @@ function left(ms: number) {
 /** Expeditions: long trips for small parties, finishing offline. */
 export function ExpeditionsView({ game }: { game: Game }) {
   const state = game.state!;
-  const now = useNow();
+  const now = useNow(10_000);
   const [dest, setDest] = useState("");
   const [team, setTeam] = useState<string[]>([]);
   const [hours, setHours] = useState<number>(8);

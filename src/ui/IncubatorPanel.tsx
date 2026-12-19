@@ -13,7 +13,7 @@ function timeLeft(ms: number) {
 /** Egg slots: place eggs from the bag; they hatch on their own, even while you're away. */
 export function IncubatorPanel({ game }: { game: Game }) {
   const state = game.state!;
-  const now = useNow();
+  const now = useNow(5_000);
   if (!eggsUnlocked(state)) return null;
   const slots = incubatorSlots(state);
   const eggs = Object.entries(state.inventory).filter(([id]) => content.items.get(id)?.egg);

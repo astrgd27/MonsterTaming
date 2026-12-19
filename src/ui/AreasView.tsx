@@ -11,9 +11,16 @@ import { useNow } from "./useNow";
 import { areaConditions, conditionsLabel } from "../engine/weather";
 import { Info, Term } from "./Info";
 
+/** Seconds until a time, ticking on its own so the whole Areas screen doesn't re-render every second. */
+function Countdown({ at }: { at: number }) {
+  const now = useNow(1000);
+  return <>{Math.max(0, Math.ceil((at - now) / 1000))}s</>;
+}
+
 export function AreasView({ game }: { game: Game }) {
   const state = game.state!;
-  const now = useNow();
+  // Spawns, weather and dens change by the hour at most; only the battle countdowns tick each second.
+  const now = useNow(60_000);
   const [picking, setPicking] = useState<Record<string, string[]>>({});
   const busy = busyUids(state);
 
@@ -75,7 +82,7 @@ export function AreasView({ game }: { game: Game }) {
                     <DenPanel game={game} area={area.id} now={now} />
                     {party && (
                       <p className="meta">
-                        Party record: {party.wins} wins in {party.battles} battles · next battle in {Math.max(0, Math.ceil((party.nextAt - now) / 1000))}s
+                        Party record: {party.wins} wins in {party.battles} battles · next battle in <Countdown at={party.nextAt} />
                       </p>
                     )}
                     <MonsterPicker monsters={free} selected={selected} max={PARTY_SIZE} onChange={(uids) => setPicking({ ...picking, [area.id]: uids })} />

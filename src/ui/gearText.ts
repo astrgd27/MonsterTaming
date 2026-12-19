@@ -78,7 +78,9 @@ export function pieceText(g: GearInstance): string {
  * Bag pieces to offer in an equip list: plain pieces grouped by item (one entry with a count),
  * enhanced or socketed pieces one by one.
  */
-export function bagChoices(state: GameState): { gear: GearInstance; count: number }[] {
+export type BagChoice = { gear: GearInstance; count: number };
+
+export function bagChoices(state: GameState): BagChoice[] {
   const out: { gear: GearInstance; count: number }[] = [];
   const plain = new Map<string, { gear: GearInstance; count: number }>();
   for (const g of state.gearBag) {
