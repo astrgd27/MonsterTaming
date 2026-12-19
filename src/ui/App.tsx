@@ -16,6 +16,9 @@ import { GuidePanel, UnlockCardPanel } from "./Onboarding";
 import { LiveRegion } from "./announce";
 import { Info } from "./Info";
 import { ErrorBoundary } from "./ErrorBoundary";
+import { GAME_TITLE, logoSvg } from "./brand";
+
+const LOGO = logoSvg();
 
 // Every tab but the Ranch loads on demand (and is prefetched once the game is up).
 const views = {
@@ -134,7 +137,10 @@ export function App() {
     <main className={`app ${floating ? "has-floater" : ""}`}>
       <a className="skip-link" href="#panel" onClick={(e) => { e.preventDefault(); panel.current?.focus(); }}>Skip to content</a>
       <header className="topbar">
-        <h1>MonsterTaming</h1>
+        <h1 className="brand">
+          <span className="brand-logo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: LOGO }} />
+          <span className="brand-name">{GAME_TITLE}</span>
+        </h1>
         <div className="topbar-info">
           {isChampion(state) && <span className="champion">🏆 {CHAMPION_TITLE}</span>}
           {seasonsUnlocked(state) && <span className="season">🎬 Season {state.season.number}</span>}

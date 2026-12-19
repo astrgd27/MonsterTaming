@@ -1,3 +1,4 @@
+import { Portrait, UnknownPortrait } from "./art/Portrait";
 import { useMemo, useState } from "react";
 import { content } from "../content";
 import { RANKS } from "../engine/data/schema";
@@ -205,7 +206,7 @@ export function FusionView({ game }: { game: Game }) {
             const keeps = duplicate && c.id === ma!.species;
             return (
               <article key={c.id} className="card" style={{ borderColor: c.art.color }}>
-                <div className="portrait" style={{ background: c.art.color + "33" }} aria-hidden="true">{seen ? c.art.emoji : "❔"}</div>
+                {seen ? <Portrait species={c} stars={childStars(ma!, mb!)} /> : <UnknownPortrait />}
                 <div className="card-body">
                   <h3>
                     {seen ? c.name : "???"} {!secret && <RankBadge rank={c.rank} />} <PlusBadge plus={plus} />

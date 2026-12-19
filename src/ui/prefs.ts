@@ -12,13 +12,15 @@ export type TextSize = (typeof TEXT_SIZES)[number];
 export interface Prefs {
   textSize: TextSize;
   highContrast: boolean;
+  /** Little synthesized sound effects (off by default). */
+  sound: boolean;
   guide: GuideProgress;
   cards: CardStore;
   seen: Partial<Record<Tab, number>>;
 }
 
 const KEY = "monstertaming:ui-prefs";
-const DEFAULTS: Prefs = { textSize: 100, highContrast: false, guide: NEW_GUIDE, cards: EMPTY_CARDS, seen: {} };
+const DEFAULTS: Prefs = { textSize: 100, highContrast: false, sound: false, guide: NEW_GUIDE, cards: EMPTY_CARDS, seen: {} };
 
 function read(): Prefs {
   try {
@@ -28,6 +30,7 @@ function read(): Prefs {
     return {
       textSize: TEXT_SIZES.includes(p.textSize as TextSize) ? (p.textSize as TextSize) : 100,
       highContrast: !!p.highContrast,
+      sound: p.sound === true,
       guide: p.guide && typeof p.guide.step === "number" ? p.guide : NEW_GUIDE,
       cards: p.cards && Array.isArray(p.cards.queue) && Array.isArray(p.cards.known) && Array.isArray(p.cards.history) ? p.cards : EMPTY_CARDS,
       seen: p.seen && typeof p.seen === "object" ? p.seen : {},

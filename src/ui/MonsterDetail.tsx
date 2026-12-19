@@ -17,6 +17,7 @@ import { gearName, pieceText, setBonusText } from "./gearText";
 import type { Game } from "./useGame";
 import { useNow } from "./useNow";
 import { useDialog } from "./useDialog";
+import { Portrait } from "./art/Portrait";
 import { ElementChip, Info, PlusBadge, RankBadge, StarsBadge, StatLine, Term } from "./Info";
 
 const CARE_COLORS: Record<string, string> = { food: "#e17055", mood: "#fdcb6e", discipline: "#0984e3", fitness: "#00b894" };
@@ -51,7 +52,7 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
     <div className="modal-backdrop" onClick={onClose}>
       <div ref={dialog} className="modal detail" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="detail-title">
         <div className="detail-head">
-          <div className="portrait" style={{ background: sp.art.color + "33" }} aria-hidden="true">{sp.art.emoji}</div>
+          <Portrait species={sp} mutation={m.mutation} stars={m.stars} ascended={m.ascended} size="lg" />
           <div>
             <h2 id="detail-title">
               {displayName(content, m)}

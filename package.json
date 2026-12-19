@@ -1,7 +1,7 @@
 {
   "name": "monster-taming",
   "private": true,
-  "version": "0.0.1",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,7 +14,9 @@
     "pacing": "tsx scripts/pacing.ts",
     "pacing:check": "tsx scripts/pacing.ts 11 18000 --check",
     "a11y": "vite build && node scripts/a11y.cjs",
-    "bench:advance": "tsx scripts/bench-advance.ts"
+    "bench:advance": "tsx scripts/bench-advance.ts",
+    "icons": "tsx scripts/icons.ts",
+    "art:sheet": "tsx scripts/art-sheet.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

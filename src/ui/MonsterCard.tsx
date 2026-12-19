@@ -1,6 +1,7 @@
 import type { Species, Stats } from "../engine/data/schema";
 import type { Mutation } from "../engine/state";
 import { content } from "../content";
+import { Portrait } from "./art/Portrait";
 import { ElementChip, PlusBadge, RankBadge, StarsBadge, StatLine, Term } from "./Info";
 
 export function MonsterCard({ species, title, subtitle, stats, plus, stars, ascended, mutation, children, guide }: {
@@ -23,7 +24,7 @@ export function MonsterCard({ species, title, subtitle, stats, plus, stars, asce
   const family = content.families.get(species.family);
   return (
     <article className="card" style={{ borderColor: species.art.color }} data-guide={guide}>
-      <div className="portrait" style={{ background: species.art.color + "33" }} aria-hidden="true">{species.art.emoji}</div>
+      <Portrait species={species} mutation={mutation} stars={stars} ascended={ascended} />
       <div className="card-body">
         <h3>
           {title ?? species.name}
