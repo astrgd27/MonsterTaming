@@ -51,8 +51,11 @@ const FINALS_TRAINEE_MIN_RANK = RANKS.indexOf("B");
 const RECRUIT_CUSHION = 30_000;
 /** Free barn slots the bot keeps for taming late-area monsters. */
 const BARN_ROOM = 10;
-/** The barn clearing starts with League 8, whose areas tame rank B and A monsters in their high 90s. */
-const BARN_LEAGUE = "league-8";
+/**
+ * The barn clearing starts with League 7: its Small-Town Stadium tames rank F-D monsters in their 80s
+ * that would otherwise fill the barn, and League 8 areas tame rank B and A monsters in their high 90s.
+ */
+const BARN_LEAGUE = "league-7";
 /** From League 6 a full barn that has nothing left to fuse upward is cleared too (see clearBarn). */
 const STUCK_BARN_LEAGUE = "league-6";
 /** Strong monsters League 10 needs: three Liberty teams of six. */
@@ -256,7 +259,7 @@ export function simulatePlaythrough(content: ContentIndex, seed: string, maxMinu
   };
 
   /**
-   * From League 8 the wild monsters in the newest areas are rank B and A in their high 90s, so the
+   * From League 7 the newest areas tame monsters in their 80s and 90s (rank B and A from League 8), so the
    * bot keeps room in the barn to tame them: when it's nearly full, it releases its weakest rank F-D
    * monsters (never the starter, a party member or one away on an expedition). Earlier, from League 6,
    * it also clears a barn that is completely full when no two spares in it fuse into anything better

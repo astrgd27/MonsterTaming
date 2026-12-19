@@ -497,7 +497,8 @@ describe("League 9 pacing", () => {
     expect(r.finalState.unlocks).toEqual(expect.arrayContaining(M3));
     // A full team of six at the level cap, some of them starred (fresh level 99 tames from the
     // newest areas fill out the team now, so not all six carry three stars).
-    expect(r.finalState.roster.filter((m) => m.level === 99).length).toBeGreaterThanOrEqual(6);
-    expect(r.finalState.roster.filter((m) => m.level === 99 && m.stars >= 3).length).toBeGreaterThanOrEqual(3);
+    // Roster counts read the median over the three runs, like the clear times.
+    expect(median(runs.map((x) => x.finalState.roster.filter((m) => m.level === 99).length))).toBeGreaterThanOrEqual(6);
+    expect(median(runs.map((x) => x.finalState.roster.filter((m) => m.level === 99 && m.stars >= 3).length))).toBeGreaterThanOrEqual(3);
   }, 400_000);
 });
