@@ -108,8 +108,8 @@ export function grandConditionProblem(state: GameState, content: ContentIndex, c
     case "holding":
       return named.some((m) => m.gear.some((g) => g?.item === c.item)) ? null : `${who} must be holding ${content.items.get(c.item)?.name ?? c.item}.`;
     case "stars": {
-      if (c.parent) return named.some((m) => (m.stars ?? 0) >= c.min) ? null : `${who} needs ${c.min} stars or more.`;
-      const total = parents.reduce((n, m) => n + (m.stars ?? 0), 0);
+      if (c.parent) return named.some((m) => shownStars(m) >= c.min) ? null : `${who} needs ${c.min} stars or more.`;
+      const total = parents.reduce((n, m) => n + shownStars(m), 0);
       return total >= c.min ? null : `The four parents need ${c.min} stars between them (they have ${total}).`;
     }
     case "event": {
@@ -117,6 +117,11 @@ export function grandConditionProblem(state: GameState, content: ContentIndex, c
       return activeEventIds(state, content, now).includes(c.event) ? null : `This recipe only works during ${name}.`;
     }
   }
+}
+
+/** Stars as the game shows them: plain stars plus ascended stars (up to 10). */
+function shownStars(m: Pick<MonsterInstance, "stars" | "ascended">): number {
+  return (m.stars ?? 0) + (m.ascended ?? 0);
 }
 
 function pickParents(state: GameState, uids: readonly string[]): MonsterInstance[] | null {

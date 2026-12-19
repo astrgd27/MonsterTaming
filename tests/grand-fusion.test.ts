@@ -297,6 +297,16 @@ describe("Grand Fusion conditions", () => {
     expect(grandFusionProblem(total.s, content, total.uids, T0)).toBeNull();
   });
 
+  it("stars: ascended stars count, as the game shows them", () => {
+    const total = grandGame("hall-of-fame-induction");
+    for (const m of total.s.roster.slice(1)) m.stars = 0;
+    total.s.roster[1]!.stars = 5;
+    total.s.roster[1]!.ascended = 4;
+    expect(grandFusionProblem(total.s, content, total.uids, T0)).toBe("The four parents need 10 stars between them (they have 9).");
+    total.s.roster[1]!.ascended = 5;
+    expect(grandFusionProblem(total.s, content, total.uids, T0)).toBeNull();
+  });
+
   it("checks every condition of a recipe with two (event and plus)", () => {
     const { s, uids } = grandGame("barn-dance", { at: SNOW_DAY });
     expect(grandFusionProblem(s, content, uids, SNOW_DAY)).toBe("Jukebox Haint must be +5 or higher.");

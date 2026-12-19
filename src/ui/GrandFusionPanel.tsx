@@ -12,7 +12,7 @@ import { useNow } from "./useNow";
 
 function label(m: MonsterInstance) {
   const sp = content.species.get(m.species)!;
-  return `${sp.art.emoji} ${displayName(content, m)}${m.mutation ? " 🧬" : ""}${m.stars ? ` ${"★".repeat(m.stars)}` : ""} ${sp.rank}${m.plus ? ` +${m.plus}` : ""} Lv ${m.level}`;
+  return `${sp.art.emoji} ${displayName(content, m)}${m.mutation ? " 🧬" : ""}${m.stars ? ` ${"★".repeat(m.stars)}${"✪".repeat(m.ascended ?? 0)}` : ""} ${sp.rank}${m.plus ? ` +${m.plus}` : ""} Lv ${m.level}`;
 }
 
 const EMPTY: [string, string, string, string] = ["", "", "", ""];
