@@ -69,7 +69,8 @@ describe("League 5 content", () => {
     expect(content.families.get("garage")!.unlock).toBe("league-5");
     for (const id of MINE) expect(sp(id)).toMatchObject({ family: "junk-drawer", unlock: "league-5" });
     expect(A_RANK.length).toBeGreaterThanOrEqual(3);
-    expect(A_RANK.length).toBeLessThanOrEqual(4);
+    // Galleriath (Mall and Arcade, behind league-5) and Mainspring (Main Street, from Gold Rush tier 1) joined later.
+    expect(A_RANK.length).toBeLessThanOrEqual(6);
     // Rank A outside the Garage family waits for League 5 so earlier fusions don't change.
     for (const a of A_RANK) expect(a.family === "garage" || a.unlock === "league-5").toBe(true);
   });
@@ -88,7 +89,7 @@ describe("League 5 content", () => {
 
   it("has the Gold Rush Open with the spec'd tiers, teams of five, opponents around level 50-66, and grants", () => {
     const t = (id: string) => content.tourneys.get(id)!;
-    expect(t("gold-rush-1")).toMatchObject({ league: 5, tier: 1, requires: "league-5", teamSize: 5, grants: ["plus-levels", "area-old-mine"] });
+    expect(t("gold-rush-1")).toMatchObject({ league: 5, tier: 1, requires: "league-5", teamSize: 5, grants: ["plus-levels", "area-old-mine", "family-main-street"] });
     expect(t("gold-rush-2")).toMatchObject({ league: 5, tier: 2, requires: "area-old-mine", teamSize: 5, grants: ["gear-enhancement"] });
     expect(t("gold-rush-3")).toMatchObject({ league: 5, tier: 3, requires: "gear-enhancement", teamSize: 5, grants: ["expeditions", "league-6"] });
     for (const id of ["gold-rush-1", "gold-rush-2", "gold-rush-3"]) {

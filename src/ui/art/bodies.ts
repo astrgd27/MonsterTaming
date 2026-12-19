@@ -16,6 +16,7 @@ export interface Body {
 export type BodyFn = (cx: number, cy: number, w: number, h: number, r: () => number) => Body;
 
 const line = (d: string) => path(d, "none");
+const RED_KNOB = "#d64a3a";
 
 export const BODIES: Record<string, BodyFn> = {
   blob(cx, cy, w, h, r) {
@@ -229,6 +230,53 @@ export const BODIES: Record<string, BodyFn> = {
       face: [cx, cy - h * 0.12, w / 24],
       top: cy - h * 0.7,
       extra: (p) => path(roundRect(cx - w * 0.22, cy + h * 0.62, w * 0.44, h * 0.38, 2), p.d),
+    };
+  },
+  washer(cx, cy, w, h) {
+    const pr = Math.min(w, h) * 0.6;
+    const py = cy + h * 0.18;
+    return {
+      d: roundRect(cx - w, cy - h, w * 2, h * 2, w * 0.2),
+      face: [cx, py, w / 30],
+      top: cy - h,
+      extra: (p) => line(`M${pts(cx - w, cy - h * 0.55)}H${n(cx + w)}`) + circle(cx + w * 0.55, cy - h * 0.78, 2.2, p.a) + circle(cx + w * 0.25, cy - h * 0.78, 2.2, p.s) + circle(cx, py, pr, p.d) + circle(cx, py, pr * 0.8, p.l),
+    };
+  },
+  pot(cx, cy, w, h) {
+    const rim = cy - h * 0.45;
+    return {
+      d: `M${pts(cx - w, rim)}H${n(cx + w)}V${n(cy + h * 0.45)}Q${pts(cx + w, cy + h, cx + w * 0.55, cy + h)}H${n(cx - w * 0.55)}Q${pts(cx - w, cy + h, cx - w, cy + h * 0.45)}Z`,
+      face: [cx, cy + h * 0.25, w / 25],
+      top: rim - h * 0.4,
+      extra: (p) => ellipse(cx, rim, w * 1.05, h * 0.16, p.s) + path(roundRect(cx - 3.5, rim - h * 0.38, 7, h * 0.24, 2), p.d) + line(`M${pts(cx - w, rim + h * 0.25)}h-5v${n(h * 0.3)}h5M${pts(cx + w, rim + h * 0.25)}h5v${n(h * 0.3)}h-5`),
+    };
+  },
+  cabinet(cx, cy, w, h) {
+    const cw = w * 0.86;
+    return {
+      d: roundRect(cx - cw, cy - h, cw * 2, h * 2, 4),
+      face: [cx, cy - h * 0.12, w / 30],
+      top: cy - h,
+      extra: (p) => path(roundRect(cx - cw, cy - h, cw * 2, h * 0.3, 4), p.a) + path(roundRect(cx - cw * 0.72, cy - h * 0.6, cw * 1.44, h * 0.95, 4), p.l) + line(`M${pts(cx - cw, cy + h * 0.55)}H${n(cx + cw)}M${pts(cx - cw * 0.4, cy + h * 0.55)}v-6`) + circle(cx - cw * 0.4, cy + h * 0.55 - 7, 2.4, RED_KNOB) + circle(cx + cw * 0.3, cy + h * 0.55 - 3, 2, p.s),
+    };
+  },
+  lamp(cx, cy, w, h) {
+    const st = cy - h * 0.1;
+    return {
+      d: `M${pts(cx - w * 0.4, st)}H${n(cx + w * 0.4)}C${pts(cx + w * 1.05, st + h * 0.3, cx + w, cy + h, cx + w * 0.5, cy + h)}H${n(cx - w * 0.5)}C${pts(cx - w, cy + h, cx - w * 1.05, st + h * 0.3, cx - w * 0.4, st)}Z`,
+      face: [cx, cy + h * 0.5, w / 26],
+      top: cy - h,
+      extra: (p) => path(`M${pts(cx - w * 0.5, cy - h)}H${n(cx + w * 0.5)}L${pts(cx + w * 0.95, st + 2)}H${n(cx - w * 0.95)}Z`, p.s) + path(`M${pts(cx - w * 0.85, st + 5)}h4m3 0h4m3 0h4m3 0h4m3 0h4`, "none", ` stroke="${p.a}" stroke-width="2.5"`),
+    };
+  },
+  hydrant(cx, cy, w, h) {
+    const cw = w * 0.68;
+    const cap = cy - h * 0.35;
+    return {
+      d: `M${pts(cx - w * 0.85, cy + h)}V${n(cy + h * 0.78)}H${n(cx - cw)}V${n(cap)}Q${pts(cx - cw, cy - h, cx, cy - h)}Q${pts(cx + cw, cy - h, cx + cw, cap)}V${n(cy + h * 0.78)}H${n(cx + w * 0.85)}V${n(cy + h)}Z`,
+      face: [cx, cy + h * 0.15, w / 30],
+      top: cy - h,
+      extra: (p) => line(`M${pts(cx - cw, cap)}H${n(cx + cw)}`) + path(roundRect(cx - w - 1, cy + h * 0.05, w - cw + 2, h * 0.36, 2), p.d) + path(roundRect(cx + cw - 1, cy + h * 0.05, w - cw + 2, h * 0.36, 2), p.d) + path(roundRect(cx - 3, cy - h - 4, 6, 5, 1.5), p.d),
     };
   },
 };

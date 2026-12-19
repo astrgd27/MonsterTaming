@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "sockling",
+    "name": "Sockling",
+    "family": "laundromat",
+    "elements": [
+      "gust",
+      "spook"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 37,
+      "mp": 7,
+      "atk": 20,
+      "def": 14,
+      "wis": 8,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "mosquito-dive",
+        "level": 3
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 8
+      },
+      {
+        "skill": "lint-trap",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "lost-sock"
+    ],
+    "evolutions": [
+      {
+        "to": "odd-sock",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "pairanormal",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧦",
+      "color": "#e87fa3"
+    },
+    "flavor": "A single sock that slipped out the back of the dryer and has been looking for its other half ever since.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "lintbun",
+    "name": "Lintbun",
+    "family": "laundromat",
+    "elements": [
+      "gust",
+      "grime"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 36,
+      "mp": 14,
+      "atk": 8,
+      "def": 13,
+      "wis": 18,
+      "agi": 11
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "wish-breeze",
+        "level": 3
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 8
+      },
+      {
+        "skill": "lint-trap",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "fresh-folded"
+    ],
+    "evolutions": [
+      {
+        "to": "fluffnstuff",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐰",
+      "color": "#b8b0c8"
+    },
+    "flavor": "A dust bunny made entirely of dryer lint. It grows a little every time someone forgets to clean the trap.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "clothespinch",
+    "name": "Clothespinch",
+    "family": "laundromat",
+    "elements": [
+      "leaf",
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "cool",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 33,
+      "mp": 7,
+      "atk": 18,
+      "def": 13,
+      "wis": 7,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 3
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 8
+      },
+      {
+        "skill": "ring-toss",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "permanent-press"
+    ],
+    "evolutions": [
+      {
+        "to": "clothes-lion",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📌",
+      "color": "#c9a46b"
+    },
+    "flavor": "A wooden clothespin with a grip that never lets go. Pinches first and asks questions never.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "quarterling",
+    "name": "Quarterling",
+    "family": "laundromat",
+    "elements": [
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 37,
+      "mp": 7,
+      "atk": 12,
+      "def": 20,
+      "wis": 7,
+      "agi": 8
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 3
+      },
+      {
+        "skill": "static-slap",
+        "level": 8
+      },
+      {
+        "skill": "exact-change",
+        "level": 13
+      }
+    ],
+    "innateTraits": [],
+    "evolutions": [
+      {
+        "to": "coinop",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 50
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🪙",
+      "color": "#c0c6cc"
+    },
+    "flavor": "A shiny quarter saved for the dryer. It rolls under the machines whenever anyone reaches for it.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "odd-sock",
+    "name": "Odd Sock",
+    "family": "laundromat",
+    "elements": [
+      "gust",
+      "spook"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 35,
+      "mp": 8,
+      "atk": 20,
+      "def": 11,
+      "wis": 11,
+      "agi": 26
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "spin-cycle",
+        "level": 10
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "lost-sock"
+    ],
+    "evolutions": [
+      {
+        "to": "sock-hopper",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧦",
+      "color": "#f0a0c0"
+    },
+    "flavor": "Gave up waiting for its match and started wearing mismatched stripes on purpose. It looks great.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "fluffnstuff",
+    "name": "Fluff 'n' Stuff",
+    "family": "laundromat",
+    "elements": [
+      "gust",
+      "grime"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 41,
+      "mp": 17,
+      "atk": 9,
+      "def": 15,
+      "wis": 21,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wish-breeze",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 10
+      },
+      {
+        "skill": "lint-trap",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "fresh-folded"
+    ],
+    "evolutions": [
+      {
+        "to": "vacuumaw",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "☁️",
+      "color": "#cfc6dc"
+    },
+    "flavor": "Has soaked up three hair ties, a guitar pick and a receipt from 1998, and keeps all of them safe.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "coinop",
+    "name": "Coin-Op",
+    "family": "laundromat",
+    "elements": [
+      "spark",
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 40,
+      "mp": 8,
+      "atk": 13,
+      "def": 21,
+      "wis": 7,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "exact-change",
+        "level": 10
+      },
+      {
+        "skill": "recharge",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "permanent-press"
+    ],
+    "evolutions": [
+      {
+        "to": "spin-cyclops",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎰",
+      "color": "#9aa5ad"
+    },
+    "flavor": "A coin slot with legs. It clunks happily when fed and sulks for exactly 45 minutes.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "starchbird",
+    "name": "Starchbird",
+    "family": "laundromat",
+    "elements": [
+      "heat",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 37,
+      "mp": 8,
+      "atk": 21,
+      "def": 11,
+      "wis": 11,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "steam-press",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "fabric-softened"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐦",
+      "color": "#f3f0e6"
+    },
+    "flavor": "A bird starched so stiff its feathers crackle. It lands only on freshly pressed collars.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "pairanormal",
+    "name": "Pairanormal",
+    "family": "laundromat",
+    "elements": [
+      "spook",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 47,
+      "mp": 21,
+      "atk": 11,
+      "def": 15,
+      "wis": 33,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 20
+      },
+      {
+        "skill": "creature-feature",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "lost-sock",
+      "fabric-softened"
+    ],
+    "evolutions": [
+      {
+        "to": "lostsockness",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 20,
+            "toHour": 5
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "👻",
+      "color": "#a7b7e8"
+    },
+    "flavor": "The ghost of a sock that never found its partner. It moans softly from inside the fitted sheets.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "sock-hopper",
+    "name": "Sock Hopper",
+    "family": "laundromat",
+    "elements": [
+      "gust",
+      "spook"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 54,
+      "mp": 11,
+      "atk": 30,
+      "def": 21,
+      "wis": 12,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "spin-cycle",
+        "level": 20
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "lost-sock",
+      "fresh-folded"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🕺",
+      "color": "#ff8fb1"
+    },
+    "flavor": "Dances in stocking feet across freshly waxed floors and has never once slipped.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "clothes-lion",
+    "name": "Clothes Lion",
+    "family": "laundromat",
+    "elements": [
+      "leaf",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "hay-toss",
+        "level": 20
+      },
+      {
+        "skill": "fire-escape-drop",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "permanent-press",
+      "fresh-folded"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦁",
+      "color": "#d8a85a"
+    },
+    "flavor": "Its mane is a tangle of clothespins. It guards the backyard line from wind and wandering dogs.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "spin-cyclops",
+    "name": "Spin Cyclops",
+    "family": "laundromat",
+    "elements": [
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 58,
+      "mp": 11,
+      "atk": 19,
+      "def": 33,
+      "wis": 12,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 1
+      },
+      {
+        "skill": "spin-cycle",
+        "level": 20
+      },
+      {
+        "skill": "dunk",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "permanent-press",
+      "fabric-softened"
+    ],
+    "evolutions": [
+      {
+        "to": "wringmaster",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "👁️",
+      "color": "#6fb6d9"
+    },
+    "flavor": "One big round window for an eye. Watching it spin is weirdly relaxing, so it spins all day.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "vacuumaw",
+    "name": "Vacuumaw",
+    "family": "laundromat",
+    "elements": [
+      "gust",
+      "grime"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 69,
+      "mp": 14,
+      "atk": 38,
+      "def": 26,
+      "wis": 15,
+      "agi": 26
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 24
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "fresh-folded",
+      "permanent-press"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🌪️",
+      "color": "#8e6fc7"
+    },
+    "flavor": "An upright vacuum that roars at the stairs. It swallows socks, quarters and the occasional Lintbun.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "suds-serpent",
+    "name": "Suds Serpent",
+    "family": "laundromat",
+    "elements": [
+      "splash",
+      "fizz"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "large",
+    "baseStats": {
+      "hp": 55,
+      "mp": 20,
+      "atk": 24,
+      "def": 24,
+      "wis": 23,
+      "agi": 24
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "sprinkle",
+        "level": 1
+      },
+      {
+        "skill": "spin-cycle",
+        "level": 24
+      },
+      {
+        "skill": "soda-geyser",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "fabric-softened",
+      "lost-sock"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🫧",
+      "color": "#8fd6f0"
+    },
+    "flavor": "Somebody put dish soap in the washer. This is what crawled out of the foam.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "lostsockness",
+    "name": "Lostsockness Monster",
+    "family": "laundromat",
+    "elements": [
+      "spook",
+      "gust"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 66,
+      "mp": 34,
+      "atk": 15,
+      "def": 21,
+      "wis": 48,
+      "agi": 33
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "ghost-story",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "flicker",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "creature-feature",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "lost-sock",
+      "fresh-folded"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦕",
+      "color": "#5c6fb5"
+    },
+    "flavor": "Only blurry photos exist, all of them taken through the round window of a dryer at 2 a.m.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "wringmaster",
+    "name": "Wringmaster",
+    "family": "laundromat",
+    "elements": [
+      "metal",
+      "splash"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 28,
+      "def": 48,
+      "wis": 17,
+      "agi": 19
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "spin-cycle",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "steam-press",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "permanent-press",
+      "fabric-softened"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "💪",
+      "color": "#7d8fa0"
+    },
+    "flavor": "An old wringer washer that lifts its own weight in wet towels and twirls a mustache made of hose.",
+    "terrain": "indoors"
+  }
+]

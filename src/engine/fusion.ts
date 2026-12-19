@@ -183,7 +183,11 @@ export function specialRecipePreview(state: GameState, content: ContentIndex, a:
  */
 export function candidatesForSpecies(content: ContentIndex, sa: Species, sb: Species, unlocks: readonly string[] = []): Species[] {
   const special = specialRecipeFor(content, sa, sb, unlocks);
-  if (special && !isFamilyRecipe(special)) return [content.species.get(special.child)!];
+  // A recipe naming both species overrides the chart, unless its child would rank below a parent:
+  // then it's offered first but the normal results stay, so a recipe never forces a downgrade.
+  const childRank = special ? RANKS.indexOf(content.species.get(special.child)!.rank) : -1;
+  const downgrade = childRank < Math.max(RANKS.indexOf(sa.rank), RANKS.indexOf(sb.rank));
+  if (special && !isFamilyRecipe(special) && !downgrade) return [content.species.get(special.child)!];
   let list = baseCandidates(content, sa, sb, unlocks);
   if (special) list = [content.species.get(special.child)!, ...list.filter((c) => c.id !== special.child)];
   // Duplicate fusion (plus levels): the same species is offered first; rank-up children stay possible.

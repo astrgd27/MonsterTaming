@@ -12,7 +12,7 @@ import { CHAMPION_TITLE, isChampion, usedInEarlierRounds } from "../src/engine/l
 import { MARATHON_MAX_FIGHTS, MARATHON_MILESTONES, marathonFight, marathonProblem, runMarathon } from "../src/engine/marathon";
 import { ownedMember } from "../src/engine/member";
 import { Rng } from "../src/engine/rng";
-import { dayNumber, eventsOn, featuredArea } from "../src/engine/rotation";
+import { dayNumber, featuredArea, visibleEventsOn } from "../src/engine/rotation";
 import { deserialize } from "../src/engine/save/codec";
 import { CURRENT_SAVE_VERSION } from "../src/engine/save/migrations";
 import { closeSeason } from "../src/engine/seasons";
@@ -84,7 +84,8 @@ describe("League 10 content", () => {
     expect(CAMP.every((s) => s.terrain)).toBe(true);
     expect(content.families.get("summer-camp")!.unlock).toBe("league-10");
     const pairs = content.bundle.fusionChart.filter((e) => e.families.includes("summer-camp"));
-    expect(pairs.length).toBe(18);
+    // 18 at League 10, plus one row for each of the six everyday families filled afterwards.
+    expect(pairs.length).toBe(24);
     expect(pairs.some((e) => e.result === "summer-camp")).toBe(true);
     // A cross-family pair with a camp parent follows the chart.
     expect(candidatesForSpecies(content, sp("smorelet"), sp("fizzlet"), L10).every((c) => c.family === "summer-camp")).toBe(true);
@@ -475,7 +476,7 @@ describe("rotation calendar", () => {
       expect(day.cup).toBe(cupForWeek(content, cupWeekOf(d)).id);
       for (const a of day.areas) {
         expect(a.weather).toBe(areaWeather(content, a.area, d));
-        expect(a.events).toEqual(eventsOn(content, d).filter((e) => e.area === a.area));
+        expect(a.events).toEqual(visibleEventsOn(s, content, d).filter((e) => e.area === a.area));
         expect(a.dens).toEqual(a.open ? content.bundle.dens.filter((den) => den.area === a.area && denOpensOn(content, den, d)).map((den) => den.id) : []);
       }
     }

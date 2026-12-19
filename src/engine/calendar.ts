@@ -3,7 +3,7 @@ import { cupForWeek, cupWeekOf } from "./cups";
 import { denOpensOn, densUnlocked } from "./dens";
 import { activeEvents } from "./events";
 import { postGameUnlocked } from "./liberty";
-import { eventsOn, featuredArea, rotationUnlocked, type EventSpawn } from "./rotation";
+import { visibleEventsOn, featuredArea, rotationUnlocked, type EventSpawn } from "./rotation";
 import type { GameState } from "./state";
 import { areaWeather, weatherUnlocked } from "./weather";
 import { isAreaOpen } from "./world";
@@ -51,7 +51,7 @@ export function calendar(state: GameState, content: ContentIndex, now: number, d
   for (let i = 0; i < days; i++) {
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
     const noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12).getTime();
-    const spawns = eventsOn(content, d);
+    const spawns = visibleEventsOn(state, content, d);
     const areas = content.bundle.areas.map((a) => {
       const open = isAreaOpen(state, content, a.id);
       return {

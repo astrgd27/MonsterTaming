@@ -1,0 +1,1088 @@
+[
+  {
+    "id": "spatchling",
+    "name": "Spatchling",
+    "family": "kitchen-drawer",
+    "elements": [
+      "heat"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 27,
+      "mp": 7,
+      "atk": 16,
+      "def": 12,
+      "wis": 6,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "popcorn-pop",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "second-helping"
+    ],
+    "evolutions": [
+      {
+        "to": "flipjack",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🍳",
+      "color": "#c0c6cc"
+    },
+    "flavor": "A spatula that flips everything: pancakes, burgers, coasters and the cat's opinion of it.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "whiskit",
+    "name": "Whiskit",
+    "family": "kitchen-drawer",
+    "elements": [
+      "gust",
+      "splash"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 32,
+      "mp": 7,
+      "atk": 18,
+      "def": 10,
+      "wis": 9,
+      "agi": 24
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "whisk-whirl",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "nonstick"
+    ],
+    "evolutions": [
+      {
+        "to": "whiskerwhirl",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🥄",
+      "color": "#e8e2d0"
+    },
+    "flavor": "A balloon whisk that spins so fast it whistles. It can whip cream in four seconds flat.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "magnetini",
+    "name": "Magnetini",
+    "family": "kitchen-drawer",
+    "elements": [
+      "metal",
+      "spark"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 29,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 3
+      },
+      {
+        "skill": "snap-back",
+        "level": 8
+      },
+      {
+        "skill": "magnet-pull",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "reheated"
+    ],
+    "evolutions": [
+      {
+        "to": "polarbearing",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧲",
+      "color": "#e05a5a"
+    },
+    "flavor": "A fridge magnet shaped like a little lemon. It holds up one drawing at a time, very seriously.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "cubby",
+    "name": "Cubby",
+    "family": "kitchen-drawer",
+    "elements": [
+      "frost"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 26,
+      "mp": 14,
+      "atk": 6,
+      "def": 9,
+      "wis": 19,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "slushie-blast",
+        "level": 3
+      },
+      {
+        "skill": "snowball",
+        "level": 8
+      },
+      {
+        "skill": "sprinkle",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "second-helping"
+    ],
+    "evolutions": [
+      {
+        "to": "mellow-baller",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🧊",
+      "color": "#bfe9ff"
+    },
+    "flavor": "An ice cube that stayed stuck to the tray when the others fell out. It clinks when it giggles.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "flipjack",
+    "name": "Flipjack",
+    "family": "kitchen-drawer",
+    "elements": [
+      "heat"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 14,
+      "wis": 7,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "rev-up",
+        "level": 10
+      },
+      {
+        "skill": "fryer-pop",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "second-helping"
+    ],
+    "evolutions": [
+      {
+        "to": "casserolossus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      },
+      {
+        "to": "popcornucopia",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 32
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 18,
+            "toHour": 0
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🥞",
+      "color": "#f0b25a"
+    },
+    "flavor": "Flips pancakes higher every Saturday. There's still one stuck to the ceiling from last year.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "whiskerwhirl",
+    "name": "Whiskerwhirl",
+    "family": "kitchen-drawer",
+    "elements": [
+      "gust",
+      "splash"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 37,
+      "mp": 8,
+      "atk": 21,
+      "def": 11,
+      "wis": 11,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "whisk-whirl",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "nonstick"
+    ],
+    "evolutions": [
+      {
+        "to": "cookie-cutlass",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌀",
+      "color": "#d9d4c4"
+    },
+    "flavor": "A whisk that spun so long it grew whiskers. It purrs like a stand mixer on low.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "polarbearing",
+    "name": "Polarbearing",
+    "family": "kitchen-drawer",
+    "elements": [
+      "frost"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 40,
+      "mp": 8,
+      "atk": 14,
+      "def": 22,
+      "wis": 8,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snowball",
+        "level": 1
+      },
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 10
+      },
+      {
+        "skill": "magnet-pull",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "second-helping"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐻‍❄️",
+      "color": "#dff3ff"
+    },
+    "flavor": "A polar bear magnet that sticks to the freezer door and guards the ice cream.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "grate-dane",
+    "name": "Grate Dane",
+    "family": "kitchen-drawer",
+    "elements": [
+      "dirt",
+      "grime"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 34,
+      "mp": 8,
+      "atk": 19,
+      "def": 14,
+      "wis": 7,
+      "agi": 14
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "cheese-dust",
+        "level": 10
+      },
+      {
+        "skill": "trash-swipe",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "nonstick"
+    ],
+    "evolutions": [
+      {
+        "to": "crankodile",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐕",
+      "color": "#b0b5ba"
+    },
+    "flavor": "A big friendly cheese grater with a wagging handle. It leaves little piles of cheddar wherever it goes.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "cookie-cutlass",
+    "name": "Cookie Cutlass",
+    "family": "kitchen-drawer",
+    "elements": [
+      "metal",
+      "leaf"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 47,
+      "mp": 11,
+      "atk": 27,
+      "def": 15,
+      "wis": 14,
+      "agi": 36
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "whisk-whirl",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 20
+      },
+      {
+        "skill": "fire-escape-drop",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "nonstick",
+      "second-helping"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🗡️",
+      "color": "#d4af37"
+    },
+    "flavor": "A star-shaped cookie cutter that duels the rolling pin for counter space in clean, dashing strokes.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "mellow-baller",
+    "name": "Mellow Baller",
+    "family": "kitchen-drawer",
+    "elements": [
+      "frost",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "static-snow",
+        "level": 20
+      },
+      {
+        "skill": "whiteout",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "second-helping",
+      "oven-mitts"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍈",
+      "color": "#9ee39a"
+    },
+    "flavor": "Scoops melon into perfect little spheres on hot afternoons and stays very calm about everything.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "crankodile",
+    "name": "Crankodile",
+    "family": "kitchen-drawer",
+    "elements": [
+      "metal",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 45,
+      "mp": 11,
+      "atk": 26,
+      "def": 19,
+      "wis": 10,
+      "agi": 19
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "window-drip",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 20
+      },
+      {
+        "skill": "gator-roll",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "nonstick",
+      "oven-mitts"
+    ],
+    "evolutions": [
+      {
+        "to": "refrigeraptor",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐊",
+      "color": "#8a9aa8"
+    },
+    "flavor": "A crank can opener with a toothy grin. It opens anything, especially the cans you were saving.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "pinniroll",
+    "name": "Pinniroll",
+    "family": "kitchen-drawer",
+    "elements": [
+      "dirt",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 51,
+      "mp": 11,
+      "atk": 17,
+      "def": 29,
+      "wis": 10,
+      "agi": 12
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "rumble-strip",
+        "level": 20
+      },
+      {
+        "skill": "cave-in",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "second-helping",
+      "reheated"
+    ],
+    "evolutions": [
+      {
+        "to": "stockpotamus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦭",
+      "color": "#d9b38c"
+    },
+    "flavor": "A rolling pin with flippers. It rolls dough, rolls over and rolls its eyes when you call it a seal.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "casserolossus",
+    "name": "Casserolossus",
+    "family": "kitchen-drawer",
+    "elements": [
+      "heat",
+      "leaf"
+    ],
+    "rank": "C",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 67,
+      "mp": 14,
+      "atk": 22,
+      "def": 38,
+      "wis": 13,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "simmer",
+        "level": 24
+      },
+      {
+        "skill": "casserole-slam",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "second-helping",
+      "reheated"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🥘",
+      "color": "#d9773c"
+    },
+    "flavor": "A casserole dish that turns up at every potluck. Nobody knows whose it is, and nobody ever takes it home.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "popcornucopia",
+    "name": "Popcornucopia",
+    "family": "kitchen-drawer",
+    "elements": [
+      "fizz",
+      "glow"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 51,
+      "mp": 27,
+      "atk": 12,
+      "def": 17,
+      "wis": 38,
+      "agi": 26
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "candle-flicker",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "microwave-pop",
+        "level": 24
+      },
+      {
+        "skill": "bug-zap",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "reheated",
+      "oven-mitts"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍿",
+      "color": "#fff1b8"
+    },
+    "flavor": "A microwave popcorn bag that never stops popping. You can smell movie night from two rooms away.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "stockpotamus",
+    "name": "Stockpotamus",
+    "family": "kitchen-drawer",
+    "elements": [
+      "heat",
+      "splash"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 88,
+      "mp": 18,
+      "atk": 28,
+      "def": 49,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "dunk",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 1
+      },
+      {
+        "skill": "simmer",
+        "level": 1
+      },
+      {
+        "skill": "cushion-fort",
+        "level": 1
+      },
+      {
+        "skill": "casserole-slam",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "second-helping",
+      "reheated"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦛",
+      "color": "#8f6a4f"
+    },
+    "flavor": "A stockpot hippo that simmers soup all winter and ladles out a bowl for anyone who looks cold.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "refrigeraptor",
+    "name": "Refrigeraptor",
+    "family": "kitchen-drawer",
+    "elements": [
+      "frost",
+      "splash"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 76,
+      "mp": 18,
+      "atk": 43,
+      "def": 30,
+      "wis": 17,
+      "agi": 31
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "ice-dump",
+        "level": 1
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 1
+      },
+      {
+        "skill": "big-dipper-scoop",
+        "level": 1
+      },
+      {
+        "skill": "rev-up",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "nonstick",
+      "oven-mitts"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦖",
+      "color": "#cfe8f5"
+    },
+    "flavor": "Hunts by the light of the open fridge door at midnight. You can hear it humming from the hallway.",
+    "terrain": "indoors"
+  }
+]

@@ -22,5 +22,17 @@
   {"id": "grand-prize-telescope", "name": "Grand Prize Telescope", "parents": ["telescoop", "trifoldo"], "child": "trophytron", "hint": "Something from the back page of a comic book and something covered in glitter glue..."},
   {"id": "planet-report", "name": "Planet Report", "parents": ["hootenova", "family:science-fair"], "child": "solarsaur", "hint": "Something that hoots at the planets and anything from the science fair..."},
   {"id": "campfire-tales", "name": "Campfire Tales", "parents": ["fibberghost", "yarnspinner"], "child": "ghostorian", "hint": "The ghost that lives under the flashlight and the campfire that tells stories back..."},
-  {"id": "potluck-supper", "name": "Potluck Supper", "parents": ["trayceratops", "gourdgantua"], "child": "messhall-mammoth", "hint": "A tower of mess-hall trays and the biggest gourd at the county fair..."}
+  {"id": "potluck-supper", "name": "Potluck Supper", "parents": ["trayceratops", "gourdgantua"], "child": "messhall-mammoth", "hint": "A tower of mess-hall trays and the biggest gourd at the county fair..."},
+  {"id": "lost-and-found", "name": "Lost and Found", "parents": ["sock-hopper", "pairanormal"], "child": "lostsockness", "hint": "Something that dances in stocking feet and something that haunts the fitted sheets..."},
+  {"id": "wash-day", "name": "Wash Day", "parents": ["clothesliner", "spin-cyclops"], "child": "wringmaster", "hint": "Something strung between two buildings and something with one round window for an eye..."},
+  {"id": "gold-star-day", "name": "Gold Star Day", "parents": ["hall-monitor", "cranefold"], "child": "goldstarion", "hint": "Something that asks for your hall pass and something folded from a perfect test..."},
+  {"id": "field-trip", "name": "Field Trip", "parents": ["busasaurus", "fiberglass-fella"], "child": "thunderbus", "hint": "Something with a stop sign for an arm and something waving from a roadside lot..."},
+  {"id": "sunday-supper", "name": "Sunday Supper", "parents": ["casserolossus", "grillmaster"], "child": "stockpotamus", "hint": "Something nobody takes home from the potluck and something that runs the backyard grill..."},
+  {"id": "midnight-snack", "name": "Midnight Snack", "parents": ["polarbearing", "midnight-muncher"], "child": "refrigeraptor", "hint": "Something that guards the freezer door and something that raids the pantry after dark..."},
+  {"id": "midway-champion", "name": "Midway Champion", "parents": ["clawmander", "ferrisaurus"], "child": "joustick", "hint": "Something that rigs the claw machine and something that turns above the county fair..."},
+  {"id": "grand-opening", "name": "Grand Opening", "parents": ["mallgamation", "food-courtier"], "child": "galleriath", "hint": "Every store stacked into one giant, and whoever holds court at the center table..."},
+  {"id": "grandmas-attic", "name": "Grandma's Attic", "parents": ["figurina", "lampshady"], "child": "heirloomer", "hint": "Something that spins in the curio cabinet and something with a fringed shade..."},
+  {"id": "trophy-case", "name": "Trophy Case", "parents": ["rackcycle", "trophytron"], "child": "tarnished-titan", "hint": "Something that became a clothes rack and something that won first prize..."},
+  {"id": "town-square", "name": "Town Square", "parents": ["hourbell", "streetlumen"], "child": "mainspring", "hint": "Something that bongs the hour and every lamp on Main Street..."},
+  {"id": "open-hydrant", "name": "Open Hydrant", "parents": ["gushound", "gullywasher"], "child": "hydrantasaurus", "hint": "Something that opens up for the kids on the block and a summer storm that floods the gully..."}
 ]

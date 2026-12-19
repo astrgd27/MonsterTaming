@@ -27,6 +27,12 @@ import scienceFair from "./species/science-fair.json";
 import spaceAgeMythics from "./species/space-age-mythics.json";
 import summerCamp from "./species/summer-camp.json";
 import jubileeMythics from "./species/jubilee-mythics.json";
+import laundromat from "./species/laundromat.json";
+import schoolDays from "./species/school-days.json";
+import kitchenDrawer from "./species/kitchen-drawer.json";
+import mallArcade from "./species/mall-arcade.json";
+import yardSale from "./species/yard-sale.json";
+import mainStreet from "./species/main-street.json";
 import areas from "./areas.json";
 import tourneys from "./tourneys.json";
 import recipes from "./recipes.json";
@@ -46,7 +52,7 @@ import dens from "./dens.json";
 import cups from "./cups.json";
 
 /** Species live in one file per family; add new family files here (scripts run under tsx, so no glob imports). */
-const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega, ...countyRoad, ...stormCellar, ...driveIn, ...videoRental, ...roadsideLegends, ...stargazing, ...scienceFair, ...spaceAgeMythics, ...summerCamp, ...jubileeMythics];
+const species = [...sodaPop, ...snackAisle, ...junkDrawer, ...backyard, ...critters, ...hometown, ...roadTrip, ...weather, ...folklore, ...garage, ...subway, ...bodega, ...countyRoad, ...stormCellar, ...driveIn, ...videoRental, ...roadsideLegends, ...stargazing, ...scienceFair, ...spaceAgeMythics, ...summerCamp, ...jubileeMythics, ...laundromat, ...schoolDays, ...kitchenDrawer, ...mallArcade, ...yardSale, ...mainStreet];
 
 export const rawContent = { elements, families, statuses, skills, traits, items, species, areas, tourneys, recipes, specialRecipes, tripleRecipes, unlocks, fusionChart, bingo, crafting, quests, expeditions, weather: weatherList, terrains, gearSets, events, dens, cups };
 

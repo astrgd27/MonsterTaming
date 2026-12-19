@@ -64,7 +64,7 @@ describe("League 4 content", () => {
   it("adds Swamp Gas and poison-heavy Bayou Bash tiers with the spec'd grants", () => {
     expect(content.statuses.get("swamp-gas")!.mods).toEqual([{ type: "dot", percent: 0.06 }]);
     const t = (id: string) => content.tourneys.get(id)!;
-    expect(t("bayou-bash-1")).toMatchObject({ league: 4, tier: 1, requires: "league-4", teamSize: 4, grants: ["skill-inheritance", "area-porch-pier"] });
+    expect(t("bayou-bash-1")).toMatchObject({ league: 4, tier: 1, requires: "league-4", teamSize: 4, grants: ["skill-inheritance", "area-porch-pier", "family-yard-sale"] });
     expect(t("bayou-bash-2")).toMatchObject({ tier: 2, requires: "area-porch-pier", teamSize: 4, grants: ["gear-crafting"] });
     expect(t("bayou-bash-3")).toMatchObject({ tier: 3, requires: "gear-crafting", teamSize: 5, grants: ["side-quests", "league-5"] });
     for (const id of ["bayou-bash-1", "bayou-bash-2", "bayou-bash-3"]) {

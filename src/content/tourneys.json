@@ -221,7 +221,8 @@
       }
     ],
     "grants": [
-      "raising-care"
+      "raising-care",
+      "family-school-days"
     ]
   },
   {
@@ -402,7 +403,8 @@
     ],
     "grants": [
       "ranch-buildings",
-      "league-3"
+      "league-3",
+      "family-kitchen-drawer"
     ],
     "items": [
       {
@@ -673,7 +675,8 @@
       }
     ],
     "grants": [
-      "trait-grid"
+      "trait-grid",
+      "family-mall-arcade"
     ],
     "items": [
       {
@@ -961,7 +964,8 @@
     ],
     "grants": [
       "skill-inheritance",
-      "area-porch-pier"
+      "area-porch-pier",
+      "family-yard-sale"
     ],
     "items": [
       {
@@ -1443,7 +1447,8 @@
     ],
     "grants": [
       "plus-levels",
-      "area-old-mine"
+      "area-old-mine",
+      "family-main-street"
     ],
     "items": [
       {
