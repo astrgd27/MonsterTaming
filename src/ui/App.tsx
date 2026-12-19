@@ -15,6 +15,7 @@ import { tabForUnlock } from "./tabs";
 import { GuidePanel, UnlockCardPanel } from "./Onboarding";
 import { LiveRegion } from "./announce";
 import { Info } from "./Info";
+import { ErrorBoundary } from "./ErrorBoundary";
 
 // Every tab but the Ranch loads on demand (and is prefetched once the game is up).
 const views = {
@@ -93,6 +94,8 @@ export function App() {
   // Players who were already playing before the guide existed don't get it pushed on them.
   useEffect(() => {
     if (state && !prefsWereStored && state.clearedTourneys.length > 0) updatePrefs((p) => ({ ...p, guide: { done: true, step: 0 } }));
+    // Start "came back since" badges from now, so returns logged before this build don't count as new.
+    if (state) updatePrefs((p) => (p.seen.expeditions === undefined ? { ...p, seen: { ...p.seen, expeditions: Date.now() } } : p));
   }, [state === null]);
 
   // Remember when each tab was last looked at (for "came back since" badges).
@@ -105,7 +108,8 @@ export function App() {
   useEffect(() => {
     if (!state) return;
     const idle = (window as { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
-    idle(() => Object.values(views).forEach((load) => void load()));
+    // A failed prefetch is harmless: the tab tries again when opened, behind an error boundary.
+    idle(() => Object.values(views).forEach((load) => void load().catch(() => undefined)));
   }, [state === null]);
 
   if (game.error) return <main className="app"><p className="error">Could not load your save: {game.error}</p></main>;
@@ -185,6 +189,7 @@ export function App() {
         </div>
       )}
       <div id="panel" ref={panel} role="tabpanel" aria-labelledby={`tab-${current}`} tabIndex={-1} className="panel-root">
+        <ErrorBoundary resetKey={current}>
         <Suspense fallback={<p className="hint">Loading…</p>}>
           {current === "ranch" && <RanchView game={game} />}
           {current === "areas" && <AreasView game={game} />}
@@ -203,6 +208,7 @@ export function App() {
           {current === "lab" && <BattleLabView />}
           {current === "save" && <SaveView game={game} />}
         </Suspense>
+        </ErrorBoundary>
       </div>
       {!game.checkIn && <GuidePanel onGo={setTab} />}
       {!game.checkIn && <UnlockCardPanel onGo={setTab} />}

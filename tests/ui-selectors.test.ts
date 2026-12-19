@@ -74,6 +74,8 @@ describe("badge selectors", () => {
     expect(expeditionBackBadge(s, T0)).toBe("1 expedition back");
     expect(expeditionBackBadge(s, T0 + 2000)).toBeNull();
     expect(expeditionBackBadge({ ...s, unlocks: [] }, T0)).toBeNull();
+    // Before the tab has ever been seen (first visit after the update), old returns don't count.
+    expect(tabBadges(s, content, T0, { seen: {}, newCards: new Set() }).expeditions).toBeUndefined();
   });
 
   it("flags finished quests unless auto-claim is on", () => {

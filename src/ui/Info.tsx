@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { content } from "../content";
 import type { Stats } from "../engine/data/schema";
@@ -60,7 +61,8 @@ function Popover({ id, entryId, extra, anchor, onClose }: { id: string; entryId:
   }, [anchor, onClose]);
 
   if (!entry && !extra) return null;
-  return (
+  // Rendered at the end of <main> (inside the page's landmark) so it never nests a <div> inside a <p> or heading, or joins its accessible name.
+  return createPortal(
     <div
       ref={ref}
       id={id}
@@ -71,7 +73,8 @@ function Popover({ id, entryId, extra, anchor, onClose }: { id: string; entryId:
       {entry && <strong>{entry.term}</strong>}
       {entry && <span> {entry.text}</span>}
       {extra && <span className="popover-extra"> {extra}</span>}
-    </div>
+    </div>,
+    document.querySelector("main") ?? document.body,
   );
 }
 

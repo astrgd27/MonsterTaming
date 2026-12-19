@@ -62,7 +62,7 @@ textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-siz
 .panel { background: #fff; border: 1px solid #c9b98f; border-radius: 10px; padding: 12px; margin: 12px 0; }
 .notice { display: flex; gap: 8px; align-items: center; justify-content: space-between; background: #fdecea; padding: 6px 10px; border-radius: 6px; }
 .notice .close { padding: 2px 8px; }
-.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: grid; place-items: center; padding: 16px; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,0.4); display: grid; place-items: center; padding: 16px; }
 .modal { background: #fdf6e3; border-radius: 12px; padding: 18px; max-width: 460px; width: 100%; }
 .status-chip.warn { background: #b71c1c; }
 .care-chips span { white-space: nowrap; }

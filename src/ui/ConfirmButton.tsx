@@ -37,12 +37,13 @@ export function ConfirmButton({
     );
   }
   return (
-    <span className="confirm" role="group" aria-label={question}>
+    <span className="confirm" role="group" aria-label={question} onKeyDown={(e) => e.key === "Escape" && setAsking(false)}>
       <span className="confirm-q">{question}</span>
       <button
         ref={yes}
         type="button"
         className="danger solid"
+        disabled={disabled}
         onClick={() => {
           setAsking(false);
           onConfirm();
@@ -50,7 +51,7 @@ export function ConfirmButton({
       >
         {confirmLabel}
       </button>
-      <button type="button" onClick={() => setAsking(false)} onKeyDown={(e) => e.key === "Escape" && setAsking(false)}>
+      <button type="button" onClick={() => setAsking(false)}>
         Cancel
       </button>
     </span>

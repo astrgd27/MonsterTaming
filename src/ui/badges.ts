@@ -75,7 +75,7 @@ export function tabBadges(state: GameState, content: ContentIndex, now: number, 
   add("ranch", eggsReadyBadge(state, content));
   add("areas", freePartyBadge(state));
   add("areas", denOpenBadge(state, content, now));
-  add("expeditions", expeditionBackBadge(state, ctx.seen.expeditions ?? 0));
+  add("expeditions", expeditionBackBadge(state, ctx.seen.expeditions ?? Number.POSITIVE_INFINITY));
   add("quests", questsBadge(state, content));
   add("postgame", postGameBadge(state, now));
   for (const tab of ctx.newCards) add(tab, "New system unlocked");
