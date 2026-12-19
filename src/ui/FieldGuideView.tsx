@@ -3,6 +3,7 @@ import { content } from "../content";
 import { computeStats } from "../engine/stats";
 import { describeCondition } from "../engine/evolution";
 import { specialRecipesUnlocked, tripleFusionUnlocked } from "../engine/fusion";
+import { GRAND_REVEAL_AT, grandFusionUnlocked, grandProgress } from "../engine/grandfusion";
 import { resummon, resummonCost, resummonProblem, resummonUnlocked } from "../engine/resummon";
 import { rosterLimit } from "../engine/buildings";
 import { GUIDE_MILESTONES, claimGuideReward, familyProgress, guideRewardGold, guideRewardKey, guideRewardProblem, guideTotals } from "../engine/fieldguide";
@@ -17,6 +18,13 @@ const AVERAGE = { level: 1, plus: 0, temperament: "steady" as const, potentials:
 function parentName(p: string): string {
   if (p.startsWith("family:")) return `any ${content.families.get(p.slice("family:".length))?.name ?? p} monster`;
   return content.species.get(p)?.name ?? p;
+}
+
+/** " · 🔗 <chain> step n/m" for a chain recipe (steps in content order). */
+function chainLabel(chain: string, id: string): string {
+  const steps = content.bundle.specialRecipes.filter((r) => r.chain === chain);
+  const name = chain.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  return ` · 🔗 ${name} ${steps.findIndex((r) => r.id === id) + 1}/${steps.length}`;
 }
 
 /** Field Guide of discovered monsters, special recipes and re-summoning, with a dev toggle to browse all content. */
@@ -39,6 +47,7 @@ export function FieldGuideView({ game }: { game: Game }) {
   const recipesOn = specialRecipesUnlocked(state);
   const resummonOn = resummonUnlocked(state);
   const tripleOn = tripleFusionUnlocked(state);
+  const grandOn = grandFusionUnlocked(state);
   const found = (ids: { id: string }[]) => ids.filter((r) => state.recipesFound.includes(r.id)).length;
 
   return (
@@ -48,7 +57,7 @@ export function FieldGuideView({ game }: { game: Game }) {
         const totals = guideTotals(state, content);
         return (
           <p className="message">
-            Discovered {totals.found} of {totals.species} monsters and {totals.recipesFound} of {totals.recipes} special and triple recipes ({totals.percent}% complete).
+            Discovered {totals.found} of {totals.species} monsters and {totals.recipesFound} of {totals.recipes} special, triple and grand recipes ({totals.percent}% complete).
           </p>
         );
       })()}
@@ -78,7 +87,7 @@ export function FieldGuideView({ game }: { game: Game }) {
       </div>
       <p className="hint">
         {b.species.length} species · {b.families.length} families · {b.skills.length} skills · {b.areas.length} areas ·{" "}
-        {b.tourneys.length} tourneys · {b.recipes.length + b.specialRecipes.length + b.tripleRecipes.length} recipes
+        {b.tourneys.length} tourneys · {b.recipes.length + b.specialRecipes.length + b.tripleRecipes.length + b.grandRecipes.length} recipes
       </p>
 
       <div className="panel gallery-panel">
@@ -114,18 +123,22 @@ export function FieldGuideView({ game }: { game: Game }) {
       {recipesOn && (
         <>
           <h3>Special recipes ({found(b.specialRecipes)}/{b.specialRecipes.length})</h3>
-          <p className="hint">These pairs fuse into one specific monster, whatever the chart says. Order doesn't matter. Each is written down the first time you fuse it.</p>
+          <p className="hint">
+            These pairs fuse into one specific monster, whatever the chart says. Order doesn't matter. Each is written down the first time you fuse it. Recipes marked
+            🔗 are steps of a chain: one step's child is a parent in the next.
+          </p>
           <ul className="finder recipes">
             {b.specialRecipes.map((r) => {
               const found = state.recipesFound.includes(r.id);
               const child = content.species.get(r.child)!;
+              const chain = r.chain ? chainLabel(r.chain, r.id) : "";
               return found ? (
                 <li key={r.id}>
                   <strong>{r.name}</strong>
-                  <span>{parentName(r.parents[0])} + {parentName(r.parents[1])} → {child.art.emoji} {child.name} ({child.rank})</span>
+                  <span>{parentName(r.parents[0])} + {parentName(r.parents[1])} → {child.art.emoji} {child.name} ({child.rank}){chain}</span>
                 </li>
               ) : (
-                <li key={r.id} className="hint">❔ {r.hint}</li>
+                <li key={r.id} className="hint">❔ {r.hint}{chain}</li>
               );
             })}
           </ul>
@@ -146,6 +159,32 @@ export function FieldGuideView({ game }: { game: Game }) {
                 </li>
               ) : (
                 <li key={r.id} className="hint">❔ {r.hint}</li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+
+      {grandOn && (
+        <>
+          <h3>Grand recipes ({found(b.grandRecipes)}/{b.grandRecipes.length})</h3>
+          <p className="hint">
+            Four monsters, in any order, fuse into a rank X Grand monster. Each recipe is secret until you make it. Once {GRAND_REVEAL_AT} of a recipe's parents are on your
+            ranch, their names show here.
+          </p>
+          <ul className="finder recipes">
+            {grandProgress(state, content).map((p) => {
+              const child = content.species.get(p.recipe.child)!;
+              return p.found ? (
+                <li key={p.recipe.id}>
+                  <strong>{p.recipe.name}</strong>
+                  <span>{p.revealed.join(" + ")} → {child.art.emoji} {child.name} ({child.rank})</span>
+                </li>
+              ) : (
+                <li key={p.recipe.id} className="hint">
+                  ❔ {p.recipe.hint}
+                  {p.revealed.length > 0 && <span> You own: {p.revealed.join(", ")} ({p.owned}/4).</span>}
+                </li>
               );
             })}
           </ul>
@@ -187,7 +226,9 @@ export function FieldGuideView({ game }: { game: Game }) {
                 </p>
               )}
               {sp.legendary && <p className="meta">👑 Legendary: found in its den (or made by a triple recipe). It can't go into a two-parent fusion or be re-summoned.</p>}
-              {sp.mythic && <p className="meta">🌌 Mythic: only made by triple fusion, and never fused again. Re-summon opens once you've made one.</p>}
+              {sp.mythic && !sp.grand && <p className="meta">🌌 Mythic: only made by triple fusion, and never fused again. Re-summon opens once you've made one.</p>}
+              {sp.grand && <p className="meta">🦅 Grand: only made by a four-parent grand recipe, and never fused again. Re-summon opens once you've made one.</p>}
+              {sp.recipeOnly && <p className="meta">📜 Recipe-only: only a special recipe makes it. Never found in the wild.</p>}
               {resummonOn && discovered.includes(sp.id) && !sp.legendary && (
                 <div className="row small">
                   <button

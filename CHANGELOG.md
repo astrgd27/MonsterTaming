@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Recipe chains:** 33 new special recipes in ten DQM-style chains of three or four steps, from the newest families up to rank B and A, plus ten recipe-only monsters only a chain makes.
+- **Grand Fusion (post-game):** four particular monsters fuse into one of eight rank X Grand monsters by secret grand recipe; some recipes also need a plus level, a mutation, a piece of gear, stars or a holiday. The Field Guide gives hints and names the parents you already own; the Fusion tab tracks progress per recipe.
+
 ## 1.0.0
 
 The first complete version of Monster Ranch: Americana, an idle monster-taming game drawn from small everyday American life.

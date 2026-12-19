@@ -99,6 +99,7 @@ const UNLOCK_TABS: Record<string, Tab> = {
   "special-recipes": "fusion",
   "mutation-fusion": "fusion",
   "triple-fusion": "fusion",
+  "grand-fusion": "fusion",
   "gear-slot-1": "ranch",
   "gear-slot-2": "ranch",
   "mythic-gear": "ranch",

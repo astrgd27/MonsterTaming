@@ -35,6 +35,8 @@ import type { Game } from "./useGame";
 import { ConfirmButton } from "./ConfirmButton";
 import { announce } from "./announce";
 import { Info, PlusBadge, RankBadge } from "./Info";
+import { GrandFusionPanel } from "./GrandFusionPanel";
+import { grandFusionUnlocked } from "../engine/grandfusion";
 
 const familyName = (id: string | undefined) => (id ? (content.families.get(id)?.name ?? id) : "?");
 
@@ -308,6 +310,8 @@ export function FusionView({ game }: { game: Game }) {
           </ConfirmButton>
         </>
       )}
+
+      {grandFusionUnlocked(state) && <GrandFusionPanel game={game} />}
 
       <h3>Fusion finder</h3>
       <p className="hint">Pick a monster from your Field Guide to see which pairs on your ranch can make it.</p>
