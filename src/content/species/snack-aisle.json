@@ -725,5 +725,71 @@
       "color": "#fff176"
     },
     "flavor": "The little plastic toy at the bottom of the box. Dug its way out after enough wins."
+  },
+  {
+    "id": "concessionaire",
+    "name": "Concessionaire",
+    "family": "snack-aisle",
+    "elements": [
+      "heat",
+      "fizz"
+    ],
+    "rank": "B",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 78,
+      "mp": 28,
+      "atk": 22,
+      "def": 28,
+      "wis": 46,
+      "agi": 23
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 2,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "fryer-pop",
+        "level": 1
+      },
+      {
+        "skill": "vinegar-fizz",
+        "level": 1
+      },
+      {
+        "skill": "red-light",
+        "level": 1
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "marshmallow-roast",
+        "level": 24
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "intermission",
+      "craft-services"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍿",
+      "color": "#e8b04a"
+    },
+    "flavor": "Runs the candy counter of a movie palace with velvet ropes and a striped paper hat. Every box of popcorn comes with extra butter and a short speech about the good old days.",
+    "terrain": "indoors",
+    "recipeOnly": true
   }
 ]

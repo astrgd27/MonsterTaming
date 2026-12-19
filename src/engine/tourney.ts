@@ -104,9 +104,13 @@ export function teamProblem(state: GameState, content: ContentIndex, t: Tourney,
   return oneFamilyProblem(content, t, uids.map((uid) => state.roster.find((r) => r.uid === uid)!.species)) ?? mythicTeamProblem(state, content, uids);
 }
 
-/** The one-family rule (restrict.oneFamily): every team member shares a family. */
+/** Grand monsters would make a one-family team on their own, so one-family rules leave them out. */
+export const GRAND_ONE_FAMILY_PROBLEM = "Grand Americana monsters can't enter one-family events.";
+
+/** The one-family rule (restrict.oneFamily): every team member shares a family (and none is a Grand monster). */
 export function oneFamilyProblem(content: ContentIndex, t: Tourney, species: readonly string[]): string | null {
   if (!t.restrict?.oneFamily) return null;
+  if (species.some((id) => content.species.get(id)?.grand)) return GRAND_ONE_FAMILY_PROBLEM;
   const families = new Set(species.map((id) => content.species.get(id)?.family));
   return families.size > 1 ? "One family only: every team member must share a family." : null;
 }

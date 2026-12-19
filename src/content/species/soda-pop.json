@@ -694,5 +694,70 @@
       "color": "#ffe0b2"
     },
     "flavor": "A scoop of vanilla on its head and fizz in its step. Gives you brain freeze on purpose."
+  },
+  {
+    "id": "pop-quizzard",
+    "name": "Pop Quizzard",
+    "family": "soda-pop",
+    "elements": [
+      "fizz",
+      "glow"
+    ],
+    "rank": "B",
+    "tone": "cute",
+    "size": "medium",
+    "baseStats": {
+      "hp": 70,
+      "mp": 30,
+      "atk": 20,
+      "def": 27,
+      "wis": 50,
+      "agi": 28
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "fizz-burst",
+        "level": 1
+      },
+      {
+        "skill": "pop-quiz",
+        "level": 1
+      },
+      {
+        "skill": "soda-geyser",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "sugar-rush",
+        "level": 24
+      },
+      {
+        "skill": "flicker",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "carbonated",
+      "top-of-the-class"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🧪",
+      "color": "#6fc3df"
+    },
+    "flavor": "Lives in the cafeteria soda machine and gives out a cold one for every right answer. Wrong answers get a fizzing lecture.",
+    "recipeOnly": true
   }
 ]

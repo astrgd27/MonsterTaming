@@ -18,6 +18,8 @@ export const RESUMMON_UNLOCK = "field-guide-resummon";
  * decision (most of a day's idle income).
  */
 export const RESUMMON_COST: Record<Rank, number> = { F: 1500, E: 3000, D: 6000, C: 12000, B: 25000, A: 60000, S: 120000, X: 240000 };
+/** A Grand monster (Grand Fusion) costs more than a rank X mythic to call back. */
+export const GRAND_RESUMMON_COST = 400000;
 
 export function resummonUnlocked(state: GameState | { unlocks: readonly string[] }) {
   return state.unlocks.includes(RESUMMON_UNLOCK);
@@ -27,7 +29,7 @@ export function resummonUnlocked(state: GameState | { unlocks: readonly string[]
 export function resummonCost(content: ContentIndex, speciesId: string, state?: Pick<GameState, "season">): number {
   const sp = content.species.get(speciesId);
   if (!sp) throw new Error("Unknown monster.");
-  return Math.round(RESUMMON_COST[sp.rank] * (state ? perkResummonMult(state) : 1));
+  return Math.round((sp.grand ? GRAND_RESUMMON_COST : RESUMMON_COST[sp.rank]) * (state ? perkResummonMult(state) : 1));
 }
 
 /** Why a species can't be re-summoned right now, or null if it can. */
@@ -38,6 +40,7 @@ export function resummonProblem(state: GameState, content: ContentIndex, species
   // Mythics stay out of re-summon unless one has been owned already (made by triple fusion): the same rule as everything else.
   if (!state.discovered.includes(speciesId)) {
     const sp = content.species.get(speciesId)!;
+    if (sp.grand) return "Grand monsters come from grand fusion. Make one first.";
     if (sp.mythic) return "Mythics come from triple fusion. Make one first.";
     if (sp.cupPrize) return `Win the ${content.bundle.cups.find((c) => c.prize?.species === speciesId)?.name ?? "weekly cup"} first.`;
     return "You can only re-summon monsters you've owned before.";

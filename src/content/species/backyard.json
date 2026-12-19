@@ -721,5 +721,71 @@
     },
     "flavor": "A jar full of fireflies who agreed to take shifts. Lights the way home from the creek.",
     "terrain": "field"
+  },
+  {
+    "id": "tailgate-titan",
+    "name": "Tailgate Titan",
+    "family": "backyard",
+    "elements": [
+      "heat",
+      "dirt"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 92,
+      "mp": 16,
+      "atk": 44,
+      "def": 36,
+      "wis": 14,
+      "agi": 23
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "cheddar-charge",
+        "level": 1
+      },
+      {
+        "skill": "bonfire-roar",
+        "level": 24
+      },
+      {
+        "skill": "leftovers",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "tailgate-supper",
+      "under-the-lights"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍖",
+      "color": "#a0522d"
+    },
+    "flavor": "A pickup bed, a folding table and a grill that never goes out, standing up on its own in the stadium lot. Burgers are ready by kickoff and foil plates by halftime.",
+    "terrain": "field",
+    "recipeOnly": true
   }
 ]

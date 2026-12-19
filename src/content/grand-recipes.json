@@ -1,0 +1,155 @@
+[
+  {
+    "id": "grand-slam",
+    "name": "Grand Slam",
+    "parents": [
+      "ballyard",
+      "boulevardier",
+      "neonhorn",
+      "headlinerhino"
+    ],
+    "child": "star-spangled-slugger",
+    "conditions": [
+      {
+        "type": "event",
+        "event": "fourth-of-july"
+      }
+    ],
+    "hint": "A ballpark slugger, a chrome hot rod, a jukebox and a championship belt, made under the Fourth of July fireworks."
+  },
+  {
+    "id": "turkey-bowl",
+    "name": "Turkey Bowl",
+    "parents": [
+      "uprighteous",
+      "sousaphoenix",
+      "tailgate-titan",
+      "stockpotamus"
+    ],
+    "child": "turkey-bowl-titan",
+    "conditions": [
+      {
+        "type": "event",
+        "event": "thanksgiving"
+      }
+    ],
+    "hint": "The goalposts, the marching band, the stadium lot cookout and the biggest pot in the kitchen, made on Thanksgiving week."
+  },
+  {
+    "id": "silver-screen",
+    "name": "Silver Screen",
+    "parents": [
+      "premierion",
+      "creaturama",
+      "screen-phantom",
+      "concessionaire"
+    ],
+    "child": "silver-screen-sovereign",
+    "conditions": [
+      {
+        "type": "plus",
+        "parent": "premierion",
+        "min": 10
+      }
+    ],
+    "hint": "An opening night premiere, a rubber-suit monster, the phantom of the drive-in screen and the candy counter. The premiere must be a seasoned star (+10)."
+  },
+  {
+    "id": "one-giant-leap",
+    "name": "One Giant Leap",
+    "parents": [
+      "controlossus",
+      "perseidragon",
+      "saucerwing",
+      "stratoswirl"
+    ],
+    "child": "giant-leap",
+    "conditions": [
+      {
+        "type": "mutation",
+        "parent": "perseidragon",
+        "catalyst": "meteorite-shard"
+      }
+    ],
+    "hint": "Mission control, a falling star, a flying saucer and the cold wind at the top of the sky. The falling star must carry a meteorite in it."
+  },
+  {
+    "id": "mother-road",
+    "name": "Mother Road",
+    "parents": [
+      "grand-torque",
+      "kustomizer",
+      "cloverleaf",
+      "roadside-rex"
+    ],
+    "child": "mother-road-monarch",
+    "conditions": [
+      {
+        "type": "holding",
+        "parent": "kustomizer",
+        "item": "fuzzy-dice"
+      }
+    ],
+    "hint": "The biggest toolbox in the garage, a kustom job, a highway cloverleaf and a roadside dinosaur. The kustom job has to have fuzzy dice hanging."
+  },
+  {
+    "id": "hall-of-fame-induction",
+    "name": "Hall of Fame Induction",
+    "parents": [
+      "undisputed",
+      "chairshot",
+      "liberty-limited",
+      "family:grudge-match"
+    ],
+    "child": "hall-of-famer",
+    "conditions": [
+      {
+        "type": "stars",
+        "min": 10
+      }
+    ],
+    "hint": "The undisputed champion, the chair nobody saw coming, a coast-to-coast streamliner and any wrestler from the Armory. Together they need at least 10 stars."
+  },
+  {
+    "id": "barn-dance",
+    "name": "Barn Dance",
+    "parents": [
+      "midnight-harvester",
+      "jukebox-haint",
+      "glitterspur",
+      "great-twine"
+    ],
+    "child": "barn-dance-baron",
+    "conditions": [
+      {
+        "type": "event",
+        "event": "snow-day"
+      },
+      {
+        "type": "plus",
+        "parent": "jukebox-haint",
+        "min": 5
+      }
+    ],
+    "hint": "The harvester under the harvest moon, the jukebox that plays after closing, a rhinestone spur and the world's biggest ball of twine, made on a snow day. The jukebox needs some miles on it (+5)."
+  },
+  {
+    "id": "hometown-parade",
+    "name": "Hometown Parade",
+    "parents": [
+      "mainspring",
+      "galleriath",
+      "jubileon",
+      "mother-lode"
+    ],
+    "child": "spirit-of-seventy-six",
+    "conditions": [
+      {
+        "type": "stars",
+        "parent": "jubileon",
+        "min": 3
+      }
+    ],
+    "hint": "The clock on the town square, the whole mall, the Fourth of July giant and the find of a lifetime. The giant must shine with 3 stars or more."
+  }
+]

@@ -673,5 +673,71 @@
     "flavor": "Floats like a log with eyes. Sunbathes on the boat ramp and refuses to move for anyone.",
     "unlock": "league-4",
     "terrain": "water"
+  },
+  {
+    "id": "bleacher-creature",
+    "name": "Bleacher Creature",
+    "family": "critters",
+    "elements": [
+      "grime",
+      "dirt"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "large",
+    "baseStats": {
+      "hp": 84,
+      "mp": 18,
+      "atk": 46,
+      "def": 32,
+      "wis": 15,
+      "agi": 30
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "trash-swipe",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "late-fee",
+        "level": 1
+      },
+      {
+        "skill": "gravel-peel",
+        "level": 1
+      },
+      {
+        "skill": "everything-must-go",
+        "level": 24
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "corner-regular",
+      "home-team"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "📣",
+      "color": "#7a8b4f"
+    },
+    "flavor": "Lives under the cheap seats on a diet of dropped peanuts and spilled soda. It has heckled every umpire in the county and it has never once sat down.",
+    "terrain": "field",
+    "recipeOnly": true
   }
 ]

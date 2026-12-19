@@ -6,6 +6,7 @@ import { gainItem, mythicTeamProblem } from "./gear";
 import { runGauntlet, type GauntletFight } from "./gauntlet";
 import { POST_GAME_UNLOCK, postGameUnlocked } from "./liberty";
 import { ownedMember } from "./member";
+import { GRAND_ONE_FAMILY_PROBLEM } from "./tourney";
 import { Rng } from "./rng";
 import { dayNumber } from "./rotation";
 import { GOLD_STAR } from "./stars";
@@ -74,6 +75,7 @@ export function cupEntryProblem(content: ContentIndex, cup: WeeklyCup, m: { spec
   if (!sp) return "Unknown monster.";
   const r = cup.restrict;
   if (r.maxRank && RANKS.indexOf(sp.rank) > RANKS.indexOf(r.maxRank)) return `Only rank ${r.maxRank} and below may enter.`;
+  if (r.oneFamily && sp.grand) return GRAND_ONE_FAMILY_PROBLEM;
   if (r.noFused && m.origin === "fused") return "No fusions allowed: fused monsters can't enter.";
   if (r.noFused && m.origin === "summoned") return "No fusions allowed: only tamed or hatched monsters may enter, not re-summoned ones.";
   return null;

@@ -54,6 +54,11 @@ export const Family = z.object({
    * Like a legendary family it stays out of the fusion chart.
    */
   mythic: z.boolean().default(false),
+  /**
+   * Grand family (Grand Fusion, post-game): holds only the rank X Grand monsters made by a grand
+   * recipe. Always also a mythic family, so it stays off the fusion chart.
+   */
+  grand: z.boolean().default(false),
 });
 
 export const StatusMod = z.discriminatedUnion("type", [
@@ -226,6 +231,16 @@ export const Species = z.object({
    * Never in the wild, in eggs, from evolution or as a fusion child (it can still be a parent).
    */
   cupPrize: z.boolean().default(false),
+  /**
+   * Recipe-only species (recipe chains): only made by a special recipe naming it. Never in the
+   * wild, in eggs, from evolution or as a chart child; re-summonable once owned like anything else.
+   */
+  recipeOnly: z.boolean().default(false),
+  /**
+   * Grand monster (Grand Fusion, post-game): a rank X mythic made only by a four-parent grand recipe
+   * (grand-recipes.json). Never fused again; re-summon opens once one has been made.
+   */
+  grand: z.boolean().default(false),
 });
 
 export const Schedule = z.object({
@@ -346,6 +361,11 @@ export const SpecialRecipe = z.object({
   child: id,
   /** Vague clue shown in the Field Guide before the recipe is found. */
   hint: z.string().min(1),
+  /**
+   * Recipe chain this recipe belongs to (DQM style: one step's child is a parent of the next).
+   * A chain recipe only hits once both parents' own unlocks (family and species) are owned.
+   */
+  chain: id.optional(),
 });
 
 /**
@@ -358,6 +378,37 @@ export const TripleRecipe = z.object({
   parents: z.tuple([z.string(), z.string(), z.string()]),
   child: id,
   /** Vague clue shown in the Field Guide before the recipe is found. */
+  hint: z.string().min(1),
+});
+
+/**
+ * A condition a grand recipe checks at fusion time, on top of its four parents:
+ * - plus: the named parent has at least this plus level;
+ * - mutation: the named parent is mutated with this catalyst;
+ * - holding: the named parent wears this gear item (either gear slot);
+ * - stars: the named parent (or, with no parent, the four together) has at least this many stars;
+ * - event: the fusion happens while this seasonal event runs (by the game clock).
+ * `parent` names one of the recipe's species parents.
+ */
+export const GrandCondition = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("plus"), parent: id, min: z.number().int().positive() }),
+  z.object({ type: z.literal("mutation"), parent: id, catalyst: id }),
+  z.object({ type: z.literal("holding"), parent: id, item: id }),
+  z.object({ type: z.literal("stars"), parent: id.optional(), min: z.number().int().positive() }),
+  z.object({ type: z.literal("event"), event: id }),
+]);
+
+/**
+ * Grand recipe (Grand Fusion, post-game): exactly four parents, in any order (at most one
+ * "family:<id>" slot), plus optional conditions, fuse into a rank X Grand monster. Secret until made.
+ */
+export const GrandRecipe = z.object({
+  id,
+  name: z.string(),
+  parents: z.tuple([z.string(), z.string(), z.string(), z.string()]),
+  child: id,
+  conditions: z.array(GrandCondition).default([]),
+  /** Clue shown in the Field Guide before the recipe is made. */
   hint: z.string().min(1),
 });
 
@@ -575,6 +626,7 @@ export const ContentBundle = z.object({
   recipes: z.array(Recipe),
   specialRecipes: z.array(SpecialRecipe),
   tripleRecipes: z.array(TripleRecipe),
+  grandRecipes: z.array(GrandRecipe),
   unlocks: z.array(Unlock),
   fusionChart: z.array(FusionChartEntry),
   bingo: z.array(BingoBonus),
@@ -603,6 +655,8 @@ export type Tourney = z.infer<typeof Tourney>;
 export type Recipe = z.infer<typeof Recipe>;
 export type SpecialRecipe = z.infer<typeof SpecialRecipe>;
 export type TripleRecipe = z.infer<typeof TripleRecipe>;
+export type GrandRecipe = z.infer<typeof GrandRecipe>;
+export type GrandCondition = z.infer<typeof GrandCondition>;
 export type MythicEffect = z.infer<typeof MythicEffect>;
 export type Unlock = z.infer<typeof Unlock>;
 export type FusionChartEntry = z.infer<typeof FusionChartEntry>;

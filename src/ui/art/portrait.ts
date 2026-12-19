@@ -15,7 +15,7 @@
 import { BODIES } from "./bodies";
 import { face, pickEyes, pickMouth, type Tone } from "./face";
 import { glowFor, paletteFor } from "./palette";
-import { FAMILY_BODIES, PROPS, type Ctx, type Layer } from "./props";
+import { FAMILY_BODIES, GRAND_FAMILIES, PROPS, type Ctx, type Layer } from "./props";
 import { INK, circle, hash, n, path, pick, pts, rng, sparklePath, starPath, starPathRel } from "./svg";
 
 export type PortraitRank = "F" | "E" | "D" | "C" | "B" | "A" | "S" | "X";
@@ -133,8 +133,18 @@ export function portrait(sp: PortraitSpecies, opts: PortraitOptions = {}): Portr
   for (const prop of chosen) layers[prop.layer] += prop.draw(ctx);
 
   let out = circle(50, 52, 47, p.bg, ' stroke="none"');
-  // Rank flourishes behind: an aura ring for S and X.
-  if (sp.rank === "S" || sp.rank === "X") {
+  // Rank flourishes behind: an aura ring for S and X; Grand monsters get a ring of thirteen stars.
+  const grand = GRAND_FAMILIES.has(sp.family);
+  if (grand) {
+    // Red and white stripes around the edge, and a blue arc of stars across the top.
+    out += circle(50, 54, 44, "none", ` stroke="#d64a3a" stroke-width="3.5"`) + circle(50, 54, 44, "none", ` stroke="#fff" stroke-width="3.5" stroke-dasharray="5 5"`);
+    let ring = "";
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + (i - 2) * 0.42;
+      ring += starPathRel(50 + Math.cos(a) * 44, 54 + Math.sin(a) * 44, 4);
+    }
+    out += path(ring, "#fff", ' stroke="#2e5aa8" stroke-width="1.2"');
+  } else if (sp.rank === "S" || sp.rank === "X") {
     out += circle(50, 54, 43, "none", ` stroke="${p.a}" stroke-width="3" stroke-dasharray="6 5" opacity=".9"`);
     if (sp.rank === "X") out += circle(50, 54, 37, "none", ` stroke="${p.s}" stroke-width="1.5" opacity=".8"`);
   }
@@ -153,7 +163,7 @@ export function portrait(sp: PortraitSpecies, opts: PortraitOptions = {}): Portr
   if ("CBASX".includes(sp.rank)) g += path(sparklePath(CX + side * 30, 22, 4.5), p.a, ' stroke-width="1.5"');
   if ("BASX".includes(sp.rank)) g += path(sparklePath(CX - side * 34, 40, 3.5), p.a, ' stroke-width="1.5"');
   if ("ASX".includes(sp.rank)) g += crown(CX, Math.max(14, ctx.top + 2), 8, sp.rank === "A" ? "#d64a3a" : p.a);
-  if (sp.rank === "X") g += path(starPath(14, 70, 4) + starPath(86, 66, 4) + starPath(80, 18, 3), "#ffe58a", ' stroke-width="1.2"');
+  if (sp.rank === "X" && !grand) g += path(starPath(14, 70, 4) + starPath(86, 66, 4) + starPath(80, 18, 3), "#ffe58a", ' stroke-width="1.2"');
   if (opts.mutation) {
     const glow = glowFor(opts.mutation);
     g += path(sparklePath(CX - side * 22, cy + h * 0.9, 3.5) + sparklePath(CX + side * 26, cy - h * 0.2, 3), glow, ' stroke-width="1.2"');
@@ -186,7 +196,7 @@ export function portrait(sp: PortraitSpecies, opts: PortraitOptions = {}): Portr
   const sizeWord = sp.size === "medium" ? "" : sp.size + " ";
   let alt = `${sp.name}: a ${sp.tone} ${sizeWord}${noun} in ${els} colors`;
   if (props.length) alt += ` with ${props.join(" and ")}`;
-  if ("ASX".includes(sp.rank)) alt += sp.rank === "A" ? ", wearing a crown" : ", crowned and glowing";
+  if ("ASX".includes(sp.rank)) alt += sp.rank === "A" ? ", wearing a crown" : grand ? ", crowned under an arc of stars and stripes" : ", crowned and glowing";
   if (opts.mutation) alt += `, mutated with a ${cap(opts.mutation)} glow`;
   if (stars) alt += `, ${stars} star${stars > 1 ? "s" : ""}`;
   if (asc) alt += ` and ${asc} ascended`;

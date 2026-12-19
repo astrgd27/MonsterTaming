@@ -102,6 +102,8 @@ function build(): GlossaryEntry[] {
       ["cross-family", "Cross-family fusion", "Parents from two families make a child of the family on the fusion chart."],
       ["special-recipe", "Special recipe", "Named parent pairs that always make one particular monster. The Field Guide keeps clues and found recipes."],
       ["triple-fusion", "Triple fusion", "Three particular monsters (level 50+) fuse into a legendary or a rank X mythic, by secret recipe."],
+      ["grand-fusion", "Grand Fusion", "Post-game: four particular monsters (level 50+) fuse into a rank X Grand monster, by secret grand recipe. Some recipes also need a plus level, a mutation, held gear, stars or a holiday."],
+      ["recipe-chain", "Recipe chain", "Special recipes whose child is a parent in the next recipe, ending in a rank A or recipe-only monster. Recipe-only monsters never appear in the wild or on the chart."],
       ["catalyst", "Catalyst", "An item used up in a fusion to mutate the child."],
       ["trait-grid", "Trait grid / bingo", "Traits sit on a 3x3 (later 4x4) grid. Traits sharing a tag in a full row, column or diagonal score a bingo: a stat bonus."],
       ["gear", "Gear", "Items a monster wears for extra stats or passives. Polish raises them, sockets take charms, and two pieces of one set give a set bonus."],

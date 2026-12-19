@@ -808,5 +808,70 @@
       "color": "#6d4c41"
     },
     "flavor": "A tall tale as big as a hayloft, antlers like a TV antenna. You can hear it across three hollers and one county line."
+  },
+  {
+    "id": "jukebox-haint",
+    "name": "Jukebox Haint",
+    "family": "folklore",
+    "elements": [
+      "spook",
+      "spark"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 72,
+      "mp": 30,
+      "atk": 20,
+      "def": 26,
+      "wis": 50,
+      "agi": 27
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "steel-guitar-twang",
+        "level": 1
+      },
+      {
+        "skill": "noir-shadow",
+        "level": 1
+      },
+      {
+        "skill": "flashlight-tale",
+        "level": 1
+      },
+      {
+        "skill": "neon-buzz",
+        "level": 24
+      },
+      {
+        "skill": "ghost-story",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "campfire-teller",
+      "last-dance"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "📻",
+      "color": "#6c4f8f"
+    },
+    "flavor": "The old jukebox in the back corner still plays after closing time, always the same sad song. Nobody has put a quarter in it for sixty years.",
+    "recipeOnly": true
   }
 ]

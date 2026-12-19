@@ -994,5 +994,71 @@
     "flavor": "A highway interchange that stood up, still dripping from the last rainstorm. You will take the wrong ramp at least twice, and it will feel bad about it every time.",
     "unlock": "league-5",
     "terrain": "water"
+  },
+  {
+    "id": "blue-plate",
+    "name": "Blue Plate",
+    "family": "road-trip",
+    "elements": [
+      "heat",
+      "metal"
+    ],
+    "rank": "B",
+    "tone": "cute",
+    "size": "large",
+    "baseStats": {
+      "hp": 88,
+      "mp": 18,
+      "atk": 42,
+      "def": 38,
+      "wis": 15,
+      "agi": 24
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 1
+      },
+      {
+        "skill": "grill-flare",
+        "level": 1
+      },
+      {
+        "skill": "steam-press",
+        "level": 1
+      },
+      {
+        "skill": "casserole-slam",
+        "level": 24
+      },
+      {
+        "skill": "leftovers",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "full-tank",
+      "second-helping"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍽️",
+      "color": "#4a78b8"
+    },
+    "flavor": "The daily special at a chrome diner off the old highway, served on a blue-rimmed plate with a slice of pie on the side. It never runs out.",
+    "terrain": "pavement",
+    "recipeOnly": true
   }
 ]

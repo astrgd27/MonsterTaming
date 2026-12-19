@@ -145,5 +145,9 @@
   {"id": "kayfabe", "name": "Kayfabe", "tags": ["grudge", "mind"], "effects": [{"type": "status-immune", "status": "dazed"}], "description": "Never breaks character, not even at the grocery store. Can't be Dazed."},
   {"id": "turnbuckle-padding", "name": "Turnbuckle Padding", "tags": ["grudge", "junk"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.06}], "description": "Padded on every corner. +6% DEF."},
   {"id": "entrance-music", "name": "Entrance Music", "tags": ["grudge", "fair"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.06}], "description": "Hears the first note of its song and comes running. +6% AGI."},
-  {"id": "title-belt", "name": "Title Belt", "tags": ["grudge", "legend"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.08}], "description": "Won fair and square at the County Armory, and never taken off. +8% DEF."}
+  {"id": "title-belt", "name": "Title Belt", "tags": ["grudge", "legend"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.08}], "description": "Won fair and square at the County Armory, and never taken off. +8% DEF."},
+  {"id": "old-glory", "name": "Old Glory", "tags": ["grand", "fair"], "effects": [{"type": "stat-mult", "stat": "atk", "mult": 1.08}], "description": "Raised at dawn over every ballpark and town square. +8% ATK."},
+  {"id": "coast-to-coast", "name": "Coast to Coast", "tags": ["grand", "road"], "effects": [{"type": "stat-mult", "stat": "agi", "mult": 1.08}], "description": "Has been from sea to shining sea and back by lunch. +8% AGI."},
+  {"id": "hall-of-fame", "name": "Hall of Fame", "tags": ["grand", "legend"], "effects": [{"type": "stat-mult", "stat": "def", "mult": 1.08}], "description": "Its plaque hangs in every hall of fame at once. +8% DEF."},
+  {"id": "star-spangled", "name": "Star-Spangled", "tags": ["grand", "mind"], "effects": [{"type": "stat-mult", "stat": "wis", "mult": 1.08}], "description": "Knows every verse, even the ones nobody sings. +8% WIS."}
 ]

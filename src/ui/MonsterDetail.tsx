@@ -74,7 +74,9 @@ export function MonsterDetail({ game, uid, onClose }: { game: Game; uid: string;
         {!gridOn && <p className="meta">Traits: {m.traits.filter((t): t is string => !!t).map((t) => content.traits.get(t)?.name ?? t).join(", ") || "none"}</p>}
         <p className="flavor">{sp.flavor}</p>
         {sp.legendary && <p className="meta">👑 Legendary: it can't go into a two-parent fusion or be re-summoned (triple recipes can use it).</p>}
-        {sp.mythic && <p className="meta">🌌 Mythic: made by triple fusion. It can't be fused again.</p>}
+        {sp.mythic && !sp.grand && <p className="meta">🌌 Mythic: made by triple fusion. It can't be fused again.</p>}
+        {sp.grand && <p className="meta">🦅 Grand: made by grand fusion from four parents. It can't be fused again.</p>}
+        {sp.recipeOnly && <p className="meta">📜 Recipe-only: only a special recipe makes it.</p>}
         {m.mutation && (
           <p className="meta">
             🧬 Mutated by {content.items.get(m.mutation.catalyst)?.name ?? m.mutation.catalyst}: fights as{" "}

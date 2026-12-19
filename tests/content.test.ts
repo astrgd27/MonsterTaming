@@ -4,8 +4,8 @@ import { loadContent, ContentError } from "../src/engine/data/load";
 describe("game content", () => {
   it("loads and passes every cross-reference check", () => {
     expect(content.species.size).toBeGreaterThan(0);
-    // 28 at launch plus the seven Americana families.
-    expect(content.families.size).toBe(35);
+    // 28 at launch plus the seven Americana families and Grand Americana (Grand Fusion).
+    expect(content.families.size).toBe(36);
   });
 
   it("gives every element at least one strength", () => {

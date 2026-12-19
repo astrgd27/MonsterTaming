@@ -23,7 +23,7 @@ const FAIL_IMPACTS = new Set(["serious", "critical"]);
 function seedSave() {
   const save = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/fixtures/save-v10.json"), "utf8"));
   // Open every tab: add the League 10 and post-game unlocks (the v10 -> v11 migration fills in their state).
-  for (const u of ["league-10", "liberty-semifinals", "liberty-championship", "post-game"]) if (!save.unlocks.includes(u)) save.unlocks.push(u);
+  for (const u of ["league-10", "liberty-semifinals", "liberty-championship", "post-game", "grand-fusion"]) if (!save.unlocks.includes(u)) save.unlocks.push(u);
   // Three hours away, so the "while you were away" dialog shows.
   save.lastSeenAt = Date.now() - 3 * 60 * 60 * 1000;
   for (const p of save.parties ?? []) p.nextAt = save.lastSeenAt;

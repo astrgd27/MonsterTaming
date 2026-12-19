@@ -138,7 +138,30 @@ export function speciesAvailable(sp: Species, unlocks: readonly string[]): boole
   if (sp.legendary || sp.mythic) return false;
   // Cup prizes only come from winning their weekly cup.
   if (sp.cupPrize) return false;
+  // Recipe-only species only come from the special recipe that names them (see recipeChildAvailable).
+  if (sp.recipeOnly) return false;
   return !sp.unlock || unlocks.includes(sp.unlock);
+}
+
+/** Like speciesAvailable, but for a special recipe's child: recipe-only species are allowed. */
+export function recipeChildAvailable(sp: Species, unlocks: readonly string[]): boolean {
+  if (!sp.recipeOnly) return speciesAvailable(sp, unlocks);
+  return !sp.unlock || unlocks.includes(sp.unlock);
+}
+
+/**
+ * A recipe chain step only hits once both parents' own unlocks are owned: their family's unlock
+ * key and any per-species unlock. (A save can't normally own a locked monster; this keeps the
+ * chains from firing early for one carried over by a content change.)
+ */
+function chainParentsUnlocked(content: ContentIndex, r: SpecialRecipe, unlocks: readonly string[]): boolean {
+  if (!r.chain) return true;
+  return r.parents.every((p) => {
+    if (p.startsWith("family:")) return true;
+    const sp = content.species.get(p);
+    const famUnlock = sp && content.families.get(sp.family)?.unlock;
+    return !!sp && (!famUnlock || unlocks.includes(famUnlock)) && (!sp.unlock || unlocks.includes(sp.unlock));
+  });
 }
 
 const matchesParent = (pattern: string, sp: Species) =>
@@ -159,7 +182,7 @@ export function specialRecipeFor(content: ContentIndex, sa: Species, sb: Species
   for (const r of content.bundle.specialRecipes) {
     const [p, q] = r.parents;
     const hit = (matchesParent(p, sa) && matchesParent(q, sb)) || (matchesParent(p, sb) && matchesParent(q, sa));
-    if (!hit || !speciesAvailable(content.species.get(r.child)!, unlocks)) continue;
+    if (!hit || !recipeChildAvailable(content.species.get(r.child)!, unlocks) || !chainParentsUnlocked(content, r, unlocks)) continue;
     if (!r.parents.some((x) => x.startsWith("family:"))) return r;
     familyHit ??= r;
   }

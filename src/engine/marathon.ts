@@ -51,9 +51,9 @@ export function scoredRunOpen(state: GameState, now: number): boolean {
   return state.postGame.marathon.day < marathonDay(state, now);
 }
 
-/** Opponent pool for a rank band: no event species. */
+/** Opponent pool for a rank band: no event species and no Grand monsters. */
 function pool(content: ContentIndex, ranks: readonly Rank[]): string[] {
-  return content.bundle.species.filter((s) => ranks.includes(s.rank) && !s.event).map((s) => s.id);
+  return content.bundle.species.filter((s) => ranks.includes(s.rank) && !s.event && !s.grand).map((s) => s.id);
 }
 
 /** How fight i (0-based) scales: foes, stars, ranks, mutation and mythic gear chance, HP. */

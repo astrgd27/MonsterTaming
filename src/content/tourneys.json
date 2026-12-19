@@ -5532,7 +5532,8 @@
       }
     ],
     "grants": [
-      "post-game"
+      "post-game",
+      "grand-fusion"
     ],
     "items": [
       {

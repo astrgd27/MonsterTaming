@@ -1,5 +1,5 @@
 import type { Palette } from "./palette";
-import { INK, circle, ellipse, n, path, pts, roundRect, sparklePath, starPath } from "./svg";
+import { INK, circle, ellipse, n, path, pts, roundRect, sparklePath, starPath, starPathRel } from "./svg";
 
 /** Where a prop is drawn: behind the body, over the body under the face, or in front of everything. */
 export type Layer = "back" | "mid" | "front";
@@ -100,6 +100,9 @@ function moon(c: Ctx): string {
   const y = c.top + 2;
   return path(`M${pts(x, y - 7)}A7 7 0 1 0 ${pts(x + 6, y + 4)}A5.5 5.5 0 1 1 ${pts(x, y - 7)}Z`, "#ffe58a");
 }
+
+/** Families drawn with the Grand flourish: a stars-and-stripes ring in place of the plain rank X rings. */
+export const GRAND_FAMILIES: ReadonlySet<string> = new Set(["grand-americana"]);
 
 /** Family motif kits: the props a family draws from, signature prop first. */
 export const PROPS: Record<string, Prop[]> = {
@@ -307,6 +310,51 @@ export const PROPS: Record<string, Prop[]> = {
     { label: "ticker tape", layer: "front", draw: (c) => [[sx(c, 3), c.top + 6, "#ff7eb6", 20], [sx(c, 9), c.cy - 4, "#ffd23f", -30], [c.cx - c.side * (c.w + 6), c.cy - c.h * 0.7, "#5fb4ff", 40]].map(([x, y, f, a]) => `<g transform="rotate(${a} ${n(x as number)} ${n(y as number)})">${path(roundRect((x as number) - 3.5, (y as number) - 1.5, 7, 3, 0.5), f as string, ' stroke="none"')}</g>`).join("") },
     { label: "a radio antenna", layer: "back", draw: (c) => { const x = sx(c, -6); const t = c.top; c.top -= 9; return path(`M${pts(x, t + 4)}V${n(t - 9)}M${pts(x - 4, t - 4)}h8M${pts(x - 3, t - 7)}h6`, "none", ' stroke-width="1.5"') + circle(x, t - 10, 1.8, RED); } },
   ],
+  "grand-americana": [
+    {
+      label: "a star-spangled sash",
+      layer: "mid",
+      draw: (c) => {
+        const x0 = c.cx - c.side * c.w * 0.85;
+        const x1 = c.cx + c.side * c.w * 0.85;
+        const y0 = c.cy - c.h * 0.55;
+        const y1 = c.cy + c.h * 0.75;
+        const star = (t: number) => starPathRel(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 2.6);
+        return tube(`M${pts(x0, y0)}L${pts(x1, y1)}`, BLUE, 6) + path(star(0.25) + star(0.5) + star(0.75), "#fff", ' stroke="none"');
+      },
+    },
+    {
+      label: "eagle wings",
+      layer: "back",
+      draw: (c) => {
+        const y = c.cy - c.h * 0.2;
+        const wing = (s: number) => {
+          const x = c.cx + s * c.w * 0.7;
+          return path(`M${pts(x, y + 8)}Q${pts(x + s * 18, y - 22, x + s * 24, y - 8)}L${pts(x + s * 17, y - 2)}L${pts(x + s * 21, y + 4)}L${pts(x + s * 13, y + 7)}L${pts(x + s * 15, y + 13)}Z`, "#7a5230");
+        };
+        return wing(-1) + wing(1);
+      },
+    },
+    {
+      label: "red, white and blue bunting",
+      layer: "front",
+      draw: (c) => {
+        const y = c.cy + c.h * 0.62;
+        const sw = c.w * 0.95;
+        const drape = (dy: number, col: string) => path(`M${pts(c.cx - sw, y + dy)}Q${pts(c.cx, y + dy + 12, c.cx + sw, y + dy)}`, "none", ` stroke="${col}" stroke-width="3.2"`);
+        return drape(0, RED) + drape(3.2, "#fff") + drape(6.4, BLUE);
+      },
+    },
+    {
+      label: "a liberty torch",
+      layer: "front",
+      draw: (c) => {
+        const x = sx(c, 3);
+        const y = c.cy - c.h * 0.15;
+        return path(`M${pts(x - 3, y)}L${pts(x - 1.5, y + 14)}H${n(x + 1.5)}L${pts(x + 3, y)}Z`, GOLD) + path(`M${pts(x - 4, y)}Q${pts(x - 5, y - 8, x, y - 13)}Q${pts(x + 5, y - 8, x + 4, y)}Z`, "#ff9f1a") + path(`M${pts(x - 1.8, y)}Q${pts(x, y - 7, x + 1.8, y)}Z`, "#ffe066", ' stroke="none"');
+      },
+    },
+  ],
   "grudge-match": [
     { label: "a championship belt", layer: "mid", draw: (c) => { const y = c.cy + c.h * 0.55; return path(roundRect(c.cx - c.w * 0.9, y - 3, c.w * 1.8, 6, 2), "#3a2a20") + ellipse(c.cx, y, 7, 5, GOLD) + circle(c.cx, y, 1.8, RED, ' stroke="none"'); } },
     { label: "a folding chair", layer: "front", draw: (c) => { const x = c.cx - c.side * (c.w + 3); const y = c.cy + c.h * 0.5; return path(`M${pts(x - 4, y + 9)}L${pts(x + 4, y - 9)}M${pts(x + 4, y + 9)}L${pts(x - 2, y - 2)}`, "none", ' stroke="#8a939b" stroke-width="2.2"') + path(roundRect(x - 5, y - 1.5, 10, 3, 1), "#b8c0c8"); } },
@@ -352,4 +400,5 @@ export const FAMILY_BODIES: Record<string, [string, string][]> = {
   "golden-age": [["clapper", "clapperboard"], ["ghost", "film noir shadow"]],
   "mission-control": [["capsule", "space capsule"], ["rocket", "rocket"]],
   "grudge-match": [["ring", "wrestling ring"], ["blob", "wrestler"]],
+  "grand-americana": [["shield", "star-spangled shield"], ["blob", "grand giant"]],
 };
