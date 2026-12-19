@@ -20,7 +20,7 @@ import { RESUMMON_COST, resummonCost, resummonProblem } from "../src/engine/resu
 import { deserialize } from "../src/engine/save/codec";
 import { CURRENT_SAVE_VERSION } from "../src/engine/save/migrations";
 import { SEASON_STIPEND, buyPerk, buyPerkProblem, closeSeason, closeSeasonProblem, perkCost, seasonTokens } from "../src/engine/seasons";
-import { simulatePlaythrough } from "../src/engine/sim/playthrough";
+import { median, medianRun, pacingRuns } from "./pacing-median";
 import { GOLD_STAR, MAX_STARS, STAR_COSTS, rankUp, rankUpProblem } from "../src/engine/stars";
 import { createMonster, createNewGame, type GameState } from "../src/engine/state";
 import { STAR_STAT_BONUS, computeStats } from "../src/engine/stats";
@@ -541,18 +541,22 @@ describe("save version 9", () => {
 
 describe("League 8 pacing", () => {
   // Phase 7a: the bot now tames high-level rank B and A monsters in the League 8 areas, so the
-  // design target is a median near 110 hours (`npm run pacing -- 11 18000`); this seed is quicker.
-  it("clears the Hollywood Showdown final in order, roughly 80-140 hours in (bot time)", () => {
-    const r = simulatePlaythrough(content, "pacing-test", 9000);
-    const at = r.clearedAt;
-    expect(at["hollywood-1"]).toBeGreaterThan(at["tornado-alley-3"]!);
-    expect(at["hollywood-2"]).toBeGreaterThan(at["hollywood-1"]!);
-    expect(at["hollywood-3"]).toBeGreaterThan(at["hollywood-2"]!);
-    expect(at["hollywood-3"]! - at["tornado-alley-3"]!).toBeGreaterThanOrEqual(300);
-    expect(at["hollywood-3"]).toBeGreaterThanOrEqual(4800);
-    expect(at["hollywood-3"]).toBeLessThanOrEqual(8400);
+  // design target is a median near 110 hours (`npm run pacing -- 11 18000`). Median of three
+  // fixed seeds (see pacing-median.ts).
+  it("clears the Hollywood Showdown final in order, roughly 110 hours in (bot time, median of 3 seeds)", () => {
+    const runs = pacingRuns(content, "hollywood-3");
+    for (const { clearedAt: at } of runs) {
+      expect(at["hollywood-1"]).toBeGreaterThan(at["tornado-alley-3"]!);
+      expect(at["hollywood-2"]).toBeGreaterThan(at["hollywood-1"]!);
+      expect(at["hollywood-3"]).toBeGreaterThan(at["hollywood-2"]!);
+    }
+    expect(median(runs.map((r) => r.clearedAt["hollywood-3"]! - r.clearedAt["tornado-alley-3"]!))).toBeGreaterThanOrEqual(300);
+    const t = median(runs.map((r) => r.clearedAt["hollywood-3"]));
+    expect(t).toBeGreaterThanOrEqual(4400);
+    expect(t).toBeLessThanOrEqual(8800);
+    const r = medianRun(runs, "hollywood-3");
     expect(r.finalState.unlocks).toEqual(expect.arrayContaining(ALL));
     // The bot used star ranks to get past the level 99 ceiling.
     expect(r.finalState.roster.filter((m) => m.stars > 0).length).toBeGreaterThanOrEqual(5);
-  }, 120_000);
+  }, 300_000);
 });

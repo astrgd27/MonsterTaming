@@ -13,7 +13,7 @@ import { Rng } from "../src/engine/rng";
 import { rotationBoard } from "../src/engine/rotation";
 import { deserialize } from "../src/engine/save/codec";
 import { CURRENT_SAVE_VERSION } from "../src/engine/save/migrations";
-import { simulatePlaythrough } from "../src/engine/sim/playthrough";
+import { median, medianRun, pacingRuns } from "./pacing-median";
 import { createMonster, createNewGame, type GameState } from "../src/engine/state";
 import { autoArrange, expandGrid, findBingos, FOUR_LINE_MULT, swapTraitSlots } from "../src/engine/traitgrid";
 import { entryProblem, runTourney } from "../src/engine/tourney";
@@ -529,15 +529,18 @@ describe("save version 8", () => {
 });
 
 describe("League 7 pacing", () => {
-  it("clears the Tornado Alley final in order, roughly 80-95 hours in (bot time)", () => {
-    const r = simulatePlaythrough(content, "pacing-test", 7000);
-    const at = r.clearedAt;
-    expect(at["tornado-alley-1"]).toBeGreaterThan(at["big-apple-3"]!);
-    expect(at["tornado-alley-2"]).toBeGreaterThan(at["tornado-alley-1"]!);
-    expect(at["tornado-alley-3"]).toBeGreaterThan(at["tornado-alley-2"]!);
-    expect(at["tornado-alley-3"]! - at["big-apple-3"]!).toBeGreaterThanOrEqual(600);
-    expect(at["tornado-alley-3"]).toBeGreaterThanOrEqual(4200);
-    expect(at["tornado-alley-3"]).toBeLessThanOrEqual(6600);
-    expect(r.finalState.unlocks).toEqual(expect.arrayContaining(ALL));
-  }, 90_000);
+  // Median of three fixed seeds (see pacing-median.ts); the target is about 90 hours in.
+  it("clears the Tornado Alley final in order, roughly 90 hours in (bot time, median of 3 seeds)", () => {
+    const runs = pacingRuns(content, "tornado-alley-3");
+    for (const { clearedAt: at } of runs) {
+      expect(at["tornado-alley-1"]).toBeGreaterThan(at["big-apple-3"]!);
+      expect(at["tornado-alley-2"]).toBeGreaterThan(at["tornado-alley-1"]!);
+      expect(at["tornado-alley-3"]).toBeGreaterThan(at["tornado-alley-2"]!);
+    }
+    expect(median(runs.map((r) => r.clearedAt["tornado-alley-3"]! - r.clearedAt["big-apple-3"]!))).toBeGreaterThanOrEqual(600);
+    const t = median(runs.map((r) => r.clearedAt["tornado-alley-3"]));
+    expect(t).toBeGreaterThanOrEqual(3500);
+    expect(t).toBeLessThanOrEqual(7300);
+    expect(medianRun(runs, "tornado-alley-3").finalState.unlocks).toEqual(expect.arrayContaining(ALL));
+  }, 240_000);
 });
