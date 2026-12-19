@@ -279,4 +279,70 @@ export const BODIES: Record<string, BodyFn> = {
       extra: (p) => line(`M${pts(cx - cw, cap)}H${n(cx + cw)}`) + path(roundRect(cx - w - 1, cy + h * 0.05, w - cw + 2, h * 0.36, 2), p.d) + path(roundRect(cx + cw - 1, cy + h * 0.05, w - cw + 2, h * 0.36, 2), p.d) + path(roundRect(cx - 3, cy - h - 4, 6, 5, 1.5), p.d),
     };
   },
+  ball(cx, cy, w, h) {
+    const r = Math.min(w, h) * 1.02;
+    return {
+      d: `M${pts(cx - r, cy)}A${pts(r, r)} 0 1 1 ${pts(cx + r, cy)}A${pts(r, r)} 0 1 1 ${pts(cx - r, cy)}Z`,
+      face: [cx, cy + r * 0.05, r / 25],
+      top: cy - r,
+      extra: () => path(`M${pts(cx - r * 0.62, cy - r * 0.78)}Q${pts(cx - r * 0.25, cy, cx - r * 0.62, cy + r * 0.78)}M${pts(cx + r * 0.62, cy - r * 0.78)}Q${pts(cx + r * 0.25, cy, cx + r * 0.62, cy + r * 0.78)}`, "none", ` stroke="${RED_KNOB}" stroke-width="2" stroke-dasharray="3 2"`),
+    };
+  },
+  hubcap(cx, cy, w, h) {
+    const r = Math.min(w, h) * 1.02;
+    return {
+      d: `M${pts(cx - r, cy)}A${pts(r, r)} 0 1 1 ${pts(cx + r, cy)}A${pts(r, r)} 0 1 1 ${pts(cx - r, cy)}Z`,
+      face: [cx, cy + r * 0.1, r / 26],
+      top: cy - r,
+      extra: (p) => circle(cx, cy, r * 0.78, p.l, ' stroke="none" opacity=".6"') + line(`M${pts(cx, cy - r)}V${n(cy - r * 0.6)}M${pts(cx - r, cy)}H${n(cx - r * 0.75)}M${pts(cx + r, cy)}H${n(cx + r * 0.75)}M${pts(cx, cy + r)}V${n(cy + r * 0.75)}`),
+    };
+  },
+  jukebox(cx, cy, w, h) {
+    const sh = cy - h * 0.25;
+    return {
+      d: `M${pts(cx - w, cy + h)}V${n(sh)}A${pts(w, h * 0.75)} 0 0 1 ${pts(cx + w, sh)}V${n(cy + h)}Z`,
+      face: [cx, cy + h * 0.05, w / 26],
+      top: cy - h,
+      extra: (p) => path(`M${pts(cx - w * 0.78, cy + h)}V${n(sh)}A${pts(w * 0.78, h * 0.58)} 0 0 1 ${pts(cx + w * 0.78, sh)}V${n(cy + h)}`, "none", ` stroke="${p.a}" stroke-width="3"`) + path(roundRect(cx - w * 0.5, cy + h * 0.5, w, h * 0.3, 3), p.d),
+    };
+  },
+  football(cx, cy, w, h) {
+    const rx = w * 1.05;
+    const ry = h * 0.78;
+    return {
+      d: `M${pts(cx - rx, cy)}Q${pts(cx - rx * 0.6, cy - ry * 1.3, cx, cy - ry * 1.3)}Q${pts(cx + rx * 0.6, cy - ry * 1.3, cx + rx, cy)}Q${pts(cx + rx * 0.6, cy + ry * 1.3, cx, cy + ry * 1.3)}Q${pts(cx - rx * 0.6, cy + ry * 1.3, cx - rx, cy)}Z`,
+      face: [cx, cy + ry * 0.2, w / 26],
+      top: cy - ry * 1.3,
+      extra: () => path(`M${pts(cx - rx * 0.3, cy - ry * 0.8)}H${n(cx + rx * 0.3)}M${pts(cx - rx * 0.18, cy - ry * 0.95)}v5M${pts(cx, cy - ry * 0.95)}v5M${pts(cx + rx * 0.18, cy - ry * 0.95)}v5`, "none", ' stroke="#fff" stroke-width="1.8"'),
+    };
+  },
+  clapper(cx, cy, w, h) {
+    const top = cy - h * 0.55;
+    return {
+      d: roundRect(cx - w, top, w * 2, h * 1.55, 3),
+      face: [cx, cy + h * 0.3, w / 26],
+      top: top - h * 0.38,
+      extra: () => `<g transform="rotate(-10 ${n(cx - w)} ${n(top)})">${path(roundRect(cx - w, top - h * 0.36, w * 2, h * 0.3, 1.5), "#fff")}${path(`M${pts(cx - w * 0.7, top - h * 0.36)}l-5 ${n(h * 0.3)}M${pts(cx - w * 0.2, top - h * 0.36)}l-5 ${n(h * 0.3)}M${pts(cx + w * 0.3, top - h * 0.36)}l-5 ${n(h * 0.3)}M${pts(cx + w * 0.8, top - h * 0.36)}l-5 ${n(h * 0.3)}`, "none", ` stroke="${INK}" stroke-width="3"`)}</g>`,
+    };
+  },
+  capsule(cx, cy, w, h) {
+    const tw = w * 0.42;
+    return {
+      d: `M${pts(cx - tw, cy - h)}H${n(cx + tw)}L${pts(cx + w, cy + h * 0.6)}Q${pts(cx + w, cy + h, cx, cy + h)}Q${pts(cx - w, cy + h, cx - w, cy + h * 0.6)}Z`,
+      face: [cx, cy + h * 0.2, w / 26],
+      top: cy - h,
+      extra: (p) => path(roundRect(cx - w * 0.22, cy - h * 0.72, w * 0.44, h * 0.3, 3), p.l) + line(`M${pts(cx - w * 0.92, cy + h * 0.55)}H${n(cx + w * 0.92)}`),
+    };
+  },
+  ring(cx, cy, w, h) {
+    const t = cy - h * 0.7;
+    return {
+      d: roundRect(cx - w, t, w * 2, h * 1.7, 4),
+      face: [cx, cy - h * 0.02, w / 26],
+      top: t - 5,
+      extra: (p) =>
+        path(`M${pts(cx - w, t + h * 0.3)}H${n(cx + w)}M${pts(cx - w, t + h * 0.6)}H${n(cx + w)}M${pts(cx - w, t + h * 0.9)}H${n(cx + w)}`, "none", ` stroke="${p.a}" stroke-width="2.2"`) +
+        path(roundRect(cx - w - 3, t - 5, 6, h * 1.3, 2), p.d) + path(roundRect(cx + w - 3, t - 5, 6, h * 1.3, 2), p.d),
+    };
+  },
 };

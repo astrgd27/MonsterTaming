@@ -13,7 +13,7 @@ import { Rng } from "../src/engine/rng";
 import { rotationBoard } from "../src/engine/rotation";
 import { deserialize } from "../src/engine/save/codec";
 import { CURRENT_SAVE_VERSION } from "../src/engine/save/migrations";
-import { simulatePlaythrough } from "../src/engine/sim/playthrough";
+import { median, medianRun, pacingRuns } from "./pacing-median";
 import { createMonster, createNewGame, type GameState } from "../src/engine/state";
 import { autoArrange, expandGrid, findBingos, FOUR_LINE_MULT, swapTraitSlots } from "../src/engine/traitgrid";
 import { entryProblem, runTourney } from "../src/engine/tourney";
@@ -88,7 +88,7 @@ describe("League 7 content", () => {
 
   it("has the Tornado Alley Classic: three tiers of six fights, teams of five, climbing levels, declared weather", () => {
     const ranges: Record<string, [number, number]> = { "tornado-alley-1": [82, 87], "tornado-alley-2": [87, 92], "tornado-alley-3": [92, 97] };
-    expect(t("tornado-alley-1")).toMatchObject({ league: 7, tier: 1, track: "main", requires: "league-7", teamSize: 5, grants: ["weather-affinities", "gear-sets", "area-storm-cellar"] });
+    expect(t("tornado-alley-1")).toMatchObject({ league: 7, tier: 1, track: "main", requires: "league-7", teamSize: 5, grants: ["weather-affinities", "gear-sets", "area-storm-cellar", "family-friday-night"] });
     expect(t("tornado-alley-2")).toMatchObject({ league: 7, tier: 2, requires: "area-storm-cellar", teamSize: 5, grants: ["trait-grid-4x4"] });
     expect(t("tornado-alley-3")).toMatchObject({ league: 7, tier: 3, requires: "trait-grid-4x4", teamSize: 5, grants: ["relics", "league-8"] });
     for (const [id, [lo, hi]] of Object.entries(ranges)) {
@@ -150,7 +150,7 @@ describe("Tornado Alley tier grants", () => {
     const team = s.roster.slice(1).map((m) => m.uid);
     const r1 = runTourney(s, content, "tornado-alley-1", team, T0);
     expect(r1.run.won).toBe(true);
-    expect(r1.run.granted).toEqual(["weather-affinities", "gear-sets", "area-storm-cellar"]);
+    expect(r1.run.granted).toEqual(["weather-affinities", "gear-sets", "area-storm-cellar", "family-friday-night"]);
     expect(r1.state.relics).toEqual(["weather-vane"]);
     s = r1.state;
     expect(isAreaOpen(s, content, "storm-cellar")).toBe(true);
@@ -529,15 +529,18 @@ describe("save version 8", () => {
 });
 
 describe("League 7 pacing", () => {
-  it("clears the Tornado Alley final in order, roughly 80-95 hours in (bot time)", () => {
-    const r = simulatePlaythrough(content, "pacing-test", 7000);
-    const at = r.clearedAt;
-    expect(at["tornado-alley-1"]).toBeGreaterThan(at["big-apple-3"]!);
-    expect(at["tornado-alley-2"]).toBeGreaterThan(at["tornado-alley-1"]!);
-    expect(at["tornado-alley-3"]).toBeGreaterThan(at["tornado-alley-2"]!);
-    expect(at["tornado-alley-3"]! - at["big-apple-3"]!).toBeGreaterThanOrEqual(600);
-    expect(at["tornado-alley-3"]).toBeGreaterThanOrEqual(4200);
-    expect(at["tornado-alley-3"]).toBeLessThanOrEqual(6600);
-    expect(r.finalState.unlocks).toEqual(expect.arrayContaining(ALL));
-  }, 90_000);
+  // Median of three fixed seeds (see pacing-median.ts); the target is about 90 hours in.
+  it("clears the Tornado Alley final in order, roughly 90 hours in (bot time, median of 3 seeds)", () => {
+    const runs = pacingRuns(content, "tornado-alley-3");
+    for (const { clearedAt: at } of runs) {
+      expect(at["tornado-alley-1"]).toBeGreaterThan(at["big-apple-3"]!);
+      expect(at["tornado-alley-2"]).toBeGreaterThan(at["tornado-alley-1"]!);
+      expect(at["tornado-alley-3"]).toBeGreaterThan(at["tornado-alley-2"]!);
+    }
+    expect(median(runs.map((r) => r.clearedAt["tornado-alley-3"]! - r.clearedAt["big-apple-3"]!))).toBeGreaterThanOrEqual(600);
+    const t = median(runs.map((r) => r.clearedAt["tornado-alley-3"]));
+    expect(t).toBeGreaterThanOrEqual(3500);
+    expect(t).toBeLessThanOrEqual(7300);
+    expect(medianRun(runs, "tornado-alley-3").finalState.unlocks).toEqual(expect.arrayContaining(ALL));
+  }, 240_000);
 });

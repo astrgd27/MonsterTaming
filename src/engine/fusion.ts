@@ -136,6 +136,8 @@ export function speciesAvailable(sp: Species, unlocks: readonly string[]): boole
   if (sp.event) return false;
   // Legendaries only come from their dens (or a triple fusion); mythics only from a triple fusion.
   if (sp.legendary || sp.mythic) return false;
+  // Cup prizes only come from winning their weekly cup.
+  if (sp.cupPrize) return false;
   return !sp.unlock || unlocks.includes(sp.unlock);
 }
 

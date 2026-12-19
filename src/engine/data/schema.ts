@@ -221,6 +221,11 @@ export const Species = z.object({
    * Never a fusion parent or child, never in the wild or in eggs. Lives in a mythic family.
    */
   mythic: z.boolean().default(false),
+  /**
+   * Weekly cup prize (cups.json `prize`): only awarded once, by winning that cup for the first time.
+   * Never in the wild, in eggs, from evolution or as a fusion child (it can still be a parent).
+   */
+  cupPrize: z.boolean().default(false),
 });
 
 export const Schedule = z.object({
@@ -518,6 +523,8 @@ export const GameEvent = z.object({
  */
 export const WeeklyCup = z.object({
   id,
+  /** First cup week this cup joins the rotation (a cup added later can't reshuffle weeks already shown). */
+  sinceWeek: z.number().int().optional(),
   name: z.string(),
   emoji: z.string(),
   description: z.string(),
@@ -536,7 +543,14 @@ export const WeeklyCup = z.object({
     levelCap: z.number().int().positive().max(98).optional(),
     /** Tamed or hatched monsters only (no fused or re-summoned ones). */
     noFused: z.boolean().optional(),
+    /** At least `count` team members come from this family. */
+    minFamily: z.object({ family: id, count: z.number().int().min(1).max(6) }).optional(),
   }),
+  /**
+   * A monster awarded once ever, on the first win of this cup (see cups.ts). The unlock key is
+   * granted with it and records that it was paid. The species must be marked cupPrize.
+   */
+  prize: z.object({ species: id, unlock: id }).optional(),
   fights: z.array(TourneyFight).min(1),
 });
 

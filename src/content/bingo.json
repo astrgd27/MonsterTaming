@@ -23,5 +23,12 @@
   {"tag": "kitchen", "name": "Home Cooking", "stat": "hp", "bonus": 0.08},
   {"tag": "arcade", "name": "High Score", "stat": "atk", "bonus": 0.08},
   {"tag": "thrift", "name": "Early Bird Special", "stat": "agi", "bonus": 0.08},
-  {"tag": "mainstreet", "name": "Small Town Pride", "stat": "hp", "bonus": 0.08}
+  {"tag": "mainstreet", "name": "Small Town Pride", "stat": "hp", "bonus": 0.08},
+  {"tag": "ballpark", "name": "Grand Slam", "stat": "atk", "bonus": 0.08},
+  {"tag": "carshow", "name": "Best in Show", "stat": "agi", "bonus": 0.08},
+  {"tag": "honkytonk", "name": "Last Song of the Night", "stat": "hp", "bonus": 0.08},
+  {"tag": "fridaynight", "name": "Homecoming", "stat": "def", "bonus": 0.08},
+  {"tag": "goldenage", "name": "Top Billing", "stat": "wis", "bonus": 0.08},
+  {"tag": "mission", "name": "Go for Launch", "stat": "agi", "bonus": 0.08},
+  {"tag": "grudge", "name": "Main Event", "stat": "atk", "bonus": 0.08}
 ]

@@ -34,5 +34,19 @@
   {"id": "grandmas-attic", "name": "Grandma's Attic", "parents": ["figurina", "lampshady"], "child": "heirloomer", "hint": "Something that spins in the curio cabinet and something with a fringed shade..."},
   {"id": "trophy-case", "name": "Trophy Case", "parents": ["rackcycle", "trophytron"], "child": "tarnished-titan", "hint": "Something that became a clothes rack and something that won first prize..."},
   {"id": "town-square", "name": "Town Square", "parents": ["hourbell", "streetlumen"], "child": "mainspring", "hint": "Something that bongs the hour and every lamp on Main Street..."},
-  {"id": "open-hydrant", "name": "Open Hydrant", "parents": ["gushound", "gullywasher"], "child": "hydrantasaurus", "hint": "Something that opens up for the kids on the block and a summer storm that floods the gully..."}
+  {"id": "open-hydrant", "name": "Open Hydrant", "parents": ["gushound", "gullywasher"], "child": "hydrantasaurus", "hint": "Something that opens up for the kids on the block and a summer storm that floods the gully..."},
+  {"id": "extra-innings", "name": "Extra Innings", "parents": ["husker", "linescore"], "child": "walkoff", "hint": "Something cracking seeds in the dugout and something that flips the numbers between innings..."},
+  {"id": "opening-day", "name": "Opening Day", "parents": ["scoretower", "dugoutdon"], "child": "ballyard", "hint": "The scoreboard in left field and the whole dugout, bench and all..."},
+  {"id": "car-wash-fundraiser", "name": "Car Wash Fundraiser", "parents": ["washtopus", "busasaurus"], "child": "chromosaurus", "hint": "Something with eight soapy arms and something that parks by the school every morning..."},
+  {"id": "cruise-night", "name": "Cruise Night", "parents": ["flamethrottle", "showshine"], "child": "boulevardier", "hint": "Something with flames down its sides and something you're asked not to touch..."},
+  {"id": "porch-song", "name": "Porch Song", "parents": ["porchbear", "fiddleback"], "child": "slidewail", "hint": "A harmonica on the porch swing and a fiddle with frayed bow hair..."},
+  {"id": "saturday-night-dance", "name": "Saturday Night Dance", "parents": ["glitterspur", "twostepper"], "child": "neonhorn", "hint": "Ten thousand rhinestones and the floor they dance on..."},
+  {"id": "homecoming-game", "name": "Homecoming Game", "parents": ["letterbear", "tubadour"], "child": "floodlighter", "hint": "A letter jacket two sizes too big and a tuba that makes the popcorn jump..."},
+  {"id": "snow-bowl", "name": "Snow Bowl", "parents": ["sousaphoenix", "snowzone"], "child": "uprighteous", "hint": "The fight song at sunrise and the end zone after the first snow..."},
+  {"id": "first-talkie", "name": "First Talkie", "parents": ["gumshade", "megaphony"], "child": "trenchcoyote", "hint": "A shadow with a hunch and something that yells CUT through a canvas cone..."},
+  {"id": "red-carpet-premiere", "name": "Red Carpet Premiere", "parents": ["limelighter", "marqueen"], "child": "premierion", "hint": "The spotlight that follows the singer and the sign that spells out tonight's feature..."},
+  {"id": "moon-chatter", "name": "Moon Chatter", "parents": ["hamstenna", "telescoop"], "child": "moonchatter", "hint": "A hamster up past midnight on the radio and a telescope from the back of a comic book..."},
+  {"id": "welcome-home", "name": "Welcome Home", "parents": ["moonshot", "recoverwhale"], "child": "controlossus", "hint": "Thirty stories of rocket and the ship that fishes the crew out of the ocean..."},
+  {"id": "cage-match", "name": "Cage Match", "parents": ["heelhound", "goodguyrilla"], "child": "cagegrizzly", "hint": "The one everybody boos and the one everybody cheers, finally settling it..."},
+  {"id": "main-event-tonight", "name": "Main Event Tonight", "parents": ["moonsaulter", "cagegrizzly"], "child": "headlinerhino", "hint": "Something that hangs in the air above the ropes and something that came down from the ceiling in a cage..."}
 ]

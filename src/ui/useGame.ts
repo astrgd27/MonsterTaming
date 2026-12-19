@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { content } from "../content";
 import { createNewGame, type GameState } from "../engine/state";
 import { deserialize, serialize } from "../engine/save/codec";
+import { syncTourneyGrants } from "../engine/tourney";
 import { advance, nextEventAt, type ProgressSummary } from "../engine/world";
 import { createDefaultStore } from "../platform/storage";
 
@@ -39,7 +40,7 @@ export function useGame() {
       try {
         const saved = await store.load(SLOT);
         const now = Date.now();
-        const loaded = saved ? deserialize(saved) : createNewGame(content, newSeed(), now);
+        const loaded = saved ? syncTourneyGrants(deserialize(saved), content, now) : createNewGame(content, newSeed(), now);
         const away = now - loaded.lastSeenAt;
         const { state: caughtUp, summary } = advance(loaded, content, now);
         if (cancelled) return;
@@ -109,7 +110,8 @@ export function useGame() {
   );
 
   const replace = useCallback(
-    async (next: GameState) => {
+    async (loaded: GameState) => {
+      const next = syncTourneyGrants(loaded, content, Date.now());
       commit(next);
       await persist();
     },

@@ -1,0 +1,1030 @@
+[
+  {
+    "id": "harmonicub",
+    "name": "Harmonicub",
+    "family": "honky-tonk",
+    "elements": [
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "porch-flutter",
+        "level": 3
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 8
+      },
+      {
+        "skill": "leaf-blower",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "last-dance"
+    ],
+    "evolutions": [
+      {
+        "to": "porchbear",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐻",
+      "color": "#c68b59"
+    },
+    "flavor": "A bear cub with a harmonica that only knows one porch song. It plays it slow, then it plays it slower.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "rhinestony",
+    "name": "Rhinestony",
+    "family": "honky-tonk",
+    "elements": [
+      "glow",
+      "frost"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "snowball",
+        "level": 3
+      },
+      {
+        "skill": "flash-glow",
+        "level": 8
+      },
+      {
+        "skill": "crystal-spike",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "rhinestone-sparkle"
+    ],
+    "evolutions": [
+      {
+        "to": "fringefly",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "💎",
+      "color": "#9fd8ff"
+    },
+    "flavor": "One rhinestone that came loose from a stage jacket. It catches the light and throws it all the way across the dance hall.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "fiddlebug",
+    "name": "Fiddlebug",
+    "family": "honky-tonk",
+    "elements": [
+      "spark",
+      "leaf"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 32,
+      "mp": 7,
+      "atk": 18,
+      "def": 13,
+      "wis": 7,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "static-slap",
+        "level": 3
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 8
+      },
+      {
+        "skill": "swipe-again",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "boot-scootin"
+    ],
+    "evolutions": [
+      {
+        "to": "fiddleback",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "bootscooter",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦗",
+      "color": "#8a5a2b"
+    },
+    "flavor": "A cricket with a fiddle bow for a back leg. It saws out a reel at three in the morning, right under your window.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "jukelet",
+    "name": "Jukelet",
+    "family": "honky-tonk",
+    "elements": [
+      "spark",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "static-slap",
+        "level": 8
+      },
+      {
+        "skill": "bug-zap",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "tailgate-supper"
+    ],
+    "evolutions": [
+      {
+        "to": "jukeboxer",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📻",
+      "color": "#d94f8a"
+    },
+    "flavor": "A jukebox the size of a lunch pail. Drop in a quarter and it plays whatever song it wants.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "porchbear",
+    "name": "Porchbear",
+    "family": "honky-tonk",
+    "elements": [
+      "gust",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "porch-flutter",
+        "level": 1
+      },
+      {
+        "skill": "lullaby-hum",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 10
+      },
+      {
+        "skill": "inside-out",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "last-dance",
+      "tailgate-supper"
+    ],
+    "evolutions": [
+      {
+        "to": "slidewail",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "time-of-day",
+            "fromHour": 19,
+            "toHour": 2
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐻",
+      "color": "#a0704a"
+    },
+    "flavor": "Sits on the porch swing after supper and plays harmonica until the fireflies come out. The dog howls along on the high notes.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "fringefly",
+    "name": "Fringefly",
+    "family": "honky-tonk",
+    "elements": [
+      "glow",
+      "gust"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "rhinestone-sparkle",
+      "boot-scootin"
+    ],
+    "evolutions": [
+      {
+        "to": "bootscooter",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 25
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🦋",
+      "color": "#e0b04a"
+    },
+    "flavor": "A suede fringe jacket that flies by flapping its fringe. Up close there's a rhinestone sewn onto the end of every strand.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "fiddleback",
+    "name": "Fiddleback",
+    "family": "honky-tonk",
+    "elements": [
+      "spark",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "swipe-again",
+        "level": 10
+      },
+      {
+        "skill": "hay-toss",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "boot-scootin",
+      "last-dance"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎻",
+      "color": "#7b3f1d"
+    },
+    "flavor": "Plays fiddle so fast the bow hair frays. By the end of the night loose white strings are flying off it like sparks.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "jukeboxer",
+    "name": "Jukeboxer",
+    "family": "honky-tonk",
+    "elements": [
+      "spark",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "static-slap",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "jukebox-request",
+        "level": 1
+      },
+      {
+        "skill": "fire-escape-drop",
+        "level": 20
+      },
+      {
+        "skill": "tetherball-wallop",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "tailgate-supper",
+      "boot-scootin"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎶",
+      "color": "#c2185b"
+    },
+    "flavor": "Lights up in bubble tubes every time it throws a punch. Its favorite move is B-7, and it plays it over and over.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "bootscooter",
+    "name": "Bootscooter",
+    "family": "honky-tonk",
+    "elements": [
+      "dirt",
+      "gust"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 11,
+      "atk": 25,
+      "def": 14,
+      "wis": 13,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 4
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "boot-scoot",
+        "level": 20
+      },
+      {
+        "skill": "gravel-peel",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "boot-scootin",
+      "rhinestone-sparkle"
+    ],
+    "evolutions": [
+      {
+        "to": "glitterspur",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "👢",
+      "color": "#8b4513"
+    },
+    "flavor": "A pair of boots that line dances all by itself. Slide, scoot, heel, turn, and it has never once missed a count.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "tailgator",
+    "name": "Tailgator",
+    "family": "honky-tonk",
+    "elements": [
+      "metal",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "puddle-stomp",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "gator-roll",
+        "level": 20
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "tailgate-supper",
+      "last-dance"
+    ],
+    "evolutions": [
+      {
+        "to": "pickupotamus",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🐊",
+      "color": "#3f7d3a"
+    },
+    "flavor": "A pickup's tailgate that drops open whenever it yawns. There is always a cooler, a folding chair and a dog in the back.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "twostepper",
+    "name": "Twostepper",
+    "family": "honky-tonk",
+    "elements": [
+      "dirt",
+      "leaf"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "pine-mist",
+        "level": 1
+      },
+      {
+        "skill": "boot-scoot",
+        "level": 24
+      },
+      {
+        "skill": "hay-toss",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "last-dance",
+      "boot-scootin"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🪵",
+      "color": "#b07a46"
+    },
+    "flavor": "The wooden dance floor at the honky-tonk, scuffed smooth by fifty years of Saturday nights. It creaks in time with the two-step.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "slidewail",
+    "name": "Slidewail",
+    "family": "honky-tonk",
+    "elements": [
+      "metal",
+      "spook"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "porch-scare",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "wind-chime",
+        "level": 1
+      },
+      {
+        "skill": "steel-guitar-twang",
+        "level": 24
+      },
+      {
+        "skill": "flashlight-tale",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "rhinestone-sparkle",
+      "last-dance"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎸",
+      "color": "#8e9aa6"
+    },
+    "flavor": "A pedal steel guitar that makes the loneliest sound in the room. The whole dance hall goes quiet when it starts to slide.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "pickupotamus",
+    "name": "Pickupotamus",
+    "family": "honky-tonk",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "B",
+    "tone": "funny",
+    "size": "huge",
+    "baseStats": {
+      "hp": 90,
+      "mp": 18,
+      "atk": 29,
+      "def": 50,
+      "wis": 18,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 8,
+      "mp": 1,
+      "atk": 3,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "duct-tape-wrap",
+        "level": 1
+      },
+      {
+        "skill": "gravel-spray",
+        "level": 1
+      },
+      {
+        "skill": "lug-wrench",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "tailgate-supper",
+      "last-dance"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦛",
+      "color": "#4a6fa5"
+    },
+    "flavor": "A whole pickup truck with a hippo's grin. It drops the tailgate at every ball field, fish fry and fireworks show in the county.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "glitterspur",
+    "name": "Glitterspur",
+    "family": "honky-tonk",
+    "elements": [
+      "glow",
+      "metal"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 81,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "boot-scoot",
+        "level": 1
+      },
+      {
+        "skill": "jukebox-request",
+        "level": 1
+      },
+      {
+        "skill": "fire-escape-drop",
+        "level": 1
+      },
+      {
+        "skill": "express-rush",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "rhinestone-sparkle",
+      "boot-scootin"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "⭐",
+      "color": "#f2c94c"
+    },
+    "flavor": "A stage jacket with ten thousand rhinestones and spurs that ring like bells. Under the lights it's the brightest thing for a hundred miles.",
+    "terrain": "indoors"
+  },
+  {
+    "id": "neonhorn",
+    "name": "Neonhorn",
+    "family": "honky-tonk",
+    "elements": [
+      "glow",
+      "spark"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 86,
+      "mp": 41,
+      "atk": 20,
+      "def": 27,
+      "wis": 61,
+      "agi": 40
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 3,
+      "atk": 1,
+      "def": 2,
+      "wis": 5,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "steel-guitar-twang",
+        "level": 1
+      },
+      {
+        "skill": "jukebox-request",
+        "level": 1
+      },
+      {
+        "skill": "lantern-flare",
+        "level": 1
+      },
+      {
+        "skill": "high-beams",
+        "level": 1
+      },
+      {
+        "skill": "projector-beam",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "rhinestone-sparkle",
+      "last-dance"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🐂",
+      "color": "#ff4fa3"
+    },
+    "flavor": "The neon longhorn over the honky-tonk door, buzzing pink and blue. When it flickers, the band knows to play one more.",
+    "unlock": "league-5",
+    "terrain": "indoors"
+  }
+]

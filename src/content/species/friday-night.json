@@ -1,0 +1,1012 @@
+[
+  {
+    "id": "whistlet",
+    "name": "Whistlet",
+    "family": "friday-night",
+    "elements": [
+      "gust"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 28,
+      "mp": 7,
+      "atk": 16,
+      "def": 9,
+      "wis": 8,
+      "agi": 22
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "mosquito-dive",
+        "level": 3
+      },
+      {
+        "skill": "wind-chime",
+        "level": 8
+      },
+      {
+        "skill": "wiper-swipe",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "fourth-quarter"
+    ],
+    "evolutions": [
+      {
+        "to": "zebref",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "discipline",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📢",
+      "color": "#f0f0f0"
+    },
+    "flavor": "A referee's whistle on a lanyard. It blows itself whenever something happens, and also when nothing does.",
+    "terrain": "field"
+  },
+  {
+    "id": "mumlet",
+    "name": "Mumlet",
+    "family": "friday-night",
+    "elements": [
+      "leaf",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 14,
+      "atk": 7,
+      "def": 12,
+      "wis": 16,
+      "agi": 10
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 2,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "star-sticker",
+        "level": 3
+      },
+      {
+        "skill": "lucky-break",
+        "level": 8
+      },
+      {
+        "skill": "flash-glow",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "letter-jacket"
+    ],
+    "evolutions": [
+      {
+        "to": "homecomet",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🌼",
+      "color": "#ffd23f"
+    },
+    "flavor": "A homecoming mum that is mostly ribbon, with a tiny bell and a teddy bear in the middle. It is much heavier than it looks.",
+    "terrain": "field"
+  },
+  {
+    "id": "numberwon",
+    "name": "Numberwon",
+    "family": "friday-night",
+    "elements": [
+      "fizz",
+      "glow"
+    ],
+    "rank": "F",
+    "tone": "funny",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 31,
+      "mp": 10,
+      "atk": 13,
+      "def": 13,
+      "wis": 12,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "bottle-rocket",
+        "level": 3
+      },
+      {
+        "skill": "star-sticker",
+        "level": 8
+      },
+      {
+        "skill": "fizz-burst",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "under-the-lights"
+    ],
+    "evolutions": [
+      {
+        "to": "tubadour",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "mood",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "👆",
+      "color": "#ff7a00"
+    },
+    "flavor": "A foam finger that says WE'RE #1 no matter the score. It points at the scoreboard when things are good and at the sky when they aren't.",
+    "terrain": "field"
+  },
+  {
+    "id": "kickling",
+    "name": "Kickling",
+    "family": "friday-night",
+    "elements": [
+      "dirt"
+    ],
+    "rank": "F",
+    "tone": "cute",
+    "size": "tiny",
+    "baseStats": {
+      "hp": 32,
+      "mp": 7,
+      "atk": 18,
+      "def": 13,
+      "wis": 7,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "tackle",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 3
+      },
+      {
+        "skill": "mud-wallow",
+        "level": 8
+      },
+      {
+        "skill": "gravel-spray",
+        "level": 13
+      }
+    ],
+    "innateTraits": [
+      "cocoa-thermos"
+    ],
+    "evolutions": [
+      {
+        "to": "downmarker",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 15
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 60
+          }
+        ]
+      },
+      {
+        "to": "grillback",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 20
+          },
+          {
+            "type": "care",
+            "stat": "food",
+            "min": 60
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🏈",
+      "color": "#ff8c1a"
+    },
+    "flavor": "The little orange kicking tee. It holds the ball perfectly still for the kickoff, then gets left lying on the field.",
+    "terrain": "field"
+  },
+  {
+    "id": "zebref",
+    "name": "Zebref",
+    "family": "friday-night",
+    "elements": [
+      "gust",
+      "metal"
+    ],
+    "rank": "E",
+    "tone": "cool",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 8,
+      "atk": 19,
+      "def": 10,
+      "wis": 10,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 1,
+      "atk": 2,
+      "def": 1,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 10
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "fourth-quarter",
+      "letter-jacket"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🦓",
+      "color": "#3a3a3a"
+    },
+    "flavor": "Black and white stripes, a yellow flag in its back pocket and absolutely no friends in the visiting bleachers.",
+    "terrain": "field"
+  },
+  {
+    "id": "homecomet",
+    "name": "Homecomet",
+    "family": "friday-night",
+    "elements": [
+      "glow",
+      "leaf"
+    ],
+    "rank": "E",
+    "tone": "cute",
+    "size": "small",
+    "baseStats": {
+      "hp": 33,
+      "mp": 16,
+      "atk": 7,
+      "def": 10,
+      "wis": 23,
+      "agi": 16
+    },
+    "growth": {
+      "hp": 4,
+      "mp": 2,
+      "atk": 1,
+      "def": 1,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "star-sticker",
+        "level": 1
+      },
+      {
+        "skill": "lucky-break",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 10
+      },
+      {
+        "skill": "stadium-lights",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "letter-jacket",
+      "under-the-lights"
+    ],
+    "evolutions": [
+      {
+        "to": "letterbear",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "wins",
+            "min": 800
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "☄️",
+      "color": "#f6c945"
+    },
+    "flavor": "A homecoming mum with ribbons down to the floor, trailing glitter like a comet down the school hallway.",
+    "terrain": "field"
+  },
+  {
+    "id": "downmarker",
+    "name": "Downmarker",
+    "family": "friday-night",
+    "elements": [
+      "metal",
+      "dirt"
+    ],
+    "rank": "E",
+    "tone": "funny",
+    "size": "small",
+    "baseStats": {
+      "hp": 42,
+      "mp": 8,
+      "atk": 14,
+      "def": 23,
+      "wis": 8,
+      "agi": 9
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 1
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "stoop-sit",
+        "level": 10
+      },
+      {
+        "skill": "exact-change",
+        "level": 16
+      }
+    ],
+    "innateTraits": [
+      "cocoa-thermos",
+      "fourth-quarter"
+    ],
+    "evolutions": [
+      {
+        "to": "snowzone",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 30
+          },
+          {
+            "type": "care",
+            "stat": "fitness",
+            "min": 70
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "📍",
+      "color": "#ff6a00"
+    },
+    "flavor": "Two orange poles and ten yards of chain. It walks the sideline very seriously and won't budge until the ref says so.",
+    "terrain": "field"
+  },
+  {
+    "id": "tubadour",
+    "name": "Tubadour",
+    "family": "friday-night",
+    "elements": [
+      "gust",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 50,
+      "mp": 11,
+      "atk": 28,
+      "def": 20,
+      "wis": 11,
+      "agi": 20
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 1,
+      "atk": 3,
+      "def": 2,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "ring-toss",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 20
+      },
+      {
+        "skill": "tuba-blast",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "under-the-lights",
+      "letter-jacket"
+    ],
+    "evolutions": [
+      {
+        "to": "sousaphoenix",
+        "conditions": [
+          {
+            "type": "level",
+            "min": 45
+          },
+          {
+            "type": "wins",
+            "min": 1500
+          }
+        ]
+      }
+    ],
+    "art": {
+      "emoji": "🎺",
+      "color": "#e5b80b"
+    },
+    "flavor": "Marches in the band with a tuba wrapped all the way around it. On the fight song it gets so loud the popcorn jumps.",
+    "terrain": "field"
+  },
+  {
+    "id": "grillback",
+    "name": "Grillback",
+    "family": "friday-night",
+    "elements": [
+      "heat",
+      "metal"
+    ],
+    "rank": "D",
+    "tone": "cool",
+    "size": "medium",
+    "baseStats": {
+      "hp": 56,
+      "mp": 11,
+      "atk": 18,
+      "def": 31,
+      "wis": 11,
+      "agi": 13
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 1,
+      "atk": 2,
+      "def": 3,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "goal-line-stand",
+        "level": 1
+      },
+      {
+        "skill": "steam-press",
+        "level": 20
+      },
+      {
+        "skill": "cellar-slam",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "cocoa-thermos",
+      "under-the-lights"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🍖",
+      "color": "#555555"
+    },
+    "flavor": "A charcoal grill bolted to a truck hitch. Folks gather round it two hours before kickoff and talk about the weather and the offensive line.",
+    "terrain": "field"
+  },
+  {
+    "id": "dunkbucket",
+    "name": "Dunkbucket",
+    "family": "friday-night",
+    "elements": [
+      "frost",
+      "splash"
+    ],
+    "rank": "D",
+    "tone": "funny",
+    "size": "medium",
+    "baseStats": {
+      "hp": 43,
+      "mp": 21,
+      "atk": 10,
+      "def": 14,
+      "wis": 31,
+      "agi": 21
+    },
+    "growth": {
+      "hp": 5,
+      "mp": 2,
+      "atk": 1,
+      "def": 2,
+      "wis": 3,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "slushie-blast",
+        "level": 1
+      },
+      {
+        "skill": "spill",
+        "level": 1
+      },
+      {
+        "skill": "creek-rinse",
+        "level": 1
+      },
+      {
+        "skill": "static-snow",
+        "level": 20
+      },
+      {
+        "skill": "hydrant-burst",
+        "level": 26
+      }
+    ],
+    "innateTraits": [
+      "cocoa-thermos",
+      "fourth-quarter"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🪣",
+      "color": "#4fc3f7"
+    },
+    "flavor": "The orange cooler of ice water that ends up dumped over the coach after a big win. It waits all season for that one moment.",
+    "terrain": "field"
+  },
+  {
+    "id": "letterbear",
+    "name": "Letterbear",
+    "family": "friday-night",
+    "elements": [
+      "leaf",
+      "metal"
+    ],
+    "rank": "C",
+    "tone": "cute",
+    "size": "large",
+    "baseStats": {
+      "hp": 61,
+      "mp": 20,
+      "atk": 25,
+      "def": 25,
+      "wis": 24,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 2,
+      "atk": 2,
+      "def": 2,
+      "wis": 2,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "grass-clipping",
+        "level": 1
+      },
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "goal-line-stand",
+        "level": 1
+      },
+      {
+        "skill": "harvest-sweep",
+        "level": 24
+      },
+      {
+        "skill": "tetherball-wallop",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "letter-jacket",
+      "under-the-lights"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🧸",
+      "color": "#7a1f2b"
+    },
+    "flavor": "A letter jacket two sizes too big, with a patch for every season and a pin for every playoff game. It hugs like it means it.",
+    "terrain": "field"
+  },
+  {
+    "id": "snowzone",
+    "name": "Snowzone",
+    "family": "friday-night",
+    "elements": [
+      "frost",
+      "dirt"
+    ],
+    "rank": "C",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 72,
+      "mp": 14,
+      "atk": 23,
+      "def": 40,
+      "wis": 14,
+      "agi": 17
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 2,
+      "def": 4,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snowball",
+        "level": 1
+      },
+      {
+        "skill": "crunch",
+        "level": 1
+      },
+      {
+        "skill": "goal-line-stand",
+        "level": 1
+      },
+      {
+        "skill": "cooler-dump",
+        "level": 24
+      },
+      {
+        "skill": "big-stomp",
+        "level": 30
+      }
+    ],
+    "innateTraits": [
+      "fourth-quarter",
+      "cocoa-thermos"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "❄️",
+      "color": "#e8f4fa"
+    },
+    "flavor": "The north end zone after the first snow of the year, painted lines just showing through. Whoever scores there remembers it the rest of their life.",
+    "terrain": "field"
+  },
+  {
+    "id": "floodlighter",
+    "name": "Floodlighter",
+    "family": "friday-night",
+    "elements": [
+      "glow",
+      "frost"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 69,
+      "mp": 34,
+      "atk": 16,
+      "def": 22,
+      "wis": 50,
+      "agi": 34
+    },
+    "growth": {
+      "hp": 6,
+      "mp": 3,
+      "atk": 1,
+      "def": 3,
+      "wis": 4,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "power-surge",
+        "level": 1
+      },
+      {
+        "skill": "think-cap",
+        "level": 1
+      },
+      {
+        "skill": "stadium-lights",
+        "level": 1
+      },
+      {
+        "skill": "flash-glow",
+        "level": 1
+      },
+      {
+        "skill": "projector-beam",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "under-the-lights",
+      "fourth-quarter"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🔆",
+      "color": "#fff7c2"
+    },
+    "flavor": "Four banks of stadium lights on tall poles. You can see them glowing from three towns over, and everyone knows what they mean.",
+    "terrain": "field"
+  },
+  {
+    "id": "sousaphoenix",
+    "name": "Sousaphoenix",
+    "family": "friday-night",
+    "elements": [
+      "gust",
+      "heat"
+    ],
+    "rank": "B",
+    "tone": "cool",
+    "size": "large",
+    "baseStats": {
+      "hp": 81,
+      "mp": 18,
+      "atk": 45,
+      "def": 31,
+      "wis": 18,
+      "agi": 32
+    },
+    "growth": {
+      "hp": 7,
+      "mp": 1,
+      "atk": 4,
+      "def": 3,
+      "wis": 1,
+      "agi": 3
+    },
+    "learnset": [
+      {
+        "skill": "mosquito-dive",
+        "level": 1
+      },
+      {
+        "skill": "sizzle-slam",
+        "level": 1
+      },
+      {
+        "skill": "tuba-blast",
+        "level": 1
+      },
+      {
+        "skill": "tailwind",
+        "level": 1
+      },
+      {
+        "skill": "rooftop-pounce",
+        "level": 1
+      },
+      {
+        "skill": "perseid-plunge",
+        "level": 38
+      }
+    ],
+    "innateTraits": [
+      "under-the-lights",
+      "letter-jacket"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🎺",
+      "color": "#f2a900"
+    },
+    "flavor": "The bell of its sousaphone catches the stadium lights like a sunrise. When it starts the fight song, the whole home side stands up.",
+    "terrain": "field"
+  },
+  {
+    "id": "uprighteous",
+    "name": "Uprighteous",
+    "family": "friday-night",
+    "elements": [
+      "metal",
+      "frost"
+    ],
+    "rank": "A",
+    "tone": "cool",
+    "size": "huge",
+    "baseStats": {
+      "hp": 110,
+      "mp": 22,
+      "atk": 35,
+      "def": 61,
+      "wis": 22,
+      "agi": 25
+    },
+    "growth": {
+      "hp": 9,
+      "mp": 1,
+      "atk": 3,
+      "def": 5,
+      "wis": 1,
+      "agi": 2
+    },
+    "learnset": [
+      {
+        "skill": "snap-back",
+        "level": 1
+      },
+      {
+        "skill": "night-light",
+        "level": 1
+      },
+      {
+        "skill": "goal-line-stand",
+        "level": 1
+      },
+      {
+        "skill": "elbow-grease",
+        "level": 1
+      },
+      {
+        "skill": "cooler-dump",
+        "level": 1
+      },
+      {
+        "skill": "big-stomp",
+        "level": 46
+      }
+    ],
+    "innateTraits": [
+      "under-the-lights",
+      "letter-jacket"
+    ],
+    "evolutions": [],
+    "art": {
+      "emoji": "🥅",
+      "color": "#ffd400"
+    },
+    "flavor": "The yellow goalposts at the end of the field, a little crooked since the year the seniors climbed them. Every kick that splits them becomes a story somebody tells at Thanksgiving.",
+    "terrain": "field"
+  }
+]

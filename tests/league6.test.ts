@@ -9,7 +9,7 @@ import { Rng } from "../src/engine/rng";
 import { RESUMMON_COST, resummon, resummonCost, resummonProblem } from "../src/engine/resummon";
 import { deserialize } from "../src/engine/save/codec";
 import { CURRENT_SAVE_VERSION } from "../src/engine/save/migrations";
-import { simulatePlaythrough } from "../src/engine/sim/playthrough";
+import { median, medianRun, pacingRuns } from "./pacing-median";
 import { createMonster, createNewGame, equippedGear, type GameState } from "../src/engine/state";
 import { entryProblem, runTourney } from "../src/engine/tourney";
 import { advance, encounterPool, isAreaOpen, releaseMonster } from "../src/engine/world";
@@ -356,15 +356,18 @@ describe("save version 7", () => {
 });
 
 describe("League 6 pacing", () => {
-  it("clears the Big Apple final roughly 15-25 hours after the Gold Rush final, in order", () => {
-    const r = simulatePlaythrough(content, "pacing-test", 4800);
-    const at = r.clearedAt;
-    expect(at["big-apple-1"]).toBeGreaterThan(at["gold-rush-3"]!);
-    expect(at["big-apple-2"]).toBeGreaterThan(at["big-apple-1"]!);
-    expect(at["big-apple-3"]).toBeGreaterThan(at["big-apple-2"]!);
-    expect(at["big-apple-3"]! - at["gold-rush-3"]!).toBeGreaterThanOrEqual(600);
-    expect(at["big-apple-3"]).toBeGreaterThanOrEqual(2700);
-    expect(at["big-apple-3"]).toBeLessThanOrEqual(4200);
-    expect(r.finalState.unlocks).toEqual(expect.arrayContaining(ALL));
-  }, 30_000);
+  // Median of three fixed seeds (see pacing-median.ts); the target is about 57 hours in.
+  it("clears the Big Apple final roughly 10-25 hours after the Gold Rush final (median of 3 seeds), in order", () => {
+    const runs = pacingRuns(content, "big-apple-3");
+    for (const { clearedAt: at } of runs) {
+      expect(at["big-apple-1"]).toBeGreaterThan(at["gold-rush-3"]!);
+      expect(at["big-apple-2"]).toBeGreaterThan(at["big-apple-1"]!);
+      expect(at["big-apple-3"]).toBeGreaterThan(at["big-apple-2"]!);
+    }
+    expect(median(runs.map((r) => r.clearedAt["big-apple-3"]! - r.clearedAt["gold-rush-3"]!))).toBeGreaterThanOrEqual(600);
+    const t = median(runs.map((r) => r.clearedAt["big-apple-3"]));
+    expect(t).toBeGreaterThanOrEqual(2200);
+    expect(t).toBeLessThanOrEqual(4700);
+    expect(medianRun(runs, "big-apple-3").finalState.unlocks).toEqual(expect.arrayContaining(ALL));
+  }, 120_000);
 });

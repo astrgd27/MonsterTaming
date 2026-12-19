@@ -256,7 +256,24 @@ export function loadContent(raw: unknown): ContentIndex {
   for (const c of b.cups) {
     const w = `weekly cup ${c.id}`;
     if (!Object.values(c.restrict).some((v) => v !== undefined && v !== false)) problems.push(`${w}: needs at least one rule`);
+    ref(idx.families, "family", c.restrict.minFamily?.family, w);
+    if (c.prize) {
+      ref(idx.species, "species", c.prize.species, w);
+      ref(idx.unlocks, "unlock", c.prize.unlock, w);
+      if (idx.species.get(c.prize.species) && !idx.species.get(c.prize.species)!.cupPrize) problems.push(`${w}: prize "${c.prize.species}" isn't marked cupPrize`);
+      if (b.cups.some((o) => o !== c && o.prize && (o.prize.species === c.prize!.species || o.prize.unlock === c.prize!.unlock))) problems.push(`${w}: each cup prize belongs to one cup`);
+    }
     checkFights(c.fights, w);
+  }
+  // Cup prizes only come from their cup: never wild, hatched, evolved into or made by a recipe.
+  for (const sp of b.species.filter((x) => x.cupPrize)) {
+    const w = `species ${sp.id}`;
+    if (!b.cups.some((c) => c.prize?.species === sp.id)) problems.push(`${w}: cup prize that no cup awards`);
+    if (sp.legendary || sp.mythic || sp.event) problems.push(`${w}: a cup prize can't be a legendary, mythic or event species`);
+    if (b.areas.some((a) => a.encounters.some((e) => e.species === sp.id))) problems.push(`${w}: cup prizes can't be wild encounters`);
+    if (b.items.some((it) => it.egg?.pool.some((p) => p.species === sp.id))) problems.push(`${w}: cup prizes don't hatch from eggs`);
+    if (b.species.some((o) => o.evolutions.some((e) => e.to === sp.id))) problems.push(`${w}: nothing evolves into a cup prize`);
+    if ([...b.recipes, ...b.specialRecipes, ...b.tripleRecipes].some((r) => r.child === sp.id)) problems.push(`${w}: recipes can't make a cup prize`);
   }
   for (const wx of b.weather) {
     for (const e of [...wx.boost, ...wx.dampen]) ref(idx.elements, "element", e, `weather ${wx.id}`);
