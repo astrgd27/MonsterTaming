@@ -235,6 +235,42 @@ export const PROPS: Record<string, Prop[]> = {
     { label: "a parade flag", layer: "front", draw: (c) => { const x = sx(c, 3); const y = c.cy - c.h * 0.2; return path(`M${pts(x, y + 14)}V${n(y - 8)}`, "none", ' stroke-width="2"') + path(`M${pts(x, y - 8)}h${n(c.side * 12)}v8h${n(-c.side * 12)}Z`, "#fff") + path(`M${pts(x, y - 5.5)}h${n(c.side * 12)}M${pts(x, y - 2.5)}h${n(c.side * 12)}`, "none", ` stroke="${RED}" stroke-width="1.5"`) + path(`M${pts(x, y - 8)}h${n(c.side * 5)}v4h${n(-c.side * 5)}Z`, BLUE, ' stroke="none"'); } },
     { label: "a prize ribbon", layer: "front", draw: (c) => ribbon(c, BLUE) },
   ],
+  laundromat: [
+    { label: "a clothespin", layer: "front", draw: (c) => { const x = sx(c, -5); const y = c.top + 7; return `<g transform="rotate(${c.side * 20} ${n(x)} ${n(y)})">${path(roundRect(x - 2.5, y - 9, 5, 17, 1.5), "#d9b07a")}${circle(x, y, 1.6, "#9aa3ab")}</g>`; } },
+    { label: "soap bubbles", layer: "front", draw: bubbles },
+    { label: "a striped sock", layer: "front", draw: (c) => { const x = c.cx - c.side * (c.w + 2); const y = c.cy + c.h * 0.2; return path(`M${pts(x - 3, y - 9)}h6v10q0 5-5 5h-${n(4)}q-2 0-2-2.5q0-2.5 3-2.5V${n(y - 9)}Z`, "#fff") + path(`M${pts(x - 3, y - 5)}h6M${pts(x - 3, y - 1)}h6`, "none", ` stroke="${c.p.a}" stroke-width="2"`); } },
+    { label: "a lint puff", layer: "back", draw: (c) => { const x = c.cx + c.side * c.w * 0.7; const y = c.top + 3; return circle(x - 4, y, 4, "#c9c3d1") + circle(x + 3, y - 2, 5, "#d8d3de") + circle(x + 1, y + 3, 3.5, "#c9c3d1"); } },
+  ],
+  "school-days": [
+    { label: "a gold star sticker", layer: "front", draw: (c) => path(starPath(sx(c, -6), c.top + 8, 5.5), GOLD) },
+    { label: "a No. 2 pencil", layer: "front", draw: (c) => { const x = c.cx - c.side * (c.w + 1); const y = c.cy + c.h * 0.3; return `<g transform="rotate(${-c.side * 30} ${n(x)} ${n(y)})">${path(roundRect(x - 2.5, y - 10, 5, 15, 0.8), GOLD)}${path(roundRect(x - 2.5, y - 14, 5, 4, 1), "#f29bb0")}${path(`M${pts(x - 2.5, y + 5)}L${pts(x, y + 10)}L${pts(x + 2.5, y + 5)}Z`, CREAM)}</g>`; } },
+    { label: "an apple", layer: "front", draw: (c) => { const x = sx(c, 1); const y = c.cy + c.h * 0.6; return circle(x, y, 5, RED) + path(`M${pts(x, y - 5)}q1-3 3-4`, "none", ' stroke-width="1.5"') + path(`M${pts(x + 1, y - 6)}q4-3 6 0q-3 2-6 0Z`, GREEN, ' stroke-width="1.2"'); } },
+    { label: "a wooden ruler", layer: "back", draw: (c) => { const x = c.cx + c.side * c.w * 0.75; const y = c.cy - c.h * 0.5; return `<g transform="rotate(${c.side * 25} ${n(x)} ${n(y)})">${path(roundRect(x - 3, y - 16, 6, 30, 1), "#e9c98b")}${path(`M${pts(x - 3, y - 10)}h3M${pts(x - 3, y - 4)}h3M${pts(x - 3, y + 2)}h3M${pts(x - 3, y + 8)}h3`, "none", ' stroke-width="1.2"')}</g>`; } },
+  ],
+  "kitchen-drawer": [
+    { label: "a spatula", layer: "back", draw: (c) => { const x = sx(c, -6); const t = c.top; return tube(`M${pts(x, c.cy)}L${pts(x, t + 2)}`, WOOD, 2.5) + path(roundRect(x - 5, t - 10, 10, 12, 2), c.p.s) + path(`M${pts(x - 2, t - 7)}v6M${pts(x + 2, t - 7)}v6`, "none", ' stroke-width="1.3"'); } },
+    { label: "a lemon magnet", layer: "mid", draw: (c) => { const x = c.cx - c.side * c.w * 0.45; const y = c.cy + c.h * 0.5; return ellipse(x, y, 5, 3.8, GOLD) + path(`M${pts(x + 3, y - 3)}q3-3 5-1q-2 3-5 1Z`, GREEN, ' stroke-width="1.2"'); } },
+    { label: "an oven mitt", layer: "front", draw: (c) => { const x = sx(c, 1); const y = c.cy + c.h * 0.4; return path(`M${pts(x - 5, y + 7)}V${n(y - 3)}Q${pts(x - 5, y - 9, x, y - 9)}Q${pts(x + 5, y - 9, x + 5, y - 3)}V${n(y + 7)}Z`, RED) + ellipse(x - c.side * 6, y, 2.5, 3.5, RED) + path(`M${pts(x - 5, y + 4)}h10`, "none", ` stroke="${CREAM}" stroke-width="2.5"`); } },
+    { label: "steam wisps", layer: "back", draw: (c) => { const t = c.top + 2; c.top -= 10; return path(`M${pts(c.cx - 5, t)}q-3-4 0-7q3-3 0-7M${pts(c.cx + 5, t)}q-3-4 0-7q3-3 0-7`, "none", ' stroke="#b9c3c9" stroke-width="2"'); } },
+  ],
+  "mall-arcade": [
+    { label: "a strip of prize tickets", layer: "front", draw: (c) => { const x = sx(c, -1); const y = c.cy + c.h * 0.35; return [0, 1, 2].map((i) => path(roundRect(x + c.side * i * 2 - 3, y - 4 + i * 6, 7, 5, 1), i % 2 ? "#ffd23f" : "#ff9f43", ' stroke-width="1.3"')).join(""); } },
+    { label: "an arcade token", layer: "front", draw: (c) => { const x = c.cx - c.side * (c.w + 1); const y = c.cy - c.h * 0.2; return circle(x, y, 5.5, GOLD) + path(starPath(x, y, 2.8), "#c9932a", ' stroke="none"'); } },
+    { label: "a crane claw", layer: "back", draw: (c) => { const x = c.cx + c.side * c.w * 0.45; const y = c.top - 2; return path(`M${pts(x, 4)}V${n(y - 4)}`, "none", ' stroke-width="1.5"') + path(roundRect(x - 3, y - 6, 6, 4, 1), "#b8c0c8") + path(`M${pts(x - 2, y - 2)}q-4 3-1 7M${pts(x + 2, y - 2)}q4 3 1 7`, "none", ' stroke="#b8c0c8" stroke-width="2.2"'); } },
+    { label: "neon sparkles", layer: "front", draw: (c) => sparks(c, "#ff6ff0") },
+  ],
+  "yard-sale": [
+    { label: "a price sticker", layer: "front", draw: (c) => { const x = sx(c, -4); const y = c.top + 10; return circle(x, y, 5, "#ff9f43") + path(`M${pts(x - 2.5, y - 1)}h5M${pts(x - 1.5, y + 1.5)}h3`, "none", ' stroke-width="1.2"'); } },
+    { label: "a teacup", layer: "front", draw: (c) => { const x = c.cx - c.side * (c.w + 2); const y = c.cy + c.h * 0.55; return ellipse(x, y + 5, 7, 2, CREAM) + path(`M${pts(x - 5, y - 3)}H${n(x + 5)}Q${pts(x + 5, y + 4, x, y + 4)}Q${pts(x - 5, y + 4, x - 5, y - 3)}Z`, "#f7d6e6") + path(`M${pts(x - c.side * 5, y - 2)}q${n(-c.side * 4)} 0 ${n(-c.side * 3)} 4`, "none", ' stroke-width="1.5"'); } },
+    { label: "a game die", layer: "front", draw: (c) => { const x = sx(c, 2); const y = c.cy + c.h * 0.6; return `<g transform="rotate(${c.side * 12} ${n(x)} ${n(y)})">${path(roundRect(x - 4.5, y - 4.5, 9, 9, 2), "#fff")}${circle(x - 2, y - 2, 1, INK)}${circle(x, y, 1, INK)}${circle(x + 2, y + 2, 1, INK)}</g>`; } },
+    { label: "drifting dust", layer: "back", draw: (c) => [[sx(c, 6), c.top + 4], [c.cx - c.side * (c.w + 5), c.cy - c.h * 0.6], [sx(c, 9), c.cy - 2]].map(([x, y]) => circle(x!, y!, 1.6, "#d9cdb8", ' stroke="none"')).join("") },
+  ],
+  "main-street": [
+    { label: "a barber pole", layer: "back", draw: (c) => { const x = c.cx - c.side * (c.w + 5); const y0 = c.cy - c.h * 0.7; const len = c.h * 1.3; return path(roundRect(x - 3.5, y0, 7, len, 3), "#fff") + path(`M${pts(x - 3.5, y0 + 4)}l7-4M${pts(x - 3.5, y0 + 11)}l7-4M${pts(x - 3.5, y0 + 18)}l7-4M${pts(x - 3.5, y0 + 25)}l7-4`, "none", ` stroke="${RED}" stroke-width="2.2"`) + circle(x, y0 - 1, 3, c.p.s); } },
+    { label: "a street lamp", layer: "back", draw: (c) => { const x = sx(c, 4); const t = c.top + 4; return path(`M${pts(x, c.cy + c.h)}V${n(t)}`, "none", ' stroke-width="2.5"') + circle(x, t - 3, 6, "#fff3a0", ' stroke="none" opacity=".6"') + circle(x, t - 3, 3.5, "#ffe066"); } },
+    { label: "a parking meter", layer: "front", draw: (c) => { const x = sx(c, 1); const y = c.cy + c.h * 0.3; return path(`M${pts(x, y + 4)}V${n(y + 12)}`, "none", ' stroke-width="2"') + path(roundRect(x - 4, y - 7, 8, 11, 3), "#b8c0c8") + path(roundRect(x - 2.5, y - 5, 5, 4, 1), "#fff7dc") + path(`M${pts(x - 1, y - 3)}l2-1.5`, "none", ` stroke="${RED}" stroke-width="1.5"`); } },
+    { label: "a letter", layer: "front", draw: (c) => { const x = c.cx - c.side * (c.w * 0.5); const y = c.cy + c.h * 0.75; return path(roundRect(x - 6, y - 4, 12, 8, 1), "#fff") + path(`M${pts(x - 6, y - 4)}L${pts(x, y + 1)}L${pts(x + 6, y - 4)}`, "none", ' stroke-width="1.3"'); } },
+  ],
 };
 
 /** Body options per family: [body shape, noun for the alt text]. The evolution line picks one. */
@@ -261,4 +297,10 @@ export const FAMILY_BODIES: Record<string, [string, string][]> = {
   "space-age-mythics": [["rocket", "rocket"], ["saucer", "flying saucer"]],
   "summer-camp": [["tent", "camp tent"], ["blob", "camper"]],
   "jubilee-mythics": [["blob", "fireworks giant"]],
+  laundromat: [["washer", "washing machine"], ["blob", "laundry blob"]],
+  "school-days": [["box", "school locker"], ["egg", "schoolyard pal"]],
+  "kitchen-drawer": [["pot", "cooking pot"], ["blob", "kitchen gadget"]],
+  "mall-arcade": [["cabinet", "arcade cabinet"], ["blob", "mall critter"]],
+  "yard-sale": [["lamp", "table lamp"], ["box", "yard sale box"]],
+  "main-street": [["hydrant", "fire hydrant"], ["shop", "storefront"]],
 };
