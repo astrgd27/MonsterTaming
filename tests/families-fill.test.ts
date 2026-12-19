@@ -95,3 +95,25 @@ describe("filled everyday families", () => {
     for (const s of members("mall-arcade").filter((x) => x.rank === "A")) expect(s.unlock).toBe("league-5");
   });
 });
+
+describe("review fixes", () => {
+  it("never forces a special recipe that would rank below a parent", async () => {
+    const { candidatesForSpecies } = await import("../src/engine/fusion");
+    const sp = (id: string) => content.species.get(id)!;
+    const unlocks = content.bundle.unlocks.map((u) => u.id);
+    const out = candidatesForSpecies(content, sp("trophytron"), sp("rackcycle"), unlocks).map((c) => c.id);
+    expect(out[0]).toBe("tarnished-titan");
+    expect(out.length).toBeGreaterThan(1);
+  });
+
+  it("leaves event spawns of locked families off the rotation board", async () => {
+    const { visibleEventsOn, eventsOn } = await import("../src/engine/rotation");
+    const { createNewGame } = await import("../src/engine/state");
+    const s = createNewGame(content, "evt", Date.UTC(2027, 0, 4));
+    s.unlocks = s.unlocks.filter((u) => u !== "family-laundromat");
+    const days = Array.from({ length: 7 }, (_, i) => new Date(2027, 0, 4 + i));
+    const sock = (list: { species: string }[]) => list.some((e) => content.species.get(e.species)!.family === "laundromat");
+    expect(days.some((d) => sock(eventsOn(content, d)))).toBe(true);
+    expect(days.some((d) => sock(visibleEventsOn(s, content, d)))).toBe(false);
+  });
+});

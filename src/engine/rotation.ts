@@ -59,6 +59,20 @@ export function eventsOn(content: ContentIndex, date: Date): EventSpawn[] {
   return out;
 }
 
+/** True once the player can actually meet this species in the wild (its own and its family's unlocks). */
+export function speciesReachable(state: GameState, content: ContentIndex, species: string): boolean {
+  const sp = content.species.get(species);
+  if (!sp) return false;
+  if (sp.unlock && !state.unlocks.includes(sp.unlock)) return false;
+  const fam = content.families.get(sp.family);
+  return !fam?.unlock || state.unlocks.includes(fam.unlock);
+}
+
+/** The day's event spawns this player can actually meet (locked families and species are left off). */
+export function visibleEventsOn(state: GameState, content: ContentIndex, date: Date): EventSpawn[] {
+  return eventsOn(content, date).filter((e) => speciesReachable(state, content, e.species));
+}
+
 export interface BoardDay {
   /** Local midnight of the day (ms since epoch). */
   date: number;
@@ -76,7 +90,7 @@ export function rotationBoard(state: GameState, content: ContentIndex, now: numb
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
     const weather: Record<string, string> = {};
     if (state.unlocks.includes("weather-affinities")) for (const a of openAreas(state, content)) weather[a.id] = areaWeather(content, a.id, d);
-    out.push({ date: d.getTime(), featured: featuredArea(state, content, d), events: eventsOn(content, d), weather });
+    out.push({ date: d.getTime(), featured: featuredArea(state, content, d), events: visibleEventsOn(state, content, d), weather });
   }
   return out;
 }

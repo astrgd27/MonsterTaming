@@ -12,7 +12,7 @@ import { CHAMPION_TITLE, isChampion, usedInEarlierRounds } from "../src/engine/l
 import { MARATHON_MAX_FIGHTS, MARATHON_MILESTONES, marathonFight, marathonProblem, runMarathon } from "../src/engine/marathon";
 import { ownedMember } from "../src/engine/member";
 import { Rng } from "../src/engine/rng";
-import { dayNumber, eventsOn, featuredArea } from "../src/engine/rotation";
+import { dayNumber, featuredArea, visibleEventsOn } from "../src/engine/rotation";
 import { deserialize } from "../src/engine/save/codec";
 import { CURRENT_SAVE_VERSION } from "../src/engine/save/migrations";
 import { closeSeason } from "../src/engine/seasons";
@@ -476,7 +476,7 @@ describe("rotation calendar", () => {
       expect(day.cup).toBe(cupForWeek(content, cupWeekOf(d)).id);
       for (const a of day.areas) {
         expect(a.weather).toBe(areaWeather(content, a.area, d));
-        expect(a.events).toEqual(eventsOn(content, d).filter((e) => e.area === a.area));
+        expect(a.events).toEqual(visibleEventsOn(s, content, d).filter((e) => e.area === a.area));
         expect(a.dens).toEqual(a.open ? content.bundle.dens.filter((den) => den.area === a.area && denOpensOn(content, den, d)).map((den) => den.id) : []);
       }
     }
